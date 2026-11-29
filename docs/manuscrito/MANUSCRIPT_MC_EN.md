@@ -167,8 +167,8 @@ compares failure rates between non-greens and greens:
 
 We add three rules learned in Section III-E:
 
-- **S-1, evaluability by failures:** require at least 10 failures in total and at least 1 in each group. Otherwise the
-  separation hypothesis is not evaluable.
+- **S-1, evaluability by failures:** besides at least 5 greens and 5 non-greens, require at least 10 failures in total
+  and at least 1 in each group. Otherwise the separation hypothesis is not evaluable.
 - **S-2, planning:** declare the expected failure rate and aim for about 25 expected failures. With fewer, state in
   advance that "inconclusive" is the likely outcome.
 - **S-3:** keep resampling by subject.
@@ -195,7 +195,7 @@ Table I lists the protocol as a checklist.
 | 8 | Freeze and fingerprint | Before the test | SHA-256 recorded in the preregistration; code refuses mismatches | C, D |
 | 9 | Single test | Once | Test opened once, then marked as used | C, D |
 | 10 | Three-state verdicts | At closing | Supported / not supported / not evaluable or inconclusive; uncomputable is never "not supported" | All |
-| S-1 | Separation evaluability | At planning | ≥ 10 failures in total and ≥ 1 in each group | E |
+| S-1 | Separation evaluability | At planning | ≥ 5 greens and ≥ 5 non-greens; ≥ 10 failures in total and ≥ 1 in each group | E |
 | S-2 | Separation planning | At planning | Expected failure rate and number of cases declared; about 25 expected failures | E |
 | S-3 | Resampling unit | At planning | Bootstrap by subject | C, D |
 | R | Reporting | At closing | Predictions compared with outcomes; dated deviations; negative results published | All |
@@ -317,6 +317,8 @@ an author needs:
 - **Code, preregistrations, results and the protocol rules** (`docs/REGLAS_PREREGISTRO.md`): in the project repository
   (MIT license), branch `geovida/v0.1-desde-cero`.
 - **Reproduction steps:** `docs/REPRODUCCION.md`.
+- **English guide for reviewers:** `docs/REVIEWERS_GUIDE_EN.md`. The working documents are in Spanish; the guide gives
+  the source of every number in this paper, an English summary of the rules and a glossary.
 
 ## VI. Declarations
 
