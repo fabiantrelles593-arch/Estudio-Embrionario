@@ -44,6 +44,10 @@ Pendiente. **Comprobación de acceso (28 nov 2026):** no se ha ejecutado ninguna
   indica que la cuenta no tiene suscripción a la Core Collection [HIP].
 - **Qué hace falta:** acceso institucional (inicio de sesión a través de la institución, red o VPN de una
   universidad suscrita, o la biblioteca). Las consultas de §2 se ejecutarán tal como están.
+- **Segunda comprobación, tras iniciar sesión a través de la institución (28 nov 2026):** Scopus sigue mostrando la
+  vista previa (solo búsqueda de autores y el enlace «Check access»), y la búsqueda avanzada vuelve a la portada. La
+  cuenta institucional no da acceso a la búsqueda de documentos de Scopus desde este navegador [HIP: la institución
+  no está suscrita, o el acceso solo funciona desde su red]. Web of Science tampoco cambió.
 
 ## 4. Desviaciones
 
