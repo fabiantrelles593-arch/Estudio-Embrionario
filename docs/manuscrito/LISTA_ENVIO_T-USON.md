@@ -1,7 +1,8 @@
 # Lista para el envío a IEEE Transactions on Ultrasonics (29 nov 2026)
 
 > **Objetivo del autor:** dejar el manuscrito listo para enviar el **martes 1 de diciembre de 2026**.
-> **Quién envía:** el autor, desde su cuenta de ScholarOne. Claude no envía nada ni rellena formularios en nombre del
+> **Quién envía:** el autor, desde el IEEE Author Portal (`https://ieee.atyponrex.com/journal/tuson-ieee`) con su
+> cuenta del IEEE. Desde el 29 nov 2026 consta que ScholarOne ya no recibe manuscritos nuevos de esta revista. Claude no envía nada ni rellena formularios en nombre del
 > autor.
 > **Qué es este documento:** lo que ya está hecho, lo que solo puede aportar el autor y los pasos del envío. Las normas
 > de la revista se leyeron el 26 nov 2026 (`docs/manuscrito/NOTAS_ENVIO_T-USON.md`) y conviene volver a mirarlas el día
@@ -40,14 +41,14 @@ Cada campo aparece en el `.tex` como **[TO BE COMPLETED by the author: …]**. N
    authors declare…») y confirmar que ninguno tiene conflictos.
 5. **Biografía y foto:** la biografía está **hecha (29 nov 2026)**: la redactó Claude con la información que dio el
    autor, y el autor debe revisarla. Falta la foto, que la revista permite entregar al final.
-5b. **Formularios legales:** al enviar, ScholarOne pide aceptar sus condiciones, y si el artículo se acepta, el IEEE
+5b. **Formularios legales:** al enviar, el portal pide aceptar sus condiciones, y si el artículo se acepta, el IEEE
    pide firmar un acuerdo de derechos de autor. Ver la nota de `data/private/envio_T-USON/LEEME.md`.
 6. ~~**Dirección del repositorio**~~: **hecho (29 nov 2026).** Por decisión del autor se cita el enlace a la rama de
    trabajo (`https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero`), en la
    referencia [24] y en la carta. Hay que tener en cuenta que la rama puede cambiar después del envío. Si la revista
    pide una versión fija, se puede crear una versión etiquetada más adelante, siempre con autorización del autor.
 7. **Fecha de envío** en la primera nota del `.tex`.
-8. **Revisores sugeridos u opuestos**, si ScholarOne los pide. Se pueden dejar en blanco.
+8. **Revisores sugeridos u opuestos**, si el portal los pide. Se pueden dejar en blanco.
 9. **Confirmar** que el trabajo no está enviado a otra revista y que el autor asume la responsabilidad del texto
    escrito con ayuda de IA (carta, apartado «Declarations»).
 
@@ -75,10 +76,15 @@ el martes es decisión del autor.
 3. Compilar: copiar `IEEEtran.cls` y `TUSON.sty` de la plantilla junto al `.tex` y ejecutar
    `tectonic manuscript_tuson.tex` en `docs/manuscrito/tuson/`.
 4. Revisar el PDF entero, página a página.
-5. Entrar en ScholarOne Manuscript Central de la revista y elegir el tipo **Methods and Concepts**.
+5. Entrar en el IEEE Author Portal (`https://ieee.atyponrex.com/journal/tuson-ieee`) con una cuenta del IEEE y elegir
+   el tipo **Methods and Concepts**.
 6. Subir el PDF, las fuentes LaTeX y las figuras, el resumen gráfico de 660 × 295 px y la carta.
-7. Rellenar en el formulario la financiación, los conflictos de interés y los autores.
-8. Revisar la prueba (proof) que genera ScholarOne antes de confirmar el envío.
+7. Rellenar en el formulario la financiación, los conflictos de interés y los autores. Elegir la publicación
+   tradicional, sin acceso abierto de pago.
+8. Revisar la prueba (proof) que genera el portal antes de confirmar el envío.
+
+La guía detallada, con los textos para copiar y pegar, está solo en local:
+`data/private/envio_T-USON/GUIA_ENVIO_PASO_A_PASO.md`.
 
 ## 6. Qué no hacer
 
