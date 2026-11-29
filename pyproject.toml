@@ -22,7 +22,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "nibabel>=5", "h5py>=3", "SimpleITK>=2.3,<3", "torch>=2.2"]   # SimpleITK: MT-A; torch: H19
+dev = ["pytest>=8", "nibabel>=5", "h5py>=3", "SimpleITK>=2.3,<3", "torch>=2.2", "gudhi>=3.13,<4"]   # SimpleITK: MT-A; torch: H19; gudhi: contraste de topomargin
+tda = ["gudhi>=3.13,<4"]         # solo para verificar topomargin (scripts/contraste_gudhi_topomargin.py); MIT, sin módulos CGAL
 real = ["nibabel>=5", "h5py>=3"]
 reference = ["SimpleITK>=2.3,<3"]
 learn = ["torch>=2.2"]           # segmentador aprendido de H19 (en CPU basta la rueda de download.pytorch.org/whl/cpu)
