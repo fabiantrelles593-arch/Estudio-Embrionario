@@ -13,8 +13,10 @@
 >   see `docs/manuscrito/BUSQUEDA_PUBMED_2026-11-27.md`. On 28 Nov 2026 there was no access to Scopus or Web of
 >   Science; the preregistered queries were run in Europe PMC instead and added [8], [16], [17] and [20]; see
 >   `docs/manuscrito/BUSQUEDA_SCOPUS_2026-11-28.md`);
-> - authorship, affiliation and biographies **[TO BE COMPLETED by the author]** (funding and competing interests
->   were stated on 29 Nov 2026: none);
+> - co-author names, city, country, contact e-mail and biographies **[TO BE COMPLETED by the author]**. Funding and
+>   competing interests were stated on 29 Nov 2026 (none). Also on 29 Nov 2026 the author gave the first author's
+>   name (Fabián Trelles), the affiliation type (Independent Researcher) and the repository link to cite (the
+>   working branch);
 > - an English language review;
 > - the LaTeX version (`docs/manuscrito/tuson/manuscript_tuson.tex`) compiles and fits well within the page limit;
 >   it must be kept in step with this file.
@@ -316,7 +318,8 @@ an author needs:
 
 - **Data:** public, on IEEE DataPort (doi:10.21227/drmd-xq36, CC BY). Not redistributed.
 - **Code, preregistrations, results and the protocol rules** (`docs/REGLAS_PREREGISTRO.md`): in the project repository
-  (MIT license), branch `geovida/v0.1-desde-cero`.
+  (MIT license), branch `geovida/v0.1-desde-cero`:
+  https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero [24].
 - **Reproduction steps:** `docs/REPRODUCCION.md`.
 - **English guide for reviewers:** `docs/REVIEWERS_GUIDE_EN.md`. The working documents are in Spanish; the guide gives
   the source of every number in this paper, an English summary of the rules and a glossary.
@@ -414,3 +417,5 @@ in `docs/manuscrito/BUSQUEDA_PUBMED_2026-11-27.md` and `docs/manuscrito/BUSQUEDA
    Mouse: an end-to-end auto-context refinement framework for brain ventricle & body segmentation in embryonic mice
    ultrasound volumes. Proc IEEE Int Symp Biomed Imaging. 2020;2020:122–126. doi:10.1109/isbi45749.2020.9098387
    (PMID 33381278).
+[24] Geometría de la Vida project repository, branch geovida/v0.1-desde-cero.
+   https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero
