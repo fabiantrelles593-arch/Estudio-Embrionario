@@ -26,18 +26,22 @@
 
 Cada campo aparece en el `.tex` como **[TO BE COMPLETED by the author: …]**. Ninguno se ha inventado.
 
-1. **Autores:** **en parte (29 nov 2026).** El primer autor es Fabián Trelles, y ya figura en el `.tex` y en la
-   carta. El autor indicó que hay coautores, pero faltan sus nombres y, si la hay, la categoría de miembro del IEEE.
-   Cuando estén, pasar al plural la frase de conflictos de interés y confirmar que ningún coautor los tiene.
-2. **Afiliación, dirección y correo:** **en parte (29 nov 2026).** Fabián Trelles figura como «Independent
-   Researcher». Faltan la ciudad, el país y el correo de contacto, y la afiliación de cada coautor.
+1. ~~**Autores**~~: **hecho (29 nov 2026).** El artículo tiene un solo autor, Benjamín F. Ugarte Trelles (conocido
+   como Fabián Trelles). Las normas de autoría del IEEE exigen una contribución sustancial al
+   trabajo. Por decisión del autor, Frank Huanacuni y Darío Alata no figuran como autores y se les agradece el apoyo en
+   el apartado Acknowledgment. **Antes de enviar, confirmar que los dos están de acuerdo en aparecer ahí; si no, quitar la frase.**
+2. ~~**Afiliación, dirección y correo**~~: **hecho (29 nov 2026).** Independent Researcher, Cusco, Perú;
+   fabiantrelles593@gmail.com.
 3. ~~**Financiación**~~: **hecho (29 nov 2026).** No hace falta tener financiación; la revista solo pide declararla.
    El autor no ha indicado ninguna fuente, así que el `.tex` y la carta dicen «This work received no external funding.». Si alguna
    institución o beca pagó parte del trabajo (aunque sea con equipos o tiempo), hay que nombrarla en su lugar.
 4. ~~**Conflictos de interés**~~: **hecho (29 nov 2026).** El autor indicó que no tiene; el `.tex` y la carta dicen
    «The author declares no competing interests.». Si al final hay más de un autor, pasar la frase a plural («The
    authors declare…») y confirmar que ninguno tiene conflictos.
-5. **Biografía y foto** de cada autor. La revista permite darlas al final, pero las pide.
+5. **Biografía y foto:** la biografía está **hecha (29 nov 2026)**: la redactó Claude con la información que dio el
+   autor, y el autor debe revisarla. Falta la foto, que la revista permite entregar al final.
+5b. **Formularios legales:** al enviar, ScholarOne pide aceptar sus condiciones, y si el artículo se acepta, el IEEE
+   pide firmar un acuerdo de derechos de autor. Ver la nota de `data/private/envio_T-USON/LEEME.md`.
 6. ~~**Dirección del repositorio**~~: **hecho (29 nov 2026).** Por decisión del autor se cita el enlace a la rama de
    trabajo (`https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero`), en la
    referencia [24] y en la carta. Hay que tener en cuenta que la rama puede cambiar después del envío. Si la revista
