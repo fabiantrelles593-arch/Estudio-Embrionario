@@ -23,6 +23,10 @@
 > 150–250 words and three Highlights; both are below and in the `.tex`. The list form of the abstract in v0.3 was
 > rewritten as one paragraph with the same content.
 >
+> **29 Nov 2026:** the related-work text was split into three paragraphs, every number in Sections III–IV was checked
+> again against its results document, and a cover letter (`docs/manuscrito/COVER_LETTER_T-USON.md`) and a submission
+> checklist (`docs/manuscrito/LISTA_ENVIO_T-USON.md`) were added.
+>
 > No affiliation is invented.
 
 ---
@@ -77,26 +81,26 @@ and ensembles did not reliably predict bone-surface segmentation performance [6]
 uncertainty means a reliable measurement; in fetal ultrasound, segmentation quality has been assessed with a
 classifier that separates good from poor masks [7]. On an ultrasound phantom, dropout uncertainty was only weakly
 related to segmentation performance, and reference-free indicators missed masks that were wrong but not empty [8].
-On the evaluation side, reviews and guidelines describe how bias
-enters medical imaging studies [9], how validation metrics should be chosen [10] and what reports of artificial
-intelligence in imaging should contain [11]; publicly registering a frozen model before its external validation has
-been proposed for predictive modelling [12]. Closest to the decision problem, recent work accepts or rejects
-segmentations by thresholding uncertainty, with the threshold chosen from the distributions of correct and incorrect
-cases [13] or by a search that balances the risk of keeping errors against unnecessary rejections [14]; test-time
-augmentation and dropout have also been used to score volume segmentations without a reference [15]. Classifiers trained or validated on thousands of reviewed
-cases have been used to accept, reject or rework segmentations before a kidney volume is measured [16] and to withhold
-ejection-fraction estimates for inputs at risk of error [17]. A benchmark on
-five public 3D collections recommended risk–coverage analysis for evaluating failure detection and found the pairwise
-Dice score between ensemble members a strong baseline [18], and split conformal prediction has been used to turn
-sampling-based estimates into performance ranges with a guaranteed coverage, given an exchangeable calibration set
-[19], and to give intervals for a reverse-classification estimate of segmentation quality [20]. Our flag rule instead derives its thresholds from the measurement tolerance and fixes them before any data are
-seen, because with few failures a fitted threshold is unstable, and a conformal guarantee holds on average over cases
-rather than for the cases a flag marks. The protocol below brings these elements together for a narrower question, whether a per-case
-flag can support a decision, and adds evaluability rules for the separation question that we did not find in the
-sources we reviewed.
 
-Evaluating whether such an estimate can support a
-**decision** about a single case is harder than showing that it correlates with error. Common pitfalls are:
+On the evaluation side, reviews and guidelines describe how bias enters medical imaging studies [9], how validation
+metrics should be chosen [10] and what reports of artificial intelligence in imaging should contain [11]; publicly
+registering a frozen model before its external validation has been proposed for predictive modelling [12].
+
+Closest to the decision problem, recent work accepts or rejects segmentations by thresholding uncertainty, with the
+threshold chosen from the distributions of correct and incorrect cases [13] or by a search that balances the risk of
+keeping errors against unnecessary rejections [14]; test-time augmentation and dropout have also been used to score
+volume segmentations without a reference [15]. Classifiers trained or validated on thousands of reviewed cases have
+been used to accept, reject or rework segmentations before a kidney volume is measured [16] and to withhold
+ejection-fraction estimates for inputs at risk of error [17]. A benchmark on five public 3D collections recommended
+risk–coverage analysis for evaluating failure detection and found the pairwise Dice score between ensemble members a
+strong baseline [18], and split conformal prediction has been used to turn sampling-based estimates into performance
+ranges with a guaranteed coverage, given an exchangeable calibration set [19], and to give intervals for a
+reverse-classification estimate of segmentation quality [20]. Our flag rule instead derives its thresholds from the
+measurement tolerance and fixes them before any data are seen, because with few failures a fitted threshold is
+unstable, and a conformal guarantee holds on average over cases rather than for the cases a flag marks.
+
+Evaluating whether a per-case estimate can support a **decision** about a single case is harder than showing that it
+correlates with error. Common pitfalls are:
 
 - thresholds chosen while looking at the evaluation data;
 - the same data used to design and to judge the flag;
@@ -105,8 +109,10 @@ Evaluating whether such an estimate can support a
 - failed attempts left out of the report.
 
 This paper documents a protocol that guards against those pitfalls, as a reusable practice rather than a single
-result. Section II describes the protocol, Section III works through each step with real studies, and Section IV
-discusses what the protocol costs and what it does not solve.
+result. It brings the elements above together for a narrower question, whether a per-case flag can support a
+decision, and adds evaluability rules for the separation question that we did not find in the sources we reviewed.
+Section II describes the protocol, Section III works through each step with real studies, and Section IV discusses
+what the protocol costs and what it does not solve.
 
 The examples use a public dataset of 3D high-frequency ultrasound volumes of mouse embryos with manual segmentations of
 the body and brain ventricles [21]–[23]. No new animal data were generated and no human data were used.
