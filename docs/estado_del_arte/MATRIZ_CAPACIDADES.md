@@ -61,6 +61,6 @@ Diseño propuesto: modelo de componentes de varianza `descriptor ~ (1 | espécim
   licencia del conjunto [PV] y no se usan hasta tener confirmación escrita.
 - ~~Herramientas de morfometría geométrica y análisis de superficies: solo se verificaron licencias, no se compararon métodos.~~
   Hecho el 29 nov 2026 para morfometría geométrica y TDA: `docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md`
-  (21 fichas con decisión; Procrustes y χ de geovida coinciden con implementaciones independientes). Falta contrastar
-  `topomargin` con GUDHI, que requiere autorizar su descarga.
+  (21 fichas con decisión; Procrustes y χ de geovida coinciden con implementaciones independientes, y `topomargin`
+  coincide con la persistencia cúbica de GUDHI 3.13.0 en 302 máscaras).
 - Línea prenatal: PSFHS y FETAL_PLANES_DB sin ficha todavía. Biblioteca de anomalías congénitas iniciada (4 registros con fuente): `docs/prenatal/BIBLIOTECA_ANOMALIAS.md`.
