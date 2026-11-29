@@ -71,9 +71,17 @@ y de citar a los autores. Lo humano sigue sujeto a la sección 3.
 
 Informe de una búsqueda asistida por IA, **sin revisión humana**. Las licencias que la tabla marca
 como «verificada» las leyó esa búsqueda en el registro del conjunto; lo demás no se verificó.
-**Esto no autoriza a procesar ninguna imagen**: sigue vigente la sección 3. Que un conjunto sea
+~~**Esto no autoriza a procesar ninguna imagen**: sigue vigente la sección 3. Que un conjunto sea
 público con licencia abierta es una condición necesaria, no suficiente: antes de abrirlo hay que
-confirmar por escrito la base legal y ética de nuestro uso con la institución responsable.
+confirmar por escrito la base legal y ética de nuestro uso con la institución responsable.~~
+
+> **Cambio del 29 nov 2026 (`docs/adr/ADR-006-datos-humanos-publicos.md`, decisión del autor):** un conjunto
+> **público** ya anonimizado por sus autores se puede usar sin esa confirmación escrita si cumple las ocho
+> condiciones de la ADR: licencia abierta verificada en la fuente, ética y anonimización declaradas por los autores,
+> ningún intento de reidentificación, imágenes fuera del repositorio, preregistro antes de abrirlas, solo
+> investigación metodológica, cita de los autores y autorización de cada descarga en el chat. La sección 3 sigue
+> vigente para cualquier imagen humana que no sea pública (FI-1). Primer conjunto: HC18, con la licencia y la ética
+> verificadas en la fuente el 29 nov 2026; estudio H27.
 
 | Conjunto | Contenido | Verdad de referencia | Licencia | Utilidad aquí |
 |---|---|---|---|---|
