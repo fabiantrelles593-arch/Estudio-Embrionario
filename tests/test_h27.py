@@ -93,3 +93,51 @@ def test_unet_shape_and_flip_roundtrip():
     g = (np.random.default_rng(0).random((540, 800)) * 255).astype(np.uint8)
     probs = h27.predict_flips(net, g)
     assert len(probs) == 4 and all(p.shape == (540, 800) for p in probs)
+
+
+def _cases(spec):
+    """spec: lista de (grupo, luz, error relativo)."""
+    return [{"group": g, "light": l, "rel_err": e} for g, l, e in spec]
+
+
+def test_fails_counts_nan_as_failure():
+    assert list(h27.fails([0.0, 0.05, 0.051, float("nan"), -0.06])) == [False, False, True, True, True]
+
+
+def test_envelope_and_inside():
+    rows = [{"pixel_mm": 0.1 + i / 1000, "contrast_abs": 2 + i / 100, "fan_mean": 80 + i / 10} for i in range(101)]
+    env = h27.fit_envelope(rows)
+    assert h27.inside({"pixel_mm": 0.15, "contrast_abs": 2.5, "fan_mean": 85}, env)
+    assert not h27.inside({"pixel_mm": 0.5, "contrast_abs": 2.5, "fan_mean": 85}, env)
+    assert not h27.inside({"pixel_mm": 0.15, "contrast_abs": float("nan"), "fan_mean": 85}, env)
+
+
+def test_gate_c():
+    ok = _cases([(i, "verde", 0.01) for i in range(10)])
+    assert h27.gate_c(ok)["passed"]
+    assert not h27.gate_c(ok[:9])["passed"]                       # menos de 10 verdes
+    bad = _cases([(i, "verde", 0.2 if i < 2 else 0.01) for i in range(10)])
+    assert not h27.gate_c(bad)["passed"]                          # 20 % de verdes fallan
+
+
+def test_green_failure_evaluability_and_verdict():
+    few = _cases([(i, "verde", 0.0) for i in range(19)])
+    assert h27.green_failure(few)["verdict"] == "no evaluable"
+    good = _cases([(i, "verde", 0.0) for i in range(30)])
+    assert h27.green_failure(good, n_boot=200)["verdict"] == "apoyada"
+    worse = _cases([(i, "verde", 0.2 if i % 2 else 0.0) for i in range(40)])
+    assert h27.green_failure(worse, n_boot=200)["verdict"] == "no apoyada"
+
+
+def test_separation_rule_s1():
+    # 9 fallos en total: no evaluable aunque haya verdes y no verdes de sobra
+    spec = [(i, "verde", 0.0) for i in range(30)] + [(100 + i, "amarilla", 0.2 if i < 9 else 0.0) for i in range(30)]
+    assert h27.separation(_cases(spec), n_boot=200)["verdict"] == "no evaluable"
+    # ningún fallo entre verdes: no evaluable (el defecto de E31)
+    spec = [(i, "verde", 0.0) for i in range(30)] + [(100 + i, "amarilla", 0.2 if i < 15 else 0.0) for i in range(30)]
+    assert h27.separation(_cases(spec), n_boot=200)["verdict"] == "no evaluable"
+    # separación clara y evaluable
+    spec = ([(i, "verde", 0.2 if i < 1 else 0.0) for i in range(40)]
+            + [(100 + i, "amarilla", 0.2 if i < 20 else 0.0) for i in range(40)])
+    r = h27.separation(_cases(spec), n_boot=500)
+    assert r["verdict"] == "separa" and r["difference"] > 0.4
