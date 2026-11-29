@@ -26,8 +26,11 @@
 
 Cada campo aparece en el `.tex` como **[TO BE COMPLETED by the author: …]**. Ninguno se ha inventado.
 
-1. **Autores:** nombres completos y, si la hay, la categoría de miembro del IEEE.
-2. **Afiliación, dirección y correo** de cada autor.
+1. **Autores:** **en parte (29 nov 2026).** El primer autor es Fabián Trelles, y ya figura en el `.tex` y en la
+   carta. El autor indicó que hay coautores, pero faltan sus nombres y, si la hay, la categoría de miembro del IEEE.
+   Cuando estén, pasar al plural la frase de conflictos de interés y confirmar que ningún coautor los tiene.
+2. **Afiliación, dirección y correo:** **en parte (29 nov 2026).** Fabián Trelles figura como «Independent
+   Researcher». Faltan la ciudad, el país y el correo de contacto, y la afiliación de cada coautor.
 3. ~~**Financiación**~~: **hecho (29 nov 2026).** No hace falta tener financiación; la revista solo pide declararla.
    El autor no ha indicado ninguna fuente, así que el `.tex` y la carta dicen «This work received no external funding.». Si alguna
    institución o beca pagó parte del trabajo (aunque sea con equipos o tiempo), hay que nombrarla en su lugar.
@@ -35,8 +38,10 @@ Cada campo aparece en el `.tex` como **[TO BE COMPLETED by the author: …]**. N
    «The author declares no competing interests.». Si al final hay más de un autor, pasar la frase a plural («The
    authors declare…») y confirmar que ninguno tiene conflictos.
 5. **Biografía y foto** de cada autor. La revista permite darlas al final, pero las pide.
-6. **Dirección del repositorio**, a ser posible con un DOI de una versión archivada (por ejemplo, una versión publicada
-   en Zenodo desde GitHub). La entrada `\bibitem{repo}` y la carta la esperan.
+6. ~~**Dirección del repositorio**~~: **hecho (29 nov 2026).** Por decisión del autor se cita el enlace a la rama de
+   trabajo (`https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero`), en la
+   referencia [24] y en la carta. Hay que tener en cuenta que la rama puede cambiar después del envío. Si la revista
+   pide una versión fija, se puede crear una versión etiquetada más adelante, siempre con autorización del autor.
 7. **Fecha de envío** en la primera nota del `.tex`.
 8. **Revisores sugeridos u opuestos**, si ScholarOne los pide. Se pueden dejar en blanco.
 9. **Confirmar** que el trabajo no está enviado a otra revista y que el autor asume la responsabilidad del texto
