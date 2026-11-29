@@ -49,7 +49,7 @@ volumes is preregistered as a base document.
   **[TO BE CONFIRMED by the author]**
 - Only previously published animal data were used; no new animal experiments were performed and no human data were
   used.
-- Funding: **[TO BE COMPLETED]**.
+- Funding: this work received no external funding.
 - Competing interests: **[TO BE COMPLETED]**.
 - The code and texts were developed with AI assistance (Claude, Anthropic), as stated in the Acknowledgment. The
   author takes responsibility for the content. **[TO BE CONFIRMED by the author]**
