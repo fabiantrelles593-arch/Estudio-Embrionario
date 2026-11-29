@@ -22,5 +22,7 @@ results/summary/*_stdout.json
 results/summary/*_stderr.txt
 # Datos externos (ADR-005): se descargan fuera de Git; solo se versiona su manifiesto
 data/external/
+# Imágenes humanas públicas (ADR-006): nunca entran en el repositorio, aunque su licencia lo permita
+data/hc18/
 *.mnc
 *.mnc.gz
