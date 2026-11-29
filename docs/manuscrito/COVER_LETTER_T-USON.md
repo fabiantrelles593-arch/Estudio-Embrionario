@@ -50,7 +50,7 @@ volumes is preregistered as a base document.
 - Only previously published animal data were used; no new animal experiments were performed and no human data were
   used.
 - Funding: this work received no external funding.
-- Competing interests: **[TO BE COMPLETED]**.
+- Competing interests: the author declares no competing interests.
 - The code and texts were developed with AI assistance (Claude, Anthropic), as stated in the Acknowledgment. The
   author takes responsibility for the content. **[TO BE CONFIRMED by the author]**
 - Suggested or opposed reviewers, if the submission system asks for them: **[TO BE COMPLETED by the author, or
