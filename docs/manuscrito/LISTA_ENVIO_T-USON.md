@@ -1,0 +1,74 @@
+# Lista para el envío a IEEE Transactions on Ultrasonics (29 nov 2026)
+
+> **Objetivo del autor:** dejar el manuscrito listo para enviar el **martes 1 de diciembre de 2026**.
+> **Quién envía:** el autor, desde su cuenta de ScholarOne. Claude no envía nada ni rellena formularios en nombre del
+> autor.
+> **Qué es este documento:** lo que ya está hecho, lo que solo puede aportar el autor y los pasos del envío. Las normas
+> de la revista se leyeron el 26 nov 2026 (`docs/manuscrito/NOTAS_ENVIO_T-USON.md`) y conviene volver a mirarlas el día
+> del envío.
+
+## 1. Lo que ya está hecho
+
+| Elemento | Dónde | Estado |
+|---|---|---|
+| Manuscrito en la plantilla de T-USON | `docs/manuscrito/tuson/manuscript_tuson.tex` | Compila sin errores; 6 páginas de 14 gratuitas |
+| Versión de trabajo en Markdown | `docs/manuscrito/MANUSCRIPT_MC_EN.md` | Sincronizada con el `.tex` el 29 nov 2026 |
+| Resumen (150–250 palabras) y 3 Highlights (≤ 200 caracteres) | En el `.tex` | 240 palabras; 165, 162 y 166 caracteres |
+| Figuras y resumen gráfico | `docs/figures/` (generados por `scripts/figure_manuscript.py`; no están en el repositorio) | Hechos: 660 × 295 px para la web y 1980 × 885 px para la plantilla |
+| Referencias | En el `.tex` | 23 más el repositorio, estilo IEEE, cada una comprobada en PubMed, Crossref o PMLR |
+| Cifras de los ejemplos | Secciones III y IV | Comprobadas el 29 nov 2026 contra los documentos de resultados H11, H12R, H19, H20, H23, H24, H25 y el estudio de tamaño muestral |
+| Búsqueda bibliográfica | `BUSQUEDA_PUBMED_2026-11-27.md`, `BUSQUEDA_SCOPUS_2026-11-28.md` | PubMed, OpenAlex y Europe PMC. Scopus y Web of Science no se pudieron usar |
+| Declaraciones de ética, datos y uso de IA | En el `.tex` | Hechas |
+| Carta de presentación | `docs/manuscrito/COVER_LETTER_T-USON.md` | Borrador con campos por completar |
+| Pruebas automáticas del código | GitHub Actions | En verde en todos los envíos hasta el 28 nov 2026 |
+
+## 2. Lo que solo puede aportar el autor (antes del martes)
+
+Cada campo aparece en el `.tex` como **[TO BE COMPLETED by the author: …]**. Ninguno se ha inventado.
+
+1. **Autores:** nombres completos y, si la hay, la categoría de miembro del IEEE.
+2. **Afiliación, dirección y correo** de cada autor.
+3. **Financiación:** la fuente, o la frase «This work received no external funding.».
+4. **Conflictos de interés:** la declaración, o «The authors declare no competing interests.».
+5. **Biografía y foto** de cada autor. La revista permite darlas al final, pero las pide.
+6. **Dirección del repositorio**, a ser posible con un DOI de una versión archivada (por ejemplo, una versión publicada
+   en Zenodo desde GitHub). La entrada `\bibitem{repo}` y la carta la esperan.
+7. **Fecha de envío** en la primera nota del `.tex`.
+8. **Revisores sugeridos u opuestos**, si ScholarOne los pide. Se pueden dejar en blanco.
+9. **Confirmar** que el trabajo no está enviado a otra revista y que el autor asume la responsabilidad del texto
+   escrito con ayuda de IA (carta, apartado «Declarations»).
+
+## 3. Recomendado, pero no imprescindible para el martes
+
+- **Revisión del inglés** por un hablante nativo o un servicio profesional. La revista puede devolver sin revisar un
+  texto mal escrito. El 29 nov 2026 se hizo una revisión de estilo (párrafos de trabajos relacionados), pero no
+  sustituye a una revisión humana.
+- **Un revisor externo** que lea el manuscrito antes del envío (`docs/SINTESIS_CERTIFICADO.md` §6). Si no da tiempo,
+  conviene saber que el texto no ha tenido revisión científica humana; el apartado de agradecimientos lo dice.
+- **Búsqueda en Scopus o Web of Science**, si se consigue acceso institucional. Las consultas ya están escritas
+  (`BUSQUEDA_SCOPUS_2026-11-28.md` §2).
+
+## 4. Riesgo que conviene tener presente
+
+La revista rechaza sin revisión los trabajos que considera de «alcance modesto», y entonces no admite reenviar una
+versión revisada (`NOTAS_ENVIO_T-USON.md` §2). El manuscrito se presenta como Methods and Concepts para reducir ese
+riesgo, pero no lo elimina: un conjunto de datos, un equipo, 44 casos de prueba y la separación sin demostrar. Enviar
+el martes es decisión del autor.
+
+## 5. Pasos del envío (los hace el autor)
+
+1. Rellenar los campos de §2 en el `.tex` (o pasárselos a Claude para que los escriba).
+2. Generar las figuras: `python scripts/figure_manuscript.py` desde la raíz del repositorio.
+3. Compilar: copiar `IEEEtran.cls` y `TUSON.sty` de la plantilla junto al `.tex` y ejecutar
+   `tectonic manuscript_tuson.tex` en `docs/manuscrito/tuson/`.
+4. Revisar el PDF entero, página a página.
+5. Entrar en ScholarOne Manuscript Central de la revista y elegir el tipo **Methods and Concepts**.
+6. Subir el PDF, las fuentes LaTeX y las figuras, el resumen gráfico de 660 × 295 px y la carta.
+7. Rellenar en el formulario la financiación, los conflictos de interés y los autores.
+8. Revisar la prueba (proof) que genera ScholarOne antes de confirmar el envío.
+
+## 6. Qué no hacer
+
+- No subir datos de pacientes (no hay) ni redistribuir el conjunto de datos de IEEE DataPort.
+- No subir `TUSON.sty` al repositorio público: la plantilla no declara licencia.
+- No cambiar cifras del manuscrito sin cambiar antes el documento de resultados del que salen.
