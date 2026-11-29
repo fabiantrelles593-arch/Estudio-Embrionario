@@ -72,3 +72,24 @@ def test_guard_indices_polarity_free():
     ib = h27.guard_indices(bright, m, 0.5)
     idk = h27.guard_indices(dark, m, 0.5)
     assert ib["contrast_abs"] > 3 and idk["contrast_abs"] > 3
+
+
+def test_light_rule_derived_from_tau():
+    t = h27.TAU
+    assert h27.light(t / 2, t, True) == "verde"
+    assert h27.light(t / 2, t, False) == "amarilla"          # fuera del dominio nunca es verde
+    assert h27.light(t / 2 + 1e-9, t, True) == "amarilla"
+    assert h27.light(2 * t + 1e-9, 0.0, True) == "roja"
+    assert h27.light(0.0, 3 * t + 1e-9, True) == "roja"
+    assert h27.light(float("nan"), 0.0, True) == "roja"      # no calculable: nunca verde
+
+
+def test_unet_shape_and_flip_roundtrip():
+    torch = pytest.importorskip("torch")
+    torch.manual_seed(0)
+    net = h27.UNet2D(c=4)
+    x = torch.zeros(2, 1, h27.NET_H, h27.NET_W)
+    assert tuple(net(x).shape) == (2, 1, h27.NET_H, h27.NET_W)
+    g = (np.random.default_rng(0).random((540, 800)) * 255).astype(np.uint8)
+    probs = h27.predict_flips(net, g)
+    assert len(probs) == 4 and all(p.shape == (540, 800) for p in probs)
