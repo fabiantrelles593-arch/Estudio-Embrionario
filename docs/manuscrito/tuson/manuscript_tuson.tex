@@ -197,8 +197,8 @@ the lower bound is above 0, ``does not separate'' if the upper bound is at most 
 
 We add three rules learned in Section~\ref{sec:exE}:
 \begin{itemize}
-\item \textbf{S-1, evaluability by failures:} require at least 10 failures in total and at least 1 in each group.
-Otherwise the separation hypothesis is not evaluable.
+\item \textbf{S-1, evaluability by failures:} besides at least 5 greens and 5 non-greens, require at least 10
+failures in total and at least 1 in each group. Otherwise the separation hypothesis is not evaluable.
 \item \textbf{S-2, planning:} declare the expected failure rate and aim for about 25 expected failures. With fewer,
 state in advance that ``inconclusive'' is the likely outcome.
 \item \textbf{S-3:} keep resampling by subject.
@@ -232,7 +232,8 @@ D \\
 9 & Single test & Once & Test opened once, then marked as used & C, D \\
 10 & Three-state verdicts & At closing & Supported / not supported / not evaluable or inconclusive; uncomputable is
 never ``not supported'' & All \\
-S-1 & Separation evaluability & At planning & $\ge 10$ failures in total and $\ge 1$ in each group & E \\
+S-1 & Separation evaluability & At planning & $\ge 5$ greens and $\ge 5$ non-greens; $\ge 10$ failures in total
+and $\ge 1$ in each group & E \\
 S-2 & Separation planning & At planning & Expected failure rate and number of cases declared; about 25 expected
 failures & E \\
 S-3 & Resampling unit & At planning & Bootstrap by subject & C, D \\
@@ -376,7 +377,9 @@ needs enough failures to be evaluable; rules S-1 to S-3 make that requirement ex
 \section*{Data and Code Availability}
 The data are public on IEEE DataPort \cite{dataport} (CC BY) and are not redistributed. Code, preregistrations,
 results and the protocol rules (\nolinkurl{docs/REGLAS_PREREGISTRO.md}) are in the project repository \cite{repo}
-(MIT license); reproduction steps are in \nolinkurl{docs/REPRODUCCION.md}.
+(MIT license); reproduction steps are in \nolinkurl{docs/REPRODUCCION.md}. The working documents are in Spanish;
+an English guide for reviewers (\nolinkurl{docs/REVIEWERS_GUIDE_EN.md}) gives the source of every number in this
+paper, an English summary of the rules and a glossary.
 
 \section*{Ethics Statement}
 Only previously published animal data were used; no new animal experiments were performed and no human data were
