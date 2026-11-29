@@ -22,7 +22,7 @@ column gives the Spanish wording to search for in the document (Ctrl+F).
 | III-D | Ventricles, unchanged rule: 0 greens of 34 in calibration | `docs/h23/RESULTADOS_H23.md` | «ninguno de los 34» |
 | III-D | Boundary-voxel units: 3 greens of 34; guard admitted 5 of 34; contrast ≤ 0 in 27 of 34 | `docs/h24/RESULTADOS_H24.md` | «3 verdes de 34», «5 de 34», «27 de los 34» |
 | III-D | Corrected guard admitted 90% of test cases; 19 greens where 20 were required | `docs/h25/RESULTADOS_H25.md` | «90 %», «19 verdes» |
-| III-E | 83% power at about 80 cases; about 270 cases for a 10-point gap; false "no separation" in 35% of null simulations, 140 of 144 with no failures among non-greens | `docs/h25/TAMANO_MUESTRAL_SEPARACION.md` | «83 %», «270», «35 %», «140» |
+| III-E | 83% power at about 80 cases; about 270 cases for a 10-point gap; false "no separation" in 35% of null simulations; in a fixed-seed rerun, 322 of 328 had no failures among non-greens (erratum E31) | `docs/h25/TAMANO_MUESTRAL_SEPARACION.md` §4; `scripts/diagnostico_no_separa.py` | «83 %», «270», «35 %», «322» |
 | IV-C | A direct replication is preregistered as a base document | `docs/h26/PREREGISTRO_H26_BORRADOR.md` | (whole document) |
 
 Each study also has a preregistration in the same folder (`PREREGISTRO_*.md`). It records the hypotheses, criteria,
