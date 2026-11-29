@@ -7,6 +7,9 @@
 > **Solo investigación con datos animales publicados.** Nada humano ni clínico. Ningún dato, peso de red ni
 > resultado bruto está en git (`data/` y `results/` fuera del repositorio salvo `results/summary/`).
 > Etiquetas: [HV] verificado · [PV] pendiente de validación.
+> **Manuscrito (29 nov 2026):** las figuras se regeneran con `python scripts/figure_manuscript.py`, que lee
+> `results/h20/test_cases.csv` y `results/h25/test_cases.csv`. Hay una guía en inglés para revisores, con el origen de
+> cada cifra del manuscrito: `docs/REVIEWERS_GUIDE_EN.md`.
 
 ## 1. Entorno
 
