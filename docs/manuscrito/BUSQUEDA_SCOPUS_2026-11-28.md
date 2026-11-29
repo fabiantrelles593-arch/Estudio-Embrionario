@@ -1,0 +1,42 @@
+# Búsqueda de trabajos relacionados en Scopus (28 nov 2026)
+
+> **Qué es:** la búsqueda en Scopus que pide `docs/SINTESIS_CERTIFICADO.md` §6, para el manuscrito
+> `docs/manuscrito/MANUSCRIPT_MC_EN.md` y su versión LaTeX. Completa la de PubMed y OpenAlex
+> (`docs/manuscrito/BUSQUEDA_PUBMED_2026-11-27.md`).
+> **Estado:** consultas y regla de cribado **fijadas antes de ejecutar ninguna consulta** (§1–§2). Resultados en §3,
+> pendientes: el acceso a Scopus necesita que el autor inicie sesión con su cuenta institucional.
+>
+> **Etiquetas:** [HV] verificado en la fuente · [HIP] hipótesis · [PROP] propuesta.
+
+## 1. Regla fijada de antemano
+
+- **Pregunta:** la misma que en la búsqueda de PubMed: (a) control de calidad por caso de segmentaciones
+  automáticas, (b) incertidumbre como indicador de fiabilidad, en particular en ecografía, (c) prácticas de
+  validación y preregistro en imagen médica con aprendizaje automático. Se añade (d): trabajos sobre segmentación en
+  ecografía de alta frecuencia de embriones de ratón, el dominio de los datos.
+- **Cribado:** resultados ordenados por relevancia. Se revisan por título los 50 primeros de cada consulta (todos si
+  hay menos). Se lee el resumen de los que pueden servir de antecedente directo.
+- **Inclusión:** un trabajo entra en el manuscrito solo si sirve de antecedente directo a una afirmación o la matiza,
+  y si no repite lo que ya dice una referencia citada. Si un trabajo contradice una afirmación del manuscrito, se
+  anota y se corrige el texto; no se omite.
+- **Lo que no se hará:** cambiar las consultas tras ver los resultados. Si una consulta resulta mal formulada, se
+  anota como desviación en §4 y se añade una consulta nueva, sin borrar la original.
+- **Privacidad:** las consultas no contienen datos personales. No se descargan textos completos.
+
+## 2. Consultas (sintaxis de búsqueda avanzada de Scopus)
+
+| # | Consulta | Para la pregunta |
+|---|---|---|
+| S1 | `TITLE-ABS-KEY ( segmentation AND ( "quality control" OR "failure detection" OR "quality assessment" OR "quality estimation" ) AND ( uncertainty OR "without ground truth" ) ) AND PUBYEAR > 2017` | (a), (b) |
+| S2 | `TITLE-ABS-KEY ( segmentation AND ultrasound AND ( "quality control" OR "quality assessment" OR "failure detection" OR uncertainty ) AND ( fetal OR fetus OR embryo* ) )` | (b) en ecografía prenatal |
+| S3 | `TITLE-ABS-KEY ( segmentation AND ( reject* OR "selective prediction" OR "risk-coverage" OR conformal ) AND ( uncertainty OR quality ) ) AND PUBYEAR > 2017` | (a): reglas de decisión |
+| S4 | `TITLE-ABS-KEY ( ( preregistration OR pre-registration OR "registered report" ) AND ( "machine learning" OR "deep learning" ) AND ( imaging OR "medical image" ) )` | (c) |
+| S5 | `TITLE-ABS-KEY ( ( "high-frequency ultrasound" OR "micro-ultrasound" OR "ultrasound biomicroscopy" ) AND ( mouse OR murine ) AND embryo* AND segmentation )` | (d) |
+
+## 3. Resultados
+
+Pendiente.
+
+## 4. Desviaciones
+
+Ninguna por ahora.
