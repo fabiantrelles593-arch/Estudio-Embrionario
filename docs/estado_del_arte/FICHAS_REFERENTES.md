@@ -350,7 +350,7 @@
 | MetricsReloaded | Métricas de validación | Apache-2.0 **[HV]** | Dependencia opcional |
 | GUDHI | Homología persistente | MIT **[HV]** | Dependencia opcional (Fase 5) |
 | ripser.py | Homología persistente rápida | MIT **[HV]** | Dependencia opcional |
-| giotto-tda | Aprendizaje topológico | NOASSERTION en GitHub; licencia propia de L2F **[HV]** | **Evitar** hasta revisar el texto completo |
+| giotto-tda | Aprendizaje topológico | AGPLv3 según el texto de su licencia (leído el 29 nov 2026; GitHub da NOASSERTION) **[HV]** | **Descartada** (`COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md`) |
 | geomorph (R) | Morfometría geométrica | GPL (≥ 3) **[HV]** | Solo herramienta externa; **no copiar código** |
 | PyVista / vedo | Mallas y visualización 3D | MIT **[HV]** | Dependencia opcional |
 | MusMorph (scripts) | Flujo de MusMorph | GPL-3.0 **[HV]** | Solo lectura; **no copiar** (ADR-005) |
