@@ -1,0 +1,74 @@
+"""H27: partición por exploración, medida de la elipse y guardia (con datos sintéticos; no lee HC18)."""
+import math
+
+import numpy as np
+import pytest
+
+cv2 = pytest.importorskip("cv2")
+from geovida import h27  # noqa: E402
+
+
+def test_group_of():
+    assert h27.group_of("010_HC.png") == 10
+    assert h27.group_of("training_set/010_2HC.png") == 10
+    with pytest.raises(ValueError):
+        h27.group_of("010_HC_Annotation.png")
+
+
+def test_ramanujan_circle_and_ellipse():
+    assert h27.ramanujan(10, 10) == pytest.approx(2 * math.pi * 10, rel=1e-12)
+    # valor de referencia de la integral elíptica para a=10, b=5: 48.4422411...
+    assert h27.ramanujan(10, 5) == pytest.approx(48.44224110, rel=1e-6)
+
+
+def _outline(a, b, angle=30.0, shape=(540, 800), center=(400.0, 270.0)):
+    img = np.zeros(shape, np.uint8)
+    cv2.ellipse(img, (center, (2 * a, 2 * b), angle), 255, 1)
+    return img
+
+
+def test_hc_from_outline_uses_semiaxes():
+    a, b, px = 150.0, 110.0, 0.1
+    r = h27.hc_from_outline(_outline(a, b), px)
+    assert r["hc_mm"] == pytest.approx(h27.ramanujan(a, b) * px, rel=0.01)
+
+
+def test_hc_from_mask_matches_outline():
+    a, b, px = 150.0, 110.0, 0.1
+    filled = h27.filled_from_outline(_outline(a, b))
+    r = h27.hc_from_mask(filled, px)
+    assert r["hc_mm"] == pytest.approx(h27.ramanujan(a, b) * px, rel=0.015)
+    assert h27.s_fit(r["mask"], r) < 0.02
+
+
+def test_s_fit_detects_non_elliptical_mask():
+    filled = h27.filled_from_outline(_outline(150, 110))
+    filled[:, 400:] = False                      # media cabeza
+    filled[200:340, 380:560] = True              # y un bloque pegado
+    r = h27.hc_from_mask(filled, 0.1)
+    assert h27.s_fit(r["mask"], r) > 0.05
+
+
+def test_partition_by_group_disjoint_and_proportions():
+    rows = []
+    for g in range(300):
+        rows.append({"filename": f"{g:03d}_HC.png", "pixel_mm": 0.1, "hc_mm": 50 + g, "group": g})
+        if g % 5 == 0:
+            rows.append({"filename": f"{g:03d}_2HC.png", "pixel_mm": 0.1, "hc_mm": 51 + g, "group": g})
+    part = h27.partition(rows)
+    assert set(part) == set(range(300))
+    counts = {k: sum(v == k for v in part.values()) for k in ("ajuste", "calibracion", "prueba")}
+    assert counts["ajuste"] == 180 and counts["calibracion"] == 60 and counts["prueba"] == 60
+    assert h27.partition(rows) == part           # determinista con la semilla
+
+
+def test_guard_indices_polarity_free():
+    rng = np.random.default_rng(0)
+    g = rng.normal(100, 10, (200, 200)).clip(6, 255)
+    m = np.zeros((200, 200), bool)
+    m[70:130, 70:130] = True
+    bright = g.copy(); bright[m] += 60
+    dark = g.copy(); dark[m] -= 60
+    ib = h27.guard_indices(bright, m, 0.5)
+    idk = h27.guard_indices(dark, m, 0.5)
+    assert ib["contrast_abs"] > 3 and idk["contrast_abs"] > 3
