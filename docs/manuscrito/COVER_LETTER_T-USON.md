@@ -36,8 +36,8 @@ greens out of 540, and a sample-size simulation exposed a defect in a common rul
 the manuscript corrects.
 
 **Openness.** The data are public (IEEE DataPort, CC BY) and are not redistributed. Code, preregistrations, results and
-the protocol rules are in a public repository under the MIT license: **[TO BE COMPLETED: repository URL and archived
-release DOI]**.
+the protocol rules are in a public repository under the MIT license:
+https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero.
 
 **Limitations stated in the manuscript.** The examples come from one public dataset, one imaging system and one
 species, and the separation question remained inconclusive with the failures available. A direct replication on new
@@ -60,4 +60,7 @@ Thank you for considering this work.
 
 Sincerely,
 
-**[TO BE COMPLETED: name, affiliation, address, e-mail]**
+Fabián Trelles
+Independent Researcher, **[TO BE COMPLETED: city, country]**
+**[TO BE COMPLETED: contact e-mail]**
+On behalf of all authors: **[TO BE COMPLETED: co-author names and affiliations]**
