@@ -16,7 +16,7 @@ IEEE Transactions on Ultrasonics
 
 Dear Editor,
 
-We submit the manuscript "Testing Per-Case Reliability Flags for Learned Ultrasound Segmentation: A Preregistered,
+I submit the manuscript "Testing Per-Case Reliability Flags for Learned Ultrasound Segmentation: A Preregistered,
 Sealed-Test Protocol With Worked Examples in 3-D High-Frequency Mouse Embryo Imaging" for consideration as a
 **Methods and Concepts** article.
 
@@ -60,7 +60,6 @@ Thank you for considering this work.
 
 Sincerely,
 
-Fabián Trelles
-Independent Researcher, **[TO BE COMPLETED: city, country]**
-**[TO BE COMPLETED: contact e-mail]**
-On behalf of all authors: **[TO BE COMPLETED: co-author names and affiliations]**
+Benjamín F. Ugarte Trelles
+Independent Researcher, Cusco, Peru
+fabiantrelles593@gmail.com
