@@ -47,7 +47,10 @@ Cada campo aparece en el `.tex` como **[TO BE COMPLETED by the author: …]**. N
    trabajo (`https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero`), en la
    referencia [24] y en la carta. Hay que tener en cuenta que la rama puede cambiar después del envío. Si la revista
    pide una versión fija, se puede crear una versión etiquetada más adelante, siempre con autorización del autor.
-7. **Fecha de envío** en la primera nota del `.tex`.
+7. ~~**Fecha de envío**~~: **hecho (29 nov 2026).** Se puso la fecha objetivo del autor, «December 1, 2026», en el `.tex`
+   (v0.9) y en la carta. Si el envío se retrasa, hay que cambiarla y volver a compilar.
+7b. **Modalidad de publicación:** **tradicional, sin cargo** (decisión del autor, 29 nov 2026). No elegir el acceso
+   abierto, que cuesta 2195 USD.
 8. **Revisores sugeridos u opuestos**, si el portal los pide. Se pueden dejar en blanco.
 9. **Confirmar** que el trabajo no está enviado a otra revista y que el autor asume la responsabilidad del texto
    escrito con ayuda de IA (carta, apartado «Declarations»).
