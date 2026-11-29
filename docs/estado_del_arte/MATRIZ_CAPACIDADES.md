@@ -59,5 +59,8 @@ Diseño propuesto: modelo de componentes de varianza `descriptor ~ (1 | espécim
 - ~~Licencia de S-BIAD441, del portal IMPC y de los datos de UniCoN.~~ Comprobadas el 20 nov 2026
   (`docs/estado_del_arte/LICENCIAS_DATOS_EXTERNOS.md`): portal IMPC CC BY 4.0 [HV]; S-BIAD441 y UniCoN siguen sin
   licencia del conjunto [PV] y no se usan hasta tener confirmación escrita.
-- Herramientas de morfometría geométrica y análisis de superficies: solo se verificaron licencias, no se compararon métodos.
+- ~~Herramientas de morfometría geométrica y análisis de superficies: solo se verificaron licencias, no se compararon métodos.~~
+  Hecho el 29 nov 2026 para morfometría geométrica y TDA: `docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md`
+  (21 fichas con decisión; Procrustes y χ de geovida coinciden con implementaciones independientes). Falta contrastar
+  `topomargin` con GUDHI, que requiere autorizar su descarga.
 - Línea prenatal: PSFHS y FETAL_PLANES_DB sin ficha todavía. Biblioteca de anomalías congénitas iniciada (4 registros con fuente): `docs/prenatal/BIBLIOTECA_ANOMALIAS.md`.
