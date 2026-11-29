@@ -107,17 +107,22 @@ Voxel-wise uncertainty that is well calibrated over a whole dataset can still be
 subjects \cite{jungo2019}. In ultrasound, uncertainty from Monte Carlo dropout, test-time augmentation and ensembles
 did not reliably predict bone-surface segmentation performance \cite{pandey2022}, a warning against assuming that low
 uncertainty means a reliable measurement; in fetal ultrasound, segmentation quality has been assessed with a
-classifier that separates good from poor masks \cite{cengiz2023}. On the evaluation side, reviews and guidelines describe how bias enters medical imaging studies
+classifier that separates good from poor masks \cite{cengiz2023}. On an ultrasound phantom, dropout uncertainty
+was only weakly related to segmentation performance, and reference-free indicators missed masks that were wrong but
+not empty \cite{bricout2026}. On the evaluation side, reviews and guidelines describe how bias enters medical imaging studies
 \cite{varoquaux2022}, how validation metrics should be chosen \cite{maierhein2024} and what reports of artificial
 intelligence in imaging should contain \cite{tejani2024}; publicly registering a frozen model before its external
 validation has been proposed for predictive modelling \cite{gallitto2025}. Closest to the decision problem, recent
 work accepts or rejects segmentations by thresholding uncertainty, with the threshold chosen from the distributions of
 correct and incorrect cases \cite{vanlente2025} or by a search that balances the risk of keeping errors against
 unnecessary rejections \cite{norajitra2026}; test-time augmentation and dropout have also been used to score volume
-segmentations without a reference \cite{li2024}. A benchmark on five public 3D collections recommended risk--coverage
+segmentations without a reference \cite{li2024}. Classifiers trained or validated on thousands of reviewed cases
+have been used to accept, reject or rework segmentations before a kidney volume is measured \cite{green2026} and to
+withhold ejection-fraction estimates for inputs at risk of error \cite{kabra2026}. A benchmark on five public 3D collections recommended risk--coverage
 analysis for evaluating failure detection and found the pairwise Dice score between ensemble members a strong
 baseline \cite{zenk2025}, and split conformal prediction has been used to turn sampling-based estimates into
-performance ranges with a guaranteed coverage, given an exchangeable calibration set \cite{wundram2024}. Our flag
+performance ranges with a guaranteed coverage, given an exchangeable calibration set \cite{wundram2024}, and to give intervals for a
+reverse-classification estimate of segmentation quality \cite{cosarinsky2026}. Our flag
 rule instead derives its thresholds from the measurement tolerance and fixes them before any data are seen, because
 with few failures a fitted threshold is unstable, and a conformal guarantee holds on average over cases rather than
 for the cases a flag marks. The
@@ -421,6 +426,11 @@ doi: 10.1007/s11548-022-02597-0.
 S.~Cengiz, I.~Almakky, and M.~Yaqub, ``FUSQA: Fetal ultrasound segmentation quality assessment,'' in \emph{Proc.
 Med. Imaging Deep Learn. (MIDL)}, ser. Proc. Mach. Learn. Res., vol.~227, 2024, pp.~1666--1679.
 
+\bibitem{bricout2026}
+A.~Bricout, D.~Hardman, S.~Inglis, S.~Pye, and C.~M. Moran, ``Beyond segmentation accuracy: Understanding model
+reliability and failure modes in ultrasound image analysis,'' \emph{Front. Med. Technol.}, vol.~8, 2026,
+Art. no.~1918432, doi: 10.3389/fmedt.2026.1918432.
+
 \bibitem{varoquaux2022}
 G.~Varoquaux and V.~Cheplygina, ``Machine learning for medical imaging: Methodological failures and
 recommendations for the future,'' \emph{npj Digit. Med.}, vol.~5, no.~1, 2022, Art. no.~48,
@@ -451,6 +461,15 @@ Y.~Li \emph{et al.}, ``Deep learning models for separate segmentations of intrac
 hemorrhage on head CT and segmentation quality assessment,'' \emph{Med. Phys.}, vol.~51, no.~11, pp.~8317--8333,
 2024, doi: 10.1002/mp.17343.
 
+\bibitem{green2026}
+A.~E. Green \emph{et al.}, ``Downstream-aware automated QC of images and AI-generated segmentations,'' \emph{J.
+Imaging Inform. Med.}, early access, Aug. 2026, doi: 10.1007/s10278-026-02156-y.
+
+\bibitem{kabra2026}
+K.~Kabra, S.~Al-Kindi, and G.~Balakrishnan, ``Algorithmic guardrails for echocardiography AI: Deep feature
+representations for error slicing and selective LVEF estimation,'' \emph{JACC Adv.}, vol.~5, no.~11, pt.~2, 2026,
+Art. no.~103333, doi: 10.1016/j.jacadv.2026.103333.
+
 \bibitem{zenk2025}
 M.~Zenk \emph{et al.}, ``Comparative benchmarking of failure detection methods in medical image segmentation:
 Unveiling the role of confidence aggregation,'' \emph{Med. Image Anal.}, vol.~101, Apr. 2025, Art. no.~103392,
@@ -460,6 +479,10 @@ doi: 10.1016/j.media.2024.103392.
 A.~M. Wundram, P.~Fischer, M.~M\"{u}hlebach, L.~M. Koch, and C.~F. Baumgartner, ``Conformal performance range
 prediction for segmentation output quality control,'' in \emph{Uncertainty for Safe Utilization of Machine Learning
 in Medical Imaging}, 2024, pp.~81--91, doi: 10.1007/978-3-031-73158-7\_8.
+
+\bibitem{cosarinsky2026}
+M.~Cosarinsky \emph{et al.}, ``ConfIC-RCA: Statistically grounded efficient estimation of segmentation quality,''
+\emph{IEEE Trans. Med. Imag.}, vol.~45, no.~7, pp.~3545--3557, Jul. 2026, doi: 10.1109/TMI.2026.3679618.
 
 \bibitem{qiu2021}
 Z.~Qiu \emph{et al.}, ``A deep learning approach for segmentation, classification, and visualization of 3-D
