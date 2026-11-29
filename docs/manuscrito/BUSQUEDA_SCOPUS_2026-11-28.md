@@ -35,7 +35,15 @@
 
 ## 3. Resultados
 
-Pendiente.
+Pendiente. **Comprobación de acceso (28 nov 2026):** no se ha ejecutado ninguna consulta.
+
+- **Scopus:** la búsqueda avanzada redirige a la página de inicio de sesión de Elsevier. La sesión disponible es la de
+  la vista previa gratuita de Scopus, que muestra fichas de revistas pero no permite buscar documentos.
+- **Web of Science:** la cuenta disponible da acceso al perfil de investigador. Las páginas de búsqueda de la Core
+  Collection devuelven «This page doesn't exist» y la página de inicio redirige a la búsqueda de autores, lo que
+  indica que la cuenta no tiene suscripción a la Core Collection [HIP].
+- **Qué hace falta:** acceso institucional (inicio de sesión a través de la institución, red o VPN de una
+  universidad suscrita, o la biblioteca). Las consultas de §2 se ejecutarán tal como están.
 
 ## 4. Desviaciones
 
