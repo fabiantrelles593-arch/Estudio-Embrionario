@@ -136,3 +136,164 @@ def guard_indices(gray: np.ndarray, mask: np.ndarray, pixel_mm: float) -> dict:
     sd = g[ring].std()
     contrast = abs(g[m].mean() - g[ring].mean()) / sd if sd > 0 else float("nan")
     return {"pixel_mm": pixel_mm, "contrast_abs": float(contrast), "fan_mean": float(g[fan].mean())}
+
+
+# ------------------------------------------------------------------ red (fijada en el preregistro final)
+NET_W, NET_H = 256, 176          # entrada de la red: 800×540 reducido (múltiplos de 16 para 4 reducciones)
+CHANNELS = 16
+EPOCHS = 40
+BATCH = 8
+LR = 1e-3
+THREADS = 4
+FLIPS = ((False, False), (True, False), (False, True), (True, True))   # (horizontal, vertical)
+
+
+def _torch():
+    import torch
+    torch.set_num_threads(THREADS)
+    return torch
+
+
+def normalize(gray: np.ndarray) -> np.ndarray:
+    """Percentiles 1–99 → [0, 1], como en H19 (la ganancia cambia entre exploraciones)."""
+    g = np.asarray(gray, np.float32)
+    lo, hi = np.percentile(g, [1, 99])
+    return np.clip((g - lo) / max(hi - lo, 1e-6), 0, 1).astype(np.float32)
+
+
+def to_net(gray: np.ndarray) -> np.ndarray:
+    import cv2
+    return cv2.resize(normalize(gray), (NET_W, NET_H), interpolation=cv2.INTER_AREA)
+
+
+def target_to_net(mask: np.ndarray) -> np.ndarray:
+    import cv2
+    return (cv2.resize(mask.astype(np.float32), (NET_W, NET_H), interpolation=cv2.INTER_AREA) >= 0.5).astype(np.float32)
+
+
+def UNet2D(c: int = CHANNELS):
+    torch = _torch()
+    nn = torch.nn
+
+    def block(i, o):
+        return nn.Sequential(nn.Conv2d(i, o, 3, padding=1), nn.InstanceNorm2d(o), nn.LeakyReLU(0.1),
+                             nn.Conv2d(o, o, 3, padding=1), nn.InstanceNorm2d(o), nn.LeakyReLU(0.1))
+
+    class Net(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.e1, self.e2, self.e3, self.e4 = block(1, c), block(c, 2 * c), block(2 * c, 4 * c), block(4 * c, 8 * c)
+            self.b = block(8 * c, 16 * c)
+            self.u4, self.d4 = nn.ConvTranspose2d(16 * c, 8 * c, 2, 2), block(16 * c, 8 * c)
+            self.u3, self.d3 = nn.ConvTranspose2d(8 * c, 4 * c, 2, 2), block(8 * c, 4 * c)
+            self.u2, self.d2 = nn.ConvTranspose2d(4 * c, 2 * c, 2, 2), block(4 * c, 2 * c)
+            self.u1, self.d1 = nn.ConvTranspose2d(2 * c, c, 2, 2), block(2 * c, c)
+            self.out = nn.Conv2d(c, 1, 1)
+            self.pool = nn.MaxPool2d(2)
+
+        def forward(self, x):
+            e1 = self.e1(x)
+            e2 = self.e2(self.pool(e1))
+            e3 = self.e3(self.pool(e2))
+            e4 = self.e4(self.pool(e3))
+            b = self.b(self.pool(e4))
+            d4 = self.d4(torch.cat([self.u4(b), e4], 1))
+            d3 = self.d3(torch.cat([self.u3(d4), e3], 1))
+            d2 = self.d2(torch.cat([self.u2(d3), e2], 1))
+            return self.out(self.d1(torch.cat([self.u1(d2), e1], 1)))
+
+    return Net()
+
+
+def _loss(logits, target):
+    torch = _torch()
+    bce = torch.nn.functional.binary_cross_entropy_with_logits(logits, target)
+    p = torch.sigmoid(logits)
+    dice = 1 - (2 * (p * target).sum() + 1) / (p.sum() + target.sum() + 1)
+    return bce + dice
+
+
+def train(samples, epochs: int = EPOCHS, seed: int = SEED, log=None):
+    """Pares (entrada [H, W], objetivo [H, W]) ya a NET_H × NET_W. Volteo al azar en cada eje (p = 0,5), lotes de BATCH."""
+    torch = _torch()
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    net = UNet2D()
+    opt = torch.optim.Adam(net.parameters(), LR)
+    for ep in range(epochs):
+        net.train()
+        order = rng.permutation(len(samples))
+        total = 0.0
+        for s in range(0, len(order), BATCH):
+            xs, ys = [], []
+            for k in order[s:s + BATCH]:
+                x, y = samples[k]
+                if rng.random() < 0.5:
+                    x, y = x[:, ::-1], y[:, ::-1]
+                if rng.random() < 0.5:
+                    x, y = x[::-1, :], y[::-1, :]
+                xs.append(np.ascontiguousarray(x)); ys.append(np.ascontiguousarray(y))
+            xt = torch.from_numpy(np.stack(xs))[:, None]
+            yt = torch.from_numpy(np.stack(ys))[:, None]
+            opt.zero_grad()
+            loss = _loss(net(xt), yt)
+            loss.backward()
+            opt.step()
+            total += float(loss.detach()) * len(xs)
+        if log:
+            log(ep, total / len(samples))
+    return net
+
+
+def predict_flips(net, gray: np.ndarray) -> list[np.ndarray]:
+    """Probabilidad en la rejilla original para cada volteo de FLIPS (deshecho el volteo)."""
+    import cv2
+    torch = _torch()
+    x = to_net(gray)
+    batch = []
+    for h, v in FLIPS:
+        a = x[:, ::-1] if h else x
+        a = a[::-1, :] if v else a
+        batch.append(np.ascontiguousarray(a))
+    net.eval()
+    with torch.no_grad():
+        p = torch.sigmoid(net(torch.from_numpy(np.stack(batch))[:, None]))[:, 0].numpy()
+    out = []
+    H, W = gray.shape
+    for (h, v), q in zip(FLIPS, p):
+        q = q[:, ::-1] if h else q
+        q = q[::-1, :] if v else q
+        out.append(cv2.resize(np.ascontiguousarray(q), (W, H), interpolation=cv2.INTER_LINEAR))
+    return out
+
+
+def measure_case(net, gray: np.ndarray, pixel_mm: float) -> dict:
+    """HC, señales y máscara de un caso. La HC del caso es la de la entrada sin voltear (primera de FLIPS)."""
+    probs = predict_flips(net, gray)
+    hcs, base = [], None
+    for i, p in enumerate(probs):
+        m = p >= 0.5
+        if not m.any():
+            hcs.append(float("nan"))
+            continue
+        r = hc_from_mask(m, pixel_mm)
+        hcs.append(r["hc_mm"])
+        if i == 0:
+            base = r
+    if base is None or any(h != h for h in hcs):
+        return {"hc_mm": base["hc_mm"] if base else float("nan"), "s_flip": float("nan"), "s_fit": float("nan"),
+                "mask": base["mask"] if base else None, "hc_flips": hcs}
+    s_flip = (max(hcs) - min(hcs)) / float(np.median(hcs))
+    return {"hc_mm": base["hc_mm"], "s_flip": float(s_flip), "s_fit": s_fit(base["mask"], base), "mask": base["mask"],
+            "hc_flips": hcs}
+
+
+def light(s_flip: float, s_fit_v: float, in_domain: bool, tau: float = TAU) -> str:
+    """Regla del §5 del preregistro (derivada de τ). Un valor no calculable nunca da verde."""
+    if s_flip != s_flip or s_fit_v != s_fit_v:
+        return "roja"
+    if s_flip > 2 * tau or s_fit_v > 3 * tau:
+        return "roja"
+    if in_domain and s_flip <= tau / 2 and s_fit_v <= tau:
+        return "verde"
+    return "amarilla"
