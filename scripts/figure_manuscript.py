@@ -88,7 +88,7 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.8), constrained_layout=True)
     _strip(axes[0], body, b_err, b_bad, 10, "|volume error| (%)",
            "(a) Body, sealed test (H20): 44 cases")
-    _strip(axes[1], vent, v_eb, v_bad, 0.5, "boundary error e_b (voxels)",
+    _strip(axes[1], vent, v_eb, v_bad, 0.5, "boundary error $e_b$ (voxels)",
            "(b) Ventricles, test (H25): 40 cases")
     h_ok = axes[1].scatter([], [], s=36, color="white", edgecolor=INK, label="within tolerance")
     h_bad = axes[1].scatter([], [], s=70, marker="X", color="white", edgecolor=INK, label="failure")
@@ -112,8 +112,8 @@ def main():
     ax.axhline(0.10, color=MUTED, linewidth=0.9, linestyle=(0, (4, 3)))
     ax.text(0.003, 0.101, "τ", va="bottom", ha="left", fontsize=8, color=MUTED)
     ax.scatter([], [], s=80, marker="X", color="white", edgecolor=INK, label="failure (|error| > 10%)")
-    ax.set_xlabel("s_flip: spread of volume across the 8 flips / $V_0$", color=INK, fontsize=9)
-    ax.set_ylabel("s_stage: |stage 1 − stage 2| / $V_0$", color=INK, fontsize=9)
+    ax.set_xlabel("$s_{\\mathrm{flip}}$: spread of volume across the 8 flips / $V_0$", color=INK, fontsize=9)
+    ax.set_ylabel("$s_{\\mathrm{stage}}$: |stage 1 − stage 2| / $V_0$", color=INK, fontsize=9)
     ax.set_title("Body, sealed test (H20): the two stability signals", color=INK, fontsize=10, loc="left")
     ax.legend(frameon=False, fontsize=8, loc="center right", bbox_to_anchor=(1.0, 0.62))
     _style(ax)
