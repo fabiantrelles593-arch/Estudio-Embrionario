@@ -97,7 +97,7 @@ volume segmentations without a reference [15]. Classifiers trained or validated 
 been used to accept, reject or rework segmentations before a kidney volume is measured [16] and to withhold
 ejection-fraction estimates for inputs at risk of error [17]. A benchmark on five public 3D collections recommended
 risk–coverage analysis for evaluating failure detection and found the pairwise Dice score between ensemble members a
-strong baseline [18], and split conformal prediction has been used to turn sampling-based estimates into performance
+strong baseline [18]. Split conformal prediction has been used to turn sampling-based estimates into performance
 ranges with a guaranteed coverage, given an exchangeable calibration set [19], and to give intervals for a
 reverse-classification estimate of segmentation quality [20]. Our flag rule instead derives its thresholds from the
 measurement tolerance and fixes them before any data are seen, because with few failures a fitted threshold is
@@ -220,8 +220,8 @@ without the guard [`docs/h11/RESULTADOS_H12R.md`].
 ### B. A calibration gate stops a flag before it consumes the test set
 
 A two-stage network, reimplemented from [21], [23], put 24 of 27 calibration cases within 10% (median Dice 0.938). A
-certificate based on image observables then failed the calibration gate: 2 of 16 greens failed, more than giving green
-to every case. The test set was not opened [`docs/h19/RESULTADOS_H19.md`].
+certificate based on image observables then failed the calibration gate: 2 of 16 greens failed (12.5%), a higher rate
+than giving green to every case (3 of 27, 11.1%). The test set was not opened [`docs/h19/RESULTADOS_H19.md`].
 
 **Lesson (step 7):** the gate saved the test set for a better candidate.
 
@@ -276,7 +276,8 @@ To plan a future study, we simulated the separation rule of Section II-C
   separation 83% of the time. A gap of 10 points needs about 270 cases. What matters is the number of failures, not the
   number of cases.
 - **A defect:** with no true separation and 40 cases, the rule declared "does not separate" in 35% of simulations. In
-  140 of those 144 simulations, there were no failures among non-greens, and the bootstrap interval degenerated.
+  almost all of them there were no failures among non-greens, and the bootstrap interval degenerated (322 of 328 in a
+  rerun with a fixed seed, `scripts/diagnostico_no_separa.py`; erratum E31).
 
 No published verdict in the series was affected, but a future study could have concluded "no separation" from this
 artefact. Rules S-1 to S-3 (Section II-C) prevent it.
