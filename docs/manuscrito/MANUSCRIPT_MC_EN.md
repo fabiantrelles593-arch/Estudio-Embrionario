@@ -13,10 +13,11 @@
 >   see `docs/manuscrito/BUSQUEDA_PUBMED_2026-11-27.md`. On 28 Nov 2026 there was no access to Scopus or Web of
 >   Science; the preregistered queries were run in Europe PMC instead and added [8], [16], [17] and [20]; see
 >   `docs/manuscrito/BUSQUEDA_SCOPUS_2026-11-28.md`);
-> - co-author names, city, country, contact e-mail and biographies **[TO BE COMPLETED by the author]**. Funding and
->   competing interests were stated on 29 Nov 2026 (none). Also on 29 Nov 2026 the author gave the first author's
->   name (Fabián Trelles), the affiliation type (Independent Researcher) and the repository link to cite (the
->   working branch);
+> - author data: **completed on 29 Nov 2026** by the author. The paper has a single author, Benjamín F. Ugarte Trelles
+>   (known as Fabián Trelles), Independent Researcher, Cusco, Peru. Frank Huanacuni and Darío Alata are thanked in the
+>   Acknowledgment, subject to their agreement. The repository link cites the working branch. Funding and competing
+>   interests: none. The biography was drafted from the author's own information. Only the submission date is still
+>   open;
 > - an English language review;
 > - the LaTeX version (`docs/manuscrito/tuson/manuscript_tuson.tex`) compiles and fits well within the page limit;
 >   it must be kept in step with this file.
@@ -329,6 +330,7 @@ an author needs:
 - **Ethics:** only previously published animal data were used; no new animal experiments and no human data.
 - **Use of AI:** the code and texts were developed with AI assistance (Claude, Anthropic). The work has not had
   external human scientific review.
+- **Acknowledgment:** the author thanks Frank Huanacuni and Darío Alata for their support.
 - **Funding:** this work received no external funding.
 - **Competing interests:** the author declares no competing interests.
 
