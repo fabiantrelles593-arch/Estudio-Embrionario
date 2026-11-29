@@ -31,7 +31,9 @@ Cada campo aparece en el `.tex` como **[TO BE COMPLETED by the author: …]**. N
 3. ~~**Financiación**~~: **hecho (29 nov 2026).** No hace falta tener financiación; la revista solo pide declararla.
    El autor no ha indicado ninguna fuente, así que el `.tex` y la carta dicen «This work received no external funding.». Si alguna
    institución o beca pagó parte del trabajo (aunque sea con equipos o tiempo), hay que nombrarla en su lugar.
-4. **Conflictos de interés:** la declaración, o «The authors declare no competing interests.».
+4. ~~**Conflictos de interés**~~: **hecho (29 nov 2026).** El autor indicó que no tiene; el `.tex` y la carta dicen
+   «The author declares no competing interests.». Si al final hay más de un autor, pasar la frase a plural («The
+   authors declare…») y confirmar que ninguno tiene conflictos.
 5. **Biografía y foto** de cada autor. La revista permite darlas al final, pero las pide.
 6. **Dirección del repositorio**, a ser posible con un DOI de una versión archivada (por ejemplo, una versión publicada
    en Zenodo desde GitHub). La entrada `\bibitem{repo}` y la carta la esperan.
