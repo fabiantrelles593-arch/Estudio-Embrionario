@@ -15,7 +15,7 @@
 >   `docs/manuscrito/BUSQUEDA_SCOPUS_2026-11-28.md`);
 > - author data: **completed on 29 Nov 2026** by the author. The paper has a single author, Benjamín F. Ugarte Trelles
 >   (known as Fabián Trelles), Independent Researcher, Cusco, Peru. Frank Huanacuni and Darío Alata are thanked in the
->   Acknowledgment, subject to their agreement. The repository link cites the working branch. Funding and competing
+>   Acknowledgment; both agreed (confirmed by the author on 29 Nov 2026). The repository link cites the working branch. Funding and competing
 >   interests: none. The biography was drafted from the author's own information. Only the submission date is still
 >   open;
 > - an English language review;
