@@ -9,8 +9,10 @@
 > **Still pending before submission:**
 >
 > - a Scopus or Web of Science search and an external reviewer (on 27 Nov 2026 a PubMed search added references
->   [3], [4], [6] and [8]–[14], and an OpenAlex search covering MICCAI and ISBI proceedings added [5], [7], [15] and [16];
->   see `docs/manuscrito/BUSQUEDA_PUBMED_2026-11-27.md`);
+>   [3], [4], [6] and [9]–[15], and an OpenAlex search covering MICCAI and ISBI proceedings added [5], [7], [18] and [19];
+>   see `docs/manuscrito/BUSQUEDA_PUBMED_2026-11-27.md`. On 28 Nov 2026 there was no access to Scopus or Web of
+>   Science; the preregistered queries were run in Europe PMC instead and added [8], [16], [17] and [20]; see
+>   `docs/manuscrito/BUSQUEDA_SCOPUS_2026-11-28.md`);
 > - authorship, affiliation, funding, competing interests and biographies **[TO BE COMPLETED by the author]**;
 > - an English language review;
 > - the LaTeX version (`docs/manuscrito/tuson/manuscript_tuson.tex`) compiles and fits well within the page limit;
@@ -73,17 +75,21 @@ out-of-distribution inputs [4]. Voxel-wise uncertainty that is well calibrated o
 miscalibrated for individual subjects [5]. In ultrasound, uncertainty from Monte Carlo dropout, test-time augmentation
 and ensembles did not reliably predict bone-surface segmentation performance [6], a warning against assuming that low
 uncertainty means a reliable measurement; in fetal ultrasound, segmentation quality has been assessed with a
-classifier that separates good from poor masks [7]. On the evaluation side, reviews and guidelines describe how bias
-enters medical imaging studies [8], how validation metrics should be chosen [9] and what reports of artificial
-intelligence in imaging should contain [10]; publicly registering a frozen model before its external validation has
-been proposed for predictive modelling [11]. Closest to the decision problem, recent work accepts or rejects
+classifier that separates good from poor masks [7]. On an ultrasound phantom, dropout uncertainty was only weakly
+related to segmentation performance, and reference-free indicators missed masks that were wrong but not empty [8].
+On the evaluation side, reviews and guidelines describe how bias
+enters medical imaging studies [9], how validation metrics should be chosen [10] and what reports of artificial
+intelligence in imaging should contain [11]; publicly registering a frozen model before its external validation has
+been proposed for predictive modelling [12]. Closest to the decision problem, recent work accepts or rejects
 segmentations by thresholding uncertainty, with the threshold chosen from the distributions of correct and incorrect
-cases [12] or by a search that balances the risk of keeping errors against unnecessary rejections [13]; test-time
-augmentation and dropout have also been used to score volume segmentations without a reference [14]. A benchmark on
+cases [13] or by a search that balances the risk of keeping errors against unnecessary rejections [14]; test-time
+augmentation and dropout have also been used to score volume segmentations without a reference [15]. Classifiers trained or validated on thousands of reviewed
+cases have been used to accept, reject or rework segmentations before a kidney volume is measured [16] and to withhold
+ejection-fraction estimates for inputs at risk of error [17]. A benchmark on
 five public 3D collections recommended risk–coverage analysis for evaluating failure detection and found the pairwise
-Dice score between ensemble members a strong baseline [15], and split conformal prediction has been used to turn
+Dice score between ensemble members a strong baseline [18], and split conformal prediction has been used to turn
 sampling-based estimates into performance ranges with a guaranteed coverage, given an exchangeable calibration set
-[16]. Our flag rule instead derives its thresholds from the measurement tolerance and fixes them before any data are
+[19], and to give intervals for a reverse-classification estimate of segmentation quality [20]. Our flag rule instead derives its thresholds from the measurement tolerance and fixes them before any data are
 seen, because with few failures a fitted threshold is unstable, and a conformal guarantee holds on average over cases
 rather than for the cases a flag marks. The protocol below brings these elements together for a narrower question, whether a per-case
 flag can support a decision, and adds evaluability rules for the separation question that we did not find in the
@@ -103,7 +109,7 @@ result. Section II describes the protocol, Section III works through each step w
 discusses what the protocol costs and what it does not solve.
 
 The examples use a public dataset of 3D high-frequency ultrasound volumes of mouse embryos with manual segmentations of
-the body and brain ventricles [17]–[19]. No new animal data were generated and no human data were used.
+the body and brain ventricles [21]–[23]. No new animal data were generated and no human data were used.
 
 ## II. The protocol
 
@@ -203,7 +209,7 @@ without the guard [`docs/h11/RESULTADOS_H12R.md`].
 
 ### B. A calibration gate stops a flag before it consumes the test set
 
-A two-stage network, reimplemented from [17], [19], put 24 of 27 calibration cases within 10% (median Dice 0.938). A
+A two-stage network, reimplemented from [21], [23], put 24 of 27 calibration cases within 10% (median Dice 0.938). A
 certificate based on image observables then failed the calibration gate: 2 of 16 greens failed, more than giving green
 to every case. The test set was not opened [`docs/h19/RESULTADOS_H19.md`].
 
@@ -328,10 +334,10 @@ Generated by `scripts/figure_manuscript.py` from already-measured cases, with no
 ## References
 
 Numbered in order of first citation (IEEE style; renumbered on 27 Nov 2026). References with a PMID were checked in
-PubMed: [1], [2], [17] and [19] on 26 Nov 2026, the rest on 27 Nov 2026. [5], [7] and [16] are not in PubMed; their
-metadata were checked in Crossref (or, for [7], on the PMLR proceedings page) and their abstracts read on arXiv on
-27 Nov 2026. The dataset [18]
-is not indexed in PubMed. Searches recorded in `docs/manuscrito/BUSQUEDA_PUBMED_2026-11-27.md`.
+PubMed: [1], [2], [21] and [23] on 26 Nov 2026, [8], [16], [17] and [20] on 28 Nov 2026, the rest on 27 Nov 2026.
+[5], [7] and [19] are not in PubMed; their metadata were checked in Crossref (or, for [7], on the PMLR proceedings
+page) and their abstracts read on arXiv on 27 Nov 2026. The dataset [22] is not indexed in PubMed. Searches recorded
+in `docs/manuscrito/BUSQUEDA_PUBMED_2026-11-27.md` and `docs/manuscrito/BUSQUEDA_SCOPUS_2026-11-28.md`.
 
 [1] Wang G, Li W, Aertsen M, Deprest J, Ourselin S, Vercauteren T. Aleatoric uncertainty estimation with test-time
    augmentation for medical image segmentation with convolutional neural networks. Neurocomputing. 2019;335:34–45.
@@ -352,37 +358,49 @@ is not indexed in PubMed. Searches recorded in `docs/manuscrito/BUSQUEDA_PUBMED_
    imaging? Int J Comput Assist Radiol Surg. 2022;17(5):825–832. doi:10.1007/s11548-022-02597-0 (PMID 35377036).
 [7] Cengiz S, Almakky I, Yaqub M. FUSQA: fetal ultrasound segmentation quality assessment. In: Medical Imaging with
    Deep Learning. Proceedings of Machine Learning Research, vol. 227. PMLR; 2024. p. 1666–1679.
-[8] Varoquaux G, Cheplygina V. Machine learning for medical imaging: methodological failures and recommendations for
+[8] Bricout A, Hardman D, Inglis S, Pye S, Moran CM. Beyond segmentation accuracy: understanding model reliability
+   and failure modes in ultrasound image analysis. Front Med Technol. 2026;8:1918432. doi:10.3389/fmedt.2026.1918432
+   (PMID 42846455).
+[9] Varoquaux G, Cheplygina V. Machine learning for medical imaging: methodological failures and recommendations for
    the future. NPJ Digit Med. 2022;5(1):48. doi:10.1038/s41746-022-00592-y (PMID 35413988).
-[9] Maier-Hein L, Reinke A, Godau P, Tizabi MD, Buettner F, Christodoulou E, et al. Metrics reloaded: recommendations
+[10] Maier-Hein L, Reinke A, Godau P, Tizabi MD, Buettner F, Christodoulou E, et al. Metrics reloaded: recommendations
    for image analysis validation. Nat Methods. 2024;21(2):195–212. doi:10.1038/s41592-023-02151-z (PMID 38347141).
-[10] Tejani AS, Klontzas ME, Gatti AA, Mongan JT, Moy L, Park SH, et al. Checklist for Artificial Intelligence in
+[11] Tejani AS, Klontzas ME, Gatti AA, Mongan JT, Moy L, Park SH, et al. Checklist for Artificial Intelligence in
    Medical Imaging (CLAIM): 2024 update. Radiol Artif Intell. 2024;6(4):e240300. doi:10.1148/ryai.240300
    (PMID 38809149).
-[11] Gallitto G, Englert R, Kincses B, Kotikalapudi R, Li J, Hoffschlag K, Bingel U, Spisak T. External validation of
+[12] Gallitto G, Englert R, Kincses B, Kotikalapudi R, Li J, Hoffschlag K, Bingel U, Spisak T. External validation of
    machine learning models: registered models and adaptive sample splitting. Gigascience. 2025;14:giaf036.
    doi:10.1093/gigascience/giaf036 (PMID 40366867).
-[12] van Lente M, Pluim J, Fransson S, Strand R, et al. Enhancing online adaptive radiotherapy with uncertainty based
+[13] van Lente M, Pluim J, Fransson S, Strand R, et al. Enhancing online adaptive radiotherapy with uncertainty based
    segmentation error and out-of-distribution detection. Front Oncol. 2025;15:1637198. doi:10.3389/fonc.2025.1637198
    (PMID 41613551).
-[13] Norajitra T, Nonnenmacher T, Haueise T, Isensee F, et al. Ensemble-based uncertainty enables large-scale 3D
+[14] Norajitra T, Nonnenmacher T, Haueise T, Isensee F, et al. Ensemble-based uncertainty enables large-scale 3D
    segmentation quality control in population imaging. Med Image Anal. 2026;116:104351.
    doi:10.1016/j.media.2026.104351 (PMID 42981922).
-[14] Li Y, Zhang R, Li Y, Zuo X, et al. Deep learning models for separate segmentations of intracerebral and
+[15] Li Y, Zhang R, Li Y, Zuo X, et al. Deep learning models for separate segmentations of intracerebral and
    intraventricular hemorrhage on head CT and segmentation quality assessment. Med Phys. 2024;51(11):8317–8333.
    doi:10.1002/mp.17343 (PMID 39133935).
-[15] Zenk M, Zimmerer D, Isensee F, Traub J, Norajitra T, Jäger PF, Maier-Hein K. Comparative benchmarking of failure
+[16] Green AE, Dhar MK, Gregory AV, Buchl SC, Holmes HL, Fati F, et al. Downstream-aware automated QC of images and
+   AI-generated segmentations. J Imaging Inform Med. 2026 Aug 20. Online ahead of print.
+   doi:10.1007/s10278-026-02156-y (PMID 42625024).
+[17] Kabra K, Al-Kindi S, Balakrishnan G. Algorithmic guardrails for echocardiography AI: deep feature representations
+   for error slicing and selective LVEF estimation. JACC Adv. 2026;5(11 Pt 2):103333.
+   doi:10.1016/j.jacadv.2026.103333 (PMID 42868969).
+[18] Zenk M, Zimmerer D, Isensee F, Traub J, Norajitra T, Jäger PF, Maier-Hein K. Comparative benchmarking of failure
    detection methods in medical image segmentation: unveiling the role of confidence aggregation. Med Image Anal.
    2025;101:103392. doi:10.1016/j.media.2024.103392 (PMID 39657400).
-[16] Wundram AM, Fischer P, Mühlebach M, Koch LM, Baumgartner CF. Conformal performance range prediction for
+[19] Wundram AM, Fischer P, Mühlebach M, Koch LM, Baumgartner CF. Conformal performance range prediction for
    segmentation output quality control. In: Uncertainty for Safe Utilization of Machine Learning in Medical Imaging.
    Lecture Notes in Computer Science. Cham: Springer; 2024. p. 81–91. doi:10.1007/978-3-031-73158-7_8.
-[17] Qiu Z, Xu T, Langerman J, Das W, Wang C, Nair N, Aristizabal O, Mamou J, Turnbull DH, Ketterling JA, Wang Y. A
+[20] Cosarinsky M, Billot R, Mansilla L, Jimenez G, Gaggion N, Fu G, Tirer T, Ferrante E. ConfIC-RCA: statistically
+   grounded efficient estimation of segmentation quality. IEEE Trans Med Imaging. 2026;45(7):3545–3557.
+   doi:10.1109/TMI.2026.3679618 (PMID 41915520).
+[21] Qiu Z, Xu T, Langerman J, Das W, Wang C, Nair N, Aristizabal O, Mamou J, Turnbull DH, Ketterling JA, Wang Y. A
    deep learning approach for segmentation, classification, and visualization of 3-D high-frequency ultrasound images
    of mouse embryos. IEEE Trans Ultrason Ferroelectr Freq Control. 2021;68(7):2460–2471.
    doi:10.1109/TUFFC.2021.3068156 (PMID 33755564).
-[18] Ultrasound Mouse Embryo Segmentation and Classification [dataset]. IEEE DataPort. doi:10.21227/drmd-xq36. CC BY.
-[19] Xu T, Qiu Z, Das W, Wang C, Langerman J, Nair N, Aristizábal O, Mamou J, Turnbull DH, Ketterling JA, Wang Y. Deep
+[22] Ultrasound Mouse Embryo Segmentation and Classification [dataset]. IEEE DataPort. doi:10.21227/drmd-xq36. CC BY.
+[23] Xu T, Qiu Z, Das W, Wang C, Langerman J, Nair N, Aristizábal O, Mamou J, Turnbull DH, Ketterling JA, Wang Y. Deep
    Mouse: an end-to-end auto-context refinement framework for brain ventricle & body segmentation in embryonic mice
    ultrasound volumes. Proc IEEE Int Symp Biomed Imaging. 2020;2020:122–126. doi:10.1109/isbi45749.2020.9098387
    (PMID 33381278).
