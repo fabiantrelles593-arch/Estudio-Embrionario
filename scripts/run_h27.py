@@ -131,8 +131,189 @@ def cmd_g0() -> None:
     print(json.dumps({k: v for k, v in doc.items() if k != "casos"}, ensure_ascii=False, indent=1))
 
 
+def _fit_files(rep, rows):
+    return sorted(r["filename"] for r in rows if rep["asignacion"][str(r["group"])] == "ajuste")
+
+
+def cmd_train() -> None:
+    """Entrena con el conjunto de ajuste (constantes de h27, fijadas en docs/h27/PREREGISTRO_H27.md)."""
+    from PIL import Image
+    rep = json.loads((OUT / "reparto.json").read_text(encoding="utf-8"))
+    if _hash(OUT / "reparto.json", "sha256") != "8fac7ba09716b06e162061977e693f47f56682820fa3949a5288b0c764b534ba":
+        raise SystemExit("reparto.json no coincide con la huella del preregistro")
+    rows = h27.read_csv(CSV)
+    _extract()
+    samples = []
+    for fn in _fit_files(rep, rows):
+        g = np.asarray(Image.open(EXTRACT / fn).convert("L"))
+        a = np.asarray(Image.open(EXTRACT / fn.replace(".png", "_Annotation.png")).convert("L"))
+        samples.append((h27.to_net(g), h27.target_to_net(h27.filled_from_outline(a))))
+    log = []
+    t0 = time.time()
+
+    def _log(ep, loss):
+        log.append({"epoca": ep + 1, "perdida": round(loss, 5), "minutos": round((time.time() - t0) / 60, 1)})
+        (OUT / "train_log.json").write_text(json.dumps(log, indent=1), encoding="utf-8")
+        print(log[-1], flush=True)
+
+    net = h27.train(samples, log=_log)
+    torch = h27._torch()
+    torch.save(net.state_dict(), str(OUT / "h27_net.pt"))
+    print("h27_net.pt sha256:", _hash(OUT / "h27_net.pt", "sha256"), "imagenes:", len(samples))
+
+
+NET = OUT / "h27_net.pt"
+ENV = OUT / "envelope.json"
+CAL = OUT / "calibration.json"
+FROZEN = OUT / "h27_frozen.json"
+USED = OUT / "test_used.json"
+CODE = ROOT / "src" / "geovida" / "h27.py"
+
+
+def _load_net():
+    if not NET.exists():
+        raise SystemExit("falta results/h27/h27_net.pt: ejecuta primero `train`")
+    torch = h27._torch()
+    net = h27.UNet2D()
+    net.load_state_dict(torch.load(str(NET), map_location="cpu"))
+    net.eval()
+    return net
+
+
+def _measure(files, rows, net, env=None, with_reference=True) -> list[dict]:
+    """Mide cada imagen: HC, señales, guardia y, si hay envolvente, dominio y luz."""
+    from PIL import Image
+    meta = {r["filename"]: r for r in rows}
+    out = []
+    for i, fn in enumerate(files):
+        g = np.asarray(Image.open(EXTRACT / fn).convert("L"))
+        px, ref = meta[fn]["pixel_mm"], meta[fn]["hc_mm"]
+        r = h27.measure_case(net, g, px)
+        gi = (h27.guard_indices(g, r["mask"], px) if r["mask"] is not None
+              else {"pixel_mm": px, "contrast_abs": float("nan"), "fan_mean": float("nan")})
+        c = {"archivo": fn, "group": meta[fn]["group"], "hc_ref_mm": ref, "hc_mm": r["hc_mm"],
+             "rel_err": (r["hc_mm"] - ref) / ref if r["hc_mm"] == r["hc_mm"] else float("nan"),
+             "s_flip": r["s_flip"], "s_fit": r["s_fit"], **{f"g_{k}": v for k, v in gi.items()}}
+        if with_reference and r["mask"] is not None:
+            a = np.asarray(Image.open(EXTRACT / fn.replace(".png", "_Annotation.png")).convert("L"))
+            refm = h27.filled_from_outline(a)
+            inter = np.logical_and(refm, r["mask"]).sum()
+            c["dice"] = float(2 * inter / (refm.sum() + r["mask"].sum()))
+        if env is not None:
+            c["in_domain"] = h27.inside(gi, env)
+            c["light"] = h27.light(c["s_flip"], c["s_fit"], c["in_domain"])
+            c["light_without_guard"] = h27.light(c["s_flip"], c["s_fit"], True)
+        out.append(c)
+        if (i + 1) % 50 == 0:
+            print(f"  {i + 1}/{len(files)}", flush=True)
+    return out
+
+
+def _files(rep, rows, which):
+    return sorted(r["filename"] for r in rows if rep["asignacion"][str(r["group"])] == which)
+
+
+def _json(x):
+    if isinstance(x, float) and x != x:
+        return None
+    if isinstance(x, (np.floating, np.integer)):
+        return _json(x.item())
+    if isinstance(x, dict):
+        return {k: _json(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_json(v) for v in x]
+    return x
+
+
+def cmd_envelope() -> None:
+    rep = json.loads((OUT / "reparto.json").read_text(encoding="utf-8"))
+    rows = h27.read_csv(CSV)
+    cases = _measure(_files(rep, rows, "ajuste"), rows, _load_net(), env=None, with_reference=False)
+    env = h27.fit_envelope([{k: c[f"g_{k}"] for k in h27.GUARD_KEYS} for c in cases])
+    ENV.write_text(json.dumps({"envelope": env, "n": len(cases), "net_sha256": _hash(NET, "sha256")}, indent=1),
+                   encoding="utf-8")
+    print(json.dumps(env, indent=1))
+
+
+def cmd_calibrate() -> None:
+    rep = json.loads((OUT / "reparto.json").read_text(encoding="utf-8"))
+    rows = h27.read_csv(CSV)
+    env = json.loads(ENV.read_text(encoding="utf-8"))["envelope"]
+    cases = _measure(_files(rep, rows, "calibracion"), rows, _load_net(), env=env)
+    gate = h27.gate_c(cases)
+    lights = {k: sum(c["light"] == k for c in cases) for k in ("verde", "amarilla", "roja")}
+    ok5 = float(np.mean(np.abs([c["rel_err"] for c in cases]) <= h27.TAU))
+    doc = {"puerta_C": gate, "luces": lights, "n": len(cases), "fraccion_a_5pc": ok5,
+           "net_sha256": _hash(NET, "sha256"), "casos": cases}
+    CAL.write_text(json.dumps(_json(doc), ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(_json({k: v for k, v in doc.items() if k != "casos"}), ensure_ascii=False, indent=1))
+    if not gate["passed"]:
+        raise SystemExit("PUERTA C NO SUPERADA: la prueba no se abre (§4 del preregistro)")
+
+
+def cmd_freeze() -> None:
+    cal = json.loads(CAL.read_text(encoding="utf-8"))
+    if not cal["puerta_C"]["passed"]:
+        raise SystemExit("la puerta C no se superó: no se congela")
+    frozen = {
+        "net_sha256": _hash(NET, "sha256"), "envelope": json.loads(ENV.read_text(encoding="utf-8"))["envelope"],
+        "reparto_sha256": _hash(OUT / "reparto.json", "sha256"), "codigo_h27_sha256": _hash(CODE, "sha256"),
+        "umbrales": {"tau": h27.TAU, "verde_flip": h27.TAU / 2, "verde_fit": h27.TAU, "roja_flip": 2 * h27.TAU,
+                     "roja_fit": 3 * h27.TAU},
+        "constantes": {"NET_W": h27.NET_W, "NET_H": h27.NET_H, "CHANNELS": h27.CHANNELS, "EPOCHS": h27.EPOCHS,
+                       "BATCH": h27.BATCH, "LR": h27.LR, "SEED": h27.SEED},
+        "puerta_C": cal["puerta_C"],
+    }
+    FROZEN.write_text(json.dumps(frozen, indent=1), encoding="utf-8")
+    print("h27_frozen.json sha256:", _hash(FROZEN, "sha256"))
+    print("Anótala en docs/h27/PREREGISTRO_H27.md («Huella del congelado») y súbela ANTES de ejecutar `test`.")
+
+
+def cmd_test(frozen_sha: str) -> None:
+    if USED.exists():
+        raise SystemExit("la prueba ya se usó: no se vuelve a abrir")
+    if not FROZEN.exists() or _hash(FROZEN, "sha256") != frozen_sha:
+        raise SystemExit("la huella del congelado no coincide con la anotada")
+    frozen = json.loads(FROZEN.read_text(encoding="utf-8"))
+    checks = {"red": _hash(NET, "sha256") == frozen["net_sha256"],
+              "reparto": _hash(OUT / "reparto.json", "sha256") == frozen["reparto_sha256"],
+              "codigo": _hash(CODE, "sha256") == frozen["codigo_h27_sha256"]}
+    if not all(checks.values()):
+        raise SystemExit(f"algo cambió desde el congelado: {checks}")
+    rep = json.loads((OUT / "reparto.json").read_text(encoding="utf-8"))
+    rows = h27.read_csv(CSV)
+    USED.write_text(json.dumps({"abierta": time.strftime("%Y-%m-%d %H:%M:%S"), "frozen_sha256": frozen_sha}),
+                    encoding="utf-8")
+    cases = _measure(_files(rep, rows, "prueba"), rows, _load_net(), env=frozen["envelope"])
+    err = np.abs([c["rel_err"] for c in cases])
+    hc = np.array([c["hc_ref_mm"] for c in cases])
+    terc = np.digitize(hc, np.quantile(hc, [1 / 3, 2 / 3]))
+    free = [c for c in cases if c["light_without_guard"] == "verde"]
+    doc = {
+        "n": len(cases), "n_grupos": len({c["group"] for c in cases}),
+        "H27b": h27.green_failure(cases), "H27d": h27.separation(cases),
+        "H27a": {"fraccion_verde": float(np.mean([c["light"] == "verde" for c in cases])),
+                 "luces": {k: sum(c["light"] == k for c in cases) for k in ("verde", "amarilla", "roja")}},
+        "H27c": {"error_abs_mediano": float(np.nanmedian(err)), "fraccion_a_5pc": float(np.mean(err <= h27.TAU)),
+                 "dice_mediano": float(np.nanmedian([c.get("dice", float("nan")) for c in cases])),
+                 "por_tercil": [{"tercil": t + 1, "n": int((terc == t).sum()),
+                                 "fraccion_a_5pc": float(np.mean(err[terc == t] <= h27.TAU))} for t in range(3)]},
+        "guardia": {"dentro_del_dominio": float(np.mean([c["in_domain"] for c in cases])),
+                    "verdes_sin_guardia": len(free),
+                    "verdes_sin_guardia_fallidas": int(h27.fails([c["rel_err"] for c in free]).sum())},
+        "casos": cases,
+    }
+    (OUT / "test_results.json").write_text(json.dumps(_json(doc), ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(_json({k: v for k, v in doc.items() if k != "casos"}), ensure_ascii=False, indent=1))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["partition", "g0"])
+    ap.add_argument("cmd", choices=["partition", "g0", "train", "envelope", "calibrate", "freeze", "test"])
+    ap.add_argument("--frozen-sha", default="")
     a = ap.parse_args()
-    {"partition": cmd_partition, "g0": cmd_g0}[a.cmd]()
+    if a.cmd == "test":
+        cmd_test(a.frozen_sha)
+    else:
+        {"partition": cmd_partition, "g0": cmd_g0, "train": cmd_train, "envelope": cmd_envelope,
+         "calibrate": cmd_calibrate, "freeze": cmd_freeze}[a.cmd]()
