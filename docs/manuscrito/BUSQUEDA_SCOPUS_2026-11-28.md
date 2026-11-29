@@ -51,4 +51,24 @@ Pendiente. **Comprobación de acceso (28 nov 2026):** no se ha ejecutado ninguna
 
 ## 4. Desviaciones
 
-Ninguna por ahora.
+**D1 (28 nov 2026): las consultas se ejecutan en Europe PMC mientras no haya acceso a Scopus.** Registrada antes de
+ejecutar ninguna consulta.
+
+- **Motivo:** sin acceso a la búsqueda de documentos de Scopus ni a la Core Collection de Web of Science (§3).
+- **Por qué Europe PMC:** es gratuita y tiene una API pública que hace la búsqueda reproducible. Indexa PubMed,
+  PubMed Central y preprints (bioRxiv, medRxiv, arXiv, entre otros). **No sustituye a Scopus:** recoge peor las actas
+  de congresos de ingeniería (IEEE, Springer LNCS). Ese hueco lo cubre solo en parte la búsqueda en OpenAlex
+  (`BUSQUEDA_PUBMED_2026-11-27.md` §3c).
+- **Traducción de las consultas** (misma lógica; `ABSTRACT:` en lugar de `TITLE-ABS-KEY`, porque Europe PMC no tiene
+  un campo conjunto de título, resumen y palabras clave):
+
+| # | Consulta en Europe PMC |
+|---|---|
+| E1 | `ABSTRACT:(segmentation AND ("quality control" OR "failure detection" OR "quality assessment" OR "quality estimation") AND (uncertainty OR "without ground truth")) AND PUB_YEAR:[2018 TO 2026]` |
+| E2 | `ABSTRACT:(segmentation AND ultrasound AND ("quality control" OR "quality assessment" OR "failure detection" OR uncertainty) AND (fetal OR fetus OR embryo*))` |
+| E3 | `ABSTRACT:(segmentation AND (reject* OR "selective prediction" OR "risk-coverage" OR conformal) AND (uncertainty OR quality)) AND PUB_YEAR:[2018 TO 2026]` |
+| E4 | `ABSTRACT:((preregistration OR pre-registration OR "registered report") AND ("machine learning" OR "deep learning") AND (imaging OR "medical image"))` |
+| E5 | `ABSTRACT:(("high-frequency ultrasound" OR "micro-ultrasound" OR "ultrasound biomicroscopy") AND (mouse OR murine) AND embryo* AND segmentation)` |
+
+- **Cribado:** la misma regla de §1 (relevancia, 50 primeros títulos por consulta, resumen de los candidatos).
+- **Lo que sigue pendiente:** las consultas S1–S5 en Scopus, si se consigue acceso.
