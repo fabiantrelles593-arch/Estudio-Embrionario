@@ -1,6 +1,6 @@
 % ---------------------------------------------------------------------------------------------------------------
 % Geometria de la Vida -- Methods and Concepts manuscript for IEEE Transactions on Ultrasonics (T-USON).
-% Version v0.7-tex (29 Nov 2026; single author, affiliation, e-mail, acknowledgment and biography from the author). INTERNAL DRAFT, NOT SUBMITTED. Checklist: docs/manuscrito/LISTA_ENVIO_T-USON.md.
+% Version v0.8-tex (29 Nov 2026; pre-submission proofreading; erratum E31 in Section IV-E). INTERNAL DRAFT, NOT SUBMITTED. Checklist: docs/manuscrito/LISTA_ENVIO_T-USON.md.
 %
 % Source text: docs/manuscrito/MANUSCRIPT_MC_EN.md (v0.3-en). If they disagree, the results documents cited in the
 % text prevail, then the markdown draft.
@@ -123,9 +123,9 @@ segmentations without a reference \cite{li2024}. Classifiers trained or validate
 have been used to accept, reject or rework segmentations before a kidney volume is measured \cite{green2026} and to
 withhold ejection-fraction estimates for inputs at risk of error \cite{kabra2026}. A benchmark on five public 3D collections recommended risk--coverage
 analysis for evaluating failure detection and found the pairwise Dice score between ensemble members a strong
-baseline \cite{zenk2025}, and split conformal prediction has been used to turn sampling-based estimates into
-performance ranges with a guaranteed coverage, given an exchangeable calibration set \cite{wundram2024}, and to give intervals for a
-reverse-classification estimate of segmentation quality \cite{cosarinsky2026}. Our flag
+baseline \cite{zenk2025}. Split conformal prediction has been used to turn sampling-based estimates into
+performance ranges with a guaranteed coverage, given an exchangeable calibration set \cite{wundram2024}, and to give
+intervals for a reverse-classification estimate of segmentation quality \cite{cosarinsky2026}. Our flag
 rule instead derives its thresholds from the measurement tolerance and fixes them before any data are seen, because
 with few failures a fitted threshold is unstable, and a conformal guarantee holds on average over cases rather than
 for the cases a flag marks.
@@ -257,8 +257,8 @@ greens without the guard \repo{docs/h11/RESULTADOS_H12R.md}.
 
 \subsection{A Calibration Gate Stops a Flag Before It Consumes the Test Set}\label{sec:exB}
 A two-stage network, reimplemented from \cite{qiu2021,xu2020}, put 24 of 27 calibration cases within 10\% (median
-Dice 0.938). A certificate based on image observables then failed the calibration gate: 2 of 16 greens failed, more
-than giving green to every case. The test set was not opened \repo{docs/h19/RESULTADOS_H19.md}.
+Dice 0.938). A certificate based on image observables then failed the calibration gate: 2 of 16 greens failed
+(12.5\%), a higher rate than giving green to every case (3 of 27, 11.1\%). The test set was not opened \repo{docs/h19/RESULTADOS_H19.md}.
 
 \emph{Lesson (step 7):} the gate saved the test set for a better candidate.
 
@@ -334,8 +334,8 @@ separation 83\% of the time. A gap of 10 points needs about 270 cases. What matt
 the number of cases.
 
 \emph{A defect.} With no true separation and 40 cases, the rule declared ``does not separate'' in 35\% of
-simulations. In 140 of those 144 simulations there were no failures among non-greens, and the bootstrap interval
-degenerated.
+simulations. In almost all of them there were no failures among non-greens, and the bootstrap interval
+degenerated (322 of 328 in a rerun with a fixed seed, \nolinkurl{scripts/diagnostico_no_separa.py}).
 
 No published verdict in the series was affected, but a future study could have concluded ``no separation'' from this
 artefact. Rules S-1 to S-3 (Section~\ref{sec:separation}) prevent it.
