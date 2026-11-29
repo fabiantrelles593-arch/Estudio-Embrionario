@@ -297,3 +297,91 @@ def light(s_flip: float, s_fit_v: float, in_domain: bool, tau: float = TAU) -> s
     if in_domain and s_flip <= tau / 2 and s_fit_v <= tau:
         return "verde"
     return "amarilla"
+
+
+# ------------------------------------------------------------------ análisis (§7–§8 del preregistro)
+GUARD_KEYS = ("pixel_mm", "contrast_abs", "fan_mean")
+MIN_GREEN_CAL, MAX_FAIL_CAL = 10, 0.10            # puerta C
+MIN_GREEN, MIN_GROUPS_GREEN, MAX_FAIL = 20, 15, 0.10
+SEP_MIN_EACH, SEP_MIN_FAIL_TOTAL, SEP_NO_MAX = 5, 10, 0.05   # S-1 del manuscrito
+N_BOOT = 2000
+
+
+def fails(rel_err) -> np.ndarray:
+    """Fallo: |error relativo| > τ. Un error no calculable cuenta como fallo (conservador)."""
+    e = np.abs(np.asarray(rel_err, float))
+    return ~(e <= TAU)
+
+
+def fit_envelope(rows: list[dict]) -> dict:
+    """Percentiles 1–99 % de cada índice de la guardia (solo valores finitos)."""
+    env = {}
+    for k in GUARD_KEYS:
+        v = np.array([r[k] for r in rows], float)
+        v = v[np.isfinite(v)]
+        env[k] = [float(np.percentile(v, 1)), float(np.percentile(v, 99))]
+    return env
+
+
+def inside(indices: dict, env: dict) -> bool:
+    """Dentro del dominio si los tres índices son finitos y caen en la envolvente."""
+    for k in GUARD_KEYS:
+        v = indices.get(k)
+        if v is None or not np.isfinite(v) or not (env[k][0] <= v <= env[k][1]):
+            return False
+    return True
+
+
+def gate_c(cases: list[dict]) -> dict:
+    g = [c for c in cases if c["light"] == "verde"]
+    fail = float(fails([c["rel_err"] for c in g]).mean()) if g else float("nan")
+    return {"n_green": len(g), "fail": fail,
+            "passed": bool(len(g) >= MIN_GREEN_CAL and fail == fail and fail <= MAX_FAIL_CAL)}
+
+
+def _boot_groups(cases, stat, n_boot: int, seed: int):
+    rng = np.random.default_rng(seed)
+    by = {}
+    for c in cases:
+        by.setdefault(c["group"], []).append(c)
+    keys = list(by)
+    vals = []
+    for _ in range(n_boot):
+        s = [c for k in rng.choice(len(keys), len(keys)) for c in by[keys[k]]]
+        v = stat(s)
+        if v == v:
+            vals.append(v)
+    return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))] if vals else [float("nan")] * 2
+
+
+def green_failure(cases: list[dict], n_boot: int = N_BOOT, seed: int = SEED) -> dict:
+    """H27b: fracción de verdes con |error| > τ; IC por grupo de exploración."""
+    g = [c for c in cases if c["light"] == "verde"]
+    out = {"n_green": len(g), "n_groups_green": len({c["group"] for c in g})}
+    if out["n_green"] < MIN_GREEN or out["n_groups_green"] < MIN_GROUPS_GREEN:
+        return {**out, "estimate": None, "ci": None, "verdict": "no evaluable"}
+    est = float(fails([c["rel_err"] for c in g]).mean())
+    ci = _boot_groups(g, lambda s: float(fails([c["rel_err"] for c in s]).mean()) if s else float("nan"), n_boot, seed)
+    verdict = "apoyada" if est <= MAX_FAIL else ("no apoyada" if ci[0] > MAX_FAIL else "no concluyente")
+    return {**out, "estimate": est, "ci": ci, "verdict": verdict}
+
+
+def separation(cases: list[dict], n_boot: int = N_BOOT, seed: int = SEED) -> dict:
+    """H27d con S-1: ≥ 5 verdes, ≥ 5 no verdes, ≥ 10 fallos en total y ≥ 1 en cada grupo; IC por exploración."""
+    b = fails([c["rel_err"] for c in cases])
+    g = np.array([c["light"] == "verde" for c in cases])
+    out = {"n_green": int(g.sum()), "n_not_green": int((~g).sum()), "n_fail": int(b.sum()),
+           "fail_green": int(b[g].sum()), "fail_not_green": int(b[~g].sum())}
+    if (out["n_green"] < SEP_MIN_EACH or out["n_not_green"] < SEP_MIN_EACH or out["n_fail"] < SEP_MIN_FAIL_TOTAL
+            or out["fail_green"] < 1 or out["fail_not_green"] < 1):
+        return {**out, "difference": None, "ci": None, "verdict": "no evaluable"}
+
+    def diff(s):
+        bb = fails([c["rel_err"] for c in s])
+        gg = np.array([c["light"] == "verde" for c in s])
+        return float(bb[~gg].mean() - bb[gg].mean()) if gg.any() and (~gg).any() else float("nan")
+
+    d = diff(cases)
+    ci = _boot_groups(cases, diff, n_boot, seed)
+    verdict = "separa" if ci[0] > 0 else ("no separa" if ci[1] <= SEP_NO_MAX else "no concluyente")
+    return {**out, "difference": d, "ci": ci, "verdict": verdict}
