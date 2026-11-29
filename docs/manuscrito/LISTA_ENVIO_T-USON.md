@@ -29,7 +29,7 @@ Cada campo aparece en el `.tex` como **[TO BE COMPLETED by the author: …]**. N
 1. ~~**Autores**~~: **hecho (29 nov 2026).** El artículo tiene un solo autor, Benjamín F. Ugarte Trelles (conocido
    como Fabián Trelles). Las normas de autoría del IEEE exigen una contribución sustancial al
    trabajo. Por decisión del autor, Frank Huanacuni y Darío Alata no figuran como autores y se les agradece el apoyo en
-   el apartado Acknowledgment. **Antes de enviar, confirmar que los dos están de acuerdo en aparecer ahí; si no, quitar la frase.**
+   el apartado Acknowledgment. Los dos están de acuerdo en aparecer ahí (lo confirmó el autor el 29 nov 2026).
 2. ~~**Afiliación, dirección y correo**~~: **hecho (29 nov 2026).** Independent Researcher, Cusco, Perú;
    fabiantrelles593@gmail.com.
 3. ~~**Financiación**~~: **hecho (29 nov 2026).** No hace falta tener financiación; la revista solo pide declararla.
