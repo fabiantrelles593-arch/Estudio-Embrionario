@@ -9,7 +9,7 @@
 
 ---
 
-**[TO BE COMPLETED: date]**
+December 1, 2026
 
 To the Editor-in-Chief
 IEEE Transactions on Ultrasonics
