@@ -62,9 +62,14 @@ regla puede separar nada.
 En el escenario nulo con 40 casos, la regla dice «no separa» en el 35 % de las simulaciones. Debería ser casi
 imposible concluir con 40 casos que la diferencia es como mucho de 5 puntos.
 
-La causa: de 144 «no separa» simulados con 40 casos, **140 tenían 0 fallos entre los no verdes**. Sin fallos, todas
-las réplicas del bootstrap dan Δ ≤ 0 y el IC sale degenerado, con el límite superior en 0 o justo por encima. Con 200
-casos el efecto casi desaparece: 2 de 149.
+La causa: casi todos esos «no separa» **no tenían ningún fallo entre los no verdes**. Sin fallos, todas las réplicas
+del bootstrap dan Δ ≤ 0 y el IC sale degenerado, con el límite superior en 0 o justo por encima. En el diagnóstico
+reproducible (`scripts/diagnostico_no_separa.py`, semilla 20261129, 1000 simulaciones por tamaño), con 40 casos hubo
+328 «no separa» y 322 de ellos sin fallos entre los no verdes. Con 200 casos el efecto casi desaparece: 2 de 407.
+
+> **Corrección del 29 nov 2026 (errata E31):** la versión anterior de este párrafo daba «140 de 144» con 40 casos y
+> «2 de 149» con 200. Esas cifras salían de una ejecución auxiliar que no quedó en el repositorio, y no cuadraban con
+> el 35 % de la tabla principal. Se han sustituido por las del script reproducible. La conclusión no cambia.
 
 **Ningún veredicto publicado está afectado.** H20d dio un IC de −11,4 a 20,0 puntos y H25d fue «no concluyente»;
 H23d y H24d no se evaluaron. Ninguno dijo «no separa». Pero un estudio futuro con pocos fallos podría concluir «no separa» por este defecto.
