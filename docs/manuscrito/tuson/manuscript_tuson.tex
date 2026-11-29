@@ -1,6 +1,6 @@
 % ---------------------------------------------------------------------------------------------------------------
 % Geometria de la Vida -- Methods and Concepts manuscript for IEEE Transactions on Ultrasonics (T-USON).
-% Version v0.4-tex (27 Nov 2026). INTERNAL DRAFT, NOT SUBMITTED.
+% Version v0.5-tex (29 Nov 2026). INTERNAL DRAFT, NOT SUBMITTED. Checklist: docs/manuscrito/LISTA_ENVIO_T-USON.md.
 %
 % Source text: docs/manuscrito/MANUSCRIPT_MC_EN.md (v0.3-en). If they disagree, the results documents cited in the
 % text prevail, then the markdown draft.
@@ -109,11 +109,14 @@ did not reliably predict bone-surface segmentation performance \cite{pandey2022}
 uncertainty means a reliable measurement; in fetal ultrasound, segmentation quality has been assessed with a
 classifier that separates good from poor masks \cite{cengiz2023}. On an ultrasound phantom, dropout uncertainty
 was only weakly related to segmentation performance, and reference-free indicators missed masks that were wrong but
-not empty \cite{bricout2026}. On the evaluation side, reviews and guidelines describe how bias enters medical imaging studies
+not empty \cite{bricout2026}.
+
+On the evaluation side, reviews and guidelines describe how bias enters medical imaging studies
 \cite{varoquaux2022}, how validation metrics should be chosen \cite{maierhein2024} and what reports of artificial
 intelligence in imaging should contain \cite{tejani2024}; publicly registering a frozen model before its external
-validation has been proposed for predictive modelling \cite{gallitto2025}. Closest to the decision problem, recent
-work accepts or rejects segmentations by thresholding uncertainty, with the threshold chosen from the distributions of
+validation has been proposed for predictive modelling \cite{gallitto2025}.
+
+Closest to the decision problem, recent work accepts or rejects segmentations by thresholding uncertainty, with the threshold chosen from the distributions of
 correct and incorrect cases \cite{vanlente2025} or by a search that balances the risk of keeping errors against
 unnecessary rejections \cite{norajitra2026}; test-time augmentation and dropout have also been used to score volume
 segmentations without a reference \cite{li2024}. Classifiers trained or validated on thousands of reviewed cases
@@ -125,14 +128,10 @@ performance ranges with a guaranteed coverage, given an exchangeable calibration
 reverse-classification estimate of segmentation quality \cite{cosarinsky2026}. Our flag
 rule instead derives its thresholds from the measurement tolerance and fixes them before any data are seen, because
 with few failures a fitted threshold is unstable, and a conformal guarantee holds on average over cases rather than
-for the cases a flag marks. The
-protocol below brings these elements
-together for a narrower question, whether a per-case flag can support a decision, and adds evaluability rules for the
-separation question that we did not find in the sources we reviewed.
+for the cases a flag marks.
 
-Evaluating whether
-such an estimate can support a \emph{decision} about a single case is harder than showing that it correlates with
-error. Common pitfalls are:
+Evaluating whether a per-case estimate can support a \emph{decision} about a single case is harder than showing that
+it correlates with error. Common pitfalls are:
 \begin{itemize}
 \item thresholds chosen while looking at the evaluation data;
 \item the same data used to design and to judge the flag;
@@ -142,7 +141,9 @@ error. Common pitfalls are:
 \end{itemize}
 
 This paper documents a protocol that guards against those pitfalls, as a reusable practice rather than a single
-result. Section~\ref{sec:protocol} describes the protocol, Section~\ref{sec:examples} works through each step with
+result. It brings the elements above together for a narrower question, whether a per-case flag can support a
+decision, and adds evaluability rules for the separation question that we did not find in the sources we reviewed.
+Section~\ref{sec:protocol} describes the protocol, Section~\ref{sec:examples} works through each step with
 real studies, and Section~\ref{sec:discussion} discusses what the protocol costs and what it does not solve.
 
 The examples use a public dataset of 3-D high-frequency ultrasound volumes of mouse embryos with manual
