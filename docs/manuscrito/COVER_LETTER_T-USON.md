@@ -1,7 +1,7 @@
 # Cover letter draft for IEEE Transactions on Ultrasonics (29 Nov 2026)
 
 > **Status: draft, not sent.** The author fills in every **[TO BE COMPLETED]** field, reviews the wording and pastes
-> the letter into ScholarOne when submitting. Claude does not send it. No affiliation, name or reviewer is invented
+> the letter into the IEEE Author Portal when submitting. Claude does not send it. No affiliation, name or reviewer is invented
 > here.
 >
 > Facts used: category and page limits from `docs/manuscrito/NOTAS_ENVIO_T-USON.md` §1; numbers from the manuscript,
