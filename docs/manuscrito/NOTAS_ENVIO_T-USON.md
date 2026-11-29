@@ -11,7 +11,10 @@
 ## 1. Lo que dice la revista [HV]
 
 - **Nombre actual:** IEEE Transactions on Ultrasonics (T-USON); antes, T-UFFC. Es híbrida.
-- **Envío:** solo por ScholarOne Manuscript Central. Revisión simple ciega, con al menos dos revisores.
+- **Envío:** las normas para autores dicen «solo por ScholarOne Manuscript Central», pero el 29 nov 2026 la página de
+  ScholarOne de la revista (`mc.manuscriptcentral.com/tuson-ieee`) indicaba que es solo para editores y revisores, y
+  que los manuscritos nuevos se envían por el **IEEE Author Portal**: `https://ieee.atyponrex.com/journal/tuson-ieee`.
+  Se entra con una cuenta del IEEE. Revisión simple ciega, con al menos dos revisores.
 - **Tipos de artículo y páginas gratuitas** (páginas IEEE a doble columna, con figuras, referencias y biografías):
 
   | Tipo | Páginas gratuitas |
