@@ -13,7 +13,8 @@
 >   see `docs/manuscrito/BUSQUEDA_PUBMED_2026-11-27.md`. On 28 Nov 2026 there was no access to Scopus or Web of
 >   Science; the preregistered queries were run in Europe PMC instead and added [8], [16], [17] and [20]; see
 >   `docs/manuscrito/BUSQUEDA_SCOPUS_2026-11-28.md`);
-> - authorship, affiliation, funding, competing interests and biographies **[TO BE COMPLETED by the author]**;
+> - authorship, affiliation and biographies **[TO BE COMPLETED by the author]** (funding and competing interests
+>   were stated on 29 Nov 2026: none);
 > - an English language review;
 > - the LaTeX version (`docs/manuscrito/tuson/manuscript_tuson.tex`) compiles and fits well within the page limit;
 >   it must be kept in step with this file.
@@ -325,7 +326,8 @@ an author needs:
 - **Ethics:** only previously published animal data were used; no new animal experiments and no human data.
 - **Use of AI:** the code and texts were developed with AI assistance (Claude, Anthropic). The work has not had
   external human scientific review.
-- **Funding and competing interests:** **[TO BE COMPLETED by the author]**.
+- **Funding:** this work received no external funding.
+- **Competing interests:** the author declares no competing interests.
 
 ## Figures
 
