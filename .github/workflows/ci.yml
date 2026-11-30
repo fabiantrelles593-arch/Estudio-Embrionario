@@ -2,8 +2,12 @@ name: tests
 on:
   push:
   pull_request:
+# Paso E6 de docs/AUDITORIA_V3_2026-11-29.md: el código y el navegador van en trabajos separados. Si la instalación de
+# Chromium falla por la red, el trabajo «navegador» queda en rojo, pero las pruebas de código se ejecutan igual y su
+# resultado se ve aparte (antes no llegaban a correr: ver E29 en docs/ERRATA.md).
 jobs:
-  pytest:
+  pytest:                       # se mantiene el nombre: las comprobaciones de la PR siguen siendo «pytest (3.x)»
+    name: pytest (${{ matrix.python-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false            # un fallo en 3.12 no cancela 3.13: se ven los dos resultados
@@ -20,9 +24,25 @@ jobs:
           # PyTorch solo para CPU antes que el resto: así pip no baja la versión con CUDA (mucho más pesada)
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev]"
+      - name: Pruebas de código (sin navegador)
+        run: pytest --ignore=tests/test_prototype_ui.py
+
+  navegador:
+    name: navegador (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
       # La instalación de Chromium depende de la red y de apt y ha fallado varias veces sin fallo de código: se
-      # reintenta hasta 3 veces. Si falla las 3, el trabajo sigue en rojo (no se relaja la comprobación).
-      - name: Instalar Playwright y Chromium (pruebas del prototipo en navegador)
+      # reintenta hasta 3 veces. Si falla las 3, este trabajo queda en rojo (no se relaja la comprobación).
+      - name: Instalar Playwright y Chromium (red)
         run: |
           pip install "playwright>=1.40"
           for i in 1 2 3; do
@@ -31,5 +51,7 @@ jobs:
             sleep $((i * 20))
           done
           exit 1
-      - name: Pruebas
-        run: pytest
+      - name: Pruebas en navegador
+        env:
+          GEOVIDA_REQUIRE_BROWSER: "1"   # sin Chromium, falla en vez de omitirse
+        run: pytest tests/test_prototype_ui.py
