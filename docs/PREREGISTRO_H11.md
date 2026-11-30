@@ -164,3 +164,11 @@ calculado ningún acuerdo, Dice, volumen ni certificado sobre estos datos.
   manifiesto de sensibilidad `3504ae5b9f9a58492efa2e0804fe944bd019fbc6514bd7fe455fff0139994ca7`.
 * **Ejecución.** Por la memoria del equipo, se corre a baja prioridad mientras sigue el confirmatorio de P3.
   No cambia nada del protocolo.
+
+#### Nota posterior (30 nov 2026; verificación, no es una desviación)
+
+La unidad que D1 asumía queda confirmada en la publicación original: para los 231 volúmenes, «the size of each
+voxel is 50 × 50 × 50 μm» (Qiu et al. 2021, §III; doi:10.1109/TUFFC.2021.3068156, texto completo en PMC8274381).
+Las 47 etiquetas con 1 mm en la cabecera tienen, por tanto, un error de cabecera. No se cambia nada del análisis:
+siguen excluidas del principal, y la sensibilidad `_rs` ya medía con el vóxel de la imagen (50 µm). Paso E2 de
+`docs/AUDITORIA_V3_2026-11-29.md`.
