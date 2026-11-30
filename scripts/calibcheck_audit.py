@@ -43,14 +43,12 @@ def main() -> None:
     for name, img, seg in pairs():
         d = by_set.setdefault(name, {"n": 0, "ok": 0, "categorias": Counter(), "casos_con_error": []})
         d["n"] += 1
-        try:
-            s = cc.check_files(img, seg)
-        except Exception as exc:  # una cabecera ilegible es una incidencia de lectura, no se oculta
-            s = {"ok": False, "problemas": [{"categoria": "lectura", "gravedad": "error", "mensaje": str(exc)[:200]}]}
+        s = cc.check_files(img, seg)   # una cabecera ilegible sale como problema de lectura, no se oculta
         if s["ok"]:
             d["ok"] += 1
         else:
-            d["casos_con_error"].append({"caso": img.name, "problemas": s["problemas"]})
+            # ruta relativa: el mismo nombre aparece en dos carpetas de Qiu 2021 (duplicados de H11 D1)
+            d["casos_con_error"].append({"caso": img.relative_to(EXT).as_posix(), "problemas": s["problemas"]})
         for p in s["problemas"]:
             d["categorias"][f'{p["categoria"]} ({p["gravedad"]})'] += 1
     out = {k: {**v, "categorias": dict(v["categorias"])} for k, v in by_set.items()}
