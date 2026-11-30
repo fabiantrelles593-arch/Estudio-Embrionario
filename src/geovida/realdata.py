@@ -4,6 +4,8 @@ Qué hace
 --------
 * ``load_volume``: lee un volumen NIfTI (.nii o .nii.gz) o MINC (.mnc o .mnc.gz, con
   ``geovida.minc``) y devuelve la imagen, el tamaño del vóxel en milímetros y los metadatos.
+* ``load_pair``: lee imagen y máscara solo si sus cabeceras son coherentes (``geovida.calibcheck``) y registra
+  los errores como incidencias.
 * ``datasheet``: resumen descriptivo de un volumen (forma, vóxel, intensidades, etiquetas). **No
   calcula nada contra una referencia**: sirve para leer la estructura de un conjunto antes de fijar
   los criterios.
@@ -66,6 +68,26 @@ def load_volume(path) -> tuple[np.ndarray, tuple[float, float, float], dict]:
     meta = {"unit": unit, "unit_known": unit in _UNIT_TO_MM, "dtype": str(im.get_data_dtype()),
             "zooms_raw": list(zooms)}
     return arr, tuple(z * factor for z in zooms), meta
+
+
+def load_pair(image_path, mask_path, *, declared_units: str | None = None, allow=(), incidents=None,
+              module: str = "geovida.realdata", input_ref: str = ""):
+    """Lee una imagen y su máscara **después** de comprobar sus cabeceras con ``geovida.calibcheck``.
+
+    Devuelve ``(imagen, máscara, vóxel de la imagen en mm, problemas)``. Los errores de cabecera se registran como
+    incidencias en ``incidents`` (si se da una ruta) y detienen la lectura con ``calibcheck.CalibrationError``, salvo
+    los códigos admitidos en ``allow``. La medida usa siempre el vóxel de la imagen. Paso E1 de
+    ``docs/AUDITORIA_V3_2026-11-29.md``.
+    """
+    from . import calibcheck
+    ref = input_ref or Path(str(image_path)).name
+    issues = calibcheck.gate(calibcheck.check_pair_files(image_path, mask_path, declared_units),
+                             allow=allow, incidents=incidents, module=module, input_ref=ref)
+    image, spacing, _ = load_volume(image_path)
+    mask, _, _ = load_volume(mask_path)
+    if mask.shape != image.shape:   # p. ej. dimensiones de tamaño 1 distintas: la cabecera no lo ve
+        raise calibcheck.CalibrationError(f"{ref}: imagen {image.shape} y máscara {mask.shape} no coinciden", issues)
+    return image, mask, spacing, issues
 
 
 def datasheet(arr: np.ndarray, spacing, name: str = "") -> dict:
