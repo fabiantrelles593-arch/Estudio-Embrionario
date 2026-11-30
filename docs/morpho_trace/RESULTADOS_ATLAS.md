@@ -2,7 +2,8 @@
 
 > Preregistro: `docs/morpho_trace/PREREGISTRO_ATLAS.md` (v1.0, 18 nov, y notas de ejecución de §11).
 > Código: `scripts/atlas_effect_gates.py`, `src/geovida/atlas_effect.py`, `src/geovida/minc.py`.
-> Datos: FaceBase 6-2EPY y 3-JZA6 (MusMorph/IMPC, CC BY 4.0, Devine et al. 2022), manifiestos en
+> Datos: FaceBase 3-JZA6 (especímenes de MusMorph/IMPC, CC BY 4.0) y 6-2EPY (atlas, sin licencia declarada: términos
+> de uso de FaceBase, solo uso local; errata E32), Devine et al. 2022, manifiestos en
 > `data/manifests/musmorph_atlas.csv` y `data/manifests/musmorph_mta_images.csv`. Resultados brutos fuera de git
 > (`results/morpho_trace/`). Solo datos animales; nada clínico.
 > Etiquetas: [HV] verificado · [EI] evidencia indirecta · [HIP] hipótesis · [PROP] propuesta.
