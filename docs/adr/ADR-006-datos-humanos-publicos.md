@@ -1,6 +1,11 @@
 # ADR-006: uso de conjuntos públicos de imágenes humanas ya anonimizados
 
-- **Estado:** Aceptada
+- **Estado:** **Aceptada** (29 nov 2026). Ese mismo día se suspendió por precaución al recibir el mandato v3, cuyo
+  §11 pide que una institución y su comité de ética determinen si un estudio con datos existentes está exento. El
+  autor la **reactivó** también el 29 nov («en la prueba en humanos continúa con su desarrollo; no era necesario
+  parar las actividades»): es la opción B de `docs/AUDITORIA_V3_2026-11-29.md` §6. Consecuencia que se declara en
+  todo documento de H27: el uso de HC18 se apoya en la aprobación ética y la anonimización del centro original, **sin
+  evaluación institucional propia** de este proyecto
 - **Fecha:** 29 de noviembre de 2026
 - **Decisor:** autor del proyecto (aprobado en el chat el 29 nov 2026)
 - **Depende de:** ADR-004 (licencia MIT), `docs/DATOS_REALES_Y_ETICA.md`
