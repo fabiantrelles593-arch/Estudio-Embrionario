@@ -30,7 +30,7 @@ Etiquetas: **[HV]** comprobado hoy; **[EI]** inferido de documentos del reposito
 | 3D (§8) | `measure`, `reference`, `phantoms`, `agreement`, `segment`, `minc`, `realdata` | Contraste con estimadores independientes (`reference`); Dice, IoU, HD95 y ASSD en `agreement` | Contraste **entre implementaciones**, no validación anatómica |
 | Topología (§11) | `topology`, `topomargin` | χ contrastado con un recuento independiente; margen contrastado con la persistencia cúbica de GUDHI (`COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md` §4) | Hecho; la homología persistente solo como verificación |
 | 4D (§9) | `traj4d`, `growth`, `trajectory` | H8 en simulación | **Solo pseudo-tiempo transversal y sintético.** No hay ningún dato longitudinal |
-| 5D (§10) | `scaleaxis` | H10d apoyada en 6 de 6 condiciones, solo en simulación (`RESULTADOS_V04.md`) | Definición en conflicto entre documentos: resuelta por **ADR-007** (propuesta), §7 |
+| 5D (§10) | `scaleaxis` | H10d apoyada en 6 de 6 condiciones, solo en simulación (`RESULTADOS_V04.md`) | Definición en conflicto entre documentos: resuelta por **ADR-007** (aceptada el 30 nov), §7 |
 | MORPHO-TRACE (§12) | `p3`, `atlas_effect`, `atlas_anchor`, `manual_landmarks`, `landmarks` | P3 confirmatorio con datos reales: H-P3a apoyada, H-P3b no interpretable; MT-A no evaluable; MT-B y MT-C cerrados | Parcial. **MT-D espera a una persona con formación que anote** |
 | Certificado y semáforo (§13) | `certificate`, `certsweep`, `domain`, `chainguard`, `budget` | **H11** (ecografía 3D real de ratón): la guardia negó el verde a las 1188 medidas; sin ella, 540 de 540 verdes habrían sido falsos. **H12R**: 0 verdes; 180 de 180 verdes sin guardia, falsos. **H27** (HC18, 2D humana): 3 de 187 verdes fallan (1,6 %, IC 95 % 0–3,7 %); H27d no evaluable | La guardia **evita verdes falsos**, pero en ratón 3D real **no produce ningún verde útil**. Es el problema abierto más concreto del proyecto (§8) |
 | Comprobación de entrada | `calibcheck`, `contentcheck`, `incidents` | E1 y E2 cerrados; **E3 apoyado fuera de muestra** (6 de 6 grandes, 1 de 51 pequeños; `docs/e3/RESULTADOS_E3.md`) | Hecho |
@@ -66,7 +66,7 @@ auditoría v3.
 
 | # | Discrepancia | Corrección |
 |---|---|---|
-| D-1 | «5D» es un eje de escala en el README, un vector de contexto en la auditoría v3 §5 y «no iniciado» en el informe | **ADR-007** (propuesta): 5D = 𝓜(x, y, z, t, s), con s la escala de medición; el contexto pasa a «modelo contextual» (metadatos y covariables). Nota fechada en la auditoría v3 §5 y fila 7 del informe actualizada |
+| D-1 | «5D» es un eje de escala en el README, un vector de contexto en la auditoría v3 §5 y «no iniciado» en el informe | **ADR-007** (aceptada el 30 nov): 5D = 𝓜(x, y, z, t, s), con s la escala de medición; el contexto pasa a «modelo contextual» (metadatos y covariables). Nota fechada en la auditoría v3 §5 y fila 7 del informe actualizada |
 | D-2 | `INFORME_DE_PROGRESO.md` daba 1062 pruebas en 88 archivos | Sustituido por las cifras del §2 con su commit |
 | D-3 | `docs/ATLAS_ESTADIOS.md` agrupaba los estadios de Carnegie 1–5 como «Blástula / blastocisto», incluido el cigoto | Fases separadas: cigoto (1), segmentación y mórula (2), blastocisto (3–4), implantación (5); nota sobre el término. La columna es una agrupación de trabajo; `tests/test_atlas_doc.py` sigue en verde |
 
@@ -166,7 +166,7 @@ Las decisiones vienen de los documentos del §5.1. Equivalencias con las reglas 
   ninguna figura o texto presenta una serie de estadios como seguimiento de un individuo. El tiempo longitudinal real
   queda definido (mismo espécimen, adquisiciones comparables) y **sin datos**.
 - **5D.** Conflicto real entre tres documentos, descrito y resuelto en `docs/adr/ADR-007-significado-5D.md`
-  (propuesta, pendiente de aprobación del autor):
+  (aceptada por el autor el 30 nov):
   - 5D = 𝓜(x, y, z, t, s), con s = factor de engrosamiento k ∈ {1, 2, 4} del vóxel nativo;
   - el contexto biológico es metadato o covariable, no una dimensión;
   - el prototipo ya existe (`scaleaxis`); falta evidencia fuera de la simulación.
@@ -206,6 +206,12 @@ Las decisiones vienen de los documentos del §5.1. Equivalencias con las reglas 
   (H11, H12R); su pregunta siguiente es falsable y no necesita inventar un índice. La originalidad **no** se afirma: la
   revisión del 17 nov y el README dicen que no se encontró la combinación, lo que es una ausencia en la búsqueda, no
   una prueba. R4 amplía esa búsqueda antes de cualquier afirmación.
+  > **Nota del 30 nov, tras ejecutar R4 y R1** (`docs/estado_del_arte/BUSQUEDAS_R1_R4_2026-11-30.md`): la evaluación
+  > riesgo-cobertura de la detección de fallos bajo desplazamiento de dominio ya está publicada (Zenk et al. 2025).
+  > D la adopta como forma de informe y añade un comparador de confianza estándar. La afirmación posible se acota a las
+  > señales tomadas de la física de la medida, calibradas contra verdad analítica, con una guardia que se niega. Para
+  > la réplica, el mejor candidato es Multicentre Fetal Biometry (subconjuntos FP y UCL; CC BY-NC-SA 4.0; 1,59 GB),
+  > cuya descarga no está autorizada.
 - **Secundaria 1: A**, porque pone a prueba con datos reales una señal que D ya usa.
 - **Secundaria 2: C**, en cuanto haya anotador; no consume trabajo mientras tanto.
 - **Se descartan como líneas propias:** B (se queda dentro del certificado), E (sin hipótesis nueva tras ONTO-MAP y
@@ -215,13 +221,13 @@ Las decisiones vienen de los documentos del §5.1. Equivalencias con las reglas 
 
 | Fase | Entregable | Criterio de salida comprobable | Estado |
 |---|---|---|---|
-| 0 · Auditoría | Este documento y ADR-007 | Aprobación del autor | **Entregado, pendiente de aprobación** |
+| 0 · Auditoría | Este documento y ADR-007 | Aprobación del autor | **Cerrada el 30 nov**: el autor aprobó el diagnóstico, ADR-007 y la línea principal D con las secundarias A y C |
 | 1 · Estabilización | E1–E6 de la auditoría v3 | E1, E2, E3, E5 y E6 hechos. **E4** (fallos de comandos) necesita los mensajes de error del equipo | Abierta solo por E4 |
 | 2 · Consolidación 2D/3D | Diccionario de variables (definición, unidades, supuestos, límites, prueba) generado desde el código; lectores NRRD y OME-TIFF solo si un conjunto aprobado los necesita; subpaquete `geovida.studies` | Una prueba impide que diccionario y código se separen; la suite completa sigue en verde sin cambiar ningún resultado | Por empezar tras la fase 0 |
 | 3 · MORPHO-TRACE | MT-D ejecutado | Preregistro existente; anotación humana hecha | Bloqueada por anotador |
 | 4 · 4D | Interfaz que distinga `longitudinal` y `pseudo_temporal` como tipos y se niegue a mezclarlos | Prueba que falla si una trayectoria transversal se etiqueta como longitudinal | Por empezar |
-| 5 · 5D | ADR-007 aprobado; línea A preregistrada y ejecutada | Resultado de A publicado, sea cual sea | ADR propuesto |
-| 6 · Contribución original | Búsquedas R1 y R4; preregistro de D sobre un segundo conjunto | Resultado de la prueba única publicado, aunque sea negativo | Por empezar |
+| 5 · 5D | ADR-007 aprobado; línea A preregistrada y ejecutada | Resultado de A publicado, sea cual sea | ADR aceptado; la línea A espera la autorización de descarga |
+| 6 · Contribución original | Búsquedas R1 y R4; preregistro de D sobre un segundo conjunto | Resultado de la prueba única publicado, aunque sea negativo | R1 y R4 hechas el 30 nov; el preregistro espera la decisión sobre la descarga |
 | 7 · Humano retrospectivo | Segundo conjunto público con licencia (ADR-006) | Condiciones de ADR-006 anotadas antes de descargar | Depende de R1 |
 | 8 · Validación externa | Protocolo y requisitos de colaboración institucional | Documento revisado por el autor; **nada de reclutamiento ni de pruebas en pacientes** | No empieza sin las anteriores |
 
