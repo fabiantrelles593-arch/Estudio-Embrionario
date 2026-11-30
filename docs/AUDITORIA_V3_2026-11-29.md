@@ -106,7 +106,7 @@ resultado del proyecto.
 
 | Paso | Acción | Criterio de aceptación |
 |---|---|---|
-| E1 | Pasar `calibcheck` a todos los lectores (`realdata`, `minc`) y a los manifiestos | Ningún par con error de cabecera entra en un análisis sin quedar registrado como incidencia |
+| E1 | Pasar `calibcheck` a todos los lectores (`realdata`, `minc`) y a los manifiestos | Ningún par con error de cabecera entra en un análisis sin quedar registrado como incidencia. **Hecho el 30 nov** (§11) |
 | E2 | Verificar el vóxel de Qiu 2021 en la publicación original (descarte 1) | Cita de la fuente con el valor y la unidad, o la cifra en mm marcada como condicional en todos los documentos. **Hecho el 30 nov:** 50 × 50 × 50 µm (§3, descalibramiento 1) |
 | E3 | Comprobación automática de **contenido** imagen–máscara (registro rígido o centroide de la estructura frente a la intensidad) | Reproduce los 4 casos grandes de D3 en el piloto de P3 |
 | E4 | Recoger los «fallos de comandos» del equipo en `results/incidencias.jsonl` | Cada fallo con orden, entrada (sin datos personales), mensaje y versión; reproducido o marcado como no reproducible |
@@ -290,3 +290,33 @@ Restricción que no cambia: el envío del manuscrito a T-USON (P0, 1 dic 2026) n
 **Contraste con la auditoría manual de H11 (16 nov):** las 48 máscaras de cuerpo con vóxel distinto son exactamente
 las 47 que H11 excluyó por vóxel, más 1 volumen que H11 ya había descartado como duplicado. No hay ninguna discrepancia
 [HV]. El comprobador reproduce de forma automática lo que antes se hizo a mano.
+
+## 11. Paso E1 (30 nov): la comprobación de cabeceras entra en los lectores
+
+- **`calibcheck`:** cada problema lleva ahora un código estable (`Issue.code`). Funciones nuevas:
+  - `read_header` lee forma, afín y unidades sin cargar intensidades: NIfTI con nibabel, MINC con `geovida.minc`.
+  - `check_pair_files` compara las dos cabeceras. Una cabecera ilegible sale como problema de lectura.
+  - `gate` registra **todos** los errores en el registro de incidencias y para la lectura con `CalibrationError`.
+    Solo deja pasar los códigos que el análisis admita de forma explícita.
+- **Unidades publicadas:** si la cabecera no declara unidades pero la fuente sí, la cita se pasa en `declared_units`.
+  Así ocurre con Qiu 2021, que declara 50 µm (E2). Entonces la falta de unidades baja de error a aviso y la cita queda
+  guardada. Sin cita sigue siendo un error.
+- **`realdata.load_pair`:** comprueba las cabeceras **antes** de leer la imagen y la máscara. Mide siempre con el
+  vóxel de la imagen.
+- **Lectores conectados:**
+  - `h11.run_cases`, `scripts/run_h11.py` y `scripts/run_h18.py`. Los dos scripts escriben en `results/incidencias.jsonl`.
+  - La sensibilidad `_rs` de H11 admite de forma explícita dos códigos, espaciado y origen distintos: los dos salen del
+    mismo error de cabecera. Esos errores también quedan registrados.
+- **Equivalencia con lo publicado** [HV] (comprobada sobre las cabeceras locales):
+  - Las 396 parejas del manifiesto principal de H11 (180 de cuerpo y 216 de ventrículo) pasan la puerta sin admitir nada.
+  - Las 443 de la sensibilidad pasan admitiendo esos dos códigos.
+  - Las 47 que solo están en la sensibilidad quedan **todas** bloqueadas en el modo principal.
+  - `scripts/calibcheck_audit.py` da los mismos recuentos que en §10. Ahora nombra cada caso por su ruta relativa:
+    la máscara 48.ª es la copia de `nii_train/E11/20170320_En1_E11_E1a.nii`, descartada como duplicada.
+- **Manifiestos:** no se tocan. Sus SHA-256 están anotados en los preregistros y cambiarían si se añadiera una
+  columna. La comprobación se hace al cargar cada par, que es cuando el par entra en un análisis.
+- **Fuera de este paso:**
+  - `p3_data`: P3 está cerrado, y MusMorph dio 20 de 20 pares coherentes en §10.
+  - Los análisis H19, H20 y H25 leen los casos ya cargados por H18.
+- **Pruebas:** 6 nuevas en `tests/test_calibcheck_incidents.py` (17 en total) y 1 en `tests/test_h11.py` (13 en total).
+  Las anteriores pasan sin cambios.
