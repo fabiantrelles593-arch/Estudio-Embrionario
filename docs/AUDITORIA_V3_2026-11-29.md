@@ -70,7 +70,7 @@ resultado del proyecto.
 | Referencia | Máscaras manuales de los autores (cuerpo y ventrículo) |
 | Resultados | H20: 1 de 21 verdes falla (4,8 %, IC 0–14,3 %); separación no concluyente. H25: primaria no evaluable; separación no concluyente. H11: guardia apoyada |
 | Separación por espécimen | Sí: por embrión (identidad = fecha + estadio + número de embrión), nunca por imagen |
-| Calibración | Unidades no declaradas en ninguna cabecera; se asumen mm (0,05 mm). 47 etiquetas con vóxel de 1 mm, excluidas del análisis principal (§3) |
+| Calibración | Unidades no declaradas en ninguna cabecera; se leen como mm (0,05 mm), y la publicación original confirma un vóxel de 50 × 50 × 50 µm (E2, §3). 47 etiquetas con vóxel de 1 mm en la cabecera, excluidas del análisis principal (§3) |
 | Limitaciones | Un conjunto, un equipo; la identidad de embrión se infiere de los nombres de archivo |
 
 ### Ficha: ratón, micro-TC (MusMorph / IMPC, FaceBase)
@@ -90,8 +90,8 @@ resultado del proyecto.
 
 | # | Problema | Categoría | Estado | Efecto en resultados publicados |
 |---|---|---|---|---|
-| 1 | Unidades espaciales no declaradas en las 231 imágenes NIfTI de Qiu 2021; se asume mm | Calibración espacial | **Abierto**: decisión documentada (H11 D1), no verificada en la publicación original | Ninguno en el manuscrito: el error de volumen es relativo y el de frontera va en vóxeles. Cualquier cifra en mm de ese conjunto es condicional [EI] |
-| 2 | 47 máscaras de cuerpo con cabecera de 1 mm en lugar de 0,05 mm | Calibración espacial | Mitigado: excluidas; sensibilidad `_rs` | Ninguno (excluidas del análisis principal) |
+| 1 | Unidades espaciales no declaradas en las 231 imágenes NIfTI de Qiu 2021; se asume mm | Calibración espacial | **Cerrado el 30 nov (E2)**: la publicación original declara para los 231 volúmenes «the size of each voxel is 50 × 50 × 50 μm» (Qiu et al. 2021, §III; doi:10.1109/TUFFC.2021.3068156, texto completo en PMC8274381). Coincide con los 0,05 mm de la cabecera leídos como mm [HV] | Ninguno en el manuscrito. Las cifras en mm de ese conjunto ya no son condicionales en cuanto a la unidad |
+| 2 | 47 máscaras de cuerpo con cabecera de 1 mm en lugar de 0,05 mm | Calibración espacial | Mitigado: excluidas; sensibilidad `_rs`. Con E2, el vóxel de 1 mm de esas cabeceras es un error de cabecera: la publicación da 50 µm para todos los volúmenes, que es lo que usa la sensibilidad `_rs`. La exclusión preregistrada se mantiene | Ninguno (excluidas del análisis principal) |
 | 3 | Máscaras de MusMorph desplazadas o giradas respecto a su imagen (D3, D5) | Orientación / calibración | Mitigado por registro rígido; sin comprobación automática de contenido | Declarado en P3 |
 | 4 | El certificado calibrado en simulación da 540 de 540 verdes falsos en datos reales | Calibración (transferencia de dominio) | Mitigado por la guardia de dominio | Es un resultado del manuscrito, no un error oculto |
 | 5 | La guardia no era calculable en estructuras más oscuras que el fondo | Intensidad | Corregido en H25 | Declarado (H24 → H25) |
@@ -107,7 +107,7 @@ resultado del proyecto.
 | Paso | Acción | Criterio de aceptación |
 |---|---|---|
 | E1 | Pasar `calibcheck` a todos los lectores (`realdata`, `minc`) y a los manifiestos | Ningún par con error de cabecera entra en un análisis sin quedar registrado como incidencia |
-| E2 | Verificar el vóxel de Qiu 2021 en la publicación original (descarte 1) | Cita de la fuente con el valor y la unidad, o la cifra en mm marcada como condicional en todos los documentos |
+| E2 | Verificar el vóxel de Qiu 2021 en la publicación original (descarte 1) | Cita de la fuente con el valor y la unidad, o la cifra en mm marcada como condicional en todos los documentos. **Hecho el 30 nov:** 50 × 50 × 50 µm (§3, descalibramiento 1) |
 | E3 | Comprobación automática de **contenido** imagen–máscara (registro rígido o centroide de la estructura frente a la intensidad) | Reproduce los 4 casos grandes de D3 en el piloto de P3 |
 | E4 | Recoger los «fallos de comandos» del equipo en `results/incidencias.jsonl` | Cada fallo con orden, entrada (sin datos personales), mensaje y versión; reproducido o marcado como no reproducible |
 | E5 | Prueba de regresión por cada incidencia corregida | La prueba falla antes de la corrección y pasa después |
