@@ -38,6 +38,13 @@ Ninguna de las búsquedas de la revisión registrada devolvió una estimación d
 Licencia CC BY 4.0, con cita de Devine et al. 2022, *Sci Data* 9:230 [HV, como en P3 y ONTO-MAP]. Todo queda
 fuera de git, con manifiesto SHA-256 verificable (`geovida.manifest`).
 
+> **Corrección (30 nov 2026, errata E32).** La frase anterior solo vale para 3-JZA6. Esa ficha de FaceBase declara
+> CC BY 4.0 para los datos de IMPC. La ficha 6-2EPY, con los atlas y sus landmarks, **no declara licencia**: rigen los
+> términos de uso de FaceBase. El copyright es de los investigadores y no se deben redistribuir los archivos
+> originales. Ya lo decía D4 de `docs/PREREGISTRO_P3.md` [HV, fichas consultadas el 30 nov].
+> El uso no cambia: los atlas se usan solo en local y no se redistribuyen. Al repositorio solo llegan tablas
+> derivadas, con su cita.
+
 **Muestra (fija, sin elección nueva).** Los **20 + 20** especímenes del **piloto de ONTO-MAP**
 (`results/onto_map/seleccion.json`, controles silvestres IMPC, semilla 20261116), porque tienen landmarks
 publicados y son **disjuntos** del confirmatorio de ONTO-MAP, con el que se estimó **d**. Así **d** y el efecto
