@@ -72,4 +72,13 @@ prueba entre los dos intentos.
 
 ## Huella del congelado
 
-Pendiente: se anotará aquí antes de abrir la prueba.
+Anotada el 30 nov 2026, **antes** de ejecutar `test`:
+
+| Elemento | SHA-256 |
+|---|---|
+| `results/h27/h27_frozen.json` (congelado) | `384e54a973e28ccf0f74b6bdae91abd274d6d112176093a4310bd47557898689` |
+| `results/h27/h27_net.pt` (red de la época 40) | `1bee0155ab395efcd972b7b323d7eb838d3efde62ccb08d426ab52702607ad8a` |
+| `results/h27/reparto.json` (partición) | `8fac7ba09716b06e162061977e693f47f56682820fa3949a5288b0c764b534ba` |
+| `src/geovida/h27.py` (código) | `b2601a45da5672affbb9bc5121d78ba62634389395b546c0969fdf4aaf91ae84` |
+
+Puerta C superada en calibración (197 imágenes): 180 verdes, 2 de ellas fallidas (1,1 %); 15 amarillas y 2 rojas.
