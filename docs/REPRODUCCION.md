@@ -37,7 +37,7 @@ reanudables: guardan un archivo por caso y no repiten los que ya existen.
 |---|---|---|---|---|
 | Ecografía 3D de embriones de ratón (Qiu et al. 2021) | IEEE DataPort, DOI 10.21227/drmd-xq36 | CC BY | Descarga **manual** con cuenta gratuita de IEEE DataPort (unos 1,94 GB); ver `docs/GUIA_DATOS_REALES.md` | H11, H12R, H18, H19, H20, H23, H24, H25 |
 | MusMorph IMPC, especímenes (imágenes, segmentaciones, landmarks) | FaceBase, registro 3-JZA6 (Devine et al. 2022) | CC BY 4.0 | Automática desde el catálogo público, con MD5 del catálogo (`scripts/p3_pilot.py download`, `scripts/onto_map_pilot.py download`, `scripts/landmark_qc.py download`, `scripts/atlas_effect_gates.py download-images`) | P3, ONTO-MAP, QC-LM, MT-A |
-| MusMorph, atlas E15.5 y E18.5 y sus landmarks | FaceBase, registro 6-2EPY | CC BY 4.0 | `scripts/atlas_effect_gates.py download`: exige antes el tamaño y el MD5 fijados en el preregistro | P3 (grupos), MT-A |
+| MusMorph, atlas E15.5 y E18.5 y sus landmarks | FaceBase, registro 6-2EPY | **No declarada** en la ficha. Rigen los términos de uso de FaceBase: el copyright es de los investigadores y no se redistribuyen los originales. Solo uso local (errata E32) | `scripts/atlas_effect_gates.py download`: exige antes el tamaño y el MD5 fijados en el preregistro | P3 (grupos), MT-A |
 | Metadatos de MusMorph | `MusMorph_Metadata_Mar2024.csv`, repositorio de MusMorph (SHA-256 en `docs/p3/RESULTADOS_PILOTO.md`) | La del repositorio | Manual | P3, ONTO-MAP |
 | Pesos de MEMOS | Enlace del README de SlicerMEMOS (Rolfe et al. 2023) | **No declarada** | Manual; **solo uso local**, no se redistribuyen ni se publica ninguna salida | P3 (segmentador B) |
 
