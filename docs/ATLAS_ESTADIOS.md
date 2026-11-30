@@ -6,8 +6,9 @@
 
 ## 1. Para qué sirve
 
-El estudio del desarrollo embrionario avanza por fases: **blástula → gástrula → neurulación → órganos y estructuras
-finales**, y en cada una hay que decir qué se midió, con qué rótulo, con qué evidencia y quién lo revisó. Este
+El estudio del desarrollo embrionario avanza por fases: **cigoto y segmentación → blastocisto → gastrulación → neurulación →
+órganos y estructuras finales → periodo fetal** (en el desarrollo humano preimplantatorio el término habitual es
+blastocisto, no blástula), y en cada una hay que decir qué se midió, con qué rótulo, con qué evidencia y quién lo revisó. Este
 atlas fija el vocabulario común (estadio de Carnegie, edad, longitud) para que los manifiestos de anotación
 (`geovida.labeling`), los certificados de medida (`geovida.dating`, `geovida.biometry`) y la revisión de panel
 ([`PANEL_DE_REVISION.md`](PANEL_DE_REVISION.md)) hablen de lo mismo.
@@ -30,11 +31,11 @@ atlas fija el vocabulario común (estadio de Carnegie, edad, longitud) para que 
 
 | Estadio | Edad embrionaria (días) | Edad gestacional clínica (días) | Longitud (mm) | Fase (agrupación de trabajo) | Rasgos (orientativo) |
 |---|---|---|---|---|---|
-| 1 | 1 | 15 | 0.1–0.15 | Blástula / blastocisto | cigoto con dos pronúcleos |
-| 2 | 2–3 | 16–17 | 0.1–0.2 | Blástula / blastocisto | mórula; se forma el blastocisto con masa interna y externa |
-| 3 | 4–5 | 18–19 | 0.1–0.2 | Blástula / blastocisto | se pierde la zona pelúcida; blastocisto libre |
-| 4 | 5–6 | 19–20 | 0.1–0.2 | Blástula / blastocisto | el blastocisto se adhiere a la pared uterina |
-| 5 | 7–12 | 21–26 | 0.1–0.2 | Blástula / blastocisto | implantación |
+| 1 | 1 | 15 | 0.1–0.15 | Cigoto | cigoto con dos pronúcleos |
+| 2 | 2–3 | 16–17 | 0.1–0.2 | Segmentación y mórula | mórula; se forma el blastocisto con masa interna y externa |
+| 3 | 4–5 | 18–19 | 0.1–0.2 | Blastocisto | se pierde la zona pelúcida; blastocisto libre |
+| 4 | 5–6 | 19–20 | 0.1–0.2 | Blastocisto | el blastocisto se adhiere a la pared uterina |
+| 5 | 7–12 | 21–26 | 0.1–0.2 | Implantación | implantación |
 | 6 | 13–15 | 27–29 | 0.2 | Gástrula | mesodermo extraembrionario, línea primitiva; empieza la gastrulación |
 | 7 | 15–17 | 29–31 | 0.4 | Gástrula | gastrulación; proceso notocordal |
 | 8 | 17–19 | 31–33 | 1–1.5 | Gástrula | fosita primitiva; canal notocordal |
