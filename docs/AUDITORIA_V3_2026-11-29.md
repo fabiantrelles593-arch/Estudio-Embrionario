@@ -37,16 +37,16 @@ una referencia independiente o una evaluación externa. **Ningún módulo está 
 | Certificado y guardia | `certificate`, `domain`, `chainguard`, `budget`, `certsweep` | Validado con datos sintéticos; evaluado con datos biológicos | H6–H10 (sintético); H11: guardia apoyada, el certificado calibrado en simulación falla en datos reales |
 | Red 3D y luz por caso | `h19`, `h20`, `h23`, `h24`, `h25` | Evaluado con datos biológicos, con prueba sellada | H20 (44 casos), H25 (40 casos); son los ejemplos del manuscrito |
 | Replicación directa | `h26` | En desarrollo (sin datos) | Depende de un laboratorio externo |
-| Transferencia a humano | `h27` | En desarrollo (§6) | G0 superada; entrenamiento relanzado tras una pausa, por decisión del autor |
+| Transferencia a humano | `h27` | Evaluado con datos públicos, con prueba sellada (§6) | Cerrado el 30 nov: H27b apoyada (3 de 187 verdes fallan), H27d no evaluable (`docs/h27/RESULTADOS_H27.md`) |
 | Trayectorias 4D | `traj4d`, `growth`, `trajectory`, `dating` | Validado con datos sintéticos | H8; no hay datos longitudinales reales |
 | Atlas y MORPHO-TRACE | `atlas`, `atlas_effect`, `atlas_anchor`, `onto_map`, `p3`, `p3_data`, `agreement` | Evaluado con datos biológicos | P3 confirmatorio cerrado; MT-A no evaluable (ningún registro de cabeza supera a la identidad) |
 | Anonimización | `deidentify` | Implementado y probado; no usado con datos reales | Pruebas unitarias |
 | FI-1 (fotos de impresiones) | `fi1s` | Implementado; **bloqueado** por ética | — |
 | Procedencia | `provenance`, `experiment`, `analysis`, `labeling`, `reference` | Implementado y probado | Huellas de código y de datos |
-| **Calibración espacial e incidencias (nuevos)** | `calibcheck`, `incidents` | Implementado y probado; evaluado en cabeceras reales | §10 de este documento |
+| **Calibración espacial e incidencias (nuevos)** | `calibcheck`, `contentcheck`, `incidents` | Implementado y probado; evaluado en cabeceras y contenido reales | §10, §11 y `docs/e3/RESULTADOS_E3.md` |
 | Laboratorio interactivo | `prototype/` | Implementado y probado (material didáctico, no instrumento de medida) | Pruebas en navegador en la integración continua |
 | Modelo 5D | — | **Propuesto** (no existe código) | §5 |
-| Portal web y asistente IA | — | **Propuesto** (no existe código) | §7 y §8 |
+| Portal web y asistente IA | `scripts/portal_build.py` | Portal: prototipo estático probado. Asistente: solo el conjunto de evaluación, sin código | §7, §8 y §14 |
 
 ## 2. Estado comprobado de las pruebas con organismos modelo
 
@@ -77,7 +77,7 @@ resultado del proyecto.
 
 | Campo | Contenido |
 |---|---|
-| Fuente y licencia | FaceBase, CC BY 4.0; MD5 y manifiesto SHA-256 verificados |
+| Fuente y licencia | FaceBase: especímenes 3-JZA6, CC BY 4.0; atlas 6-2EPY sin licencia declarada, solo uso local (errata E32). MD5 y manifiesto SHA-256 verificados |
 | Especímenes | P3: 60 especímenes E15.5; ONTO-MAP: 259 + 458 configuraciones de landmarks (E15.5 y E18.5) |
 | Referencia | Segmentaciones de atlas de MusMorph (interpoladas, D1) y de MEMOS |
 | Resultados | P3: H-P3a apoyada; H-P3b no interpretable. ONTO-MAP: las tres hipótesis contrarias, con el atlas como factor de confusión declarado. MT-A no evaluable |
@@ -108,10 +108,10 @@ resultado del proyecto.
 |---|---|---|
 | E1 | Pasar `calibcheck` a todos los lectores (`realdata`, `minc`) y a los manifiestos | Ningún par con error de cabecera entra en un análisis sin quedar registrado como incidencia. **Hecho el 30 nov** (§11) |
 | E2 | Verificar el vóxel de Qiu 2021 en la publicación original (descarte 1) | Cita de la fuente con el valor y la unidad, o la cifra en mm marcada como condicional en todos los documentos. **Hecho el 30 nov:** 50 × 50 × 50 µm (§3, descalibramiento 1) |
-| E3 | Comprobación automática de **contenido** imagen–máscara (registro rígido o centroide de la estructura frente a la intensidad) | Reproduce los 4 casos grandes de D3 en el piloto de P3 |
+| E3 | Comprobación automática de **contenido** imagen–máscara (registro rígido o centroide de la estructura frente a la intensidad) | Reproduce los 4 casos grandes de D3 en el piloto de P3. **Cumplido el 30 nov** (`docs/e3/RESULTADOS_E3.md`); validación en el confirmatorio en curso |
 | E4 | Recoger los «fallos de comandos» del equipo en `results/incidencias.jsonl` | Cada fallo con orden, entrada (sin datos personales), mensaje y versión; reproducido o marcado como no reproducible |
-| E5 | Prueba de regresión por cada incidencia corregida | La prueba falla antes de la corrección y pasa después |
-| E6 | Integración continua: separar los fallos de red (Playwright) de los fallos de código | Un paso en rojo por red no oculta un fallo real (prevención de E29) |
+| E5 | Prueba de regresión por cada incidencia corregida | La prueba falla antes de la corrección y pasa después. **Hecho el 30 nov** (§12) |
+| E6 | Integración continua: separar los fallos de red (Playwright) de los fallos de código | Un paso en rojo por red no oculta un fallo real (prevención de E29). **Hecho el 30 nov** (§13) |
 
 ## 5. Especificación preliminar 5D
 
@@ -256,13 +256,13 @@ No se han leído aún en esta auditoría [PV].
 | Fase | Contenido | Criterio de salida | Estado |
 |---|---|---|---|
 | 0 · Auditoría | Este documento | Estado real documentado | **Cumplida**, salvo el registro de tareas de Notion, sin leer |
-| 1 · Estabilización | E1–E6 (§4) | Lectores con `calibcheck`; incidencias registradas; regresión por corrección | Empieza hoy (E1 parcial: §10) |
+| 1 · Estabilización | E1–E6 (§4) | Lectores con `calibcheck`; incidencias registradas; regresión por corrección | E1, E2, E5 y E6 hechos el 30 nov (§11–§13). E3 en validación (`docs/e3/PROTOCOLO_E3.md`). E4 espera los mensajes de error del equipo |
 | 2 · Consolidación científica | Contraste de GPA (R), cierre de MT-A, sensibilidad e incertidumbre por módulo | Cada resultado con método, evidencia, procedencia y límite | En curso desde antes (comparación de herramientas, GUDHI) |
 | 3 · Modelado 5D | §5 → código | Especificación verificable más un ejemplo con datos de ratón y el atlas como covariable | Especificación preliminar hecha |
 | 4 · Plan humano | §6 | Ruta documental supervisada y aprobable | H27 continúa con datos abiertos (opción B); la ruta institucional sigue sin institución |
-| 5 · Diseño del portal | §7 | Arquitectura aprobada y prototipo navegable | Pendiente de la aprobación del autor |
-| 6 · Implementación del portal | MVP estático | MVP probado | No iniciada |
-| 7 · Asistente IA | §8 | Respuestas con fuente verificable en el conjunto de prueba | No iniciada |
+| 5 · Diseño del portal | §7 | Arquitectura aprobada y prototipo navegable | **Prototipo navegable hecho el 30 nov** (§14): `scripts/portal_build.py` y `portal/catalogo.json`. Falta la aprobación del autor |
+| 6 · Implementación del portal | MVP estático | MVP probado | No iniciada: espera la aprobación del prototipo |
+| 7 · Asistente IA | §8 | Respuestas con fuente verificable en el conjunto de prueba | Conjunto de evaluación v1 escrito antes del asistente (`docs/asistente/EVALUACION_V1.json`, §14). El asistente no está construido |
 | 8 · Validación integral | Software, datos, seguridad, accesibilidad | Informe de límites y riesgos | No iniciada |
 
 Restricción que no cambia: el envío del manuscrito a T-USON (P0, 1 dic 2026) no depende de nada de esto.
@@ -320,3 +320,70 @@ las 47 que H11 excluyó por vóxel, más 1 volumen que H11 ya había descartado 
   - Los análisis H19, H20 y H25 leen los casos ya cargados por H18.
 - **Pruebas:** 6 nuevas en `tests/test_calibcheck_incidents.py` (17 en total) y 1 en `tests/test_h11.py` (13 en total).
   Las anteriores pasan sin cambios.
+- **Huellas de corridas cerradas:** `h11.py` y `run_h11.py` cambian con este paso, así que las huellas de código
+  guardadas en los manifiestos de H11 ya no coinciden con los archivos actuales. Es lo esperado. Para repetir una
+  corrida cerrada hay que usar el commit que anota su manifiesto. Ningún resultado publicado cambia.
+
+## 12. Paso E5 (30 nov): una prueba de regresión por incidencia corregida
+
+Se revisaron las entradas de `docs/ERRATA.md` que corrigen **código**. Para cada una se buscó una prueba que falle con
+el fallo original.
+
+| Incidencia | Qué falló | Prueba que lo impide | Estado |
+|---|---|---|---|
+| E2 | La marca «sucio» contaba cambios en `docs/` | `tests/test_provenance.py::test_editing_docs_or_adding_results_does_not_mark_dirty` | Ya existía |
+| E6 | Un NaN contaba como «no apoyada» | `tests/test_analysis.py::test_tristate_all_distinguishes_failure_from_missing_evidence` | Ya existía |
+| E10 | Sesgo de −64 % del área de v0.1 a 4 vóxeles | `tests/test_measure.py::test_sdf_area_beats_v01_marching_cubes_on_a_tiny_ball` | Ya existía |
+| E24 | `__version__` distinta de `pyproject.toml` | `tests/test_cli.py::test_package_version_matches_pyproject` | Ya existía |
+| E26, E27, E30 | Preregistro sin fila en la matriz de trazabilidad | `tests/test_traceability.py` (comprueba las dos direcciones) | Ya existía |
+| E29 | Una prueba armaba a mano los argumentos de `run_h11.py` y le faltó uno | `tests/test_regresiones.py`: los atributos que usa el script existen en `build_parser()`, y los que usa `_run_cached` están en el `Namespace` de la prueba de caché | **Nueva** |
+| Cabeceras de Qiu 2021 (§10–11) | 47 máscaras con vóxel de 1 mm y origen 0 | `tests/test_calibcheck_incidents.py::test_check_pair_files_reproduces_the_qiu_header_error` | Nueva en E1 |
+
+- **Sin prueba automática, por ser fallos de proceso o de texto:**
+  - E14: el estado de git se tomaba al terminar. Hoy se toma al empezar, y queda la norma de no editar código
+    mientras corre un barrido.
+  - E9, E13, E15 y E20: la prevención es de método, no de código.
+  - E1, E3, E4, E7, E8, E11, E12, E16–E19, E22, E23, E25, E28 y E31: son expectativas, textos o cifras ya corregidos.
+  - E21: estaba en el laboratorio JavaScript publicado, que tiene sus propias pruebas en navegador.
+- **Comprobación:** con el `Namespace` de E29 sin `relaxed_spacing`, la nueva prueba falla y nombra el atributo que
+  falta.
+
+## 13. Paso E6 (30 nov): fallos de red separados de fallos de código en la CI
+
+- **`.github/workflows/ci.yml`:** pasa a tener dos trabajos.
+  - `pytest (3.12)` y `pytest (3.13)` ejecutan todas las pruebas salvo las de navegador, sin depender de Chromium.
+  - `navegador (Playwright)` instala Chromium, con tres reintentos, y ejecuta solo `tests/test_prototype_ui.py`.
+- **Antes,** si fallaba la instalación de Chromium, el paso «Pruebas» no llegaba a ejecutarse. Así se ocultó E29.
+- **Sin omisiones silenciosas:** con `GEOVIDA_REQUIRE_BROWSER=1`, que fija el trabajo de navegador, la prueba falla en
+  vez de omitirse si falta Playwright o Chromium. En local, sin la variable, se sigue omitiendo.
+- Los nombres de los trabajos de código no cambian, para no romper comprobaciones obligatorias que pueda haber en
+  `main`. El trabajo `navegador` es nuevo: hacerlo obligatorio es una decisión del autor en la configuración del
+  repositorio.
+
+## 14. Fases 5 y 7 (30 nov): prototipo del portal y evaluación del asistente
+
+- **Prototipo del portal** (§7). `scripts/portal_build.py` genera una sola página estática. No tiene servidor ni
+  cuentas, no aloja datos y no hace seguimiento. Lee cuatro fuentes:
+  - `portal/catalogo.json`: conjuntos, licencia **por registro**, acceso, uso y estudios;
+  - `docs/clinico/TRAZABILIDAD.md`: los estudios;
+  - los docstrings de `src/geovida/`;
+  - `docs/ERRATA.md`.
+
+  Ninguna cifra se escribe a mano en la página. Cada vista lleva el aviso de uso. La salida (`portal/site/`) queda
+  fuera de git. Pruebas en `tests/test_portal.py`:
+  - todo conjunto sin licencia declarada es de uso solo local;
+  - cada estudio citado existe en la matriz;
+  - la página solo carga tipografías de Google Fonts;
+  - el texto de las tablas se escapa.
+- **Hallazgo al preparar el catálogo (errata E32).** El registro 6-2EPY de FaceBase (atlas de MusMorph) **no declara
+  licencia**. Tres documentos le atribuían CC BY 4.0, que en realidad es la licencia de 3-JZA6. Están corregidos.
+  El uso no cambia: los atlas siempre fueron solo locales.
+- **Evaluación del asistente** (§8). Hay un conjunto de 13 preguntas, escrito antes de construir el asistente:
+  - 11 tienen respuesta con su fuente y un fragmento literal de evidencia; `tests/test_evaluacion_asistente.py`
+    comprueba que ese fragmento está en la fuente;
+  - 2 no tienen respuesta en la documentación y deben contestarse «no consta».
+
+  El asistente sigue sin construir. Antes de hacerlo hacen falta la aprobación del diseño y una decisión sobre el
+  modelo y el alojamiento, porque no se envían datos sensibles a servicios externos.
+- **No se empieza el código 5D** (§5). Su criterio de entrada sigue sin cumplirse: el efecto del atlas no es evaluable
+  (MT-A).
