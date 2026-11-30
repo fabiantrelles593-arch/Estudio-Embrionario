@@ -4,7 +4,10 @@ Cubre el recorrido de una persona: el ejemplo sintético se abre ya medido, se c
 longitud con el ratón, se cambian los supuestos y la herramienta se niega o se pone en rojo cuando corresponde. También vigila
 que la luz verde no se encienda nunca y que no haya desbordamiento horizontal en un teléfono.
 
-Se omite si no hay Playwright o Chromium. No sustituye una revisión visual ni una prueba con usuarios."""
+Se omite si no hay Playwright o Chromium, salvo con ``GEOVIDA_REQUIRE_BROWSER=1``: entonces falla. Así lo ejecuta el
+trabajo «navegador» de la integración continua, para que un Chromium ausente no pase por verde (paso E6 de
+docs/AUDITORIA_V3_2026-11-29.md). No sustituye una revisión visual ni una prueba con usuarios."""
+import os
 import re
 import subprocess
 import sys
@@ -15,9 +18,14 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 STANDALONE = ROOT / "prototype" / "calibre_geovida.standalone.html"
+REQUIRE = os.environ.get("GEOVIDA_REQUIRE_BROWSER") == "1"
 
-sync_api = pytest.importorskip("playwright.sync_api")
-PIL_Image = pytest.importorskip("PIL.Image")
+if REQUIRE:                                                 # sin omisiones: si falta, es un fallo
+    import playwright.sync_api as sync_api
+    import PIL.Image as PIL_Image
+else:
+    sync_api = pytest.importorskip("playwright.sync_api")
+    PIL_Image = pytest.importorskip("PIL.Image")
 
 
 @pytest.fixture(scope="module")
@@ -26,6 +34,8 @@ def browser():
         try:
             b = p.chromium.launch()
         except Exception as e:                              # pragma: no cover
+            if REQUIRE:
+                pytest.fail(f"no hay Chromium y GEOVIDA_REQUIRE_BROWSER=1: {e}")
             pytest.skip(f"no hay Chromium: {e}")
         yield b
         b.close()
