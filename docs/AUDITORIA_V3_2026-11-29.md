@@ -108,7 +108,7 @@ resultado del proyecto.
 |---|---|---|
 | E1 | Pasar `calibcheck` a todos los lectores (`realdata`, `minc`) y a los manifiestos | Ningún par con error de cabecera entra en un análisis sin quedar registrado como incidencia. **Hecho el 30 nov** (§11) |
 | E2 | Verificar el vóxel de Qiu 2021 en la publicación original (descarte 1) | Cita de la fuente con el valor y la unidad, o la cifra en mm marcada como condicional en todos los documentos. **Hecho el 30 nov:** 50 × 50 × 50 µm (§3, descalibramiento 1) |
-| E3 | Comprobación automática de **contenido** imagen–máscara (registro rígido o centroide de la estructura frente a la intensidad) | Reproduce los 4 casos grandes de D3 en el piloto de P3. **Cumplido el 30 nov** (`docs/e3/RESULTADOS_E3.md`); validación en el confirmatorio en curso |
+| E3 | Comprobación automática de **contenido** imagen–máscara (registro rígido o centroide de la estructura frente a la intensidad) | Reproduce los 4 casos grandes de D3 en el piloto de P3. **Cumplido el 30 nov** (`docs/e3/RESULTADOS_E3.md`). Confirmatorio (60) también el 30 nov, con el código sin cambiar: 6 de 6 grandes y 1 de 51 pequeños marcados; E3 apoyado fuera de muestra |
 | E4 | Recoger los «fallos de comandos» del equipo en `results/incidencias.jsonl` | Cada fallo con orden, entrada (sin datos personales), mensaje y versión; reproducido o marcado como no reproducible |
 | E5 | Prueba de regresión por cada incidencia corregida | La prueba falla antes de la corrección y pasa después. **Hecho el 30 nov** (§12) |
 | E6 | Integración continua: separar los fallos de red (Playwright) de los fallos de código | Un paso en rojo por red no oculta un fallo real (prevención de E29). **Hecho el 30 nov** (§13) |
@@ -256,7 +256,7 @@ No se han leído aún en esta auditoría [PV].
 | Fase | Contenido | Criterio de salida | Estado |
 |---|---|---|---|
 | 0 · Auditoría | Este documento | Estado real documentado | **Cumplida**, salvo el registro de tareas de Notion, sin leer |
-| 1 · Estabilización | E1–E6 (§4) | Lectores con `calibcheck`; incidencias registradas; regresión por corrección | E1, E2, E5 y E6 hechos el 30 nov (§11–§13). E3 en validación (`docs/e3/PROTOCOLO_E3.md`). E4 espera los mensajes de error del equipo |
+| 1 · Estabilización | E1–E6 (§4) | Lectores con `calibcheck`; incidencias registradas; regresión por corrección | E1, E2, E3, E5 y E6 hechos el 30 nov (§11–§13; E3 apoyado fuera de muestra, `docs/e3/RESULTADOS_E3.md`). E4 espera los mensajes de error del equipo |
 | 2 · Consolidación científica | Contraste de GPA (R), cierre de MT-A, sensibilidad e incertidumbre por módulo | Cada resultado con método, evidencia, procedencia y límite | En curso desde antes (comparación de herramientas, GUDHI) |
 | 3 · Modelado 5D | §5 → código | Especificación verificable más un ejemplo con datos de ratón y el atlas como covariable | Especificación preliminar hecha |
 | 4 · Plan humano | §6 | Ruta documental supervisada y aprobable | H27 continúa con datos abiertos (opción B); la ruta institucional sigue sin institución |
