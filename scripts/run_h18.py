@@ -22,7 +22,8 @@ import pandas as pd
 
 from geovida import h18
 from geovida.provenance import git_state
-from geovida.realdata import load_volume
+from geovida.h11 import QIU2021_UNITS
+from geovida.realdata import load_pair
 
 OUT = Path("results/h18")
 
@@ -41,10 +42,10 @@ def _cases(manifest: str, split: str) -> tuple[pd.DataFrame, dict]:
 
 
 def _load(root, case):
-    image, spacing, _ = load_volume(Path(root) / case["image"])
-    label, lsp, _ = load_volume(Path(root) / case["label"])
-    if label.shape != image.shape or not np.allclose(spacing, lsp, rtol=1e-4):
-        raise ValueError(f"{case['embryo_id']}: imagen y etiqueta no coinciden")
+    # Cabeceras comprobadas con geovida.calibcheck antes de leer (paso E1); los errores quedan en el registro.
+    image, label, spacing, _ = load_pair(Path(root) / case["image"], Path(root) / case["label"],
+                                         declared_units=QIU2021_UNITS, incidents="results/incidencias.jsonl",
+                                         module="scripts.run_h18", input_ref=str(case["embryo_id"]))
     ref = label == case["label_value"]
     if not ref.any():
         raise ValueError(f"{case['embryo_id']}: etiqueta vacía")
