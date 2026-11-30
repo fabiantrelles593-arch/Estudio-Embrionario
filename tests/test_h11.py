@@ -90,6 +90,26 @@ def test_label_with_another_voxel_is_rejected_unless_relaxed_spacing(manifest):
         h11.run_cases(bad, root=root, profile="realistic", relaxed_spacing=True)
 
 
+def test_header_errors_are_recorded_as_incidents_even_when_relaxed(manifest):
+    """Paso E1: ningún par con error de cabecera entra en el análisis sin quedar registrado."""
+    from geovida import incidents
+    df, root = manifest
+    _, inside = _ball(radius=13.0)
+    label = np.zeros(inside.shape, np.uint8)
+    label[inside] = 3
+    _save(root / "e0_lab_1mm.nii.gz", label, zooms=(1.0, 1.0, 1.0))
+    case = df.iloc[:1].copy()
+    case["label"] = "e0_lab_1mm.nii.gz"
+    log = root / "incidencias.jsonl"
+    with pytest.raises(ValueError):
+        h11.run_cases(case, root=root, profile="realistic", segmenters=("otsu",), incidents=log)
+    h11.run_cases(case, root=root, profile="realistic", segmenters=("otsu",), relaxed_spacing=True, incidents=log)
+    recs = incidents.load(log)
+    assert len(recs) == 2 and {r.module for r in recs} == {"geovida.h11"} and {r.input_ref for r in recs} == {"E0"}
+    h11.run_cases(df.iloc[:1], root=root, profile="realistic", segmenters=("otsu",), incidents=log)
+    assert len(incidents.load(log)) == 2                          # un par coherente no deja incidencias
+
+
 def test_ventricle_uses_the_box_around_the_reference_and_declares_it(manifest):
     df, root = manifest
     v = df.copy()
