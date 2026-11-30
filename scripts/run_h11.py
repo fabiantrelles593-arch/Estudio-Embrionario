@@ -26,6 +26,8 @@ from geovida import h11
 from geovida.certificate import load_frozen
 from geovida.provenance import git_state
 
+INCIDENTS = "results/incidencias.jsonl"   # errores de cabecera imagen–etiqueta (paso E1)
+
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -78,7 +80,7 @@ def _run_cached(manifest: pd.DataFrame, a, frozen, cache: Path) -> pd.DataFrame:
     todo = manifest[[k not in have for k in zip(manifest["image"], manifest["structure"])]]
     for i, (_, case) in enumerate(todo.iterrows(), 1):
         rows = h11.run_cases(case.to_frame().T, root=a.root, profile=a.profile, frozen=frozen,
-                             relaxed_spacing=a.relaxed_spacing)
+                             relaxed_spacing=a.relaxed_spacing, incidents=INCIDENTS)
         with cache.open("ab") as f:
             for r in rows.to_dict("records"):
                 rec = {"image": case["image"], **{k: _plain(v) for k, v in r.items()}}
@@ -121,7 +123,7 @@ def main():
     if a.cache:
         df = _run_cached(manifest, a, frozen, Path(a.cache))
     else:
-        df = h11.run_cases(manifest, root=a.root, profile=a.profile, frozen=frozen, relaxed_spacing=a.relaxed_spacing)
+        df = h11.run_cases(manifest, root=a.root, profile=a.profile, frozen=frozen, relaxed_spacing=a.relaxed_spacing, incidents=INCIDENTS)
     verdicts = h11.evaluate_h11(df)
 
     df.to_csv(out / f"h11_{a.tag}_cases.csv", index=False)
