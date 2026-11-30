@@ -26,3 +26,6 @@ data/external/
 data/hc18/
 *.mnc
 *.mnc.gz
+
+# Portal generado (scripts/portal_build.py); se regenera desde el repositorio
+portal/site/
