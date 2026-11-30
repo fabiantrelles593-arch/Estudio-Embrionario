@@ -18,7 +18,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .realdata import compare_case, load_volume
+from . import calibcheck
+from .realdata import compare_case, load_pair
+
+# Unidad publicada del conjunto (paso E2 de docs/AUDITORIA_V3_2026-11-29.md): las cabeceras NIfTI no la declaran.
+QIU2021_UNITS = ("mm: vóxel de 50 × 50 × 50 µm (Qiu et al. 2021, IEEE TUFFC, §III; "
+                 "doi:10.1109/TUFFC.2021.3068156)")
+# Sensibilidad D1 (`_rs`): las etiquetas con 1 mm en la cabecera traen también el origen en 0; los dos problemas
+# vienen del mismo error de cabecera y se admiten juntos, siempre registrados como incidencias.
+RELAXED_ALLOW = (calibcheck.SPACING_MISMATCH, calibcheck.ORIGIN_MISMATCH)
 
 SEGMENTERS = ("global", "otsu", "smoothed_otsu")
 ROI_MARGIN = 0.25          # solo para el ventrículo: favorece al método y se declara siempre
@@ -32,28 +40,30 @@ MANIFEST_COLUMNS = ("embryo_id", "structure", "image", "label", "label_value")
 
 
 def run_cases(manifest: pd.DataFrame, root=".", profile: str = "realistic", frozen: dict | None = None,
-              segmenters=SEGMENTERS, relaxed_spacing: bool = False) -> pd.DataFrame:
+              segmenters=SEGMENTERS, relaxed_spacing: bool = False, declared_units: str | None = QIU2021_UNITS,
+              incidents=None) -> pd.DataFrame:
     """Una fila por (caso del manifiesto × segmentador). Las rutas son relativas a ``root``.
 
     ``structure`` = ``body`` (se mide con el umbral de toda la imagen) o ``ventricle`` (el umbral se
     calcula en una caja alrededor de la referencia, declarada en ``roi_margin``).
 
+    Cada par pasa antes por ``realdata.load_pair`` (cabeceras con ``geovida.calibcheck``). ``incidents``: ruta del
+    registro de incidencias (p. ej. ``results/incidencias.jsonl``) donde quedan todos los errores de cabecera.
+
     ``relaxed_spacing`` (solo la sensibilidad declarada en la desviación D1 de ``PREREGISTRO_H11.md``): una
-    etiqueta con la misma forma que su imagen pero otro vóxel en la cabecera se acepta y se mide con el vóxel de
-    la imagen. Sin él, ese caso se rechaza con error, como en el análisis principal.
+    etiqueta con la misma forma que su imagen pero otro vóxel (y otro origen) en la cabecera se acepta y se mide con
+    el vóxel de la imagen. Sin él, ese caso se rechaza con error, como en el análisis principal.
     """
     missing = [c for c in MANIFEST_COLUMNS if c not in manifest.columns]
     if missing:
         raise ValueError(f"al manifiesto le faltan las columnas {missing}")
     root = Path(root)
+    allow = RELAXED_ALLOW if relaxed_spacing else ()
     rows = []
     for _, case in manifest.iterrows():
-        image, spacing, _ = load_volume(root / case["image"])
-        label, label_spacing, _ = load_volume(root / case["label"])
-        if label.shape != image.shape:
-            raise ValueError(f"{case['embryo_id']}: imagen {image.shape} y etiqueta {label.shape} no coinciden")
-        if not relaxed_spacing and not np.allclose(spacing, label_spacing, rtol=1e-4):
-            raise ValueError(f"{case['embryo_id']}: la imagen y la etiqueta no comparten tamaño de vóxel")
+        image, label, spacing, _ = load_pair(root / case["image"], root / case["label"],
+                                             declared_units=declared_units, allow=allow, incidents=incidents,
+                                             module="geovida.h11", input_ref=str(case["embryo_id"]))
         ref = label == case["label_value"]
         if not ref.any():
             raise ValueError(f"{case['embryo_id']}: el valor de etiqueta {case['label_value']} no aparece")
