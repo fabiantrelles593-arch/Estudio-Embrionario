@@ -63,6 +63,13 @@
 | D3 | «256 px de ancho, conservando la proporción» | 256 × 176 | 540 · 256 / 800 = 172,8. Se redondea a 176, múltiplo de 16, como piden las 4 reducciones. La deformación es del 1,8 % en vertical y se deshace al reescalar |
 | D4 | La envolvente se calculaba con el conjunto de ajuste, sin decir con qué máscara | Con las máscaras de la **red** sobre el ajuste | El índice de contraste necesita una máscara, y en calibración y prueba solo existe la de la red |
 
+### Nota operativa (29 nov 2026, no es una desviación metodológica)
+
+El primer entrenamiento se detuvo en la época 7 de 40 al recibir el mandato v3 (`docs/AUDITORIA_V3_2026-11-29.md`
+§6). El autor decidió continuar el mismo día y el entrenamiento se relanzó **desde cero**, con los mismos parámetros
+y la misma semilla. No se guardó ninguna red del intento interrumpido, y nadie vio imágenes de calibración ni de
+prueba entre los dos intentos.
+
 ## Huella del congelado
 
 Pendiente: se anotará aquí antes de abrir la prueba.
