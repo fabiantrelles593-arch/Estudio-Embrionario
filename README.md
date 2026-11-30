@@ -173,10 +173,23 @@ Cómo rehacerlos: [`REPRODUCCION.md`](docs/REPRODUCCION.md).
 
 **Ninguno de estos resultados es clínico ni se refiere a humanos.**
 
+## v0.13 · Protocolo en imagen humana pública y estabilización (27–30 nov 2026)
+
+| Trabajo | Qué se hizo |
+|---|---|
+| H27 ([resultados](docs/h27/RESULTADOS_H27.md)) | Se aplicó el protocolo de luz por caso a ecografía fetal 2D humana pública (HC18, CC BY 4.0) y se abrió la prueba sellada una sola vez. Fallaron 3 de 187 verdes (1,6 %): H27b apoyada. La separación (H27d) no fue evaluable, con solo 8 fallos. Es un ejercicio metodológico, sin uso clínico y sin evaluación institucional propia |
+| Auditoría v3 ([documento](docs/AUDITORIA_V3_2026-11-29.md)) | Estado comprobado del proyecto y plan por fases. La fase 1 (estabilización) está casi cerrada: comprobación de cabeceras en los lectores (E1), vóxel de Qiu 2021 confirmado en la publicación (E2), regresión por incidencia (E5) y CI con código y navegador separados (E6) |
+| E3 ([protocolo](docs/e3/PROTOCOLO_E3.md)) | Detecta, solo con la intensidad de la imagen, una máscara publicada desplazada respecto a su imagen. Se está validando en MusMorph |
+| Portal y asistente | Prototipo estático del portal, generado desde el repositorio (`scripts/portal_build.py`), y un conjunto de evaluación del futuro asistente (`docs/asistente/EVALUACION_V1.json`), escrito antes de construirlo |
+| Errata E32 ([fe de erratas](docs/ERRATA.md)) | El atlas de MusMorph (FaceBase 6-2EPY) no declara licencia. Ahora se anota la licencia por registro de la fuente, no por proyecto |
+
 ## Lo que este proyecto NO afirma
 
-* No reconstruye ni mide embriones humanos. Mide embriones de ratón reales solo a partir de conjuntos
-  publicados, con fines de método, y no extrae conclusiones biológicas que esos estudios no autoricen.
+* No reconstruye embriones humanos. Mide embriones de ratón reales solo a partir de conjuntos publicados, con fines
+  de método, y no extrae conclusiones biológicas que esos estudios no autoricen. La única imagen humana usada es la
+  de HC18 en H27: ecografías fetales 2D públicas y anonimizadas por sus autores, medidas como ejercicio metodológico.
+  Este proyecto no tuvo evaluación institucional propia
+  ([ADR-006](docs/adr/ADR-006-datos-humanos-publicos.md)).
 * «4D» es **pseudo-tiempo transversal**: cada espécimen se mide una vez y se asigna a una etapa.
 * «5D» no es una dimensión biológica. En bioimagen ya significa x, y, z, canal y tiempo. Lo que
   aquí se añade es un **eje de escala de medición**: la misma imagen, medida otra vez más gruesa.
@@ -196,7 +209,7 @@ Cómo rehacerlos: [`REPRODUCCION.md`](docs/REPRODUCCION.md).
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest                                           # 1062 casos (26 nov 2026); el prototipo en navegador necesita Playwright y Chromium
+pytest                                           # 1120 casos (30 nov 2026); el prototipo en navegador necesita Playwright y Chromium
 python scripts/run_h6.py --phase test && python scripts/analyze_h6.py     # ~17 min, 2 núcleos
 python scripts/run_h7.py && python scripts/analyze_h7.py                  # ~1 min
 python scripts/run_h8.py && python scripts/analyze_h8.py                  # ~5 min
@@ -225,6 +238,8 @@ del mismo barrido dan tablas idénticas (comprobado en H8). Los estudios con dat
 | `growth.py`, `traj4d.py` | Series de crecimiento con semáforo (H8) y cohortes con error de estadificación (H2) |
 | `experiment.py`, `analysis.py`, `h3.py`, `h5.py`, `h7.py` | Barridos factoriales preregistrados y su análisis, con veredictos de tres estados |
 | `provenance.py` | Commit y estado del código al empezar cada corrida |
+| `calibcheck.py`, `contentcheck.py`, `incidents.py` | Coherencia de cabeceras y de contenido imagen–máscara antes de medir; registro de incidencias |
+| `realdata.py`, `minc.py` | Lectura de NIfTI y MINC; `load_pair` comprueba las cabeceras antes de leer |
 | `prototype/` | Calibre Geovida: página del navegador (fuentes en `prototype/src/`, ensamblada con `scripts/build_prototype.py`) |
 
 ## Método de trabajo (por qué se puede confiar en el proceso, no en mí)
