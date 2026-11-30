@@ -45,7 +45,7 @@ una referencia independiente o una evaluación externa. **Ningún módulo está 
 | Procedencia | `provenance`, `experiment`, `analysis`, `labeling`, `reference` | Implementado y probado | Huellas de código y de datos |
 | **Calibración espacial e incidencias (nuevos)** | `calibcheck`, `contentcheck`, `incidents` | Implementado y probado; evaluado en cabeceras y contenido reales | §10, §11 y `docs/e3/RESULTADOS_E3.md` |
 | Laboratorio interactivo | `prototype/` | Implementado y probado (material didáctico, no instrumento de medida) | Pruebas en navegador en la integración continua |
-| Modelo 5D | — | **Propuesto** (no existe código) | §5 |
+| Modelo 5D | `scaleaxis` | Eje de escala en simulación; el modelo contextual del §5, **propuesto** (no existe código). Ver ADR-007 (30 nov) | §5 |
 | Portal web y asistente IA | `scripts/portal_build.py` | Portal: prototipo estático probado. Asistente: solo el conjunto de evaluación, sin código | §7, §8 y §14 |
 
 ## 2. Estado comprobado de las pruebas con organismos modelo
@@ -113,7 +113,11 @@ resultado del proyecto.
 | E5 | Prueba de regresión por cada incidencia corregida | La prueba falla antes de la corrección y pasa después. **Hecho el 30 nov** (§12) |
 | E6 | Integración continua: separar los fallos de red (Playwright) de los fallos de código | Un paso en rojo por red no oculta un fallo real (prevención de E29). **Hecho el 30 nov** (§13) |
 
-## 5. Especificación preliminar 5D
+## 5. Especificación preliminar 5D (desde el 30 nov: «modelo contextual»)
+
+> **Nota del 30 nov 2026.** Este apartado llamaba «5D» a un vector de contexto, mientras el README llama 5D al eje de
+> escala de medición (`scaleaxis`). `docs/adr/ADR-007-significado-5D.md` (propuesta) lo resuelve: 5D = 𝓜(x, y, z, t, s)
+> y lo que sigue se conserva sin cambios como **modelo contextual**: metadatos y covariables, no una dimensión.
 
 **Objeto:** 𝓜(x, y, z, t, c), donde:
 
