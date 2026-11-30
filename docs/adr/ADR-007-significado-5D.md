@@ -1,11 +1,11 @@
 # ADR-007: qué significa «5D» en geovida
 
-- **Estado:** **Propuesta** (30 nov 2026), pendiente de aprobación del autor. Mientras no se apruebe, rige el README
-  (eje de escala de medición), que es la definición más antigua y la única con código.
+- **Estado:** **Aceptada** (30 nov 2026). El autor la aprobó en el chat («Sí, apruebo todo») junto con la auditoría
+  de fase 0. Coincide con la definición del README, la más antigua y la única con código.
 - **Fecha:** 30 de noviembre de 2026
 - **Decisor:** autor del proyecto
 - **Depende de:** ADR-001 (base canónica), `docs/PREREGISTRO_H9_H10.md` (H10d), `src/geovida/scaleaxis.py`
-- **Modifica, si se aprueba:** `docs/AUDITORIA_V3_2026-11-29.md` §5 (pasa a llamarse «modelo contextual») y la fila 7
+- **Modifica:** `docs/AUDITORIA_V3_2026-11-29.md` §5 (pasa a llamarse «modelo contextual») y la fila 7
   de `docs/INFORME_DE_PROGRESO.md`
 
 ## Contexto: tres documentos dicen tres cosas
@@ -31,7 +31,7 @@ La contradicción es real: un lector del README cree que 5D existe; uno del info
 - El vector **c** de la auditoría v3 no es una coordenada: sus componentes son categóricos, no tienen métrica ni orden
   entre especies, y la auditoría misma los trata como estratos o covariables.
 
-## Decisión propuesta
+## Decisión
 
 1. **«5D» en geovida es 𝓜(x, y, z, t, s)**:
    - x, y, z: coordenadas físicas en mm cuando la calibración lo permite (`calibcheck`); si no, en vóxeles, sin
