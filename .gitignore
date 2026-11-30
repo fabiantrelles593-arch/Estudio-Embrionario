@@ -29,3 +29,4 @@ data/hc18/
 
 # Portal generado (scripts/portal_build.py); se regenera desde el repositorio
 portal/site/
+data/mcfb/
