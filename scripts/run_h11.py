@@ -94,8 +94,8 @@ def _run_cached(manifest: pd.DataFrame, a, frozen, cache: Path) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def main():
-    warnings.filterwarnings("ignore")
+def build_parser() -> argparse.ArgumentParser:
+    """Argumentos de la línea de órdenes. Las pruebas los construyen con este mismo analizador (regresión de E29)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("manifest")
     ap.add_argument("--root", default=".")
@@ -106,7 +106,12 @@ def main():
                     help="JSONL donde se guarda cada caso al terminarlo; al relanzar, los ya hechos no se repiten")
     ap.add_argument("--relaxed-spacing", action="store_true",
                     help="solo la sensibilidad D1: etiqueta con la misma forma y otro vóxel, medida con el de la imagen")
-    a = ap.parse_args()
+    return ap
+
+
+def main():
+    warnings.filterwarnings("ignore")
+    a = build_parser().parse_args()
 
     man_path = Path(a.manifest)
     manifest = pd.read_csv(man_path)
