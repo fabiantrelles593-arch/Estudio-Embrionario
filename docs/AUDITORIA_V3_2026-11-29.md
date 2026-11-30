@@ -116,7 +116,7 @@ resultado del proyecto.
 ## 5. Especificación preliminar 5D (desde el 30 nov: «modelo contextual»)
 
 > **Nota del 30 nov 2026.** Este apartado llamaba «5D» a un vector de contexto, mientras el README llama 5D al eje de
-> escala de medición (`scaleaxis`). `docs/adr/ADR-007-significado-5D.md` (propuesta) lo resuelve: 5D = 𝓜(x, y, z, t, s)
+> escala de medición (`scaleaxis`). `docs/adr/ADR-007-significado-5D.md` (aceptada el 30 nov) lo resuelve: 5D = 𝓜(x, y, z, t, s)
 > y lo que sigue se conserva sin cambios como **modelo contextual**: metadatos y covariables, no una dimensión.
 
 **Objeto:** 𝓜(x, y, z, t, c), donde:
