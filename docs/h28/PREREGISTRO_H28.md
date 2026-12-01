@@ -169,4 +169,14 @@ Sea cual sea, se publica en `docs/h28/RESULTADOS_H28.md`.
 
 ## Huella del congelado
 
-Se anota tras `freeze` y antes de `test`.
+Anotada el 1 dic 2026, **antes** de ejecutar `test`:
+
+| Elemento | SHA-256 |
+|---|---|
+| `results/h28/h28_frozen.json` (congelado) | `757002fbae63d1d50b9aa2ddd54bbe17c14355795bd6378a5a9ba3b198912b90` |
+| `results/h28/h28_train.json` (medidas de entrenamiento) | `6c1e3c02e49e69e1ccdfa93b399a94472cd99e7cfc232188fa4e448cf1d90e1b` |
+
+**Puerta T superada** con la partición de entrenamiento (846 medidas de 848 filas; 2 sin escala): 732 verdes, 92
+amarillas y 22 rojas (86,5 % de cobertura). **Sesgo de convención b = +2,80 %** (mediana del error de las 732 verdes).
+Como referencia descriptiva, que no decide nada: entre las verdes de entrenamiento fallan el 5,5 % con la referencia
+cruda (IC 95 % 3,8–7,4 %); sin guardia habría 758 verdes y fallaría el 5,9 %.
