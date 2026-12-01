@@ -109,6 +109,14 @@ Sea cual sea, se publica en `docs/h29/RESULTADOS_H29.md`.
 | `src/geovida/h29.py` | `c3ebb570b74a1eb8b55dcb860d51c2254718260de4bedee38f3f140bb6c7ff6b` |
 | `scripts/run_h29.py` | `6e215adad99f8adaf26a9eb0748fda3c86be9ffc90de6652ba12e426a7f7a162` |
 | `results/h29/g0.json` | `6d43fe3c795e814320a9f113bc2570335414d22a54428cc6220c89e7375ded89` |
-| `results/h29/headers.json` | se anota tras `headers`, antes de `test` |
+| `results/h29/headers.json` | `d86e55a79713b4489351e1f194d8cbdc21d9ae3d774c6eb4a7bb4710f1748f70` |
 | `results/h29/muestra.txt` | `0ae7cf36ec289f6b9f9999deb1146c14c0d17dbf212e3d433fdd81bef753de04` |
-| `results/h29/h29_frozen.json` (congelado) | se anota tras `freeze`, antes de `test` |
+| `results/h29/h29_frozen.json` (congelado) | `3fc9610b6fc39a1e3603a0326908af5d4af2edb161b0d2ef5ef69cce1ae50df7` |
+
+## Huellas y cabeceras, anotadas antes de `test` (1 dic 2026)
+
+- Las 60 imágenes de la muestra se descargaron con su CRC32 comprobado (60 de 60; ningún fallo).
+- `headers`: las 60 tienen `DimSize = 744 562 840` y `ElementSpacing = 0,28` mm. Además de los campos de MetaImage,
+  traen tres de ITK: `ITK_InputFilterName = MetaImageIO`, `ITK_original_direction = 1 0 0 0 1 0 0 0 1` e
+  `ITK_original_spacing = 1 1 1`. Son técnicos; **ningún campo de identificación**.
+- Huellas de `headers.json` y del congelado: en la tabla del §8.
