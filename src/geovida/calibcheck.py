@@ -147,6 +147,10 @@ def read_header(path) -> tuple[tuple[int, ...], np.ndarray, bool]:
     if str(path).lower().endswith(MINC_SUFFIXES):
         shape, affine, _ = minc_header(path)
         return tuple(shape), np.asarray(affine, float), True
+    from . import formats
+    if formats.is_supported(path):              # NRRD y MetaImage: unidades solo si el archivo las declara
+        shape, affine, declared = formats.header(path)
+        return tuple(shape), np.asarray(affine, float), declared
     import nibabel as nib
     im = nib.load(str(path))
     try:

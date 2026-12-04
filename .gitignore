@@ -31,3 +31,7 @@ data/hc18/
 portal/site/
 data/mcfb/
 data/acouslic/
+
+# Ejecuciones de demostración: imágenes y resultados por imagen en local (ADR-006)
+results/demo/
+results/api/

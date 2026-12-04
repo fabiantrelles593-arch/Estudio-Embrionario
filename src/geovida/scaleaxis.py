@@ -90,3 +90,33 @@ def scale_observables(image: np.ndarray, spacing, segmenter: str,
         out[f"u_v{k}"] = abs(d) if math.isfinite(d) else math.nan
         out[f"a{k}"] = float(base["volume"] > 0 and levels[k]["betti"] == base["betti"])
     return out
+
+def mask_scale_profile(mask: np.ndarray, spacing, factors=(1, 2, 4)) -> dict:
+    """Eje de escala sobre una **máscara** (ADR-007): se engrosa con ``block_mean`` y umbral 0,5 y se mide a cada
+    escala volumen, superficie (marching cubes) y Betti (26/6).
+
+    Añadido el 1 dic 2026 para estudiar la estabilidad por estructura sin resegmentar. No sustituye a
+    ``scale_observables``, que resegmenta la imagen y es lo que usaron los estudios anteriores.
+    Deriva = |ln(M_k / M_1)|; NaN si una de las dos medidas es 0 (objeto perdido al engrosar).
+    """
+    from .measure import _area_mc
+    sp = np.asarray(spacing, dtype=float)
+    cur, k, rows = np.asarray(mask, dtype=np.float32), 1, []
+    for target in factors:
+        while k < target:
+            if min(cur.shape) < 2:
+                break
+            cur, k = block_mean(cur), k * 2
+        m = cur >= 0.5
+        vol = float(m.sum() * np.prod(sp * k))
+        area = float(_area_mc(m, tuple(sp * k))) if m.any() else 0.0
+        b = betti_numbers(m, 26)
+        rows.append({"k": k, "volumen_mm3": vol, "superficie_mm2": area, "betti_26_6": [b.b0, b.b1, b.b2]})
+    v1, a1, b1 = rows[0]["volumen_mm3"], rows[0]["superficie_mm2"], rows[0]["betti_26_6"]
+    drift = lambda x, y: abs(math.log(y / x)) if x > 0 and y > 0 else math.nan  # noqa: E731
+    for r in rows:
+        r["deriva_volumen"] = drift(v1, r["volumen_mm3"])
+        r["deriva_superficie"] = drift(a1, r["superficie_mm2"])
+        r["betti_igual_nativo"] = r["betti_26_6"] == b1
+        r["b0_igual_nativo"] = r["betti_26_6"][0] == b1[0]
+    return {"niveles": rows}

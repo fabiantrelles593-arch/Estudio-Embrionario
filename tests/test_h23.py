@@ -125,8 +125,11 @@ def test_script_refuses_out_of_order(tmp_path, monkeypatch):
         run_h23.cmd_test(args)                               # sin congelado ni SHA-256
 
 
-@pytest.mark.skipif(not Path("results/h11/manifiesto_qiu2021.csv").exists(), reason="manifiesto local, fuera de git")
+_MANIFEST = Path(__file__).resolve().parents[1] / "results" / "h11" / "manifiesto_qiu2021.csv"
+
+
+@pytest.mark.skipif(not _MANIFEST.exists(), reason="manifiesto local, fuera de git")
 def test_real_split_matches_preregistration():
-    tr = run_h23.roles("results/h11/manifiesto_qiu2021.csv")
-    te, _ = h23.cases("results/h11/manifiesto_qiu2021.csv", "test")
+    tr = run_h23.roles(str(_MANIFEST))
+    te, _ = h23.cases(str(_MANIFEST), "test")
     assert (tr.role == "fit").sum() == 142 and (tr.role == "cal").sum() == 34 and len(te) == 40

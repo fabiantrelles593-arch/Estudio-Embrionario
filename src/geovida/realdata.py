@@ -57,6 +57,9 @@ def load_volume(path) -> tuple[np.ndarray, tuple[float, float, float], dict]:
     """
     if str(path).lower().endswith(MINC_SUFFIXES):
         return load_minc(path)
+    from . import formats
+    if formats.is_supported(path):              # NRRD y MetaImage (geovida.formats)
+        return formats.load(path)
     nib = _nib()
     im = nib.load(str(path))
     arr = np.squeeze(np.asarray(im.get_fdata(dtype=np.float32)))

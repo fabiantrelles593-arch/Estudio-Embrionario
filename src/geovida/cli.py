@@ -19,6 +19,12 @@
                                     franja de la referencia poblacional (INTERGROWTH-21st) en semanas posteriores, con la
                                     incertidumbre de medida y de edad propagada; NO predice crecimiento ni aspecto
 
+  geovida measure IMAGEN MASCARA [--declared-units "mm: cita"] [--label N] [--out registro.json]
+                                    volumen, superficie, Betti y control topológico de la máscara, tras comprobar
+                                    cabeceras; registro trazable (sale con código 2 si la comprobación se niega)
+  geovida maskqc MASCARA [--label N] [--min-voxels 27]
+                                    componentes, piezas diminutas y Betti con las dos adyacencias (no modifica nada)
+
 Solo investigación y educación. No procesa ni debe procesar imágenes de personas sin las
 condiciones de docs/DATOS_REALES_Y_ETICA.md.
 """
@@ -271,6 +277,42 @@ def _trajectory(args) -> int:
     return 0
 
 
+def _measure(args) -> int:
+    """Lee el par tras la comprobación de cabeceras y devuelve el registro de ``demo_runs.run`` (solo nombres de
+    archivo y huellas, nunca rutas locales). Código de salida 2 si la comprobación se niega."""
+    from . import demo_runs, maskqc, measure, realdata
+    img_p, mask_p = Path(args.image), Path(args.mask)
+    inputs = {"archivo": img_p.name, "sha256": demo_runs.sha256_file(img_p), "mascara": mask_p.name,
+              "sha256_mascara": demo_runs.sha256_file(mask_p)}
+    params = {"etiqueta": args.label if args.label is not None else "> 0", "unidades_declaradas": args.declared_units,
+              "lectura": "realdata.load_pair (calibcheck)"}
+
+    def go():
+        img, lab, vox, issues = realdata.load_pair(img_p, mask_p, declared_units=args.declared_units)
+        mask = (lab == args.label) if args.label is not None else (lab > 0)
+        r = measure.measure_mask(mask, vox)
+        return {"vox_mm": list(vox), "forma": list(img.shape), "avisos_cabecera": [str(i) for i in issues],
+                "volumen_mm3": r["volume"], "superficie_mc_mm2": r["area_mc"], "superficie_sdf_mm2": r["area_sdf"],
+                "betti_26_6": [r["b0_26"], r["b1_26"], r["b2_26"]], "betti_6_26": [r["b0_6"], r["b1_6"], r["b2_6"]],
+                "control_mascara": maskqc.topology_qc(mask)}, {}
+
+    rec, _ = demo_runs.run("cli.measure", inputs, params, ("realdata", "calibcheck", "measure", "topology", "maskqc"), go)
+    text = json.dumps(rec, ensure_ascii=False, indent=1)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    print(text)
+    return 0 if rec["status"] == "ok" else 2
+
+
+def _maskqc(args) -> int:
+    from . import maskqc, realdata
+    lab, vox, _ = realdata.load_volume(args.mask)
+    mask = (lab == args.label) if args.label is not None else (lab > 0)
+    print(json.dumps({"mascara": Path(args.mask).name, "vox_mm": list(vox), **maskqc.topology_qc(mask, args.min_voxels)},
+                     ensure_ascii=False, indent=1))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="geovida", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -327,6 +369,18 @@ def main(argv=None) -> int:
     t.add_argument("--seed", type=int, default=20261218)
     t.add_argument("--out", default="trayectoria_out")
     t.set_defaults(fn=_trajectory)
+    m = sub.add_parser("measure", help="volumen, superficie, topología y control de la máscara, con registro trazable")
+    m.add_argument("image", help="volumen (NIfTI, MINC, NRRD o MetaImage)")
+    m.add_argument("mask", help="máscara del mismo formato y geometría")
+    m.add_argument("--declared-units", default=None, help="unidades de la fuente publicada si la cabecera no las declara, con su cita")
+    m.add_argument("--label", type=int, default=None, help="etiqueta de la estructura (por defecto, todo lo > 0)")
+    m.add_argument("--out", default=None, help="guardar el registro JSON aquí")
+    m.set_defaults(fn=_measure)
+    q = sub.add_parser("maskqc", help="control topológico de una máscara (no la modifica)")
+    q.add_argument("mask")
+    q.add_argument("--label", type=int, default=None)
+    q.add_argument("--min-voxels", type=int, default=27)
+    q.set_defaults(fn=_maskqc)
     args = ap.parse_args(argv)
     return args.fn(args)
 
