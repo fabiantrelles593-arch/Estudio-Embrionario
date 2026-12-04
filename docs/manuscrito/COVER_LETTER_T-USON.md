@@ -62,4 +62,4 @@ Sincerely,
 
 Benjamín F. Ugarte Trelles
 Independent Researcher, Cusco, Peru
-fabiantrelles593@gmail.com
+[TO BE COMPLETED by the author: project e-mail address, pending creation]

@@ -31,8 +31,9 @@ Cada campo aparece en el `.tex` como **[TO BE COMPLETED by the author: …]**. N
    como Fabián Trelles). Las normas de autoría del IEEE exigen una contribución sustancial al
    trabajo. Por decisión del autor, Frank Huanacuni y Darío Alata no figuran como autores y se les agradece el apoyo en
    el apartado Acknowledgment. Los dos están de acuerdo en aparecer ahí (lo confirmó el autor el 29 nov 2026).
-2. ~~**Afiliación, dirección y correo**~~: **hecho (29 nov 2026).** Independent Researcher, Cusco, Perú;
-   fabiantrelles593@gmail.com.
+2. **Afiliación, dirección y correo**: afiliación **hecha (29 nov 2026)**: Independent Researcher, Cusco, Perú.
+   **Correo pendiente (4 dic 2026):** el 1 dic el autor decidió no publicar su correo personal. Se quitó del `.tex`,
+   de la carta y de esta lista. Falta el correo propio del proyecto, con visto bueno de un adulto responsable.
 3. ~~**Financiación**~~: **hecho (29 nov 2026).** No hace falta tener financiación; la revista solo pide declararla.
    El autor no ha indicado ninguna fuente, así que el `.tex` y la carta dicen «This work received no external funding.». Si alguna
    institución o beca pagó parte del trabajo (aunque sea con equipos o tiempo), hay que nombrarla en su lugar.
