@@ -293,3 +293,14 @@ La API local (`geovida_api`) ya sirve los dos primeros a la interfaz. La web que
 - **Elegibles.** 234 casos, 425 imágenes anotadas, sin compartir sujeto con H29. El zip de Zenodo los contiene todos (29,6 GB; solo se leyó el directorio central).
 - **Congelado.** `29c6a9f8…ceae`, anotado en el preregistro §9.
 - **Pendiente.** Subida del autor → descarga → cabeceras → prueba única.
+
+## 26. H31 publicado antes de la descarga; privacidad del correo (4 dic 2026)
+
+- **Publicación.** Commit `0297600` en `geovida/v0.1-desde-cero`: preregistro de H31 con la huella del congelado, código, pruebas y el trabajo pendiente desde el 1 dic (92 archivos). Se comprobó archivo por archivo, por huella de git, que GitHub coincide con la copia local.
+  - Fuera a propósito: el PDF del manuscrito, `egg-info` (generado) y las presentaciones de `docs/exposicion/` (3–5 MB cada una).
+  - Batería completa antes de subir: 1305 pruebas correctas, 32 omitidas.
+- **Herramienta.** Git for Windows 2.56.1 (instalador oficial, firma comprobada). Los commits usan el correo anónimo de GitHub. El inicio de sesión lo hizo el autor.
+- **Descarga de H31 en marcha** después de publicar, como fija el preregistro. Unos 5 minutos por caso, unas 20 horas para los 234; los primeros casos pasaron el CRC32.
+- **Privacidad.** El correo personal del autor estaba publicado en `manuscript_tuson.tex`, en la carta de presentación y en la lista de envío, en contra de la decisión del 1 dic. Se sustituyó por un campo pendiente (commit `487bbe5`) y se añadió `tests/test_privacy_no_email.py`, que falla si vuelve a aparecer un correo de webmail en un texto versionado.
+  - **Límite:** el correo sigue en el historial antiguo del repositorio. Borrarlo de ahí exigiría reescribir la historia de la rama, y eso lo decide el autor.
+  - El PDF local del manuscrito también lo contiene; hay que regenerarlo antes de cualquier envío.
