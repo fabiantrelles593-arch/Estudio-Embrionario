@@ -33,7 +33,7 @@ EVIDENCE = {
     "trace_b_power": ("Validado con datos sintéticos", "escenarios del piloto o casos reales remuestreados", "potencia de H-B1 por tamaño", "docs/trace/POTENCIA_TRACE_B_D6.md"),
     "samplesize": ("Validado con datos sintéticos", "CV de controles, n por grupo", "cambio de volumen detectable, n necesario", "docs/trace/RESULTADOS_PERFILES_MUSMORPH.md"),
     "vent_signals": ("Evaluado con datos biológicos", "filas de H25 (ventrículos)", "8 señales, AURC con IC por embrión, suelo de discretización", "docs/trace/RESULTADOS_SENALES_VENTRICULOS.md"),
-    "h31": ("En desarrollo", "filas de H30 y máscaras de ACOUSLIC-AI", "umbral de estructura, puerta D, H31a/H31b", "docs/h31/PREREGISTRO_H31_BORRADOR.md"),
+    "h31": ("Evaluado con datos humanos públicos", "barridos de abdomen (234 casos nuevos)", "umbral de estructura fijado de antemano", "docs/h31/RESULTADOS_H31.md"),
     "trace_d": ("Evaluado con datos biológicos", "máscaras de ventrículos con genotipo", "AUC estratificada (no concluyente, frágil)", "docs/trace/RESULTADOS_TRACE_D.md"),
     "maskqc": ("Evaluado con datos biológicos", "máscara", "componentes, piezas diminutas, Betti con dos adyacencias", "docs/maskqc/RESULTADOS_QIU_MASCARAS.md"),
     "formats": ("Contrastado con referencia independiente", "archivo NRRD o MetaImage", "volumen, vóxel en mm, afín, unidades", "docs/AUDITORIA_V6_2026-12-01.md"),

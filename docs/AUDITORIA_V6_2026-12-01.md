@@ -304,3 +304,12 @@ La API local (`geovida_api`) ya sirve los dos primeros a la interfaz. La web que
 - **Privacidad.** El correo personal del autor estaba publicado en `manuscript_tuson.tex`, en la carta de presentación y en la lista de envío, en contra de la decisión del 1 dic. Se sustituyó por un campo pendiente (commit `487bbe5`) y se añadió `tests/test_privacy_no_email.py`, que falla si vuelve a aparecer un correo de webmail en un texto versionado.
   - **Límite:** el correo sigue en el historial antiguo del repositorio. Borrarlo de ahí exigiría reescribir la historia de la rama, y eso lo decide el autor.
   - El PDF local del manuscrito también lo contiene; hay que regenerarlo antes de cualquier envío.
+
+## 27. H31: descarga completa y medida única (5 dic 2026)
+
+- **Descarga:** 234 de 234 casos, cada uno con su CRC32 comprobado. El 4 dic se abrió por error una segunda descarga en paralelo; dañó el archivo parcial del caso 149, que no llegó a darse por bueno (falló al descomprimir, antes del CRC). Se borró ese parcial y se volvió a bajar; pasó el CRC.
+- **Cabeceras:** 234 archivos, ElementSpacing único (0,28). Solo tres claves fuera de la lista: `ITK_InputFilterName = MetaImageIO`, `ITK_original_direction = 1 0 0 0 1 0 0 0 1` e `ITK_original_spacing = 1 1 1`, las mismas que documentó el preregistro de H29; ningún campo de identificación.
+- **Medida única:** huella del congelado comprobada (`29c6a9f8…`), `run_h31.py test` ejecutado una vez, sin casos que falten. **H31a apoyada** (6 de 425 verdes, 1,4 %, IC 0,5–2,6 %); **H31b no apoyada** (cociente 0,35, IC 0,12–0,60).
+- **Informe:** `docs/h31/RESULTADOS_H31.md`, generado por `scripts/report_h31.py` (publicado antes de la medida) sin editar a mano. Se añadió una sección 8 fechada después de ver los números: la guardia de H27 también cumpliría H31a en estos datos (4,0 %), así que H31a sola no prueba aporte de la guardia nueva.
+- **Sin cambios después de ver el resultado:** ni el umbral, ni el código congelado, ni los criterios. El resultado negativo de H31b se informa igual que el positivo.
+
