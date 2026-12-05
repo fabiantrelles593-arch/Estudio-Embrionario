@@ -1,5 +1,13 @@
-# Manuscript draft, Methods and Concepts (v0.3-en, IEEE T-USON, 26 Nov 2026)
+# Manuscript draft, Methods and Concepts (v1.0-en, IEEE T-USON, 5 Dec 2026)
 
+> **5 Dec 2026, v1.0-en:** synchronized with `docs/manuscrito/tuson/manuscript_tuson.tex` v1.0-draft. Adds the human
+> 2-D fetal ultrasound studies: H27 and H28 in a new Section III-F (transfer and external replication, where the flag
+> separates correct from failed measurements for the first time) and H29–H31 in Section III-G (off-purpose stress
+> tests and the comparator lesson, item P of Table I). Title, abstract, second Highlight, Index Terms, Discussion,
+> Conclusion (new in this file; it was already in the `.tex`), data and ethics statements and references [25]–[28]
+> change accordingly. The submission date is open again. **The author must review this version**; v0.3-en (mouse
+> only) is in the git history.
+>
 > **Status: internal draft. Not submitted.** Category chosen by the author on 26 Nov 2026: **Methods and Concepts**
 > (14 free pages; see `docs/manuscrito/NOTAS_ENVIO_T-USON.md`). This version restructures
 > `docs/manuscrito/MANUSCRIPT_DRAFT_EN.md` (v0.2-en) as a protocol paper, with the studies as worked examples. It
@@ -38,35 +46,36 @@
 ## Proposed title
 
 **Testing per-case reliability flags for learned ultrasound segmentation: a preregistered, sealed-test protocol with
-worked examples in 3D high-frequency mouse embryo imaging**
+worked examples in mouse embryo and human fetal ultrasound**
 
 ## Abstract
 
 A segmentation network that measures well on average still fails on some cases, and the reference needed to tell
 which is rarely available. A per-case reliability flag (green: trust the measurement; yellow or red: do not)
-addresses this, but such flags are easily overrated when thresholds are tuned on evaluation data, test sets are
-reused, failures are too few to show anything, or negative results go unreported. We describe a protocol for testing
-such flags: a tolerance and failure definition fixed in advance; a flag rule derived from the tolerance rather than
-fitted to data; a domain guard; calibration gates that must be passed before the test set is opened; frozen
-parameters whose cryptographic fingerprint is recorded beforehand and checked by the code; a test set opened once;
-three-state verdicts; and evaluability and sample-size rules for asking whether a flag separates correct from failed
-measurements. We illustrate each step with preregistered studies on a public dataset of three-dimensional
-high-frequency ultrasound volumes of mouse embryos. The gates stopped two flags before they consumed the test set; a
-guard withheld green where a certificate calibrated on simulations would have given 540 false greens out of 540; a
-stability-based flag passed its gate and, on a sealed test set opened once, failed in 1 of 21 green cases; and a
-sample-size simulation exposed a defect in a common rule for declaring no separation, which we correct. The
-protocol, code and preregistrations are public. *(240 words; the template asks for 150–250.)*
+addresses this, but such flags are easily overrated when thresholds are tuned on test data, test sets are reused,
+failures are too few, or negative results go unreported. We describe a protocol for testing such flags: a tolerance
+fixed in advance; a flag rule derived from it rather than fitted; a domain guard; calibration gates passed before the
+test set is opened; frozen parameters whose fingerprint is recorded beforehand and checked by the code; a single
+test; three-state verdicts; and evaluability rules for asking whether a flag separates correct from failed
+measurements. We illustrate each step with preregistered studies. In three-dimensional high-frequency ultrasound of
+mouse embryos, the gates stopped two flags before they consumed the test set, a guard withheld green where a
+certificate calibrated on simulations would have given 540 false greens out of 540, and a stability-based flag failed
+in 1 of 21 green cases on a sealed test set. Transferred to fetal head circumference in public two-dimensional human
+ultrasound, the frozen flag failed in 3 of 187 greens and, at other centres without retraining, in 36 of 824, where
+it also separated correct from failed measurements. A simulation exposed a defect in a common rule for declaring no
+separation, which we correct. The protocol, code and preregistrations are public. *(248 words; the template asks for
+150–250.)*
 
 **Highlights** (required by the template; at most 200 characters each):
 
 1. A preregistered, sealed-test protocol for testing per-case reliability flags of learned ultrasound segmentation,
    with evaluability rules for the separation question.
-2. In 3-D high-frequency mouse embryo ultrasound, gates stopped two flags before the test; a stability flag tested
-   once failed in 1 of 21 green cases (95% CI 0–14%).
+2. Mouse embryo 3-D ultrasound: gates stopped two flags; a stability flag failed in 1 of 21 greens. Human fetal head,
+   other centres: 36 of 824 greens failed (4.4%).
 3. Simulation shows a common no-separation rule misfires when failures are few; requiring at least 10 failures guards
    small validation studies against false conclusions.
 
-**Index Terms**—Deep learning, high-frequency ultrasound, mouse embryo, preregistration, quality control,
+**Index Terms**—Deep learning, fetal biometry, high-frequency ultrasound, mouse embryo, preregistration, quality control,
 reproducibility, segmentation, uncertainty estimation.
 
 ## I. Introduction
@@ -119,7 +128,8 @@ Section II describes the protocol, Section III works through each step with real
 what the protocol costs and what it does not solve.
 
 The examples use a public dataset of 3D high-frequency ultrasound volumes of mouse embryos with manual segmentations of
-the body and brain ventricles [21]–[23]. No new animal data were generated and no human data were used.
+the body and brain ventricles [21]–[23]. To test whether the protocol transfers, Sections III-F and III-G apply it to
+public 2-D human fetal ultrasound. No new animal or human data were collected.
 
 ## II. The protocol
 
@@ -202,6 +212,7 @@ Table I lists the protocol as a checklist.
 | S-1 | Separation evaluability | At planning | ≥ 5 greens and ≥ 5 non-greens; ≥ 10 failures in total and ≥ 1 in each group | E |
 | S-2 | Separation planning | At planning | Expected failure rate and number of cases declared; about 25 expected failures | E |
 | S-3 | Resampling unit | At planning | Bootstrap by subject | C, D |
+| P | Comparator | At planning | When a flag or guard is modified, the primary compares the new and the original instrument on the same cases | G |
 | R | Reporting | At closing | Predictions compared with outcomes; dated deviations; negative results published | All |
 
 ## III. Worked examples
@@ -282,6 +293,61 @@ To plan a future study, we simulated the separation rule of Section II-C
 No published verdict in the series was affected, but a future study could have concluded "no separation" from this
 artefact. Rules S-1 to S-3 (Section II-C) prevent it.
 
+### F. The protocol transfers to human fetal biometry and survives an external replication
+
+To test whether the protocol depends on the modality, we applied the same steps to fetal head circumference (HC) in
+public 2-D human ultrasound [`docs/h27/RESULTADOS_H27.md`]:
+
+- **Tolerance:** τ = 5% of the reference HC.
+- **Rule:** the relative spread of HC across 4 flipped versions of the image (green if ≤ τ/2) and the misfit between
+  the predicted mask and its fitted ellipse, 1 − IoU (green if ≤ τ).
+- **Guard:** an envelope of pixel size, absolute contrast and mean intensity of the ultrasound fan.
+- **Network:** a small network trained on 594 images of HC18 [25], split by examination.
+- **Gate and test:** the calibration gate passed (2 of 180 greens failed), and the frozen instrument was tested once
+  on 208 images: 3 of 187 greens failed (1.6%, CI 0–3.7%), so the primary hypothesis was supported; separation was
+  not evaluable (8 failures, where S-1 requires 10).
+
+The frozen instrument was then replicated, without retraining or recalibration, on images from other centres, devices
+and operators (Multicentre Fetal Biometry, subsets from Barcelona and London [26], [27]; HC18 excluded), under its own
+preregistration uploaded before any image was opened [`docs/h28/RESULTADOS_H28.md`]:
+
+**TABLE III. External replication of the frozen HC flag (915 measurements, opened once)**
+
+| Measure | Value |
+|---|---|
+| Flags | 824 green, 80 yellow, 11 red |
+| Failures among greens (primary) | 36 of 824: 4.4% (CI 2.9–5.9%); supported |
+| Difference (non-green − green) | 11.0 points (CI 3.6–19.5); separates |
+| Without the guard | 849 greens, 4.2% failing |
+
+With 50 failures, rule S-1 made the separation question evaluable for the first time in the series, and the flag
+separated. The reference here is a caliper measurement; our HC was 2.8% larger on average, a bias estimated on the
+training partition, and with it corrected 7 of 824 greens failed (0.85%).
+
+**Lessons (steps 1–3 and S-1):**
+
+- only the tolerance and the signals had to be redefined for the new modality and structure;
+- the separation question became answerable once failures were numerous enough, as S-2 predicts;
+- the guard, however, was barely exercised: the pixel sizes fell inside the HC18 envelope, and without the guard the
+  failure rate was almost the same. This replication says little about the guard.
+
+### G. Off-purpose stress tests expose an uninformative primary
+
+An HC flag should not give green on images that are not heads.
+
+- On blind-sweep abdominal ultrasound acquired with a low-cost probe by novice operators (ACOUSLIC-AI [28]), the
+  frozen instrument gave green in 12 of 114 annotated abdominal frames; the abstention came from the stability
+  signals, not from the guard [`docs/h29/RESULTADOS_H29.md`].
+- A structure guard, with a threshold fixed in advance on HC18 heads (the 5th percentile of a rim index), was then
+  tested once on 234 new cases with 425 annotated abdominal frames [`docs/h31/RESULTADOS_H31.md`]. Greens fell from 17
+  (4.0%) with the original guard to 6 (1.4%, CI 0.5–2.6%). The primary criterion (at most 5%, with the upper bound at
+  most 8%) was met, but the original guard met it too. The co-primary ratio of new to original greens, 0.35 (CI
+  0.12–0.60), missed its criterion (upper bound at most 0.50).
+
+**Lesson (item P in Table I):** when a study modifies an existing flag or guard, the primary hypothesis must compare
+the new instrument with the original on the same cases; a criterion that the original already meets cannot show added
+value. The same defect had occurred once before in this series [`docs/h30/RESULTADOS_H30.md`].
+
 ## IV. Discussion
 
 **What the protocol buys.**
@@ -290,10 +356,15 @@ artefact. Rules S-1 to S-3 (Section II-C) prevent it.
 - No threshold was changed after seeing test data.
 - Each sealed test set was opened at most once.
 - Two candidate flags were stopped at their gates (Sections III-B and III-D) before they could consume a test set.
+- The same steps transferred from 3-D mouse to 2-D human ultrasound with only the tolerance and the signals redefined
+  (Section III-F).
 
 **What it costs.**
 
-- Test sets are used up: in this series, both the body and the ventricle test sets are now spent.
+- Test sets are used up: in this series, both the mouse test sets are spent, and so is every public human dataset
+  with pixel calibration that we found for the off-purpose question. A further study was closed before downloading
+  any image because its candidate dataset overlapped the ones already used
+  [`docs/h32/PREREGISTRO_H32_BORRADOR.md`].
 - Many studies end as "not evaluable"; half of the studies on real data in this series did.
 
 This is the protocol declining to draw conclusions the data could not support, not a failure of the protocol.
@@ -303,8 +374,11 @@ This is the protocol declining to draw conclusions the data could not support, n
 - A flag based on stability cannot see a consistent error.
 - A flag cannot be shown to separate correct from failed measurements without enough failures, which an accurate
   network rarely produces on one dataset.
-- The examples come from one public dataset, one system and one species. A direct replication with new volumes is
+- In mouse ultrasound the examples come from one dataset and one system; a direct replication with new volumes is
   preregistered as a base document [`docs/h26/PREREGISTRO_H26_BORRADOR.md`].
+- In human fetal biometry, separation was shown in one replication, on planes already selected by expert operators;
+  the guard was not shown to detect a large domain shift there, and a structure guard did not show added value over
+  the original one (Section III-G).
 
 **Adapting the protocol.** Steps 1–10 and rules S-1 to S-3 do not depend on the modality or the network. To reuse them,
 an author needs:
@@ -314,11 +388,23 @@ an author needs:
 - a guard computable on the target images;
 - enough subjects for gates and a single test.
 
-**None of the examples concerns humans or clinical use.**
+**The human examples use public, de-identified data. None of the examples concerns clinical use, and a flag is not a
+diagnosis.**
 
-## V. Data and code availability
+## V. Conclusion
 
-- **Data:** public, on IEEE DataPort (doi:10.21227/drmd-xq36, CC BY). Not redistributed.
+Per-case reliability flags for learned ultrasound segmentation can be tested without overrating them if the
+tolerance, rule and minimums are fixed in advance, gates protect the test set, the frozen instrument is fingerprinted
+and the test is opened once. Whether a flag separates correct from failed measurements is a separate question that
+needs enough failures to be evaluable; rules S-1 to S-3 make that requirement explicit before the data are collected.
+The same steps transferred to human fetal biometry, where an external replication made that question answerable.
+
+## Data and code availability
+
+- **Mouse data:** public, on IEEE DataPort (doi:10.21227/drmd-xq36, CC BY).
+- **Human data:** public: HC18 [25] (CC BY 4.0), Multicentre Fetal Biometry [26] and ACOUSLIC-AI [28] (both
+  CC BY-NC-SA 4.0).
+- No images and no per-image results are redistributed; only aggregate numbers are published.
 - **Code, preregistrations, results and the protocol rules** (`docs/REGLAS_PREREGISTRO.md`): in the project repository
   (MIT license), branch `geovida/v0.1-desde-cero`:
   https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero [24].
@@ -326,9 +412,12 @@ an author needs:
 - **English guide for reviewers:** `docs/REVIEWERS_GUIDE_EN.md`. The working documents are in Spanish; the guide gives
   the source of every number in this paper, an English summary of the rules and a glossary.
 
-## VI. Declarations
+## Declarations
 
-- **Ethics:** only previously published animal data were used; no new animal experiments and no human data.
+- **Ethics:** only previously published data were used; no new animal experiments were performed and no human data
+  were collected. The human images were acquired and de-identified by the original authors under their local ethics
+  approvals [25]–[28]; this project did not obtain its own institutional review. The software is not a medical device
+  and was not evaluated for clinical use.
 - **Use of AI:** the code and texts were developed with AI assistance (Claude, Anthropic). The work has not had
   external human scientific review.
 - **Acknowledgment:** the author thanks Frank Huanacuni and Darío Alata for their support.
@@ -422,3 +511,11 @@ in `docs/manuscrito/BUSQUEDA_PUBMED_2026-11-27.md` and `docs/manuscrito/BUSQUEDA
    (PMID 33381278).
 [24] Geometría de la Vida project repository, branch geovida/v0.1-desde-cero.
    https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero
+[25] van den Heuvel TLA, de Bruijn D, de Korte CL, van Ginneken B. Automated measurement of fetal head circumference
+   using 2D ultrasound images. PLoS One. 2018;13(8):e0200412. doi:10.1371/journal.pone.0200412.
+[26] Di Vece C, et al. A multicentre benchmark dataset for comprehensive landmark-based fetal ultrasound biometry. Sci
+   Rep. 2026;16:17405. doi:10.1038/s41598-026-47854-3.
+[27] Burgos-Artizzu XP, et al. Evaluation of deep convolutional neural networks for automatic classification of common
+   maternal fetal ultrasound planes. Sci Rep. 2020;10:10200. doi:10.1038/s41598-020-67076-5.
+[28] Sappia MS, et al. ACOUSLIC-AI challenge report: fetal abdominal circumference measurement on blind-sweep
+   ultrasound data from low-income countries. Med Image Anal. 2025;105:103640. doi:10.1016/j.media.2025.103640.
