@@ -1,6 +1,7 @@
-# Síntesis: el certificado de fiabilidad de MORPHO-TRACE, de la simulación a la ecografía real (H6–H25)
+# Síntesis: el certificado de fiabilidad de MORPHO-TRACE, de la simulación a la ecografía real (H6–H31)
 
-- **Fecha:** 25 nov 2026; H24 y H25 añadidos el 26 nov 2026.
+- **Fecha:** 25 nov 2026; H24 y H25 añadidos el 26 nov 2026; la línea en ecografía 2D humana (H27–H31), en §8, el
+  5 dic 2026. Las secciones 1–7 cubren H6–H25 y no se han cambiado.
 - **Qué es:** un resumen de los veredictos ya publicados en cada `RESULTADOS_*.md`. No hay ningún análisis nuevo, ni
   ningún número recalculado ni reinterpretado. Si un número de aquí no coincide con su documento de origen, manda el
   documento de origen.
@@ -95,3 +96,38 @@ Antes de publicar algo así hacen falta:
 | Otro conjunto o equipo | Replicación directa de H20 | Respuesta del grupo de NYU (mensaje pendiente de envío) |
 | ¿Separa la luz aciertos de fallos? | H25 lo intentó en ventrículo con la guardia corregida: no concluyente con 2 fallos en 40. Las pruebas selladas de cuerpo y de ventrículo de este conjunto ya están usadas | Un segundo conjunto, con más casos o más fallos |
 | Revisión sistemática completa | Scopus o Web of Science y un segundo revisor | Acceso a esas bases |
+
+## 8. La línea en ecografía 2D humana (H27–H31), añadida el 5 dic 2026 [HV]
+
+Mismo protocolo (preregistro, puertas, congelado con huella, prueba única), aplicado a la circunferencia cefálica en
+ecografía 2D humana con datos públicos (ADR-006: CC BY-NC-SA 4.0, las imágenes fuera del repositorio, sin evaluación
+institucional propia). Aquí la luz verde dice «esta medida de HC está a ≤ 5 % de la referencia».
+
+| Estudio | Datos | Qué se probó | Veredicto principal | Fuente |
+|---|---|---|---|---|
+| **H27** | HC18 (un centro) | El protocolo de luz por caso, trasladado a otra especie, modalidad, estructura y equipo | **H27b apoyada:** 3 de 187 verdes fallan (1,6 %; IC 0–3,7 %); H27d no evaluable (8 fallos; hacían falta 10). Cobertura 89,9 % | `docs/h27/RESULTADOS_H27.md` |
+| **H28** | Multicentre Fetal Biometry (otros centros, equipos y operadores) | Réplica del certificado congelado de H27, sin reentrenar ni recalibrar | **H28b apoyada:** 36 de 824 verdes fallan (4,4 %; IC 2,9–5,9 %); H28d separa. Cambio de dominio moderado: la guardia apenas actuó | `docs/h28/RESULTADOS_H28.md` |
+| H29 | ACOUSLIC-AI (barridos de abdomen, sonda de bajo coste) | Prueba de estrés fuera de propósito: ¿se abstiene? | Se abstiene en casi 9 de cada 10 imágenes; **H29b no evaluable** (12 verdes; hacían falta 20). La abstención vino de s_flip y s_fit, no de la guardia de dominio | `docs/h29/RESULTADOS_H29.md` |
+| H30 | Fémur y abdomen (Multicentre) | Índice de estructura para retirar verdes en cortes que no son cabeza | H30a y H30b apoyadas, pero la guardia de H27 ya daba 0 verdes en fémur: H30a no prueba aporte (fallo de diseño declarado). En abdomen el índice retira el 41 % de las verdes | `docs/h30/RESULTADOS_H30.md` |
+| H31 | ACOUSLIC-AI (234 casos nuevos) | Guardia de estructura con umbral fijado de antemano | **H31a apoyada** (6 de 425 verdes en abdomen, 1,4 %) y **H31b no apoyada** (cociente frente a H27 0,35; IC hasta 0,60). La guardia de H27 también cumplía H31a (4,0 %) | `docs/h31/RESULTADOS_H31.md` |
+
+**Lo que está establecido:**
+
+1. **El protocolo se trasladó a datos humanos y aguantó una réplica.** La luz verde de HC fue segura en el centro de
+   origen (H27b) y en otros centros sin recalibrar (H28b). Es la primera réplica externa de la línea.
+2. **En H28 la luz sí separó aciertos de fallos** (H28d). Era la pregunta abierta de §4; con 824 verdes y más fallos,
+   hubo datos para responderla en ese conjunto.
+3. **Fuera de propósito, el certificado se abstiene casi siempre** (H29), pero no del todo: quedan verdes en cortes de
+   abdomen (17 de 425 con la guardia de H27 en H31).
+4. **La guardia de estructura de H31 no demostró aportar sobre la de H27.** Dejó menos verdes (6 frente a 17), pero el
+   intervalo no excluye que retire menos de la mitad (H31b).
+
+**Lo que NO está establecido:**
+
+- Que la guardia de estructura mejore la seguridad: H30a y H31a no podían mostrarlo por diseño, y H31b no se apoya.
+- Nada sobre otros equipos de gama baja o barridos a ciegas para medir HC: H29 y H31 usan la HC fuera de propósito.
+- **Nada clínico.** Son datos públicos, sin evaluación institucional propia; el semáforo no es un diagnóstico.
+
+**Lección de diseño [HIP]:** dos veces (H30a, H31a) la hipótesis primaria se cumplía también con la guardia antigua.
+En un siguiente preregistro de la línea D, la primaria debería comparar con la guardia anterior, no con un umbral
+absoluto.
