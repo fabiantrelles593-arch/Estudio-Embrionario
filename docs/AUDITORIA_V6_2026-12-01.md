@@ -325,3 +325,22 @@ La API local (`geovida_api`) ya sirve los dos primeros a la interfaz. La web que
   («continúa con el desarrollo») y se aplicó el texto aprobado: **no evaluable por diseño**, sin enmienda y sin
   descargar imágenes. Una enmienda sigue siendo posible si el autor la pide.
 - **Consecuencia para la línea D:** sin datos públicos nuevos, la guardia no puede volver a probarse en humanos.
+
+## 29. Manuscrito v1.0-draft con la ecografía humana (5 dic 2026)
+
+- **Motivo.** La v0.9 (29 nov) no se envió, porque falta el correo del proyecto. Su límite principal era «un conjunto,
+  un equipo, una especie, y la separación sin demostrar». H27 y H28 responden a las dos cosas: el protocolo se trasladó
+  sin cambios de fondo a la ecografía 2D humana, y en la réplica externa (H28d) la luz separó aciertos de fallos.
+  `RESULTADOS_H27.md` §5 preveía usarlo «como trabajo aparte o en una revisión»; esta es una revisión antes del envío.
+- **Cambios en `manuscript_tuson.tex`:** secciones III-F (H27, H28, tabla III) y III-G (H29, H31 y la lección del
+  comparador, nuevo ítem P de la tabla I); título, resumen (248 palabras), segundo Highlight (161 caracteres), palabras
+  clave, introducción, discusión, conclusión y declaraciones de datos y ética; 4 referencias nuevas, comprobadas en
+  Crossref (van den Heuvel 2018, Di Vece 2026, Burgos-Artizzu 2020, Sappia 2025). La fecha de envío vuelve a «TO BE
+  COMPLETED».
+- **Comprobaciones:** cada cifra nueva se buscó en su documento de resultados (todas presentes) y está en
+  `docs/REVIEWERS_GUIDE_EN.md`. Llaves y entornos equilibrados, ninguna referencia o cita sin destino, orden IEEE de
+  citas correcto. **No se compiló** (no hay tectonic en este equipo).
+- **Actualizados también:** la carta de presentación y la lista de envío. `MANUSCRIPT_MC_EN.md` sigue en la v0.3 y no
+  se ha sincronizado.
+- **Decisión del autor:** revisar la v1.0 antes de enviar; la v0.9 (solo ratón) está en el historial de git.
+

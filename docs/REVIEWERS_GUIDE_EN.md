@@ -6,7 +6,9 @@
 > source of every number in the manuscript, read the protocol rules, and rebuild the figures without reading Spanish.
 > It adds no result: if it disagrees with a results document, the results document prevails.
 >
-> Written 29 Nov 2026. Animal data only (a public mouse embryo dataset); no human or clinical data.
+> Written 29 Nov 2026 for the mouse examples; rows III-F, III-G and IV-B added on 5 Dec 2026 for manuscript
+> v1.0-draft, which adds public, de-identified human fetal ultrasound (HC18, Multicentre Fetal Biometry, ACOUSLIC-AI).
+> No clinical data and no clinical claims.
 
 ## 1. Where each number in the manuscript comes from
 
@@ -23,6 +25,12 @@ column gives the Spanish wording to search for in the document (Ctrl+F).
 | III-D | Boundary-voxel units: 3 greens of 34; guard admitted 5 of 34; contrast ≤ 0 in 27 of 34 | `docs/h24/RESULTADOS_H24.md` | «3 verdes de 34», «5 de 34», «27 de los 34» |
 | III-D | Corrected guard admitted 90% of test cases; 19 greens where 20 were required | `docs/h25/RESULTADOS_H25.md` | «90 %», «19 verdes» |
 | III-E | 83% power at about 80 cases; about 270 cases for a 10-point gap; false "no separation" in 35% of null simulations; in a fixed-seed rerun, 322 of 328 had no failures among non-greens (erratum E31) | `docs/h25/TAMANO_MUESTRAL_SEPARACION.md` §4; `scripts/diagnostico_no_separa.py` | «83 %», «270», «35 %», «322» |
+| III-F | HC18: network trained on 594 images; gate 2 of 180 greens failed; test 3 of 187 greens failed (CI 0–3.7%); 8 failures, separation not evaluable | `docs/h27/RESULTADOS_H27.md` | «594», «2 fallidas», «3 de 187», «8 fallos» |
+| III-F, Table III | Replication at other centres: 824 green, 80 yellow, 11 red; 36 of 824 greens failed (CI 2.9–5.9%); 50 failures; separation 11.0 points (CI 3.6–19.5); 849 greens without the guard; bias +2.8%; 0.85% with it corrected | `docs/h28/RESULTADOS_H28.md` | «36 de 824», «50 fallos», «11,0 puntos», «849 verdes», «+2,8 %», «0,85 %» |
+| III-G | ACOUSLIC-AI: 12 greens of 114 annotated abdominal frames | `docs/h29/RESULTADOS_H29.md` | «12 verdes», «114» |
+| III-G | Structure guard: 17 → 6 greens of 425 (1.4%, CI 0.5–2.6%); ratio 0.35 (CI 0.12–0.60), co-primary not supported | `docs/h31/RESULTADOS_H31.md` | «17 de 425», «6 de 425», «0,35» |
+| III-G | The same design defect occurred before | `docs/h30/RESULTADOS_H30.md` | «fallo de diseño» |
+| IV-B | A further study closed before downloading any image (overlap with used data) | `docs/h32/PREREGISTRO_H32_BORRADOR.md` §10–11 | «1562 de 1565» |
 | IV-C | A direct replication is preregistered as a base document | `docs/h26/PREREGISTRO_H26_BORRADOR.md` | (whole document) |
 
 Each study also has a preregistration in the same folder (`PREREGISTRO_*.md`). It records the hypotheses, criteria,

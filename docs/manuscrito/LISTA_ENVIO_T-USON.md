@@ -8,6 +8,16 @@
 > de la revista se leyeron el 26 nov 2026 (`docs/manuscrito/NOTAS_ENVIO_T-USON.md`) y conviene volver a mirarlas el día
 > del envío.
 
+> **Actualización del 5 dic 2026 — versión v1.0-draft del `.tex`.** El envío no se hizo el 1 dic (falta el correo del
+> proyecto). La v1.0 añade los estudios con ecografía humana pública: H27 y H28 en una sección III-F nueva (traslado y
+> réplica externa, donde la luz por fin separa aciertos de fallos) y H29–H31 en III-G (pruebas fuera de propósito y la
+> lección del comparador, ítem P de la lista). También cambian el título, el resumen (248 palabras), el segundo
+> Highlight, la discusión y las declaraciones de datos y de ética. Cada cifra está comprobada contra su documento de
+> resultados y figura en `docs/REVIEWERS_GUIDE_EN.md`. **El autor debe revisar esta versión** y, si prefiere la v0.9
+> (solo ratón), recuperarla del historial de git. Pendientes que cambian: la fecha de envío vuelve a
+> **[TO BE COMPLETED]**; el `.tex` no se ha podido compilar en este equipo (no hay tectonic): hay que compilarlo y
+> revisar que no pase de 14 páginas; `MANUSCRIPT_MC_EN.md` no se ha sincronizado con la v1.0.
+
 ## 1. Lo que ya está hecho
 
 | Elemento | Dónde | Estado |
