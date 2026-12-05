@@ -110,6 +110,7 @@ institucional propia). Aquí la luz verde dice «esta medida de HC está a ≤ 5
 | H29 | ACOUSLIC-AI (barridos de abdomen, sonda de bajo coste) | Prueba de estrés fuera de propósito: ¿se abstiene? | Se abstiene en casi 9 de cada 10 imágenes; **H29b no evaluable** (12 verdes; hacían falta 20). La abstención vino de s_flip y s_fit, no de la guardia de dominio | `docs/h29/RESULTADOS_H29.md` |
 | H30 | Fémur y abdomen (Multicentre) | Índice de estructura para retirar verdes en cortes que no son cabeza | H30a y H30b apoyadas, pero la guardia de H27 ya daba 0 verdes en fémur: H30a no prueba aporte (fallo de diseño declarado). En abdomen el índice retira el 41 % de las verdes | `docs/h30/RESULTADOS_H30.md` |
 | H31 | ACOUSLIC-AI (234 casos nuevos) | Guardia de estructura con umbral fijado de antemano | **H31a apoyada** (6 de 425 verdes en abdomen, 1,4 %) y **H31b no apoyada** (cociente frente a H27 0,35; IC hasta 0,60). La guardia de H27 también cumplía H31a (4,0 %) | `docs/h31/RESULTADOS_H31.md` |
+| H32 | Large-Scale Annotation Dataset for Fetal Head Biometry (candidato) | Retención de cabezas nuevas y no inferioridad frente a H27 | **Cerrado sin medir, no evaluable por diseño:** G0 mostró que el conjunto es HC18 más FETAL_PLANES_DB, con 1562 de 1565 cortes transtalámicos ya usados | `docs/h32/PREREGISTRO_H32_BORRADOR.md` §10–11 |
 
 **Lo que está establecido:**
 
@@ -131,3 +132,6 @@ institucional propia). Aquí la luz verde dice «esta medida de HC está a ≤ 5
 **Lección de diseño [HIP]:** dos veces (H30a, H31a) la hipótesis primaria se cumplía también con la guardia antigua.
 En un siguiente preregistro de la línea D, la primaria debería comparar con la guardia anterior, no con un umbral
 absoluto.
+
+**Estado de la línea D tras H32:** no queda ningún conjunto público, sin usar y con tamaño de píxel, para seguir
+probando la guardia en datos humanos. Seguir exige datos nuevos (una colaboración o un conjunto que se publique).

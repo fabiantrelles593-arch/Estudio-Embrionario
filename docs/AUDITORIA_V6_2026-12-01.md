@@ -313,3 +313,15 @@ La API local (`geovida_api`) ya sirve los dos primeros a la interfaz. La web que
 - **Informe:** `docs/h31/RESULTADOS_H31.md`, generado por `scripts/report_h31.py` (publicado antes de la medida) sin editar a mano. Se añadió una sección 8 fechada después de ver los números: la guardia de H27 también cumpliría H31a en estos datos (4,0 %), así que H31a sola no prueba aporte de la guardia nueva.
 - **Sin cambios después de ver el resultado:** ni el umbral, ni el código congelado, ni los criterios. El resultado negativo de H31b se informa igual que el positivo.
 
+## 28. H32: borrador, aprobación, G0 y cierre sin medir (5 dic 2026)
+
+- **Borrador** (commit `b25042a`) con las dos primarias comparadas con la guardia de H27, como pedía la lección de
+  H30a y H31a. **Aprobado por el autor** con el paso 1 de la descarga («Aprobar y paso 1»).
+- **G0 sin imágenes:** artículo (PubMed Central), `Readme.txt` y, de los zip de Zenodo, solo el directorio central y los
+  CSV de píxel. El conjunto es HC18 (999, ya usado en H27) más FETAL_PLANES_DB; 1562 de 1565 cortes transtalámicos ya
+  se usaron en H28, H30 y la puerta D de H31. El píxel estimado por los autores se aparta de la calibración de
+  Multicentre (mediana +3,5 %).
+- **Cierre:** H32b no evaluable; H32a no puede responder la pregunta aprobada. El autor no contestó a la decisión D-4
+  («continúa con el desarrollo») y se aplicó el texto aprobado: **no evaluable por diseño**, sin enmienda y sin
+  descargar imágenes. Una enmienda sigue siendo posible si el autor la pide.
+- **Consecuencia para la línea D:** sin datos públicos nuevos, la guardia no puede volver a probarse en humanos.

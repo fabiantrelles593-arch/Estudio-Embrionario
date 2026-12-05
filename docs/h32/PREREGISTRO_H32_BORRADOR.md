@@ -151,5 +151,21 @@ Ninguna imagen se ha descargado ni abierto. Los archivos quedan en `data/h32_alz
 
 | Id | Decisión | Quién |
 |---|---|---|
-| D-4 | Cerrar H32 como «no evaluable por diseño» o enmendarlo para medir solo H32a en las 1268 imágenes, declarando sus límites antes de descargar | Autor |
+| D-4 | Cerrar H32 como «no evaluable por diseño» o enmendarlo para medir solo H32a en las 1268 imágenes, declarando sus límites antes de descargar | **Sin respuesta expresa del autor** (5 dic 2026: «continúa con el desarrollo»). Se aplica el texto aprobado (§11) |
 
+## 11. Cierre (5 dic 2026)
+
+**H32 queda cerrado como «no evaluable por diseño»**, sin descargar ni abrir ninguna imagen.
+
+- El texto aprobado (§5) dice que cualquier respuesta de G0 que impida medir cierra H32. H32b no se puede medir (no
+  quedan cortes transtalámicos nuevos), y H32a no puede responder la pregunta de §2 («imágenes de cabeza fetal de otro
+  conjunto»): las únicas imágenes sin usar son del mismo centro y de casi los mismos pacientes que la puerta D de H31.
+- No se cambió ningún criterio. Medir H32a en las 1268 imágenes exigiría una enmienda, que solo puede pedir el autor
+  (D-4). Como no se ha descargado nada, esa opción sigue abierta.
+- **Lo que deja G0, sin medir nada:**
+  - el conjunto de Alzubaidi et al. 2023 no es independiente de HC18 ni de Multicentre Fetal Biometry (FP);
+  - su tamaño de píxel, estimado por los autores, se aparta de la calibración de Multicentre (mediana +3,5 %), lo que
+    importa con una tolerancia del 5 %.
+- **Estado de la línea D:** no queda ningún conjunto público, sin usar y con tamaño de píxel, para seguir probando la
+  guardia con datos humanos. El siguiente paso de la línea necesita datos nuevos (una colaboración o un conjunto que se
+  publique), no otro análisis de los mismos.
