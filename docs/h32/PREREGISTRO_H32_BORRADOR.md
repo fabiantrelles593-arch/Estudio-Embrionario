@@ -1,6 +1,8 @@
 # Preregistro H32 (BORRADOR): ¿conserva la guardia de estructura las cabezas nuevas sin perder seguridad? (línea D)
 
-> **Estado: BORRADOR, 5 dic 2026.** No se ha descargado ni abierto ninguna imagen. Para pasar a definitivo hacen falta
+> **Estado: APROBADO por el autor el 5 dic 2026, tal como estaba escrito, con el paso 1 de la descarga** («Aprobar y
+> paso 1»). El paso 2 (imágenes) sigue pendiente de D-3.
+> *(Texto original del estado: «BORRADOR, 5 dic 2026».)* No se ha descargado ni abierto ninguna imagen. Para pasar a definitivo hacen falta
 > la aprobación del autor tal como esté escrito y las decisiones de §9. Después: G0 (solo el readme y los CSV) →
 > código y pruebas → congelado con huella anotada aquí → subida a GitHub → descarga de imágenes y medida única.
 > **Solo investigación metodológica.** No es cribado, diagnóstico ni ayuda clínica; el semáforo no es un diagnóstico.
@@ -117,6 +119,37 @@
 
 | Id | Decisión | Quién |
 |---|---|---|
-| D-1 | Autorizar el paso 1 de la descarga (readme y artículo, sin imágenes) | Autor |
-| D-2 | Aprobar el borrador tal como está o pedir cambios (en particular los criterios 0,90 y +1 punto) | Autor |
+| D-1 | Autorizar el paso 1 de la descarga (readme y artículo, sin imágenes) | **Autor, 5 dic 2026: autorizado** |
+| D-2 | Aprobar el borrador tal como está o pedir cambios (en particular los criterios 0,90 y +1 punto) | **Autor, 5 dic 2026: aprobado tal como está escrito** |
 | D-3 | Autorizar el paso 2 (imágenes, ~1 GB), solo después de G0 y del congelado | Autor |
+
+## 10. G0 (5 dic 2026, sin abrir ninguna imagen)
+
+Fuentes: el artículo (Alzubaidi et al. 2023, doi:10.1016/j.dib.2023.109708, leído en PubMed Central), el `Readme.txt`
+(3944 bytes) y, de cada zip de Zenodo, solo el directorio central y los CSV de tamaño de píxel, leídos por rangos HTTP.
+Ninguna imagen se ha descargado ni abierto. Los archivos quedan en `data/h32_alzubaidi/`, fuera del repositorio.
+
+| Pregunta de G0 | Respuesta |
+|---|---|
+| Origen | **Dos conjuntos ya conocidos.** Las 999 «Diverse Fetal Head Images» son el entrenamiento de HC18 (`000_HC.png`…), con el que se ajustó y probó H27. Las 2833 de los tres planos son de FETAL_PLANES_DB (BCNatal, Barcelona) y conservan su nombre original con el número de paciente |
+| Solapamiento con lo ya usado (por nombre) | **Transtalámico: 1562 de 1565 imágenes ya se usaron** en H28, H30 y la puerta D de H31 (subconjunto FP de Multicentre Fetal Biometry). Transventricular (584) y transcerebeloso (684): ninguna imagen usada, pero 398 de 436 y 516 de 551 pacientes sí. Sin ningún paciente usado quedan 93 imágenes de 73 pacientes |
+| Tamaño de píxel | Un valor por imagen en el CSV, para las imágenes redimensionadas a 959 × 661. FETAL_PLANES_DB no lo trae, así que es una estimación de los autores. En las 1562 imágenes transtalámicas que también tienen la calibración de Multicentre, el cociente Alzubaidi / Multicentre tiene mediana 1,035 (percentiles 5–95: 0,99–1,43; extremos 0,45 y 2,28) |
+| Redimensionado | Las imágenes originales tenían proporciones de 1,4 a 1,65 y se llevaron todas a 959 × 661: en parte de ellas el píxel deja de ser cuadrado, y un solo valor por imagen no lo recoge |
+| Referencia de HC | Elipse de la «región del cerebro, cráneo incluido», dibujada por un doctorando. La validación fue de localización correcta o incorrecta, no de precisión de la medida |
+| Identificador de paciente | Sí, en el nombre del archivo (planos de FETAL_PLANES_DB) |
+| Ética | Imágenes públicas ya anonimizadas (CC BY 4.0); exención del comité de HBKU (QBRI-IRB-2023-24). Las de FETAL_PLANES_DB tienen además la aprobación del comité de BCNatal citada en H28 |
+
+**Consecuencias según §5:**
+
+- **H32b no es evaluable por diseño.** Necesita cortes transtalámicos nuevos y no queda ninguno (3 imágenes).
+- **H32a solo podría medirse en 1268 imágenes transventriculares y transcerebelosas** que nunca pasaron por la red,
+  pero son del mismo centro, de casi los mismos pacientes que la puerta D de H31, y con un tamaño de píxel estimado que
+  se aparta de la calibración de Multicentre (mediana +3,5 %, colas de más del 40 %). No sería el «otro conjunto» de la
+  pregunta (§2).
+- **No se descarga ninguna imagen (D-3 sin pedir).** Medir H32a en esas condiciones exigiría cambiar el preregistro;
+  la decisión es del autor (D-4).
+
+| Id | Decisión | Quién |
+|---|---|---|
+| D-4 | Cerrar H32 como «no evaluable por diseño» o enmendarlo para medir solo H32a en las 1268 imágenes, declarando sus límites antes de descargar | Autor |
+
