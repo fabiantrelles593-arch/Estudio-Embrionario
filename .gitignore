@@ -1,0 +1,37 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+# Datos: nunca se versionan datos biológicos ni crudos
+data/raw/
+data/private/
+data/fi1s/
+data/biological/
+data/pending_permission/
+*.tif
+*.tiff
+*.nrrd
+*.npy
+*.npz
+# Resultados voluminosos (los resúmenes pequeños en results/summary/ sí se versionan)
+results/raw/
+results/summary/*_stdout.json
+results/summary/*_stderr.txt
+# Datos externos (ADR-005): se descargan fuera de Git; solo se versiona su manifiesto
+data/external/
+# Imágenes humanas públicas (ADR-006): nunca entran en el repositorio, aunque su licencia lo permita
+data/hc18/
+*.mnc
+*.mnc.gz
+
+# Portal generado (scripts/portal_build.py); se regenera desde el repositorio
+portal/site/
+data/mcfb/
+data/acouslic/
+
+# Ejecuciones de demostración: imágenes y resultados por imagen en local (ADR-006)
+results/demo/
+results/api/

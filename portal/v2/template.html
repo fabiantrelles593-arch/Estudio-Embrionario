@@ -1,0 +1,1524 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GEOVIDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Geometría de la Vida: portal de investigación en morfometría, topología y modelado del desarrollo embrionario y fetal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: consola de instrumento. Columna editorial a la izquierda, paneles de lectura a la derecha; oscuro por defecto. */
+:root{
+  --void:#070b14; --deep:#0c1426; --panel:#101a2f; --raise:#16233d;
+  --paper:#e9eff8; --mineral:#8d9ab1; --line:rgba(141,154,177,.20);
+  --signal:#33e3c8; --lumen:#62aefc; --violet:#ab90ff;
+  --ok:#43d98a; --warn:#ffc552; --bad:#ff7070;
+  --glow:rgba(51,227,200,.14);
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-text:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --s-1:.8rem; --s0:1rem; --s1:1.2rem; --s2:1.5rem; --s3:2.1rem; --s4:3.1rem; --s5:clamp(2.6rem,6vw,4.6rem);
+  --r:6px; color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --void:#f3f6fb; --deep:#e7edf6; --panel:#ffffff; --raise:#eef3fa;
+  --paper:#0c1526; --mineral:#4b5a73; --line:rgba(25,45,80,.15);
+  --signal:#0b8a78; --lumen:#1f5cbc; --violet:#6747d6;
+  --ok:#14834a; --warn:#9a6300; --bad:#bf3434; --glow:rgba(11,138,120,.10); color-scheme:light}}
+:root[data-theme="light"]{
+  --void:#f3f6fb; --deep:#e7edf6; --panel:#ffffff; --raise:#eef3fa;
+  --paper:#0c1526; --mineral:#4b5a73; --line:rgba(25,45,80,.15);
+  --signal:#0b8a78; --lumen:#1f5cbc; --violet:#6747d6;
+  --ok:#14834a; --warn:#9a6300; --bad:#bf3434; --glow:rgba(11,138,120,.10); color-scheme:light}
+:root[data-theme="dark"]{
+  --void:#070b14; --deep:#0c1426; --panel:#101a2f; --raise:#16233d;
+  --paper:#e9eff8; --mineral:#8d9ab1; --line:rgba(141,154,177,.20);
+  --signal:#33e3c8; --lumen:#62aefc; --violet:#ab90ff;
+  --ok:#43d98a; --warn:#ffc552; --bad:#ff7070; --glow:rgba(51,227,200,.14); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--void); color:var(--paper); font:400 var(--s0)/1.6 var(--f-text); margin:0}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--void)}
+a{color:var(--lumen); text-underline-offset:3px}
+a:hover{color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal); outline-offset:3px; border-radius:3px}
+h1,h2,h3,h4{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.01em; overflow-wrap:break-word}
+h1{font-size:var(--s5); font-weight:800}
+h2{font-size:var(--s3); font-weight:600}
+h3{font-size:var(--s1); font-weight:600}
+p{margin:0}
+.mono,code,.metric{font-family:var(--f-mono); font-size:.86em}
+code{background:var(--raise); padding:.08em .35em; border-radius:4px; overflow-wrap:anywhere}
+.wrap{max-width:1180px; margin:0 auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 .72rem/1.4 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--signal)}
+.lede{font-size:var(--s1); color:var(--mineral); max-width:62ch}
+.prose{max-width:68ch; display:grid; gap:.9rem}
+.prose ul,.prose ol{margin:0; padding-left:1.2rem; display:grid; gap:.3rem}
+.muted{color:var(--mineral)}
+.btn{font:600 .9rem/1 var(--f-display); border:1px solid var(--line); background:var(--panel); color:var(--paper); padding:.7rem 1rem; border-radius:var(--r); cursor:pointer; text-decoration:none; display:inline-flex; gap:.5rem; align-items:center}
+.btn:hover{border-color:var(--signal); color:var(--paper)}
+.btn.primary{background:var(--signal); color:var(--void); border-color:var(--signal)}
+.btn.primary:hover{filter:brightness(1.08); color:var(--void)}
+.btn[aria-pressed="true"],.chip[aria-pressed="true"]{border-color:var(--signal); box-shadow:inset 0 0 0 1px var(--signal)}
+.chip{font:500 .78rem/1 var(--f-mono); border:1px solid var(--line); background:transparent; color:var(--paper); padding:.45rem .65rem; border-radius:999px; cursor:pointer}
+.chip:hover{border-color:var(--lumen)}
+input[type=search],input[type=text],select{font:400 .95rem var(--f-text); background:var(--panel); color:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:.65rem .8rem; width:100%}
+input[type=range]{width:100%; accent-color:var(--signal)}
+label{font:500 .82rem/1.3 var(--f-mono); color:var(--mineral)}
+table{border-collapse:collapse; width:100%; font-size:.9rem}
+th,td{text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top}
+th{font:600 .72rem/1.2 var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--mineral)}
+.scroll{overflow-x:auto}
+.tag{font:600 .68rem/1 var(--f-mono); letter-spacing:.06em; text-transform:uppercase; padding:.32rem .5rem; border-radius:4px; border:1px solid currentColor; display:inline-block; white-space:normal; max-width:100%}
+.tag.synth{color:var(--violet)} .tag.real{color:var(--signal)} .tag.sim{color:var(--warn)} .tag.doc{color:var(--lumen)} .tag.neg{color:var(--bad)}
+
+/* cabecera */
+.top{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb,var(--void) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.top .wrap{display:flex; align-items:center; gap:1rem; min-height:60px}
+.brand{display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--paper); font:800 1rem var(--f-display); letter-spacing:.06em}
+.brand svg{flex:none}
+.nav{display:flex; gap:.2rem; margin-left:auto; flex-wrap:wrap}
+.nav a{font:500 .8rem/1 var(--f-display); color:var(--mineral); text-decoration:none; padding:.55rem .5rem; border-radius:5px; white-space:nowrap}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--paper); background:var(--panel)}
+.menu-btn{display:none; margin-left:auto}
+.theme-btn{background:none; border:1px solid var(--line); color:var(--mineral); border-radius:5px; padding:.45rem .55rem; cursor:pointer; font:500 .75rem var(--f-mono)}
+@media (max-width:1320px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none; position:absolute; top:100%; left:0; right:0; background:var(--deep); border-bottom:1px solid var(--line); flex-direction:column; padding:.6rem max(16px,env(safe-area-inset-right,0px)) 1rem max(16px,env(safe-area-inset-left,0px))}
+  .nav.open{display:flex}
+}
+
+/* vistas */
+main{min-height:70vh}
+.view{padding-block:2.4rem 4rem}
+.crumb{font:500 .78rem var(--f-mono); color:var(--mineral); display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:1.2rem}
+.crumb a{color:var(--mineral)}
+.pagehead{display:grid; gap:.9rem; margin-bottom:2.2rem; max-width:860px}
+.statusline{display:flex; flex-wrap:wrap; gap:.4rem; align-items:center}
+.section{display:grid; gap:1.2rem; padding-block:2.2rem; border-top:1px solid var(--line)}
+.two{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:2.2rem; align-items:start}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:1.1rem}
+.readout{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:.7rem}
+.readout div{border-left:2px solid var(--line); padding:.15rem .7rem}
+.readout b{display:block; font:600 1.15rem var(--f-mono); font-variant-numeric:tabular-nums}
+.readout span{font:500 .72rem/1.3 var(--f-mono); color:var(--mineral)}
+.note{font-size:.88rem; color:var(--mineral); border-left:2px solid var(--violet); padding-left:.8rem}
+.warnbox{border:1px solid color-mix(in srgb,var(--warn) 55%,transparent); border-radius:var(--r); padding:.9rem 1rem; font-size:.92rem}
+
+/* hero */
+.hero{padding-block:3rem 2rem}
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; align-items:center}
+@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1 span{color:var(--signal)}
+.hero .ctas{display:flex; gap:.6rem; flex-wrap:wrap}
+.stage{position:relative; aspect-ratio:1/1; max-width:100%; border:1px solid var(--line); border-radius:10px; background:radial-gradient(circle at 50% 45%,var(--glow),transparent 62%),var(--deep); overflow:hidden}
+.stage canvas{width:100%; height:100%; display:block; cursor:grab; touch-action:none}
+.stage .cap{position:absolute; left:.8rem; right:.8rem; bottom:.7rem; display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; align-items:end; pointer-events:none}
+.stage .cap > *{pointer-events:auto}
+.stage .label{font:500 .7rem/1.35 var(--f-mono); color:var(--mineral); background:color-mix(in srgb,var(--deep) 80%,transparent); padding:.35rem .5rem; border-radius:4px; max-width:24ch}
+.stage .zoom{display:flex; gap:.3rem}
+.stage .zoom button{width:2rem; height:2rem; padding:0; justify-content:center}
+.morphs{display:flex; flex-wrap:wrap; gap:.4rem}
+
+/* diagrama de proceso */
+.flow{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.4rem}
+@media (max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow button{font:600 .82rem/1.25 var(--f-display); text-align:left; background:var(--panel); color:var(--paper); border:1px solid var(--line); border-radius:var(--r); padding:.8rem; cursor:pointer; position:relative; min-height:5.2rem}
+.flow button small{display:block; font:500 .66rem var(--f-mono); color:var(--mineral); margin-bottom:.35rem}
+.flow button[aria-pressed="true"]{border-color:var(--signal); background:var(--raise)}
+
+/* escalera de alcance */
+.ladder{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px}
+@media (max-width:760px){.ladder{grid-template-columns:minmax(0,1fr)}}
+.ladder div{padding:.7rem .6rem; background:var(--panel); font:600 .78rem/1.25 var(--f-display); border-top:3px solid var(--line)}
+.ladder div small{display:block; font:400 .7rem/1.35 var(--f-mono); color:var(--mineral); margin-top:.3rem}
+.ladder .here{border-top-color:var(--signal)}
+.ladder .no{opacity:.62}
+
+/* cifras */
+.facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem}
+.fact{border-top:1px solid var(--line); padding-top:.8rem; display:grid; gap:.35rem}
+.fact b{font:800 var(--s3) var(--f-display); color:var(--paper)}
+.fact .src{font:400 .74rem/1.4 var(--f-mono); color:var(--mineral)}
+
+/* atlas */
+.timeline{display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:2px; overflow-x:auto}
+@media (max-width:760px){.timeline{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.timeline button{font:600 .72rem var(--f-mono); padding:.7rem 0; border:0; cursor:pointer; color:var(--paper); background:var(--panel); border-bottom:3px solid var(--ph,var(--line))}
+.timeline button[aria-pressed="true"]{background:var(--raise); outline:1px solid var(--signal)}
+.legend{display:flex; flex-wrap:wrap; gap:.8rem; font:500 .72rem var(--f-mono); color:var(--mineral)}
+.legend i{display:inline-block; width:.8rem; height:.8rem; border-radius:2px; margin-right:.3rem; vertical-align:-1px}
+dl.kv{display:grid; grid-template-columns:auto minmax(0,1fr); gap:.45rem 1rem; margin:0}
+dl.kv dt{font:500 .76rem var(--f-mono); color:var(--mineral)}
+dl.kv dd{margin:0}
+
+/* laboratorio de motores */
+.labgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.labgrid a{background:var(--panel); padding:1.2rem; text-decoration:none; color:var(--paper); display:grid; gap:.55rem; align-content:start}
+.labgrid a:hover{background:var(--raise)}
+.labgrid .dim{font:800 2.2rem/1 var(--f-display); color:var(--signal)}
+.labgrid .math{font:500 .78rem var(--f-mono); color:var(--mineral)}
+.steps{display:flex; flex-wrap:wrap; gap:3px}
+.steps span{font:500 .66rem/1 var(--f-mono); padding:.4rem .45rem; background:var(--raise); color:var(--mineral)}
+.steps span.on{background:color-mix(in srgb,var(--signal) 22%,var(--panel)); color:var(--paper)}
+
+/* laboratorios */
+.lab{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.4rem; align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.lab canvas{width:100%; max-width:100%; border:1px solid var(--line); border-radius:var(--r); background:var(--deep); display:block}
+.controls{display:grid; gap:.8rem}
+.controls .row{display:grid; gap:.25rem}
+.seg{display:flex; flex-wrap:wrap; gap:.35rem}
+.light{display:flex; gap:.9rem; align-items:center; padding:1rem; border:1px solid var(--line); border-radius:var(--r); background:var(--panel)}
+.lamp{width:3.2rem; height:3.2rem; border-radius:50%; flex:none; border:2px solid var(--line); background:var(--raise)}
+.lamp.verde{background:var(--ok); box-shadow:0 0 22px color-mix(in srgb,var(--ok) 50%,transparent)}
+.lamp.amarilla{background:var(--warn); box-shadow:0 0 22px color-mix(in srgb,var(--warn) 50%,transparent)}
+.lamp.roja{background:var(--bad); box-shadow:0 0 22px color-mix(in srgb,var(--bad) 50%,transparent)}
+.grid-ed{display:grid; gap:1px; background:var(--line); border:1px solid var(--line); width:100%; max-width:420px; aspect-ratio:1/1; touch-action:none; user-select:none}
+.grid-ed span{background:var(--deep)}
+.grid-ed span.on{background:var(--violet)}
+.formula{font:500 1.05rem var(--f-mono); padding:.8rem 1rem; background:var(--raise); border-radius:var(--r); overflow-x:auto}
+.scales{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem}
+.scales figure{margin:0; display:grid; gap:.3rem}
+.scales figcaption{font:500 .72rem/1.35 var(--f-mono); color:var(--mineral)}
+
+/* evidencia, catálogo, biblioteca */
+.filters{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.filters input{max-width:360px}
+.rows{display:grid; gap:0}
+.study{display:grid; grid-template-columns:7rem minmax(0,1fr) 9rem; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line)}
+@media (max-width:760px){.study{grid-template-columns:minmax(0,1fr)}}
+.study .id{font:700 .95rem var(--f-mono); color:var(--signal)}
+.study .q{display:grid; gap:.4rem}
+.study .q .st{font-size:.88rem; color:var(--mineral)}
+.state{font:600 .7rem var(--f-mono); text-transform:uppercase; letter-spacing:.06em}
+.state.done{color:var(--ok)} .state.open{color:var(--warn)}
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem}
+.ds{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:1.1rem; display:grid; gap:.6rem; align-content:start}
+.refs{display:grid; gap:0}
+.ref{padding:.8rem 0; border-bottom:1px solid var(--line); display:grid; gap:.25rem}
+.ref .meta{font:400 .74rem var(--f-mono); color:var(--mineral)}
+
+/* fronteras */
+.lines{display:grid; gap:0}
+.line{display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:1.4rem; padding:1.4rem 0; border-bottom:1px solid var(--line)}
+@media (max-width:760px){.line{grid-template-columns:minmax(0,1fr)}}
+.line h3{font-size:var(--s2)}
+
+/* asistente */
+.ai{display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; max-width:900px}
+.ai .tabs{display:flex; gap:.4rem}
+.ai form{display:flex; gap:.5rem}
+.ai form input{flex:1}
+.hit{padding:.9rem 0; border-bottom:1px solid var(--line); display:grid; gap:.35rem}
+.hit .src{font:400 .74rem var(--f-mono); color:var(--mineral)}
+.hit mark{background:color-mix(in srgb,var(--signal) 30%,transparent); color:inherit; border-radius:2px}
+
+/* legal */
+.doc{display:grid; grid-template-columns:14rem minmax(0,1fr); gap:2rem}
+@media (max-width:860px){.doc{grid-template-columns:minmax(0,1fr)}}
+.doc nav{position:sticky; top:calc(env(safe-area-inset-top,0px) + 76px); align-self:start; display:grid; gap:.25rem; font:500 .8rem var(--f-display)}
+.doc nav button{background:none; border:0; color:var(--mineral); text-align:left; cursor:pointer; padding:.35rem 0; font:inherit}
+.doc nav button:hover{color:var(--signal)}
+.mdx{display:grid; gap:.9rem; max-width:72ch}
+.mdx h1{font-size:var(--s3)} .mdx h2{font-size:var(--s2); margin-top:1.4rem}
+.mdx blockquote{margin:0; border-left:2px solid var(--warn); padding-left:1rem; color:var(--mineral)}
+.mdx ul,.mdx ol{padding-left:1.2rem; margin:0; display:grid; gap:.35rem}
+
+/* ejecuciones reales */
+.real{display:grid; gap:1rem; padding:1.4rem; margin-bottom:2rem; border:1px solid color-mix(in srgb,var(--signal) 40%,var(--line)); border-radius:10px; background:linear-gradient(180deg,color-mix(in srgb,var(--signal) 6%,var(--panel)),var(--panel))}
+.realhead{display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:end}
+.realhead > div:first-child{display:grid; gap:.4rem; min-width:0}
+.panels{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:.8rem}
+.pn{margin:0; display:grid; gap:.4rem; align-content:start; min-width:0}
+.pn figcaption,.pcap{font:500 .74rem/1.3 var(--f-mono); color:var(--mineral)}
+.pn figcaption b,.pcap b{color:var(--signal); margin-right:.3rem}
+.pn canvas{width:100%; height:auto; border:1px solid var(--line); border-radius:var(--r); background:#000; display:block}
+.slices{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem}
+@media (max-width:760px){.slices{grid-template-columns:minmax(0,1fr)}}
+.flowline{display:flex; flex-wrap:wrap; gap:3px}
+.flowline span{font:500 .72rem/1 var(--f-mono); padding:.5rem .6rem; background:var(--raise); color:var(--paper)}
+.flowline span:not(:last-child)::after{content:" →"; color:var(--signal)}
+.rec summary{cursor:pointer; font:500 .8rem var(--f-mono); color:var(--lumen)}
+.rec pre{max-height:320px; overflow:auto; font:400 .72rem/1.45 var(--f-mono); background:var(--deep); padding:.8rem; border-radius:var(--r); white-space:pre-wrap; overflow-wrap:anywhere}
+.credit{font:400 .74rem/1.5 var(--f-mono); color:var(--mineral)}
+.cmp td:nth-child(2),.cmp td:nth-child(3){font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.gallery{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(min(78vw,280px),1fr); gap:.9rem; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:.6rem}
+.gcard{scroll-snap-align:start; margin:0; display:grid; gap:.5rem; align-content:start; background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:.6rem; color:var(--paper); text-decoration:none}
+.gcard:hover{border-color:var(--signal); color:var(--paper)}
+.gcard canvas{width:100%; aspect-ratio:4/3; height:auto; background:#000; border-radius:4px; display:block}
+.gcard dl{font-size:.8rem; gap:.2rem .7rem}
+.gcard .gt{font:600 .92rem/1.25 var(--f-display)}
+.scope td:first-child{font:600 .86rem/1.35 var(--f-display); width:16rem}
+.cert td:first-child{font:500 .74rem/1.35 var(--f-mono); color:var(--mineral); width:11rem}
+.imdrf{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px}
+@media (max-width:860px){.imdrf{grid-template-columns:minmax(0,1fr)}}
+.imdrf > div{background:var(--panel); padding:1rem; border-top:4px solid var(--line); display:grid; gap:.4rem; align-content:start}
+.imdrf .ok{border-top-color:var(--ok)} .imdrf .part{border-top-color:var(--warn)} .imdrf .no{border-top-color:var(--line); opacity:.8}
+.imdrf small{font:400 .78rem/1.45 var(--f-mono); color:var(--mineral)}
+.labsteps{list-style:none; margin:0; padding:0; display:grid; gap:0; counter-reset:none}
+.labsteps > li{display:grid; grid-template-columns:13rem minmax(0,1fr); gap:1.2rem; padding:1.1rem 0; border-top:1px solid var(--line)}
+@media (max-width:760px){.labsteps > li{grid-template-columns:minmax(0,1fr)}}
+.labsteps h3{font-size:1rem; color:var(--signal)}
+.labsteps pre{max-height:360px; overflow:auto; font:400 .74rem/1.45 var(--f-mono); background:var(--deep); padding:.8rem; border-radius:var(--r); white-space:pre-wrap}
+/* asistente flotante */
+.aifab{position:fixed; right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:40; border-radius:999px; box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.aidrawer{position:fixed; right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(72px + env(safe-area-inset-bottom,0px)); z-index:41; width:min(420px,calc(100vw - 32px)); max-height:min(70vh,560px); display:grid; grid-template-rows:auto auto minmax(0,1fr); gap:.6rem; background:var(--deep); border:1px solid var(--line); border-radius:10px; padding:.9rem; box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.aidrawer form{display:flex; gap:.4rem}
+.aidrawer form input{flex:1; min-width:0}
+.aidrawer #aiDOut{overflow:auto; font-size:.9rem}
+footer{border-top:1px solid var(--line); padding-block:2rem 3rem; font-size:.86rem; color:var(--mineral)}
+footer .wrap{display:grid; gap:1rem}
+footer .links{display:flex; flex-wrap:wrap; gap:1rem}
+@media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important; scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="GEOVIDA, inicio">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="var(--signal)" stroke-width="1.5"/><ellipse cx="15" cy="15" rx="13" ry="5.2" fill="none" stroke="var(--lumen)" stroke-width="1.2" transform="rotate(-32 15 15)"/><circle cx="19.5" cy="10.5" r="3" fill="var(--violet)"/></svg>
+      GEOVIDA
+    </a>
+    <button class="btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#acerca">About</a>
+      <a href="#atlas">Developmental Atlas</a>
+      <a href="#motores">Computational Engines</a>
+      <a href="#laboratorio">Laboratory</a>
+      <a href="#fronteras">Research Frontiers</a>
+      <a href="#evidencia">Experimental Evidence</a>
+      <a href="#morpho-trace">Methods</a>
+      <a href="#datos">Data Resources</a>
+      <a href="#biblioteca">Publications</a>
+      <a href="#geovida-ai">GeoVida AI</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Cambiar entre tema claro y oscuro">tema</button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================== INICIO ============================== -->
+<section class="view" data-view="inicio" aria-label="Inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div style="display:grid; gap:1.3rem; min-width:0">
+        <p class="eyebrow">Scientific Research &amp; Computational Embryology Platform</p>
+        <h1>Geometría de la Vida: explorando la arquitectura <span>matemática</span> del desarrollo biológico.</h1>
+        <p class="lede">Geometría de la Vida integra matemática aplicada, biología del desarrollo, morfometría, topología y computación científica para investigar las transformaciones que experimentan las estructuras biológicas a lo largo del desarrollo embrionario y fetal.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#que-es" data-scroll="que-es">Explore GeoVida</a>
+          <a class="btn" href="#motores">Enter Computational Lab</a>
+          <a class="btn" href="#atlas">Explore Developmental Atlas</a>
+          <a class="btn" href="#evidencia">Discover Research Results</a>
+        </div>
+        <p class="note">Plataforma de investigación con orientación biomédica. Qué hace hoy y qué falta para un uso clínico: <a href="#alcance" data-scroll="alcance">alcance y traslación clínica</a>.</p>
+      </div>
+      <div style="display:grid; gap:.7rem; min-width:0">
+        <div class="stage" id="stage">
+          <canvas id="hero3d" tabindex="0" role="img" aria-label="Estructura procedural en 3D que se transforma entre cuatro formas del desarrollo temprano. Arrastre o use las flechas para girarla."></canvas>
+          <div class="cap">
+            <p class="label" id="morphLabel">Modelo procedural conceptual. No es una reconstrucción de un embrión real.</p>
+            <div class="zoom"><button class="btn" id="zoomOut" aria-label="Alejar">−</button><button class="btn" id="zoomIn" aria-label="Acercar">+</button></div>
+          </div>
+        </div>
+        <div class="morphs" role="group" aria-label="Forma de la estructura">
+          <button class="chip" data-morph="0" aria-pressed="true">Segmentación</button>
+          <button class="chip" data-morph="1" aria-pressed="false">Blastocisto</button>
+          <button class="chip" data-morph="2" aria-pressed="false">Gastrulación</button>
+          <button class="chip" data-morph="3" aria-pressed="false">Eje embrionario</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="section" id="que-es">
+      <p class="eyebrow">What is Geometría de la Vida?</p>
+      <h2>Convertir imágenes del desarrollo en medidas que se puedan comparar, y decir cuándo esas medidas son fiables.</h2>
+      <div class="two">
+        <div class="prose">
+          <p><b>El problema.</b> El desarrollo es un cambio de forma. Para estudiarlo con números hace falta medir estructuras en imágenes, y cada medida depende de la resolución, de la segmentación, de la calibración y de quién o qué traza el contorno. Muchos estudios publican la medida y omiten cuánto de ella es técnica.</p>
+          <p><b>Por qué la forma.</b> El tamaño, la curvatura, la conectividad y la proporción de una estructura cambian de manera ordenada entre estadios. Medirlas permite comparar especímenes y etapas con un lenguaje común.</p>
+          <p><b>Herramientas.</b> Morfometría (área, volumen, superficie, momentos), morfometría geométrica con landmarks y Procrustes, topología digital (números de Betti y característica de Euler), análisis multiescala y estadística de la incertidumbre.</p>
+          <p><b>Imagen.</b> El software lee volúmenes y cortes (NIfTI, MINC, imágenes 2D), comprueba la calibración espacial de cada archivo y la coherencia entre imagen y máscara antes de medir.</p>
+          <p><b>Representación.</b> Máscaras binarias, contornos, mallas y nubes de landmarks, siempre con su unidad física.</p>
+        </div>
+        <div class="prose">
+          <p><b>Comparación.</b> Las medidas se contrastan con verdades analíticas en fantomas, con estimadores independientes y con referencias expertas de conjuntos públicos.</p>
+          <p><b>Estabilidad.</b> Cada medida puede llevar un certificado que comprueba si es estable ante volteos de la imagen, si la forma es la esperada y si el caso cae dentro del dominio en que se calibró. Si no, el sistema se abstiene.</p>
+          <p><b>Contribución buscada.</b> Señales de fiabilidad derivadas de la física de la medida, calibradas contra verdad conocida y con una guardia que se niega fuera de su dominio.</p>
+          <p><b>Límites.</b> Los datos reales usados son de ratón y de ecografía fetal 2D pública. No hay seguimiento longitudinal real ni validación clínica.</p>
+          <p><b>Futuro.</b> Réplicas con nuevos conjuntos públicos, componentes de varianza con observadores humanos y un asistente documental con citas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="flowTitle">
+      <p class="eyebrow">De la biología a la interpretación</p>
+      <h2 id="flowTitle">Seis etapas, y qué parte del código hace cada una.</h2>
+      <div class="flow" id="flow" role="group" aria-label="Etapas del proceso"></div>
+      <div class="panel" id="flowDetail" aria-live="polite"></div>
+    </section>
+
+    <section class="section" aria-labelledby="impactTitle">
+      <p class="eyebrow">Scientific Impact</p>
+      <h2 id="impactTitle">Por qué importa medir bien el desarrollo.</h2>
+      <div class="facts" id="facts"></div>
+      <p class="muted" style="max-width:72ch">Estas cifras describen la carga de los trastornos congénitos en el mundo; no significan que todos se puedan prevenir ni que un software los detecte. Estudiar cómo se forman las estructuras exige medirlas de forma reproducible y saber cuándo una medida no es fiable. Ahí trabaja GeoVida: herramientas que pueden ayudar a investigar y caracterizar alteraciones del desarrollo.</p>
+    </section>
+
+    <section class="section" aria-labelledby="galTitle">
+      <p class="eyebrow">Muestras analizadas por el motor</p>
+      <h2 id="galTitle">Imágenes reales, con su procedencia y lo que el software hizo con ellas.</h2>
+      <div class="gallery" id="homeGallery"></div>
+    </section>
+
+    <section class="section" id="alcance" aria-labelledby="scopeTitle">
+      <p class="eyebrow">Alcance, evidencia y traslación clínica</p>
+      <h2 id="scopeTitle">Orientación biomédica, con cada módulo en el escalón que ha demostrado.</h2>
+      <p class="lede">GeoVida es una plataforma de investigación computacional con orientación biomédica y una línea de desarrollo dirigida a evaluar futuras aplicaciones de apoyo clínico. Sus módulos tienen distintos niveles de implementación y validación.</p>
+      <div class="scroll"><table class="scope">
+        <tr><th>Pregunta</th><th>Respuesta a fecha de este portal</th></tr>
+        <tr><td>Qué hace hoy el software</td><td>Lee imágenes y volúmenes comprobando su calibración; segmenta o usa máscaras publicadas; mide área, perímetro, volumen, superficie, forma y topología; y emite para cada medida un certificado de fiabilidad que puede abstenerse.</td></tr>
+        <tr><td>Qué resultados tiene</td><td>En ecografía fetal 2D de cabeza: 3 de 187 verdes fallan en HC18 (1,6 %) y 36 de 824 en otros centros (4,4 %), con un instrumento congelado. Fuera de su propósito se abstiene en 9 de cada 10 imágenes. Resultados negativos y no evaluables publicados en ratón.</td></tr>
+        <tr><td>Qué capacidades están evaluadas</td><td>Medida 2D y certificado con datos humanos públicos; medidas 3D contrastadas con implementaciones independientes; topología contrastada con GUDHI; trayectorias 4D y escala 5D solo con datos sintéticos.</td></tr>
+        <tr><td>Qué está en investigación</td><td>Separación de variación técnica y biológica (MORPHO-TRACE), índice de estructura de la guardia, eje de escala con volúmenes reales, series longitudinales.</td></tr>
+        <tr><td>Qué falta para una aplicación clínica</td><td>Estudios prospectivos en una institución con aprobación ética, con profesionales y pacientes; validación externa independiente; definición de un uso previsto concreto; sistema de gestión de calidad del software; evaluación de seguridad y de riesgos.</td></tr>
+        <tr><td>Qué requisitos regulatorios habría</td><td>Un software con finalidad médica es un dispositivo médico. En Perú, la evaluación corresponde a la autoridad sanitaria según la normativa de dispositivos médicos (el mandato cita el DS 003-2020-SA; <b>[PV]</b> pendiente de confirmar por un asesor). Nada de esto se ha iniciado.</td></tr>
+      </table></div>
+      <div class="ladder" aria-label="Escalera de alcance">
+        <div class="here">Investigación<small>Aquí trabaja el proyecto</small></div>
+        <div class="here">Caracterización morfológica<small>Medidas con incertidumbre</small></div>
+        <div class="no">Detección de diferencias<small>Solo en estudios preregistrados</small></div>
+        <div class="no">Cribado<small>Requiere validación clínica</small></div>
+        <div class="no">Diagnóstico<small>Requiere validación clínica</small></div>
+        <div class="no">Pronóstico<small>Requiere validación clínica</small></div>
+        <div class="no">Prevención<small>Fuera del alcance del software</small></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="enginesTitle">
+      <p class="eyebrow">The Morphological Computing Lab</p>
+      <h2 id="enginesTitle">Motores y laboratorios, con su estado real.</h2>
+      <div class="labgrid" id="homeEngines"></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============================== ACERCA ============================== -->
+<section class="view" data-view="acerca" hidden aria-label="Acerca">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>About</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">About the Founder and Project</p>
+      <h1>Benjamín Fabián Ugarte Trelles</h1>
+      <p class="lede">Founder and Project Lead — Geometría de la Vida.</p>
+    </div>
+    <div class="two">
+      <div class="prose">
+        <p>Geometría de la Vida es un proyecto de investigación computacional personal sobre la forma del desarrollo embrionario y fetal. No es una institución ni una empresa, y no tiene afiliaciones, patrocinios ni colaboraciones institucionales.</p>
+        <p><b>Historia.</b> El trabajo empezó con prototipos de medida y visualización. En noviembre de 2026 se tomó como base canónica la biblioteca <code>geovida</code> (ADR-001), y desde entonces cada estudio se preregistra antes de abrir los datos y se publica con su resultado, sea positivo o negativo. A fecha de este portal hay más de treinta estudios registrados, una errata pública y un manuscrito preparado para IEEE Transactions on Ultrasonics, que no está revisado por pares.</p>
+        <p><b>Líneas de trabajo.</b> Fiabilidad de la medida (certificado y guardia de dominio), morfometría 3D, topología digital, análisis multiescala y variación técnica frente a biológica (MORPHO-TRACE).</p>
+        <p><b>Contacto.</b> Por ahora, mediante las incidencias del repositorio: <a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/issues" target="_blank" rel="noopener">github.com/fabiantrelles593-arch/Estudio-Embrionario/issues</a>. El proyecto tendrá un correo propio, que se publicará aquí cuando exista y lo apruebe un adulto responsable.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:.8rem">Quién hizo qué</h3>
+        <div class="scroll"><table>
+          <tr><th>Elemento</th><th>Autoría</th></tr>
+          <tr><td>Dirección, preguntas e interpretación</td><td>El fundador</td></tr>
+          <tr><td>Código de <code>geovida</code></td><td>El fundador, con ayuda de asistentes de IA (Claude, de Anthropic) bajo su revisión</td></tr>
+          <tr><td>Colaboradores</td><td>Ninguno registrado a esta fecha</td></tr>
+          <tr><td>Conjuntos de datos</td><td>Sus autores originales (ver Data Resources)</td></tr>
+          <tr><td>Bibliotecas de software</td><td>Sus proyectos (NumPy, SciPy, scikit-image, PyTorch, OpenCV, nibabel, GUDHI…)</td></tr>
+          <tr><td>Publicaciones citadas</td><td>Sus autores (ver Publications)</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ATLAS ============================== -->
+<section class="view" data-view="atlas" hidden aria-label="Atlas del desarrollo">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Developmental Atlas</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Developmental Atlas · Homo sapiens · estadios de Carnegie</p>
+      <h1>Del cigoto al final del periodo embrionario, en 23 estadios.</h1>
+      <p class="lede">Edad embrionaria en días post ovulación; la edad gestacional clínica suma 14 días. Las edades y longitudes proceden de la tabla de estadios de Carnegie; los rasgos son paráfrasis orientativas.</p>
+      <div class="statusline"><span class="tag doc">Datos tabulados de una fuente pública</span><span class="tag synth">Sin imágenes reales</span></div>
+    </div>
+    <div class="legend" id="phaseLegend"></div>
+    <div class="timeline" id="timeline" role="group" aria-label="Estadios de Carnegie" style="margin-top:.8rem"></div>
+    <div class="section" style="border-top:0">
+      <div class="two">
+        <div class="prose" id="stageInfo" aria-live="polite"></div>
+        <div class="panel" id="stagePanel"></div>
+      </div>
+    </div>
+    <section class="section">
+      <h2>Otros organismos</h2>
+      <div class="prose">
+        <p>El ratón se describe con los estadios de Theiler (TS1–TS28) y el pez cebra con las etapas de Kimmel et al. (1995), en horas después de la fecundación. El proyecto ha medido ratón E15.5 (micro-TC de MusMorph) y embriones de ratón por ecografía de alta frecuencia (Qiu 2021). No tiene datos de pez cebra.</p>
+        <p><b>Las escalas de distintas especies no se convierten entre sí.</b> Un estadio de Carnegie y un estadio de Theiler no son equivalentes directos aunque compartan rasgos.</p>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============================== MOTORES ============================== -->
+<section class="view" data-view="motores" hidden aria-label="Motores computacionales">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Computational Engines</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">The Morphological Computing Lab</p>
+      <h1>Cuatro motores, tres laboratorios de método.</h1>
+      <p class="lede">El estado de cada motor sale de los resultados del repositorio. Los escalones encendidos son los que tienen evidencia.</p>
+    </div>
+    <div class="labgrid" id="allEngines"></div>
+  </div>
+</section>
+
+<!-- ============================== MOTOR 2D ============================== -->
+<section class="view" data-view="motor-2d" hidden aria-label="Motor 2D">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#motores">Engines</a><span>/</span><span>2D</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">2D Planar Morphometric and Shape Analysis</p>
+      <h1>Medir una forma plana a partir de su máscara.</h1>
+      <div class="statusline" data-status="2d"></div>
+    </div>
+    <section class="real" id="real2d" aria-labelledby="real2dTitle">
+      <div class="realhead">
+        <div><p class="eyebrow">Ejecución real del motor · HC18, ecografía fetal 2D de cabeza</p>
+        <h2 id="real2dTitle">De la imagen a la medida, paso a paso.</h2></div>
+        <div class="seg" id="r2sel" role="group" aria-label="Muestra"></div>
+      </div>
+      <p class="muted" style="max-width:78ch">Seis imágenes de la partición de prueba de H27, elegidas a intervalos fijos de la lista (sin mirar su resultado). Cada una pasa por la red congelada de H27, el certificado y la morfometría 2D de <code>geovida</code>; la anotación de los autores de HC18 sirve de referencia. Es ecografía fetal del plano de la cabeza, no un embrión temprano.</p>
+      <div class="panels">
+        <figure class="pn"><figcaption><b>A</b> Imagen original</figcaption><canvas id="pA" width="520" height="350"></canvas></figure>
+        <figure class="pn"><figcaption><b>B</b> Región de interés</figcaption><canvas id="pB" width="520" height="350"></canvas></figure>
+        <figure class="pn"><figcaption><b>C</b> Segmentación del motor</figcaption><canvas id="pC" width="520" height="350"></canvas></figure>
+        <figure class="pn"><figcaption><b>D</b> Contorno: motor <span style="color:var(--signal)">━</span> · anotación <span style="color:var(--warn)">┅</span></figcaption><canvas id="pD" width="520" height="350"></canvas></figure>
+        <div class="pn"><p class="pcap"><b>E</b> Medidas morfométricas</p><div class="scroll"><table id="pE"></table></div></div>
+        <div class="pn"><p class="pcap"><b>F</b> Fiabilidad y calidad</p><div id="pF"></div></div>
+      </div>
+      <details class="rec"><summary>Registro de ejecución (JSON)</summary><pre id="r2rec"></pre></details>
+      <p class="credit" id="r2credit"></p>
+    </section>
+    <h2 style="margin:2.4rem 0 1rem">Laboratorio sintético: cómo responde cada descriptor</h2>
+    <div class="lab" id="lab2d">
+      <div style="display:grid; gap:.6rem">
+        <canvas id="c2d" width="480" height="360" role="img" aria-label="Imagen sintética, máscara o contorno de la forma"></canvas>
+        <div class="seg" role="group" aria-label="Vista">
+          <button class="chip" data-v2d="img" aria-pressed="true">Imagen</button>
+          <button class="chip" data-v2d="mask" aria-pressed="false">Máscara</button>
+          <button class="chip" data-v2d="cont" aria-pressed="false">Contorno</button>
+        </div>
+        <span class="tag synth" style="justify-self:start">Imagen sintética de demostración, píxel de 0,1 mm</span>
+      </div>
+      <div class="controls">
+        <div class="row"><label for="s2shape">Forma</label>
+          <select id="s2shape"><option value="ellipse">Elipse</option><option value="lobed">Contorno lobulado</option><option value="notch">Elipse con concavidad</option></select></div>
+        <div class="row"><label for="s2a">Semieje mayor: <span id="s2av"></span> px</label><input type="range" id="s2a" min="20" max="105" value="80"></div>
+        <div class="row"><label for="s2b">Semieje menor: <span id="s2bv"></span> px</label><input type="range" id="s2b" min="15" max="90" value="52"></div>
+        <div class="row"><label for="s2n">Ruido de la imagen: <span id="s2nv"></span></label><input type="range" id="s2n" min="0" max="60" value="18"></div>
+        <div class="row"><label for="s2t">Umbral de segmentación: <span id="s2tv"></span></label><input type="range" id="s2t" min="40" max="210" value="128"></div>
+        <div class="readout" id="r2d"></div>
+        <p class="note" id="n2d"></p>
+      </div>
+    </div>
+    <section class="section">
+      <h2>Variables y definiciones</h2>
+      <div class="scroll"><table>
+        <tr><th>Variable</th><th>Definición</th><th>Unidad</th><th>Límite conocido</th></tr>
+        <tr><td>Área</td><td>Píxeles de la máscara × área del píxel</td><td>mm²</td><td>Sesga al alza o a la baja según el umbral</td></tr>
+        <tr><td>Perímetro</td><td>Longitud del contorno extraído por marching squares</td><td>mm</td><td>Sensible al ruido del borde y a la resolución</td></tr>
+        <tr><td>Relación de aspecto</td><td>Raíz del cociente de los autovalores de la matriz de segundos momentos</td><td>—</td><td>Indefinida en máscaras casi vacías</td></tr>
+        <tr><td>Circularidad</td><td>4πA / P²</td><td>—</td><td>Depende del perímetro digital; 1 solo para el disco ideal</td></tr>
+        <tr><td>Solidez</td><td>Área / área de la envolvente convexa</td><td>—</td><td>Detecta concavidades, no su posición</td></tr>
+        <tr><td>Excentricidad</td><td>√(1 − λ₂/λ₁) de los segundos momentos</td><td>—</td><td>Igual a la de la elipse equivalente</td></tr>
+        <tr><td>Hu φ₁, φ₂</td><td>Invariantes de momentos normalizados (Hu 1962)</td><td>—</td><td>Invariantes a traslación, escala y rotación en el continuo</td></tr>
+      </table></div>
+    </section>
+    <section class="section"><h2>Evidencia del proyecto</h2><div class="prose" id="ev2d"></div></section>
+  </div>
+</section>
+
+<!-- ============================== MOTOR 3D ============================== -->
+<section class="view" data-view="motor-3d" hidden aria-label="Motor 3D">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#motores">Engines</a><span>/</span><span>3D</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">3D Volumetric Reconstruction and Morphometric Quantification</p>
+      <h1>Volúmenes, vóxeles y la topología de lo que se segmenta.</h1>
+      <div class="statusline" data-status="3d"></div>
+    </div>
+    <section class="real" id="real3d" aria-labelledby="real3dTitle">
+      <div class="realhead"><div><p class="eyebrow">Ejecución real del motor · Qiu et al. 2021, ecografía 3D de embrión de ratón</p>
+      <h2 id="real3dTitle">Volumen original, segmentación publicada, malla y medida.</h2></div></div>
+      <div class="flowline" aria-label="Secuencia"><span>Volumen original</span><span>Comprobación de cabeceras</span><span>Máscara de cuerpo publicada</span><span>Malla (marching cubes)</span><span>Medida y topología</span><span>Registro</span></div>
+      <div class="lab">
+        <div style="display:grid; gap:.6rem; min-width:0">
+          <div class="stage"><canvas id="mesh3d" tabindex="0" role="img" aria-label="Malla de la superficie del embrión de ratón. Arrastre para girar, rueda para ampliar."></canvas>
+            <div class="cap"><p class="label" id="meshLabel"></p><div class="zoom"><button class="btn" data-mv="front" aria-label="Vista frontal">F</button><button class="btn" data-mv="side" aria-label="Vista lateral">L</button><button class="btn" data-mv="top" aria-label="Vista superior">S</button><button class="btn" id="meshWire" aria-pressed="false" aria-label="Mostrar aristas">▦</button></div></div></div>
+        </div>
+        <div class="controls"><div class="readout" id="r3real"></div><p class="note" id="n3real"></p></div>
+      </div>
+      <div class="slices">
+        <figure class="pn"><figcaption>Axial</figcaption><canvas id="slAx" width="360" height="300"></canvas></figure>
+        <figure class="pn"><figcaption>Coronal</figcaption><canvas id="slCo" width="360" height="300"></canvas></figure>
+        <figure class="pn"><figcaption>Sagital</figcaption><canvas id="slSa" width="360" height="300"></canvas></figure>
+      </div>
+      <p class="muted" style="font-size:.86rem">Cortes por el centroide de la máscara, con su contorno superpuesto. Ejes de la matriz del archivo (i, j, k); la orientación anatómica no está declarada en la cabecera.</p>
+      <details class="rec"><summary>Registro de ejecución (JSON)</summary><pre id="r3rec"></pre></details>
+      <p class="credit" id="r3credit"></p>
+    </section>
+    <h2 style="margin:2.4rem 0 1rem">Fantomas sintéticos: topología con verdad conocida</h2>
+    <div class="lab">
+      <div style="display:grid; gap:.6rem">
+        <div class="stage"><canvas id="c3d" tabindex="0" role="img" aria-label="Fantoma 3D sintético. Arrastre para girarlo."></canvas>
+          <div class="cap"><p class="label">Fantoma matemático sintético. Valores analíticos, no un espécimen.</p></div></div>
+        <div class="seg" role="group" aria-label="Fantoma">
+          <button class="chip" data-ph="sphere" aria-pressed="true">Esfera</button>
+          <button class="chip" data-ph="shell" aria-pressed="false">Esfera hueca</button>
+          <button class="chip" data-ph="torus" aria-pressed="false">Toro</button>
+          <button class="chip" data-ph="two" aria-pressed="false">Dos esferas</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="readout" id="r3d"></div>
+        <div class="formula">χ = β₀ − β₁ + β₂</div>
+        <div class="prose">
+          <p><b>Qué mide el motor 3D.</b> Volumen (vóxeles × volumen del vóxel), área de superficie por marching cubes, dimensiones, centro de masa y números de Betti con un par de adyacencias explícito (6/26 o 26/6).</p>
+          <p><b>Calibración.</b> Antes de medir, <code>calibcheck</code> comprueba el espaciado, la orientación y la coincidencia imagen–máscara, y <code>contentcheck</code> comprueba que la máscara cae sobre la anatomía de su imagen (E3: apoyado fuera de muestra).</p>
+          <p><b>Por qué no hay un espécimen real aquí.</b> Mostrar una malla derivada de datos externos exige publicarla con su ficha de atribución. Está pendiente.</p>
+        </div>
+      </div>
+    </div>
+    <section class="section"><h2>Evidencia del proyecto</h2><div class="prose" id="ev3d"></div></section>
+  </div>
+</section>
+
+<!-- ============================== MOTOR 4D ============================== -->
+<section class="view" data-view="motor-4d" hidden aria-label="Motor 4D">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#motores">Engines</a><span>/</span><span>4D</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">4D Spatiotemporal Developmental Trajectory Analysis · (x, y, z, t)</p>
+      <h1>El tiempo del desarrollo, y los tres tipos de dato que se confunden con él.</h1>
+      <div class="statusline" data-status="4d"></div>
+    </div>
+    <section class="real" id="real4d" aria-labelledby="real4dTitle">
+      <div class="realhead"><div><p class="eyebrow">Ejecución real del motor · Qiu et al. 2021 · embriones de ratón por estadio</p>
+      <h2 id="real4dTitle">Un embrión distinto en cada estadio: comparación transversal, no seguimiento.</h2></div></div>
+      <p class="warnbox" id="r4label"></p>
+      <div class="lab">
+        <div style="display:grid; gap:.6rem; min-width:0">
+          <div class="stage"><canvas id="mesh4d" tabindex="0" role="img" aria-label="Malla del embrión de ratón del estadio elegido, a escala común entre estadios"></canvas>
+            <div class="cap"><p class="label" id="m4label"></p></div></div>
+          <div class="controls">
+            <div class="row"><label for="st4">Estadio: <span id="st4v"></span></label><input type="range" id="st4" min="0" max="0" value="0" step="1"></div>
+            <div class="seg"><button class="btn" id="pl4" aria-pressed="false">Reproducir</button><button class="btn" id="rs4">Reiniciar</button></div>
+          </div>
+        </div>
+        <div class="controls">
+          <canvas id="vol4d" width="480" height="260" role="img" aria-label="Volumen por estadio con la tendencia de la cohorte" style="width:100%; border:1px solid var(--line); border-radius:var(--r); background:var(--deep)"></canvas>
+          <div class="readout" id="r4real"></div>
+          <p class="note" id="n4real"></p>
+        </div>
+      </div>
+      <details class="rec"><summary>Registro de la serie (JSON)</summary><pre id="r4rec"></pre></details>
+    </section>
+    <h2 style="margin:2.4rem 0 1rem">Tipos de dato temporal y simulación</h2>
+    <div class="scroll"><table>
+      <tr><th>Tipo de dato</th><th>Qué es</th><th>¿Lo tiene el proyecto?</th></tr>
+      <tr><td><span class="tag real">Longitudinal real</span></td><td>El mismo espécimen o la misma persona, en varias adquisiciones comparables</td><td>No</td></tr>
+      <tr><td><span class="tag doc">Transversal</span></td><td>Especímenes distintos en estadios distintos</td><td>Sí (ratón E15.5 y otros estadios de MusMorph; ecografía de ratón por estadio)</td></tr>
+      <tr><td><span class="tag doc">Pseudo-tiempo</span></td><td>Un orden temporal estimado a partir de datos transversales</td><td>Sí, en análisis exploratorios</td></tr>
+      <tr><td><span class="tag sim">Simulación</span></td><td>Crecimiento generado por un modelo</td><td>Sí (<code>traj4d</code>, H8)</td></tr>
+    </table></div>
+    <div class="lab section">
+      <div style="display:grid; gap:.6rem"><canvas id="c4d" width="480" height="300" role="img" aria-label="Curva de crecimiento simulada y forma en el instante elegido"></canvas>
+        <span class="tag sim" style="justify-self:start">Simulación. No es una secuencia observada</span></div>
+      <div class="controls">
+        <div class="row"><label for="t4">Tiempo simulado: <span id="t4v"></span></label><input type="range" id="t4" min="0" max="100" value="40"></div>
+        <div class="readout" id="r4d"></div>
+        <p class="note">Modelo de Gompertz V(t) = V∞·exp(−b·e^(−c·t)) con parámetros ilustrativos. Sirve para explicar qué se mide en un análisis 4D (volumen, tasa de cambio, forma), no para describir ningún embrión.</p>
+      </div>
+    </div>
+    <section class="section"><h2>Evidencia del proyecto</h2><div class="prose" id="ev4d"></div></section>
+  </div>
+</section>
+
+<!-- ============================== MOTOR 5D ============================== -->
+<section class="view" data-view="motor-5d" hidden aria-label="Motor 5D">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#motores">Engines</a><span>/</span><span>5D</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">5D Multiscale Morphometric Modelling · (x, y, z, t, s)</p>
+      <h1>La quinta coordenada es la escala de la medición, no una dimensión física.</h1>
+      <p class="lede">Según ADR-007 (aceptado el 30 nov 2026), <i>s</i> es el factor de engrosamiento del píxel o vóxel nativo, k ∈ {1, 2, 4}. Medir la misma imagen más gruesa dice si la medida nativa ha convergido. No es una propiedad de la ecografía comercial.</p>
+      <div class="statusline" data-status="5d"></div>
+    </div>
+    <section class="real" id="real5d" aria-labelledby="real5dTitle">
+      <div class="realhead"><div><p class="eyebrow">Ejecución real del motor · eje de escala sobre la máscara del embrión de ratón</p>
+      <h2 id="real5dTitle">¿Qué medidas han convergido con el vóxel de 50 µm?</h2></div></div>
+      <div class="two"><div class="scroll"><table id="t5real"></table></div><div class="prose" id="n5real"></div></div>
+      <details class="rec"><summary>Registro de ejecución (JSON)</summary><pre id="r5rec"></pre></details>
+    </section>
+    <h2 style="margin:2.4rem 0 1rem">Laboratorio sintético de escala</h2>
+    <div class="lab">
+      <div style="display:grid; gap:.6rem">
+        <div class="scales"><figure><canvas id="s5a" width="160" height="160"></canvas><figcaption id="s5ac">s = 1</figcaption></figure><figure><canvas id="s5b" width="160" height="160"></canvas><figcaption id="s5bc">s = 2</figcaption></figure><figure><canvas id="s5c" width="160" height="160"></canvas><figcaption id="s5cc">s = 4</figcaption></figure></div>
+        <span class="tag synth" style="justify-self:start">Estructuras sintéticas, promedio de bloques y umbral 0,5 (como scaleaxis)</span>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Estructura">
+          <button class="chip" data-s5="disk" aria-pressed="true">Disco</button>
+          <button class="chip" data-s5="ring" aria-pressed="false">Anillo fino</button>
+          <button class="chip" data-s5="pair" aria-pressed="false">Dos discos cercanos</button>
+        </div>
+        <div class="row"><label for="s5size">Tamaño de la estructura: <span id="s5sv"></span> px</label><input type="range" id="s5size" min="6" max="56" value="40"></div>
+        <div class="scroll"><table id="t5d"></table></div>
+        <p class="note">Una deriva pequeña entre escalas es necesaria pero no suficiente: solo se puede engrosar, no refinar, y un rasgo que la imagen nativa ya perdió no aparece en ninguna escala.</p>
+      </div>
+    </div>
+    <section class="section"><h2>Evidencia del proyecto</h2><div class="prose" id="ev5d"></div></section>
+  </div>
+</section>
+
+<!-- ============================== LABORATORIO ============================== -->
+<section class="view" data-view="laboratorio" hidden aria-label="Laboratorio científico GeoVida">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>GeoVida Scientific Laboratory</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">GeoVida Scientific Laboratory · entorno de análisis geométrico y topológico</p>
+      <h1>Ocho pasos, de la muestra al informe, con el motor real.</h1>
+      <p class="lede" id="labMode"></p>
+    </div>
+    <ol class="labsteps">
+      <li><h3>1 · Conjunto y muestra</h3><div id="ls1"></div></li>
+      <li><h3>2 · Entrada</h3><div id="ls2"></div></li>
+      <li><h3>3 · Control de calidad</h3><div id="ls3"></div></li>
+      <li><h3>4 · Configuración</h3><div id="ls4"></div></li>
+      <li><h3>5 · Ejecución</h3><div id="ls5"><button class="btn primary" id="labRun">Ejecutar análisis</button> <span class="mono muted" id="labStatus"></span></div></li>
+      <li><h3>6 · Visualización</h3><div id="ls6"></div></li>
+      <li><h3>7 · Interpretación</h3><div id="ls7"></div></li>
+      <li><h3>8 · Exportación</h3><div id="ls8"></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================== MORPHO-TRACE ============================== -->
+<section class="view" data-view="morpho-trace" hidden aria-label="MORPHO-TRACE">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Methods · MORPHO-TRACE</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">MORPHO-TRACE — Multiscale Morphological Traceability and Reliability Analysis</p>
+      <h1>¿Cuánto de una medida es biología y cuánto es el instrumento?</h1>
+      <p class="lede">La estabilidad de una medida no es su exactitud, y la repetibilidad no es validez anatómica. MORPHO-TRACE separa las fuentes de variación con diseños preregistrados.</p>
+    </div>
+    <div class="two">
+      <div class="panel"><svg id="factors" viewBox="0 0 420 340" width="100%" role="img" aria-label="Factores que afectan a una medida"></svg></div>
+      <div class="prose" id="mtText"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TOPOLOGÍA ============================== -->
+<section class="view" data-view="topologia" hidden aria-label="Laboratorio de topología">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Topological Analysis Lab</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Topological Analysis Lab</p>
+      <h1>Componentes, agujeros y la característica de Euler.</h1>
+      <div class="formula">χ = Σₖ (−1)ᵏ βₖ &nbsp;&nbsp;·&nbsp;&nbsp; en 2D: χ = β₀ − β₁ &nbsp;&nbsp;·&nbsp;&nbsp; en 3D: χ = β₀ − β₁ + β₂</div>
+      <div class="statusline" data-status="topo"></div>
+    </div>
+    <div class="lab">
+      <div style="display:grid; gap:.6rem">
+        <div class="grid-ed" id="gridEd" role="grid" aria-label="Rejilla editable de 20 × 20 píxeles"></div>
+        <span class="tag synth" style="justify-self:start">Ejemplo matemático sintético</span>
+      </div>
+      <div class="controls">
+        <p>Pinte o borre píxeles con el puntero. Cada cambio recalcula la topología.</p>
+        <div class="seg" role="group" aria-label="Ejemplos">
+          <button class="chip" data-tp="disk">Disco</button><button class="chip" data-tp="ring">Anillo</button>
+          <button class="chip" data-tp="eight">Ocho</button><button class="chip" data-tp="dots">Tres islas</button>
+          <button class="chip" data-tp="diag">Diagonal</button><button class="chip" data-tp="clear">Vaciar</button>
+        </div>
+        <div class="readout" id="rtp"></div>
+        <p class="note">Convención: el objeto usa vecindad de 8 y el fondo vecindad de 4, el par que hace coherentes β₀ y β₁. Comprobación independiente: χ también se calcula como V − A + C del complejo de cuadrados cerrados. En «Diagonal», dos píxeles que solo se tocan por una esquina cuentan como un componente.</p>
+      </div>
+    </div>
+    <section class="section"><h2>Margen topológico y persistencia</h2><div class="prose" id="evtopo"></div></section>
+  </div>
+</section>
+
+<!-- ============================== SEMÁFORO ============================== -->
+<section class="view" data-view="semaforo" hidden aria-label="Certificado de fiabilidad">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Reliability Certificate</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Reliability Certificate / Traffic Light System</p>
+      <h1>Un color que habla de la medida, nunca del embrión.</h1>
+      <p class="lede">Verde significa que la medida es estable, tiene la forma esperada y cae dentro del dominio de calibración. No significa normal, sano ni viable. Amarillo y rojo significan que el sistema se abstiene en distinto grado.</p>
+      <div class="statusline" data-status="cert"></div>
+    </div>
+    <div class="lab">
+      <div class="controls">
+        <div class="row"><label for="sflip">s_flip, variación de la medida entre 4 volteos: <span id="sflipv"></span></label><input type="range" id="sflip" min="0" max="150" value="12"></div>
+        <div class="row"><label for="sfit">s_fit, 1 − IoU entre la máscara y su elipse: <span id="sfitv"></span></label><input type="range" id="sfit" min="0" max="200" value="30"></div>
+        <div class="row"><label><input type="checkbox" id="indom" checked> Dentro de la envolvente de la guardia (tamaño de píxel, contraste, brillo)</label></div>
+        <div class="seg" role="group" aria-label="Ejemplos"><button class="chip" data-sm="ok">Medida estable</button><button class="chip" data-sm="edge">Borde dudoso</button><button class="chip" data-sm="out">Otro equipo</button><button class="chip" data-sm="bad">Máscara rota</button></div>
+        <span class="tag synth" style="justify-self:start">Valores de ejemplo, no de un caso real</span>
+      </div>
+      <div style="display:grid; gap:.8rem">
+        <div class="light"><div class="lamp" id="lamp"></div><div><b id="lightName" style="font:700 1.3rem var(--f-display)"></b><p class="muted" id="lightWhy"></p></div></div>
+        <div class="panel"><p class="eyebrow" style="margin-bottom:.5rem">Regla de H27 (τ = 5 %)</p>
+          <p class="mono" style="font-size:.82rem; line-height:1.7">roja si s_flip &gt; 2τ o s_fit &gt; 3τ, o si una señal no se puede calcular<br>verde si dentro del dominio, s_flip ≤ τ/2 y s_fit ≤ τ<br>amarilla en el resto</p></div>
+      </div>
+    </div>
+    <section class="section"><h2>Resultados reales</h2><div class="scroll"><table id="certTable"></table></div></section>
+  </div>
+</section>
+
+<!-- ============================== FRONTERAS ============================== -->
+<section class="view" data-view="fronteras" hidden aria-label="Fronteras de investigación">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Research Frontiers</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Research Frontiers</p>
+      <h1>Nueve líneas, con sus resultados negativos incluidos.</h1>
+    </div>
+    <div class="lines" id="lines"></div>
+  </div>
+</section>
+
+<!-- ============================== EVIDENCIA ============================== -->
+<section class="view" data-view="evidencia" hidden aria-label="Evidencia experimental">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Experimental Evidence</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Experimental Evidence · matriz de trazabilidad</p>
+      <h1>Cada estudio, con su preregistro, su código y su resultado.</h1>
+      <p class="lede">Muestras analizadas por organismo, y después cada estudio. Generado desde <code>docs/clinico/TRAZABILIDAD.md</code>. H27 y H28 usan ecografía fetal 2D de cabeza (HC18 y Multicentre Fetal Biometry); no son embriones tempranos ni validación clínica.</p>
+    </div>
+    <section class="section" style="border-top:0; padding-top:0" aria-labelledby="imdrfTitle">
+      <h2 id="imdrfTitle">Tres preguntas distintas: verificar, validar analíticamente, validar clínicamente</h2>
+      <p class="muted" style="max-width:78ch">Marco de evaluación del software como dispositivo médico del IMDRF (asociación clínica válida, validación analítica y validación clínica), con la verificación del software como paso previo. El color indica hasta dónde llega hoy la evidencia del proyecto.</p>
+      <div class="imdrf">
+        <div class="ok"><b>Verificación del software</b><p>¿El código hace lo especificado?</p><small>Sí, con pruebas automáticas: fantomas con verdad analítica, más de 100 archivos de pruebas, contraste con SimpleITK y GUDHI.</small></div>
+        <div class="part"><b>Validación analítica</b><p>¿La medida es correcta, precisa y fiable en condiciones definidas?</p><small>En parte: circunferencia cefálica en ecografía fetal 2D (H27, H28) y medidas 3D en ratón. No para todas las medidas ni modalidades.</small></div>
+        <div class="no"><b>Asociación clínica válida</b><p>¿La medida se relaciona con un estado clínico?</p><small>No estudiada por el proyecto.</small></div>
+        <div class="no"><b>Validación clínica</b><p>¿Cumple su finalidad en la población y el contexto clínico previstos?</p><small>No iniciada. Requiere institución, ética, pacientes y uso previsto definido.</small></div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:1.4rem" aria-labelledby="evGalTitle">
+      <h2 id="evGalTitle">Muestras por organismo</h2>
+      <div class="seg" id="evOrg" role="group" aria-label="Organismo"></div>
+      <div class="gallery" id="evGallery"></div>
+      <p class="muted" style="font-size:.88rem">Pez cebra: el proyecto no tiene imágenes ni experimentos registrados de pez cebra. Si existen archivos con su permiso de uso, se prepararán sus fichas; aquí no se inventa ninguno.</p>
+    </section>
+    <h2 style="margin-bottom:1rem">Estudios</h2>
+    <div class="filters"><input type="search" id="evq" placeholder="Buscar en preguntas y resultados" aria-label="Buscar estudios">
+      <button class="chip" data-evs="all" aria-pressed="true">Todos</button><button class="chip" data-evs="done" aria-pressed="false">Cerrados</button><button class="chip" data-evs="open" aria-pressed="false">Abiertos</button>
+      <span class="muted mono" id="evn"></span></div>
+    <div class="rows" id="evRows"></div>
+  </div>
+</section>
+
+<!-- ============================== DATOS ============================== -->
+<section class="view" data-view="datos" hidden aria-label="Recursos de datos">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Data Resources</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Data and Resource Catalogue</p>
+      <h1>Conjuntos usados, con su licencia y su uso real.</h1>
+      <p class="lede">El portal no aloja datos. Cada conjunto se descarga de su fuente oficial y conserva sus condiciones de uso. Los marcados «sin licencia declarada» solo se usan en local.</p>
+    </div>
+    <div class="filters"><input type="search" id="dsq" placeholder="Buscar por especie, modalidad o licencia" aria-label="Buscar conjuntos"><span class="muted mono" id="dsn"></span></div>
+    <div class="cards" id="dsCards" style="margin-top:1rem"></div>
+  </div>
+</section>
+
+<!-- ============================== BIBLIOTECA ============================== -->
+<section class="view" data-view="biblioteca" hidden aria-label="Publicaciones y documentación">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Publications &amp; Documentation</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Scientific Knowledge Base</p>
+      <h1>Referencias externas y documentos del proyecto, separados.</h1>
+      <p class="lede">Los documentos del proyecto son informes internos: preregistros, resultados y decisiones. No están revisados por pares.</p>
+    </div>
+    <div class="filters"><input type="search" id="bq" placeholder="Filtrar por autor, tema o método" aria-label="Filtrar referencias">
+      <button class="chip" data-bk="all" aria-pressed="true">Todo</button><button class="chip" data-bk="ext" aria-pressed="false">Publicaciones externas</button><button class="chip" data-bk="int" aria-pressed="false">Documentos del proyecto</button></div>
+    <div class="refs" id="refs" style="margin-top:1rem"></div>
+  </div>
+</section>
+
+<!-- ============================== GEOVIDA AI ============================== -->
+<section class="view" data-view="geovida-ai" hidden aria-label="GeoVida AI">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>GeoVida AI</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">GeoVida AI — Scientific Navigation and Research Assistant</p>
+      <h1>Búsqueda documental con fuentes, sin respuestas inventadas.</h1>
+      <p class="lede">Esta versión no usa un modelo de lenguaje. Busca en un índice de pasajes de los documentos del proyecto, que viaja dentro de la página: lo que escriba no sale de su navegador. Cada resultado indica su tipo y enlaza a su fuente.</p>
+    </div>
+    <div class="ai">
+      <div class="tabs" role="group" aria-label="Asistente"><button class="btn" data-ai="help" aria-pressed="true">Geo-Help · navegación</button><button class="btn" data-ai="research" aria-pressed="false">Geo-Research · documentación</button></div>
+      <form id="aiForm"><input type="search" id="aiq" aria-label="Pregunta" placeholder="Escriba una pregunta o unas palabras clave"><button class="btn primary" type="submit">Buscar</button></form>
+      <div class="seg" id="aiEx"></div>
+      <div id="aiOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== LEGAL ============================== -->
+<section class="view" data-view="legal" hidden aria-label="Legal, privacidad y gobernanza">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Legal, Privacy &amp; Governance</span></nav>
+    <div class="doc"><nav id="legalToc" aria-label="Secciones legales"></nav><article class="mdx" id="legalBody"></article></div>
+  </div>
+</section>
+
+</main>
+
+<button class="btn primary aifab" id="aiFab" aria-expanded="false" aria-controls="aiDrawer">GeoVida AI</button>
+<div class="aidrawer" id="aiDrawer" role="dialog" aria-label="GeoVida AI" hidden>
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:.5rem"><b style="font:700 .95rem var(--f-display)">GeoVida AI · búsqueda con fuentes</b><button class="theme-btn" id="aiClose" aria-label="Cerrar">cerrar</button></div>
+  <form id="aiDForm"><input type="search" id="aiDq" aria-label="Pregunta" placeholder="¿Dónde está el modelo 3D?"><button class="btn" type="submit">Buscar</button></form>
+  <div id="aiDOut" aria-live="polite"><p class="muted">Navegación y documentación del proyecto. Sin modelo de lenguaje: devuelve pasajes con su fuente. <a href="#geovida-ai">Abrir la página completa</a>.</p></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--paper)">Geometría de la Vida</b> · investigación metodológica y educación. No es un dispositivo médico ni una herramienta de cribado, diagnóstico o pronóstico.</p>
+    <div class="links"><a href="#legal">Legal, privacidad y cookies</a><a href="#acerca">Autoría</a><a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero" target="_blank" rel="noopener">Código (licencia MIT en la rama de desarrollo)</a></div>
+    <p class="mono" id="buildInfo"></p>
+  </div>
+</footer>
+
+<script id="geodata" type="application/json">/*__DATA__*/</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("geodata").textContent);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (x, d = 2) => Number.isFinite(x) ? x.toLocaleString("es-ES", {minimumFractionDigits: d, maximumFractionDigits: d}) : "—";
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const GH = "https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/geovida/v0.1-desde-cero/";
+const ghLink = p => `<a href="${GH}${esc(p)}" target="_blank" rel="noopener"><code>${esc(p)}</code></a>`;
+
+/* ---------- tema ---------- */
+$("#themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  redrawAll();
+});
+$("#menuBtn").addEventListener("click", e => { const n = $("#nav"); n.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", n.classList.contains("open")); });
+
+/* ---------- router ---------- */
+const VIEWS = $$("[data-view]").map(v => v.dataset.view);
+const inits = {};
+function route() {
+  let h = location.hash.slice(1);
+  let anchor = null;
+  if (!VIEWS.includes(h)) { anchor = h; h = "inicio"; }
+  $$("[data-view]").forEach(v => v.hidden = v.dataset.view !== h);
+  $$(".nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h) || a.removeAttribute("aria-current"));
+  $$(".nav a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $("#nav").classList.remove("open");
+  const drw = $("#aiDrawer"); if (drw && !drw.hidden) { drw.hidden = true; $("#aiFab").setAttribute("aria-expanded", "false"); }
+  if (inits[h] && !inits[h].done) { inits[h](); inits[h].done = true; if (inits[h].real) inits[h].real(); }
+  if (anchor && document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView();
+  else window.scrollTo(0, 0);
+  document.title = h === "inicio" ? "GEOVIDA" : "GEOVIDA · " + ($(`[data-view="${h}"]`).getAttribute("aria-label"));
+}
+addEventListener("hashchange", route);
+$$("[data-scroll]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (!$('[data-view="inicio"]').hidden) document.getElementById(a.dataset.scroll).scrollIntoView({behavior: RM ? "auto" : "smooth"}); else location.hash = "inicio"; }));
+
+/* ---------- estado de motores ---------- */
+const STEPS = ["Propuesto", "En desarrollo", "Implementado", "Implementado y probado", "Validado con datos sintéticos", "Evaluado con datos biológicos", "Contrastado con referencia independiente"];
+function statusHTML(key) {
+  const e = D.engines[key];
+  return `<div class="steps">${STEPS.map((s, i) => `<span class="${e.steps.includes(i) ? "on" : ""}">${s}</span>`).join("")}</div>` +
+    `<div class="statusline">${e.flag ? `<span class="tag sim">${esc(e.flag)}</span>` : ""}<span class="tag doc">Validación externa pendiente</span></div>`;
+}
+$$("[data-status]").forEach(el => el.innerHTML = statusHTML(el.dataset.status));
+function engineTiles(el, keys) {
+  el.innerHTML = keys.map(k => { const e = D.engines[k]; return `<a href="#${e.route}"><span class="dim">${esc(e.dim)}</span><h3>${esc(e.name)}</h3><span class="math">${esc(e.math)}</span><p class="muted" style="font-size:.9rem">${esc(e.summary)}</p>${statusHTML(k)}</a>`; }).join("");
+}
+engineTiles($("#homeEngines"), ["2d", "3d", "4d", "5d", "topo", "cert"]);
+engineTiles($("#allEngines"), ["2d", "3d", "4d", "5d", "topo", "cert", "mt"]);
+for (const [k, id] of [["2d", "ev2d"], ["3d", "ev3d"], ["4d", "ev4d"], ["5d", "ev5d"], ["topo", "evtopo"]]) $("#" + id).innerHTML = D.engines[k].evidence;
+
+/* ---------- proceso ---------- */
+(function () {
+  const F = D.flow, el = $("#flow"), det = $("#flowDetail");
+  el.innerHTML = F.map((f, i) => `<button aria-pressed="${i === 0}" data-i="${i}"><small>${String(i + 1)} / 6</small>${esc(f.name)}</button>`).join("");
+  const show = i => { $$("button", el).forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i)); const f = F[i]; det.innerHTML = `<h3 style="margin-bottom:.5rem">${esc(f.name)}</h3><p style="max-width:70ch">${esc(f.text)}</p><p class="mono muted" style="margin-top:.6rem">Código: ${f.code.map(c => ghLink(c)).join(" · ")}</p>`; };
+  el.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+  show(0);
+})();
+
+/* ---------- cifras ---------- */
+$("#facts").innerHTML = D.facts.map(f => `<div class="fact"><b>${esc(f.value)}</b><p>${esc(f.text)}</p><p class="src">${esc(f.source)} · ${esc(f.date)} · <a href="${esc(f.url)}" target="_blank" rel="noopener">fuente</a><br>Población: ${esc(f.population)}</p></div>`).join("");
+
+/* ---------- motor de puntos 3D (canvas 2D) ---------- */
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function sph(r) { const u = r() * 2 - 1, t = r() * Math.PI * 2, s = Math.sqrt(1 - u * u); return [s * Math.cos(t), u, s * Math.sin(t)]; }
+function makeMorphs(N) {
+  const out = [];
+  let r = rng(7), a = [];
+  const cells = [];
+  for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) cells.push([x * .36, y * .36, z * .36]);
+  for (let i = 0; i < N; i++) { const c = cells[i % 8], p = sph(r); a.push([c[0] + p[0] * .33, c[1] + p[1] * .33, c[2] + p[2] * .33, i % 8 < 4 ? 0 : 1]); }
+  out.push(a); r = rng(11); a = [];
+  for (let i = 0; i < N; i++) { if (i < N * .72) { const p = sph(r); a.push([p[0], p[1], p[2], 0]); } else { const p = sph(r), k = Math.cbrt(r()) * .34; a.push([p[0] * k, .55 + p[1] * k * .8, p[2] * k, 2]); } }
+  out.push(a); r = rng(13); a = [];
+  for (let i = 0; i < N; i++) { let p = sph(r); let c = 0; if (p[1] < -.25) { p = [p[0] * .9, -.25 - (p[1] + .25) * -.0 + (-.25 - p[1]) * .9 - .5, p[2] * .9]; c = 1; } if (Math.abs(p[0]) < .06 && p[2] > .3) c = 2; a.push([p[0], p[1], p[2], c]); }
+  out.push(a); r = rng(17); a = [];
+  for (let i = 0; i < N; i++) { const t = r(), ang = -1.1 + t * 2.6, R = 1.0, cx = Math.cos(ang) * R, cy = Math.sin(ang) * R - .1; const rad = .2 + .17 * Math.exp(-Math.pow((t - .98) / .12, 2)) + .04 * Math.sin(t * 60); const q = r() * Math.PI * 2, nx = Math.cos(ang), ny = Math.sin(ang); const seg = Math.sin(t * 60) > .55; a.push([cx + nx * Math.cos(q) * rad, cy + ny * Math.cos(q) * rad, Math.sin(q) * rad, t > .85 ? 2 : (seg ? 1 : 0)]); }
+  out.push(a);
+  return out;
+}
+function Viewer(canvas, opts = {}) {
+  const ctx = canvas.getContext("2d");
+  let rx = -.35, ry = .5, zoom = opts.zoom || 1, pts = opts.points || [], from = null, t0 = 0, auto = !RM && opts.auto !== false;
+  const v = {
+    set(p, animate = true) { if (animate && !RM && pts.length === p.length) { from = pts.map(q => q.slice()); t0 = performance.now(); } else from = null; pts = p; v.target = p; },
+    zoom(f) { zoom = Math.min(2.4, Math.max(.5, zoom * f)); draw(); },
+    draw: () => draw()
+  };
+  function size() { const d = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight || w; if (canvas.width !== Math.round(w * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); } }
+  function draw(now = performance.now()) {
+    size(); const W = canvas.width, H = canvas.height, s = Math.min(W, H) * .32 * zoom;
+    ctx.clearRect(0, 0, W, H);
+    let k = 1; if (from) { k = Math.min(1, (now - t0) / 1100); k = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; if (k >= 1) from = null; }
+    const cols = [css("--signal"), css("--lumen"), css("--violet")];
+    const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+    const P = [];
+    for (let i = 0; i < pts.length; i++) {
+      let p = pts[i]; if (from) { const q = from[i]; p = [q[0] + (p[0] - q[0]) * k, q[1] + (p[1] - q[1]) * k, q[2] + (p[2] - q[2]) * k, p[3]]; }
+      let x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy, y = p[1] * cx - z * sx; z = p[1] * sx + z * cx;
+      const f = 3.2 / (3.2 + z); P.push([W / 2 + x * s * f, H / 2 - y * s * f, z, p[3], f]);
+    }
+    P.sort((a, b) => b[2] - a[2]);
+    for (const p of P) { ctx.globalAlpha = .25 + .6 * (1 - (p[2] + 1.2) / 2.4); ctx.fillStyle = cols[p[3]] || cols[0]; const r = Math.max(.6, 1.35 * p[4] * (devicePixelRatio || 1) * zoom); ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  let drag = null;
+  canvas.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); auto = false; });
+  canvas.addEventListener("pointermove", e => { if (!drag) return; ry += (e.clientX - drag[0]) * .008; rx += (e.clientY - drag[1]) * .008; drag = [e.clientX, e.clientY]; draw(); });
+  canvas.addEventListener("pointerup", () => drag = null);
+  canvas.addEventListener("wheel", e => { e.preventDefault(); v.zoom(e.deltaY < 0 ? 1.08 : 1 / 1.08); }, {passive: false});
+  canvas.addEventListener("keydown", e => { const m = {ArrowLeft: [0, -.12], ArrowRight: [0, .12], ArrowUp: [-.12, 0], ArrowDown: [.12, 0]}[e.key]; if (m) { e.preventDefault(); rx += m[0]; ry += m[1]; auto = false; draw(); } if (e.key === "+") v.zoom(1.1); if (e.key === "-") v.zoom(1 / 1.1); });
+  (function loop(now) { if (!canvas.isConnected) return; const vis = canvas.offsetParent !== null; if (vis && (auto || from)) { if (auto) ry += .0035; draw(now); } requestAnimationFrame(loop); })(performance.now());
+  addEventListener("resize", () => draw());
+  draw();
+  return v;
+}
+const MORPHS = makeMorphs(1900);
+const MORPH_TEXT = ["Segmentación: ocho blastómeros, sin crecimiento del conjunto.", "Blastocisto: cavidad, trofectodermo y masa celular interna.", "Gastrulación: invaginación y una línea media (ilustrativa).", "Eje embrionario: cuerpo curvado con segmentos, tipo somitas."];
+const hero = Viewer($("#hero3d"), {points: MORPHS[0]});
+$$("[data-morph]").forEach(b => b.addEventListener("click", () => { $$("[data-morph]").forEach(x => x.setAttribute("aria-pressed", x === b)); hero.set(MORPHS[+b.dataset.morph]); $("#morphLabel").textContent = MORPH_TEXT[+b.dataset.morph] + " Modelo procedural conceptual, no una reconstrucción."; }));
+$("#zoomIn").addEventListener("click", () => hero.zoom(1.15)); $("#zoomOut").addEventListener("click", () => hero.zoom(1 / 1.15));
+
+/* ---------- atlas ---------- */
+inits.atlas = function () {
+  const S = D.atlas.stages, PH = D.atlas.phases;
+  $("#phaseLegend").innerHTML = PH.map(p => `<span><i style="background:${p.color}"></i>${esc(p.name)}</span>`).join("") + `<span><i style="background:var(--mineral)"></i>Periodo fetal</span>`;
+  const tl = $("#timeline");
+  const color = n => (PH.find(p => p.stages.includes(n)) || {}).color || "var(--line)";
+  tl.innerHTML = S.map(s => `<button style="--ph:${color(s.n)}" data-n="${s.n}" aria-pressed="false" aria-label="Estadio ${s.n}">${s.n}</button>`).join("") + `<button style="--ph:var(--mineral)" data-n="F" aria-pressed="false" aria-label="Periodo fetal">F</button>`;
+  const show = n => {
+    $$("button", tl).forEach(b => b.setAttribute("aria-pressed", b.dataset.n == n));
+    if (n === "F") { const f = D.atlas.fetal; $("#stageInfo").innerHTML = `<p class="eyebrow">Fuera de la escala de Carnegie</p><h2>${esc(f.name)}</h2>` + f.html; $("#stagePanel").innerHTML = f.panel; return; }
+    const s = S.find(x => x.n == n), p = PH.find(q => q.stages.includes(s.n));
+    $("#stageInfo").innerHTML = `<p class="eyebrow">Estadio de Carnegie ${s.n} · ${esc(p.name)}</p><h2>${esc(s.features.charAt(0).toUpperCase() + s.features.slice(1))}</h2>
+      <p class="muted">Rasgo orientativo de la tabla; consulte la fuente antes de citarlo.</p>
+      <p><b>${esc(p.name)}.</b> ${esc(p.def)}</p><p><b>Cambios celulares y tisulares.</b> ${esc(p.cells)}</p><p><b>Importancia biológica.</b> ${esc(p.why)}</p>`;
+    $("#stagePanel").innerHTML = `<dl class="kv"><dt>Edad embrionaria (post ovulación)</dt><dd class="mono">${s.age} días</dd><dt>Edad gestacional clínica</dt><dd class="mono">${s.ga} días</dd><dt>Longitud</dt><dd class="mono">${s.len} mm</dd>
+      <dt>Modalidades de imagen</dt><dd>${esc(p.modal)}</dd><dt>Variables posibles</dt><dd>${esc(p.vars)}</dd><dt>Herramientas del proyecto</dt><dd>${esc(p.tools)}</dd><dt>Fuente</dt><dd class="muted" style="font-size:.85rem">${esc(D.atlas.source)}</dd></dl>`;
+  };
+  tl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.n === "F" ? "F" : +b.dataset.n); });
+  show(4);
+};
+
+/* ---------- laboratorio 2D ---------- */
+inits["motor-2d"] = function () {
+  const cv = $("#c2d"), ctx = cv.getContext("2d"), W = 240, H = 180, PX = .1; let view = "img";
+  const ids = ["s2a", "s2b", "s2n", "s2t"];
+  function inside(x, y, sh, a, b) {
+    const dx = x - W / 2, dy = y - H / 2, th = Math.atan2(dy, dx), rr = Math.hypot(dx, dy);
+    const ell = (a * b) / Math.hypot(b * Math.cos(th), a * Math.sin(th));
+    if (sh === "lobed") return rr <= ell * (1 + .12 * Math.cos(5 * th));
+    if (sh === "notch") return rr <= ell && Math.hypot(dx - a * .85, dy) > b * .45;
+    return rr <= ell;
+  }
+  function run() {
+    const sh = $("#s2shape").value, a = +$("#s2a").value / 2 * 1.0, b = Math.min(+$("#s2b").value / 2, a), noise = +$("#s2n").value, thr = +$("#s2t").value;
+    ids.forEach(i => $("#" + i + "v").textContent = $("#" + i).value);
+    const r = rng(42), img = new Float32Array(W * H), m = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let v = inside(x + .5, y + .5, sh, a, b) ? 190 : 55; v += (r() + r() + r() - 1.5) * noise * 1.6; img[y * W + x] = v; m[y * W + x] = v > thr ? 1 : 0;
+    }
+    // mayor componente (8-conexo)
+    const lab = new Int32Array(W * H); let best = 0, bestN = 0, cur = 0;
+    for (let i = 0; i < W * H; i++) if (m[i] && !lab[i]) { cur++; let n = 0; const st = [i]; lab[i] = cur; while (st.length) { const j = st.pop(); n++; const x = j % W, y = (j / W) | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const k = yy * W + xx; if (m[k] && !lab[k]) { lab[k] = cur; st.push(k); } } } if (n > bestN) { bestN = n; best = cur; } }
+    for (let i = 0; i < W * H; i++) m[i] = lab[i] === best ? 1 : 0;
+    // momentos
+    let A = 0, sx = 0, sy = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (m[y * W + x]) { A++; sx += x; sy += y; }
+    const cx = sx / A, cy = sy / A; let mu20 = 0, mu02 = 0, mu11 = 0, mu30 = 0, mu03 = 0, mu21 = 0, mu12 = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (m[y * W + x]) { const dx = x - cx, dy = y - cy; mu20 += dx * dx; mu02 += dy * dy; mu11 += dx * dy; }
+    const tr = mu20 + mu02, det = Math.sqrt(Math.pow(mu20 - mu02, 2) + 4 * mu11 * mu11), l1 = (tr + det) / 2, l2 = (tr - det) / 2;
+    const n20 = mu20 / Math.pow(A, 2), n02 = mu02 / Math.pow(A, 2), n11 = mu11 / Math.pow(A, 2);
+    const hu1 = n20 + n02, hu2 = Math.pow(n20 - n02, 2) + 4 * n11 * n11;
+    // contorno por marching squares (longitud) y puntos de borde para la envolvente
+    const segs = []; const g = (x, y) => (x >= 0 && y >= 0 && x < W && y < H) ? m[y * W + x] : 0; let P = 0;
+    for (let y = -1; y < H; y++) for (let x = -1; x < W; x++) {
+      const c = g(x, y) * 8 + g(x + 1, y) * 4 + g(x + 1, y + 1) * 2 + g(x, y + 1); if (c === 0 || c === 15) continue;
+      const T = [x + 1, y + .5], R = [x + 1.5, y + 1], B = [x + 1, y + 1.5], L = [x + .5, y + 1];
+      const TT = [x + 1, y + .5]; const tbl = {1: [[L, B]], 2: [[B, R]], 3: [[L, R]], 4: [[TT, R]], 5: [[L, TT], [B, R]], 6: [[TT, B]], 7: [[L, TT]], 8: [[L, TT]], 9: [[TT, B]], 10: [[L, B], [TT, R]], 11: [[TT, R]], 12: [[L, R]], 13: [[B, R]], 14: [[L, B]]};
+      for (const sgm of tbl[c]) { segs.push(sgm); P += Math.hypot(sgm[1][0] - sgm[0][0], sgm[1][1] - sgm[0][1]); }
+    }
+    const pts = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (m[y * W + x] && (!g(x - 1, y) || !g(x + 1, y) || !g(x, y - 1) || !g(x, y + 1))) { pts.push([x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]); }
+    pts.sort((p, q) => p[0] - q[0] || p[1] - q[1]); const cr = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]); const lo = [], hi = [];
+    for (const p of pts) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+    const hull = lo.slice(0, -1).concat(hi.slice(0, -1)); let HA = 0; for (let i = 0; i < hull.length; i++) { const p = hull[i], q = hull[(i + 1) % hull.length]; HA += p[0] * q[1] - q[0] * p[1]; } HA = Math.abs(HA) / 2;
+    // dibujo
+    const im = ctx.createImageData(W, H), sig = hexToRgb(css("--signal")), bg = hexToRgb(css("--deep"));
+    for (let i = 0; i < W * H; i++) { let c; if (view === "img") { const v = Math.max(0, Math.min(255, img[i])); c = [v, v, v]; } else if (view === "mask") c = m[i] ? sig : bg; else { const v = Math.max(0, Math.min(255, img[i])) * .45; c = [v, v, v]; } im.data.set([c[0], c[1], c[2], 255], i * 4); }
+    const off = new OffscreenCanvasLike(W, H); off.ctx.putImageData(im, 0, 0); ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(off.c, 0, 0, cv.width, cv.height);
+    if (view === "cont") { const k = cv.width / W; ctx.strokeStyle = css("--signal"); ctx.lineWidth = 1.6; ctx.beginPath(); for (const s of segs) { ctx.moveTo(s[0][0] * k, s[0][1] * k); ctx.lineTo(s[1][0] * k, s[1][1] * k); } ctx.stroke(); ctx.strokeStyle = css("--violet"); ctx.setLineDash([5, 4]); ctx.beginPath(); hull.forEach((p, i) => i ? ctx.lineTo(p[0] * k, p[1] * k) : ctx.moveTo(p[0] * k, p[1] * k)); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]); }
+    const truth = sh === "ellipse" ? Math.PI * a * b : NaN;
+    const out = [["Área", fmt(A * PX * PX, 1) + " mm²"], ["Perímetro", fmt(P * PX, 1) + " mm"], ["Relación de aspecto", fmt(Math.sqrt(l1 / l2))], ["Circularidad", fmt(4 * Math.PI * A / (P * P))], ["Solidez", fmt(A / HA, 3)], ["Excentricidad", fmt(Math.sqrt(1 - l2 / l1), 3)], ["Orientación", fmt(.5 * Math.atan2(2 * mu11, mu20 - mu02) * 180 / Math.PI, 1) + "°"], ["Hu φ₁ · φ₂", fmt(hu1, 4) + " · " + fmt(hu2, 5)]];
+    $("#r2d").innerHTML = out.map(o => `<div><b>${o[1]}</b><span>${o[0]}</span></div>`).join("");
+    $("#n2d").textContent = Number.isFinite(truth) ? `Verdad analítica de la elipse: ${fmt(truth * PX * PX, 1)} mm². Error del área medida: ${fmt(100 * (A - truth) / truth, 1)} %. Suba el ruido o mueva el umbral para ver cómo cambia.` : "Con esta forma no hay verdad analítica cerrada para el área; la solidez baja al aparecer concavidades.";
+  }
+  ["s2shape", ...ids].forEach(i => $("#" + i).addEventListener("input", run));
+  $$("[data-v2d]").forEach(b => b.addEventListener("click", () => { view = b.dataset.v2d; $$("[data-v2d]").forEach(x => x.setAttribute("aria-pressed", x === b)); run(); }));
+  inits["motor-2d"].run = run; run();
+};
+function OffscreenCanvasLike(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return {c, ctx: c.getContext("2d")}; }
+function hexToRgb(h) { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+
+/* ---------- motor 3D: fantomas ---------- */
+inits["motor-3d"] = function () {
+  const N = 1500, r = rng(5);
+  const make = k => { const a = []; for (let i = 0; i < N; i++) { let p = sph(r), c = 0;
+    if (k === "shell") { if (i % 3 === 0) { p = p.map(v => v * .55); c = 2; } }
+    else if (k === "torus") { const u = r() * 6.283, w = r() * 6.283; p = [(.8 + .32 * Math.cos(w)) * Math.cos(u), .32 * Math.sin(w), (.8 + .32 * Math.cos(w)) * Math.sin(u)]; c = 1; }
+    else if (k === "two") { const s = i % 2 ? 1 : -1; p = [p[0] * .45 + s * .62, p[1] * .45, p[2] * .45]; c = s > 0 ? 0 : 1; }
+    a.push([p[0], p[1], p[2], c]); } return a; };
+  const props = {sphere: [1, 0, 0, "Bola sólida"], shell: [1, 0, 1, "Bola con una cavidad interior cerrada"], torus: [1, 1, 0, "Toro sólido: un túnel"], two: [2, 0, 0, "Dos bolas separadas"]};
+  const V = Viewer($("#c3d"), {points: make("sphere"), auto: true});
+  const show = k => { const p = props[k]; V.set(make(k)); $("#r3d").innerHTML = [["β₀ componentes", p[0]], ["β₁ túneles", p[1]], ["β₂ cavidades", p[2]], ["χ", p[0] - p[1] + p[2]]].map(o => `<div><b>${o[1]}</b><span>${o[0]}</span></div>`).join("") + `<div style="grid-column:1/-1"><span>${p[3]}. Nube de puntos de la superficie (y del interior, en la esfera hueca, para ver la cavidad).</span></div>`; };
+  $$("[data-ph]").forEach(b => b.addEventListener("click", () => { $$("[data-ph]").forEach(x => x.setAttribute("aria-pressed", x === b)); show(b.dataset.ph); }));
+  show("sphere");
+};
+
+/* ---------- motor 4D: simulación ---------- */
+inits["motor-4d"] = function () {
+  const cv = $("#c4d"), ctx = cv.getContext("2d"), Vinf = 100, b = 4.2, c = .055;
+  const V = t => Vinf * Math.exp(-b * Math.exp(-c * t)), dV = t => V(t) * b * c * Math.exp(-c * t);
+  function run() {
+    const t = +$("#t4").value; $("#t4v").textContent = t + " (unidades arbitrarias)";
+    const W = cv.width, H = cv.height, pad = 34; ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = css("--line"); ctx.lineWidth = 1; ctx.font = "11px " + css("--f-mono"); ctx.fillStyle = css("--mineral");
+    for (let v = 0; v <= 100; v += 25) { const y = H - pad - (v / 100) * (H - 2 * pad); ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W * .62, y); ctx.stroke(); ctx.fillText(v, 6, y + 4); }
+    ctx.fillText("t", W * .62 - 8, H - 12); ctx.fillText("V", 8, 14);
+    ctx.strokeStyle = css("--warn"); ctx.lineWidth = 2; ctx.beginPath();
+    for (let x = 0; x <= 100; x++) { const px = pad + x / 100 * (W * .62 - pad), py = H - pad - V(x) / 100 * (H - 2 * pad); x ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
+    const px = pad + t / 100 * (W * .62 - pad), py = H - pad - V(t) / 100 * (H - 2 * pad); ctx.fillStyle = css("--warn"); ctx.beginPath(); ctx.arc(px, py, 5, 0, 6.283); ctx.fill();
+    const R = 8 + Math.cbrt(V(t)) * 14; ctx.strokeStyle = css("--signal"); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(W * .82, H / 2, R, R * .78, 0, 0, 6.283); ctx.stroke();
+    $("#r4d").innerHTML = [["Volumen simulado", fmt(V(t), 1)], ["Tasa dV/dt", fmt(dV(t), 2)], ["Fracción del máximo", fmt(100 * V(t) / Vinf, 0) + " %"]].map(o => `<div><b>${o[1]}</b><span>${o[0]}</span></div>`).join("");
+  }
+  $("#t4").addEventListener("input", run); inits["motor-4d"].run = run; run();
+};
+
+/* ---------- motor 5D: escala ---------- */
+inits["motor-5d"] = function () {
+  const N = 128; let kind = "disk";
+  const base = () => { const s = +$("#s5size").value, m = new Uint8Array(N * N); $("#s5sv").textContent = s;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const dx = x + .5 - N / 2, dy = y + .5 - N / 2, r = Math.hypot(dx, dy);
+      let on = kind === "disk" ? r <= s : kind === "ring" ? (r <= s && r >= s - 3) : (Math.hypot(dx - s * .55 - 2, dy) <= s * .55 || Math.hypot(dx + s * .55 + 2, dy) <= s * .55);
+      m[y * N + x] = on ? 1 : 0; } return m; };
+  const coarsen = (m, n, k) => { const n2 = n / k, out = new Uint8Array(n2 * n2); for (let y = 0; y < n2; y++) for (let x = 0; x < n2; x++) { let s = 0; for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) s += m[(y * k + j) * n + x * k + i]; out[y * n2 + x] = s / (k * k) >= .5 ? 1 : 0; } return out; };
+  function run() {
+    const m1 = base(), list = [[m1, N, 1], [coarsen(m1, N, 2), N / 2, 2], [coarsen(m1, N, 4), N / 4, 4]];
+    const rows = list.map(([m, n, k]) => { const t = betti2(m, n, n); let A = 0; for (const v of m) A += v; return {k, area: A * k * k, b0: t[0], b1: t[1]}; });
+    const A1 = rows[0].area;
+    ["s5a", "s5b", "s5c"].forEach((id, i) => { const [m, n] = list[i]; drawMask($("#" + id), m, n); $("#" + id + "c").textContent = `s = ${list[i][2]} · β₀ ${rows[i].b0} · β₁ ${rows[i].b1}`; });
+    $("#t5d").innerHTML = `<tr><th>s</th><th>Área (px nativos)</th><th>Deriva |ln(A_s/A_1)|</th><th>β₀</th><th>β₁</th></tr>` + rows.map(r => `<tr><td class="mono">${r.k}</td><td class="mono">${r.area}</td><td class="mono">${A1 && r.area ? fmt(Math.abs(Math.log(r.area / A1)), 3) : "objeto perdido"}</td><td class="mono">${r.b0}</td><td class="mono">${r.b1}</td></tr>`).join("");
+  }
+  $$("[data-s5]").forEach(b => b.addEventListener("click", () => { kind = b.dataset.s5; $$("[data-s5]").forEach(x => x.setAttribute("aria-pressed", x === b)); run(); }));
+  $("#s5size").addEventListener("input", run); inits["motor-5d"].run = run; run();
+};
+function drawMask(cv, m, n) { const ctx = cv.getContext("2d"), k = cv.width / n, on = css("--violet"), off = css("--deep"); ctx.fillStyle = off; ctx.fillRect(0, 0, cv.width, cv.height); ctx.fillStyle = on; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m[y * n + x]) ctx.fillRect(x * k, y * k, Math.ceil(k), Math.ceil(k)); }
+/* Betti 2D: objeto 8-conexo, fondo 4-conexo; β1 = componentes de fondo que no tocan el borde */
+function betti2(m, w, h) {
+  const comp = (val, nb) => { const seen = new Uint8Array(w * h); let c = 0, inner = 0; for (let i = 0; i < w * h; i++) if (m[i] === val && !seen[i]) { c++; let touches = false; const st = [i]; seen[i] = 1; while (st.length) { const j = st.pop(), x = j % w, y = (j / w) | 0; if (x === 0 || y === 0 || x === w - 1 || y === h - 1) touches = true; for (const [dx, dy] of nb) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue; const k = yy * w + xx; if (m[k] === val && !seen[k]) { seen[k] = 1; st.push(k); } } } if (!touches) inner++; } return [c, inner]; };
+  const N8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]], N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  return [comp(1, N8)[0], comp(0, N4)[1]];
+}
+function eulerVEF(m, w, h) { const V = new Set(), E = new Set(); let F = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (m[y * w + x]) { F++; V.add(x + "," + y); V.add((x + 1) + "," + y); V.add(x + "," + (y + 1)); V.add((x + 1) + "," + (y + 1)); E.add("h" + x + "," + y); E.add("h" + x + "," + (y + 1)); E.add("v" + x + "," + y); E.add("v" + (x + 1) + "," + y); } return V.size - E.size + F; }
+
+/* ---------- laboratorio de topología ---------- */
+inits.topologia = function () {
+  const n = 20, m = new Uint8Array(n * n), el = $("#gridEd"); el.style.gridTemplateColumns = `repeat(${n},1fr)`;
+  el.innerHTML = Array.from({length: n * n}, (_, i) => `<span data-i="${i}" role="gridcell"></span>`).join("");
+  const cells = $$("span", el);
+  const paint = () => { cells.forEach((c, i) => c.classList.toggle("on", !!m[i])); const [b0, b1] = betti2(m, n, n), chi = eulerVEF(m, n, n);
+    $("#rtp").innerHTML = [["β₀ componentes", b0], ["β₁ agujeros", b1], ["χ = β₀ − β₁", b0 - b1], ["χ = V − A + C", chi]].map(o => `<div><b>${o[1]}</b><span>${o[0]}</span></div>`).join("") + `<div style="grid-column:1/-1"><span>${(b0 - b1) === chi ? "Las dos cuentas coinciden." : "Las cuentas difieren: revise la convención."}</span></div>`; };
+  const preset = k => { m.fill(0); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const dx = x - 9.5, dy = y - 9.5, r = Math.hypot(dx, dy);
+    let on = false; if (k === "disk") on = r < 6.5; if (k === "ring") on = r < 7.5 && r > 4.2; if (k === "eight") on = (Math.hypot(dx, dy - 4.5) < 4.6 && Math.hypot(dx, dy - 4.5) > 2.2) || (Math.hypot(dx, dy + 4.5) < 4.6 && Math.hypot(dx, dy + 4.5) > 2.2);
+    if (k === "dots") on = Math.hypot(dx + 5, dy + 5) < 2.6 || Math.hypot(dx - 5, dy + 4) < 2.6 || Math.hypot(dx, dy - 5) < 2.6; if (k === "diag") on = (x === 8 && y === 8) || (x === 9 && y === 9); m[y * n + x] = on ? 1 : 0; } paint(); };
+  let mode = null; const at = e => { const t = document.elementFromPoint(e.clientX, e.clientY); return t && t.dataset && t.dataset.i !== undefined && el.contains(t) ? +t.dataset.i : -1; };
+  el.addEventListener("pointerdown", e => { const i = at(e); if (i < 0) return; mode = m[i] ? 0 : 1; m[i] = mode; el.setPointerCapture(e.pointerId); paint(); });
+  el.addEventListener("pointermove", e => { if (mode === null) return; const i = at(e); if (i >= 0 && m[i] !== mode) { m[i] = mode; paint(); } });
+  el.addEventListener("pointerup", () => mode = null);
+  $$("[data-tp]").forEach(b => b.addEventListener("click", () => preset(b.dataset.tp)));
+  preset("ring");
+};
+
+/* ---------- semáforo ---------- */
+inits.semaforo = function () {
+  const tau = .05;
+  function run() {
+    const f = +$("#sflip").value / 1000, s = +$("#sfit").value / 1000, inD = $("#indom").checked;
+    $("#sflipv").textContent = fmt(f * 100, 1) + " %"; $("#sfitv").textContent = fmt(s * 100, 1) + " %";
+    let L, why;
+    if (f > 2 * tau || s > 3 * tau) { L = "roja"; why = `Se abstiene: ${f > 2 * tau ? "la medida cambia más de un 10 % entre volteos" : "la máscara no se parece a una elipse (s_fit > 15 %)"}.`; }
+    else if (inD && f <= tau / 2 && s <= tau) { L = "verde"; why = "Estable entre volteos, forma elíptica y dentro del dominio de calibración. Es una afirmación sobre la medida, no sobre el feto."; }
+    else { L = "amarilla"; why = !inD ? "Las señales son buenas, pero el caso cae fuera de la envolvente de la guardia: el sistema no lo certifica." : "La medida no es lo bastante estable para la verde; tampoco tan mala como para la roja."; }
+    $("#lamp").className = "lamp " + L; $("#lightName").textContent = L[0].toUpperCase() + L.slice(1); $("#lightWhy").textContent = why;
+  }
+  ["sflip", "sfit", "indom"].forEach(i => $("#" + i).addEventListener("input", run));
+  const P = {ok: [12, 30, true], edge: [40, 60, true], out: [10, 25, false], bad: [140, 190, true]};
+  $$("[data-sm]").forEach(b => b.addEventListener("click", () => { const p = P[b.dataset.sm]; $("#sflip").value = p[0]; $("#sfit").value = p[1]; $("#indom").checked = p[2]; run(); }));
+  $("#certTable").innerHTML = `<tr><th>Estudio</th><th>Datos</th><th>Cobertura en verde</th><th>Verdes que fallan</th><th>Informe</th></tr>` + D.cert.map(c => `<tr><td class="mono">${esc(c.id)}</td><td>${esc(c.data)}</td><td class="mono">${esc(c.cov)}</td><td class="mono">${esc(c.fail)}</td><td>${ghLink(c.doc)}</td></tr>`).join("");
+  run();
+};
+
+/* ---------- MORPHO-TRACE ---------- */
+inits["morpho-trace"] = function () {
+  const svg = $("#factors"), F = D.factors, cx = 210, cy = 170;
+  let h = `<circle cx="${cx}" cy="${cy}" r="46" fill="var(--raise)" stroke="var(--signal)"/><text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--paper)" font-family="var(--f-display)" font-size="14" font-weight="600">Medida</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="var(--mineral)" font-family="var(--f-mono)" font-size="10">± incertidumbre</text>`;
+  F.forEach((f, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / F.length, x = cx + Math.cos(a) * 128, y = cy + Math.sin(a) * 118;
+    h += `<line x1="${cx + Math.cos(a) * 48}" y1="${cy + Math.sin(a) * 48}" x2="${x - Math.cos(a) * 22}" y2="${y - Math.sin(a) * 16}" stroke="var(--line)" stroke-width="1.5"/>`;
+    h += `<circle cx="${x}" cy="${y}" r="5" fill="${f.kind === "bio" ? "var(--signal)" : "var(--violet)"}"/><text x="${x}" y="${y + (y > cy ? 20 : -11)}" text-anchor="middle" fill="var(--paper)" font-family="var(--f-mono)" font-size="11">${esc(f.name)}</text>`; });
+  h += `<circle cx="16" cy="326" r="5" fill="var(--violet)"/><text x="26" y="330" fill="var(--mineral)" font-family="var(--f-mono)" font-size="10">técnico</text><circle cx="96" cy="326" r="5" fill="var(--signal)"/><text x="106" y="330" fill="var(--mineral)" font-family="var(--f-mono)" font-size="10">biológico</text>`;
+  svg.innerHTML = h; $("#mtText").innerHTML = D.mtText;
+};
+
+/* ---------- fronteras ---------- */
+inits.fronteras = function () {
+  $("#lines").innerHTML = D.lines.map(l => `<article class="line"><div style="display:grid; gap:.5rem; align-content:start"><h3>${esc(l.name)}</h3><span class="tag ${l.tag}">${esc(l.state)}</span></div>
+    <dl class="kv"><dt>Pregunta</dt><dd>${esc(l.q)}</dd><dt>Método</dt><dd>${esc(l.method)}</dd><dt>Datos</dt><dd>${esc(l.data)}</dd><dt>Resultado</dt><dd>${esc(l.result)}</dd><dt>Límites</dt><dd>${esc(l.limits)}</dd><dt>Documentos</dt><dd>${l.docs.map(ghLink).join(" · ")}</dd></dl></article>`).join("");
+};
+
+/* ---------- evidencia ---------- */
+inits.evidencia = function () {
+  let st = "all"; const S = D.studies;
+  const run = () => { const q = norm($("#evq").value); const list = S.filter(s => (st === "all" || s.kind === st) && (!q || norm(s.text).includes(q)));
+    $("#evn").textContent = list.length + " de " + S.length;
+    $("#evRows").innerHTML = list.map(s => `<article class="study"><div class="id">${esc(s.id)}</div><div class="q"><p>${s.q}</p><p class="st">${s.estado}</p><p class="mono muted" style="font-size:.74rem">${s.prereg}</p></div><div><span class="state ${s.kind}">${s.kind === "done" ? "Cerrado" : "Abierto"}</span></div></article>`).join(""); };
+  $("#evq").addEventListener("input", run); $$("[data-evs]").forEach(b => b.addEventListener("click", () => { st = b.dataset.evs; $$("[data-evs]").forEach(x => x.setAttribute("aria-pressed", x === b)); run(); })); run();
+};
+
+/* ---------- datos ---------- */
+inits.datos = function () {
+  const C = D.catalog;
+  const run = () => { const q = norm($("#dsq").value); const list = C.filter(c => !q || norm(JSON.stringify(c)).includes(q)); $("#dsn").textContent = list.length + " de " + C.length;
+    $("#dsCards").innerHTML = list.map(c => `<article class="ds"><span class="tag ${c.licencia_estado === "declarada" ? "real" : "neg"}">${c.licencia_estado === "declarada" ? "Licencia: " + esc(c.licencia) : "Sin licencia declarada"}</span><h3>${esc(c.nombre)}</h3>
+      <dl class="kv"><dt>Especie</dt><dd>${esc(c.especie || "—")}</dd><dt>Estadios</dt><dd>${esc(c.estadios || "—")}</dd><dt>Modalidad</dt><dd>${esc(c.modalidad || "—")}</dd><dt>Tamaño</dt><dd>${esc(c.tamano || "—")}</dd><dt>Acceso</dt><dd>${esc(c.acceso)}</dd><dt>Uso</dt><dd>${esc(c.uso_en_el_proyecto)}</dd><dt>Estudios</dt><dd class="mono">${esc((c.estudios || []).join(", "))}</dd><dt>Referencia</dt><dd>${esc(c.referencia || "—")}</dd></dl>
+      ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">Fuente oficial</a>` : ""}</article>`).join(""); };
+  $("#dsq").addEventListener("input", run); run();
+};
+
+/* ---------- biblioteca ---------- */
+inits.biblioteca = function () {
+  let k = "all"; const R = D.refs;
+  const run = () => { const q = norm($("#bq").value); const list = R.filter(r => (k === "all" || r.kind === k) && (!q || norm(r.text).includes(q)));
+    $("#refs").innerHTML = list.map(r => `<div class="ref"><p>${r.html}</p><p class="meta">${r.kind === "int" ? "Documento del proyecto · no revisado por pares" : "Publicación externa"} · ${esc(r.topic)}</p></div>`).join(""); };
+  $("#bq").addEventListener("input", run); $$("[data-bk]").forEach(b => b.addEventListener("click", () => { k = b.dataset.bk; $$("[data-bk]").forEach(x => x.setAttribute("aria-pressed", x === b)); run(); })); run();
+};
+
+/* ---------- búsqueda (BM25) ---------- */
+function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+const STOP = new Set("el la los las de del y o u a en un una unos unas que por para con sin se es son al lo como mas pero sus su le les ya no si este esta estos estas ese esa the of and to in is for on with what which how where donde como que cual cuales hay".split(" "));
+const tok = s => norm(s).split(/[^a-z0-9ñ]+/).filter(w => w.length > 1 && !STOP.has(w));
+const IDX = (() => { const P = D.passages, df = new Map(), docs = P.map(p => { const t = tok(p.title + " " + p.title + " " + p.text); const tf = new Map(); t.forEach(w => tf.set(w, (tf.get(w) || 0) + 1)); new Set(t).forEach(w => df.set(w, (df.get(w) || 0) + 1)); return {tf, len: t.length}; }); const avg = docs.reduce((a, d) => a + d.len, 0) / docs.length; return {P, df, docs, avg}; })();
+function search(q, filter) {
+  const qt = tok(q); if (!qt.length) return []; const N = IDX.P.length, res = [];
+  IDX.docs.forEach((d, i) => { if (filter && !filter(IDX.P[i])) return; let s = 0; for (const w of qt) { const f = d.tf.get(w); if (!f) continue; const idf = Math.log(1 + (N - IDX.df.get(w) + .5) / (IDX.df.get(w) + .5)); const boost = /^[a-z]{1,4}\d+[a-z]?$/.test(w) ? 4 : 1; s += boost * idf * f * 2.2 / (f + 1.2 * (.25 + .75 * d.len / IDX.avg)); } if (s > 0) res.push([s, i]); });
+  return res.sort((a, b) => b[0] - a[0]).slice(0, 8).map(r => IDX.P[r[1]]);
+}
+const GUARD = /(mi beb|mi hij|mi embaraz|estoy embarazada|diagnost|es normal|es grave|salud de(l| mi) feto|interpreta(r)? (mi|esta) (imagen|ecograf)|mi ecograf|riesgo de mi|deberia preocup|tratamiento)/;
+inits["geovida-ai"] = function () {
+  let mode = "help";
+  const EX = {help: ["No encuentro el modelo 3D", "¿Dónde estudio la característica de Euler?", "¿Cómo accedo a la demostración 2D?", "¿Qué significa el color amarillo del semáforo?"], research: ["¿Qué resultados se obtuvieron en H27?", "¿Qué conjuntos contienen embriones de ratón?", "¿Qué trabajos usan números de Betti?", "¿Qué pruebas se han hecho con ecografía fetal 2D?"]};
+  const exs = () => $("#aiEx").innerHTML = EX[mode].map(e => `<button class="chip" type="button">${esc(e)}</button>`).join("");
+  const mark = (txt, qt) => { let h = esc(txt); qt.forEach(w => { if (w.length < 3) return; h = h.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z0-9]*)", "gi"), "<mark>$1</mark>"); }); return h; };
+  function ask(q) {
+    const out = $("#aiOut"); if (!q.trim()) { out.innerHTML = ""; return; }
+    if (GUARD.test(norm(q))) { out.innerHTML = `<div class="warnbox"><b>Esto no lo puede hacer el portal.</b> GeoVida es una herramienta de investigación y no evalúa la salud de ningún embrión o feto, no interpreta imágenes clínicas ni da diagnósticos. Para cualquier duda sobre un embarazo, consulte a un profesional sanitario.</div>`; return; }
+    const filt = mode === "help" ? p => p.type === "Página del portal" || p.type === "Glosario" : p => p.type !== "Página del portal";
+    const hits = search(q, filt), qt = tok(q);
+    out.innerHTML = hits.length ? `<p class="muted mono" style="font-size:.78rem">${hits.length} pasajes. Búsqueda léxica; no es una respuesta generada.</p>` + hits.map(h => `<div class="hit"><span class="tag ${h.cls}">${esc(h.type)}</span><b>${esc(h.title)}</b><p>${mark(h.text.slice(0, 420), qt)}${h.text.length > 420 ? "…" : ""}</p><p class="src">${h.route ? `<a href="#${esc(h.route)}">Ir a la sección</a> · ` : ""}${h.path ? ghLink(h.path) : ""}</p></div>`).join("")
+      : `<p class="warnbox"><b>Información no disponible en los documentos indexados.</b> Pruebe otras palabras, o el otro modo del asistente.</p>`;
+  }
+  $$("[data-ai]").forEach(b => b.addEventListener("click", () => { mode = b.dataset.ai; $$("[data-ai]").forEach(x => x.setAttribute("aria-pressed", x === b)); exs(); ask($("#aiq").value); }));
+  $("#aiForm").addEventListener("submit", e => { e.preventDefault(); ask($("#aiq").value); });
+  $("#aiEx").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { $("#aiq").value = b.textContent; ask(b.textContent); } });
+  exs(); $("#aiq").value = EX.help[0]; ask(EX.help[0]);
+};
+
+/* ---------- legal ---------- */
+inits.legal = function () {
+  $("#legalBody").innerHTML = D.legal;
+  const hs = $$("h2", $("#legalBody")); $("#legalToc").innerHTML = hs.map((h, i) => `<button data-i="${i}">${esc(h.textContent)}</button>`).join("");
+  $("#legalToc").addEventListener("click", e => { const b = e.target.closest("button"); if (b) hs[+b.dataset.i].scrollIntoView({behavior: RM ? "auto" : "smooth"}); });
+};
+
+/* ---------- ejecuciones reales del motor ---------- */
+const DEMO = D.demo;
+const runsOf = m => DEMO ? DEMO.runs.filter(r => r.module === m) : [];
+const recJSON = r => JSON.stringify(r, null, 1);
+function credit(r) { const i = r.input; return `Datos: ${esc(i.dataset)} · ${esc(i.atribucion)} · licencia ${esc(i.licencia)}${i.doi ? " · doi:" + esc(i.doi) : ""}. Archivo ${esc(i.archivo)} (SHA-256 ${esc(i.sha256.slice(0, 12))}…). geovida ${esc(r.version.geovida)} · ejecución ${esc(r.started)} · ${r.elapsed_s} s.`; }
+function noDemo(sel) { const el = $(sel); if (el) el.innerHTML = `<p class="warnbox">Esta copia del portal se generó sin las ejecuciones locales del motor (<code>scripts/build_demo_runs.py</code>). Solo están los laboratorios sintéticos.</p>`; }
+function loadImg(src) { return new Promise(r => { const im = new Image(); im.onload = () => r(im); im.src = src; }); }
+function polys(ctx, list, k, color, dash, fill) { ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2; if (dash) ctx.setLineDash(dash); for (const p of list) { ctx.beginPath(); for (let i = 0; i < p.length; i += 2) { const x = p[i] * k[0] + k[2], y = p[i + 1] * k[1] + k[3]; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } ctx.stroke(); } ctx.restore(); }
+
+inits["motor-2d"].real = async function () {
+  const R = runsOf("motor2d.hc18"); if (!R.length) return noDemo("#real2d .panels");
+  const sel = $("#r2sel"); sel.innerHTML = R.map((r, i) => `<button class="chip" data-i="${i}" aria-pressed="${i === 0}">${esc(r.input.archivo.replace(".png", ""))} · ${esc(r.result.luz || r.status)}</button>`).join("");
+  const fmtv = (v, d = 2) => v == null ? "—" : fmt(v, d);
+  async function show(i) {
+    $$("button", sel).forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i));
+    const r = R[i], a = DEMO.assets[r.id], res = r.result, im = await loadImg(a.img), s = a.scale;
+    const W = im.width, H = im.height;
+    for (const id of ["pA", "pB", "pC", "pD"]) { const c = $("#" + id); c.width = W; c.height = H; }
+    const roi = res.roi_px ? res.roi_px.map(v => v * s) : [0, 0, W, H];
+    let c = $("#pA").getContext("2d"); c.drawImage(im, 0, 0); c.strokeStyle = css("--signal"); c.lineWidth = 2; c.setLineDash([6, 4]); c.strokeRect(roi[0], roi[1], roi[2] - roi[0], roi[3] - roi[1]);
+    const rw = roi[2] - roi[0], rh = roi[3] - roi[1], z = Math.min(W / rw, H / rh), ox = (W - rw * z) / 2, oy = (H - rh * z) / 2;
+    c = $("#pB").getContext("2d"); c.fillStyle = "#000"; c.fillRect(0, 0, W, H); c.imageSmoothingEnabled = true; c.drawImage(im, roi[0], roi[1], rw, rh, ox, oy, rw * z, rh * z);
+    const kz = [z, z, ox - roi[0] * z, oy - roi[1] * z];
+    c = $("#pC").getContext("2d"); c.fillStyle = "#000"; c.fillRect(0, 0, W, H); c.globalAlpha = .55; c.drawImage(im, roi[0], roi[1], rw, rh, ox, oy, rw * z, rh * z); c.globalAlpha = 1; polys(c, a.mask, kz, css("--signal"), null, "rgba(51,227,200,.35)");
+    c = $("#pD").getContext("2d"); c.fillStyle = "#000"; c.fillRect(0, 0, W, H); c.drawImage(im, roi[0], roi[1], rw, rh, ox, oy, rw * z, rh * z); polys(c, a.ref, kz, "#ffc552", [6, 5]); polys(c, a.mask, kz, css("--signal"));
+    const me = res.morfometria_motor || {}, an = res.morfometria_anotacion || {};
+    const rows = [["Área", "area_mm2", " mm²", 1], ["Perímetro (Crofton)", "perimetro_mm", " mm", 1], ["Circunferencia de la elipse", "hc_elipse_mm", " mm", 1], ["Eje mayor", "eje_mayor_mm", " mm", 1], ["Eje menor", "eje_menor_mm", " mm", 1], ["Relación de aspecto", "relacion_aspecto", "", 3], ["Circularidad 4πA/P²", "circularidad", "", 3], ["Solidez", "solidez", "", 3], ["Excentricidad", "excentricidad", "", 3], ["Orientación", "orientacion_grados", "°", 1], ["β₀ · β₁", null]];
+    $("#pE").className = "cmp"; $("#pE").innerHTML = `<tr><th>Variable</th><th>Motor</th><th>Anotación</th></tr>` + rows.map(([n, k, u, d]) => k ? `<tr><td>${n}</td><td>${fmtv(me[k], d)}${me[k] == null ? "" : u}</td><td>${fmtv(an[k], d)}${an[k] == null ? "" : u}</td></tr>` : `<tr><td>${n}</td><td>${me.b0 ?? "—"} · ${me.b1 ?? "—"}</td><td>${an.b0 ?? "—"} · ${an.b1 ?? "—"}</td></tr>`).join("") + `<tr><td>Hu φ₁ · φ₂</td><td>${me.hu ? fmt(me.hu[0], 4) + " · " + fmt(me.hu[1], 5) : "—"}</td><td>${an.hu ? fmt(an.hu[0], 4) + " · " + fmt(an.hu[1], 5) : "—"}</td></tr>`;
+    const g = res.guardia || {};
+    $("#pF").innerHTML = `<div class="light" style="margin-bottom:.7rem"><div class="lamp ${esc(res.luz)}"></div><div><b style="font:700 1.15rem var(--f-display)">${esc((res.luz || "").replace(/^./, x => x.toUpperCase()))}</b><p class="muted" style="font-size:.88rem">${esc(res.motivo)}</p></div></div>
+      <dl class="kv"><dt>HC del motor</dt><dd class="mono">${fmtv(res.hc_mm, 1)} mm</dd><dt>HC de referencia (HC18)</dt><dd class="mono">${fmtv(r.input.hc_referencia_mm, 1)} mm</dd><dt>Error relativo</dt><dd class="mono">${fmtv(100 * res.error_relativo_hc, 1)} %</dd><dt>Dice con la anotación</dt><dd class="mono">${fmtv(res.dice_con_anotacion, 3)}</dd>
+      <dt>s_flip (4 volteos)</dt><dd class="mono">${fmtv(100 * res.s_flip, 1)} %</dd><dt>s_fit (1 − IoU con la elipse)</dt><dd class="mono">${fmtv(100 * res.s_fit, 1)} %</dd><dt>Guardia: píxel · contraste · brillo</dt><dd class="mono">${fmtv(g.pixel_mm, 4)} mm · ${fmtv(g.contrast_abs, 3)} · ${fmtv(g.fan_mean, 1)}</dd><dt>Dentro del dominio</dt><dd>${res.en_dominio ? "Sí" : "No"}</dd></dl>
+      <p class="note" style="margin-top:.6rem">La luz habla de la medida, no del feto. Incertidumbre del instrumento en H27: 3 de 187 verdes fallan (1,6 %, IC 95 % 0–3,7 %).</p>`;
+    const ce = res.certificado;
+    if (ce) { const sig = ce.senales_de_inestabilidad, un = sig.por_encima_del_umbral_verde;
+      $("#pF").insertAdjacentHTML("beforeend", `<div class="scroll" style="margin-top:.7rem"><table class="cert"><caption class="pcap" style="text-align:left; padding-bottom:.3rem">Certificado de la medida</caption>
+        <tr><td>Medida</td><td>${esc(ce.medida)}</td></tr><tr><td>Resultado</td><td class="mono">${fmtv(ce.resultado, 1)} mm</td></tr>
+        <tr><td>Incertidumbre</td><td>Instrumento (${esc(ce.incertidumbre.instrumento.estudio)}): ${esc(ce.incertidumbre.instrumento.verdes_que_fallan)}. Entre volteos de este caso: ${fmtv(ce.incertidumbre.dispersion_volteos_mm, 2)} mm.</td></tr>
+        <tr><td>Dominio de calibración</td><td class="mono">píxel ${ce.dominio_de_calibracion.pixel_mm.map(v => fmt(v, 3)).join("–")} mm · contraste ${ce.dominio_de_calibracion.contrast_abs.map(v => fmt(v, 3)).join("–")} · brillo ${ce.dominio_de_calibracion.fan_mean.map(v => fmt(v, 0)).join("–")}</td></tr>
+        <tr><td>Condiciones de entrada</td><td class="mono">píxel ${fmtv(ce.condiciones_de_entrada.pixel_mm, 4)} mm · contraste ${fmtv(ce.condiciones_de_entrada.contrast_abs, 3)} · brillo ${fmtv(ce.condiciones_de_entrada.fan_mean, 1)}</td></tr>
+        <tr><td>Señales de inestabilidad</td><td>${un.length ? "Por encima del umbral verde: " + un.map(esc).join(", ") : "Ninguna por encima del umbral verde"}${sig.fuera_de_dominio ? "; fuera de dominio" : ""}</td></tr>
+        <tr><td>Semáforo</td><td>${esc(ce.semaforo)}</td></tr><tr><td>Motivo de abstención</td><td>${ce.motivo_de_abstencion ? esc(ce.motivo_de_abstencion) : "No se abstiene"}</td></tr></table></div>`); }
+    $("#r2rec").textContent = recJSON(r); $("#r2credit").innerHTML = credit(r);
+  }
+  sel.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+  show(0);
+};
+
+function MeshViewer(canvas, verts, faces, opts = {}) {
+  const ctx = canvas.getContext("2d"); let n = 0, cx = 0, cy = 0, cz = 0, R = 1;
+  function load(v, f) { verts = v; faces = f; n = verts.length / 3; cx = cy = cz = 0;
+    for (let i = 0; i < n; i++) { cx += verts[3 * i]; cy += verts[3 * i + 1]; cz += verts[3 * i + 2]; } cx /= n; cy /= n; cz /= n;
+    if (!opts.fixedR) { R = 0; for (let i = 0; i < n; i++) R = Math.max(R, Math.hypot(verts[3 * i] - cx, verts[3 * i + 1] - cy, verts[3 * i + 2] - cz)); } else R = opts.fixedR; }
+  load(verts, faces);
+  let rx = -.4, ry = .6, zoom = 1, wire = false, drag = null;
+  function draw() {
+    const d = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight || w; if (canvas.width !== Math.round(w * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
+    const W = canvas.width, H = canvas.height, s = Math.min(W, H) * .42 * zoom / R, c1 = Math.cos(ry), s1 = Math.sin(ry), c2 = Math.cos(rx), s2 = Math.sin(rx);
+    const P = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const x0 = verts[3 * i] - cx, y0 = verts[3 * i + 1] - cy, z0 = verts[3 * i + 2] - cz; const x = x0 * c1 + z0 * s1; let z = -x0 * s1 + z0 * c1; const y = y0 * c2 - z * s2; z = y0 * s2 + z * c2; P[3 * i] = W / 2 + x * s; P[3 * i + 1] = H / 2 - y * s; P[3 * i + 2] = z; }
+    const T = []; for (let f = 0; f < faces.length; f += 3) { const a = faces[f] * 3, b = faces[f + 1] * 3, cc = faces[f + 2] * 3; const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], vx = P[cc] - P[a], vy = P[cc + 1] - P[a + 1]; const nz = ux * vy - uy * vx; T.push([(P[a + 2] + P[b + 2] + P[cc + 2]) / 3, a, b, cc, nz]); }
+    T.sort((p, q) => q[0] - p[0]); ctx.clearRect(0, 0, W, H);
+    for (const t of T) { const [, a, b, cc] = t; const ux = verts[b] - verts[a], uy = verts[b + 1] - verts[a + 1], uz = verts[b + 2] - verts[a + 2], vx = verts[cc] - verts[a], vy = verts[cc + 1] - verts[a + 1], vz = verts[cc + 2] - verts[a + 2];
+      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const L = Math.hypot(nx, ny, nz) || 1; nx /= L; ny /= L; nz /= L;
+      const tx = nx * c1 + nz * s1; let tz = -nx * s1 + nz * c1; const ty = ny * c2 - tz * s2; tz = ny * s2 + tz * c2; const lum = .25 + .75 * Math.abs(.35 * tx + .45 * ty - .82 * tz);
+      ctx.fillStyle = `rgb(${Math.round(30 + 40 * lum)},${Math.round(90 + 140 * lum)},${Math.round(120 + 120 * lum)})`; ctx.beginPath(); ctx.moveTo(P[a], P[a + 1]); ctx.lineTo(P[b], P[b + 1]); ctx.lineTo(P[cc], P[cc + 1]); ctx.closePath(); ctx.fill();
+      if (wire) { ctx.strokeStyle = "rgba(10,20,35,.55)"; ctx.lineWidth = .6; ctx.stroke(); } else { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = .5; ctx.stroke(); } }
+  }
+  canvas.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => { if (!drag) return; ry += (e.clientX - drag[0]) * .01; rx += (e.clientY - drag[1]) * .01; drag = [e.clientX, e.clientY]; draw(); });
+  canvas.addEventListener("pointerup", () => drag = null);
+  canvas.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.min(3, Math.max(.4, zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1))); draw(); }, {passive: false});
+  canvas.addEventListener("keydown", e => { const m = {ArrowLeft: [0, -.15], ArrowRight: [0, .15], ArrowUp: [-.15, 0], ArrowDown: [.15, 0]}[e.key]; if (m) { e.preventDefault(); rx += m[0]; ry += m[1]; draw(); } });
+  addEventListener("resize", draw); draw();
+  return {view(v) { [rx, ry] = {front: [0, 0], side: [0, Math.PI / 2], top: [Math.PI / 2, 0]}[v]; draw(); }, wire(on) { wire = on; draw(); }, draw,
+    set(v, f) { load(v, f); draw(); }};
+}
+
+inits["motor-3d"].real = async function () {
+  const r = runsOf("motor3d.qiu2021")[0]; if (!r || r.status !== "ok") return noDemo("#real3d .lab");
+  const a = DEMO.assets[r.id], res = r.result;
+  const mv = MeshViewer($("#mesh3d"), a.verts, a.faces);
+  $$("[data-mv]").forEach(b => b.addEventListener("click", () => mv.view(b.dataset.mv)));
+  $("#meshWire").addEventListener("click", e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); mv.wire(on); });
+  $("#meshLabel").textContent = `Malla de la máscara publicada: ${res.malla.caras} caras, marching cubes con paso ${res.malla.paso_marching_cubes} sobre una copia suavizada (σ = ${res.malla.suavizado_vox} vóxeles), solo para verla. Las medidas usan la máscara sin suavizar.`;
+  $("#r3real").innerHTML = [["Volumen", fmt(res.volumen_mm3, 2) + " mm³"], ["Superficie (marching cubes)", fmt(res.superficie_mc_mm2, 1) + " mm²"], ["Superficie (SDF)", fmt(res.superficie_sdf_mm2, 1) + " mm²"], ["Extensión i · j · k", res.extension_mm.map(v => fmt(v, 1)).join(" · ") + " mm"], ["Vóxel", res.voxel_mm.map(v => fmt(v * 1000, 0)).join(" × ") + " µm"], ["Matriz", res.forma_vox.join(" × ")], ["β₀ β₁ β₂ (26/6)", res.betti_26_6.join(" · ")], ["χ (26/6)", res.chi_26]].map(o => `<div><b>${o[1]}</b><span>${o[0]}</span></div>`).join("");
+  $("#n3real").innerHTML = `Aviso de cabecera registrado: <i>${esc((res.avisos_cabecera[0] || "ninguno").replace(/^Issue\(.*message='([^']+)'.*$/, "$1"))}</i>. Unidades tomadas del artículo (${esc(r.params.unidades_declaradas)}). Los ${res.betti_26_6[1]} túneles de la máscara (β₁) pueden ser huecos reales o defectos de la segmentación manual; el número no se interpreta anatómicamente.`;
+  const P = [["slAx", "axial"], ["slCo", "coronal"], ["slSa", "sagital"]];
+  for (const [id, k] of P) { const pl = a.planes[k], im = await loadImg(pl.img), cv = $("#" + id); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d"); c.drawImage(im, 0, 0); polys(c, pl.mask, [1, 1, 0, 0], css("--signal")); }
+  $("#r3rec").textContent = recJSON(r); $("#r3credit").innerHTML = credit(r);
+};
+
+inits["motor-5d"].real = function () {
+  const r = runsOf("motor5d.escala")[0]; if (!r || r.status !== "ok") return noDemo("#real5d .two");
+  const L = r.result.niveles;
+  $("#t5real").innerHTML = `<tr><th>k</th><th>Vóxel</th><th>Volumen</th><th>Deriva</th><th>Superficie</th><th>Deriva</th><th>β₀ β₁ β₂</th></tr>` + L.map(l => `<tr><td class="mono">${l.k}</td><td class="mono">${fmt(l.voxel_mm[0] * 1000, 0)} µm</td><td class="mono">${fmt(l.volumen_mm3, 2)} mm³</td><td class="mono">${fmt(100 * l.deriva_volumen, 1)} %</td><td class="mono">${fmt(l.superficie_mc_mm2, 1)} mm²</td><td class="mono">${fmt(100 * l.deriva_superficie, 1)} %</td><td class="mono">${l.betti_26_6.join(" · ")}${l.betti_igual_nativo ? "" : " ≠"}</td></tr>`).join("");
+  const dv = Math.max(...L.map(l => l.deriva_volumen)), ds = Math.max(...L.map(l => l.deriva_superficie)), bt = L.every(l => l.betti_igual_nativo);
+  $("#n5real").innerHTML = `<p><b>Volumen:</b> deriva máxima ${fmt(100 * dv, 1)} % al engrosar ×2 y ×4. Es una medida convergida a esta resolución.</p><p><b>Superficie:</b> deriva de hasta ${fmt(100 * ds, 1)} %. Depende de la escala: el detalle fino del borde se pierde al engrosar.</p><p><b>Topología:</b> ${bt ? "el triple de Betti se conserva." : "el triple de Betti cambia entre escalas: β₁ y β₂ no son estables, y no deberían informarse sin su escala."}</p><p class="muted">La deriva pequeña es necesaria, no suficiente: solo se puede engrosar, y lo que la imagen nativa ya perdió no aparece en ninguna escala.</p>`;
+  $("#r5rec").textContent = recJSON(r);
+};
+
+
+/* ---------- 4D: serie transversal real ---------- */
+inits["motor-4d"].real = function () {
+  const S = runsOf("motor4d.serie_transversal")[0]; if (!S || S.status !== "ok") return noDemo("#real4d .lab");
+  const byId = Object.fromEntries(DEMO.runs.map(r => [r.id, r])), P = S.result.puntos, g = S.result.serie;
+  const stageRuns = S.input.origen.map(id => byId[id]);
+  const refused = {}; for (const r of DEMO.runs) if (r.input.uso === "serie 4D" && r.status === "error") refused[r.input.etapa_codigo] = (refused[r.input.etapa_codigo] || 0) + 1;
+  let maxR = 0; for (const r of stageRuns) { const v = DEMO.assets[r.id].verts, n = v.length / 3; let cx = 0, cy = 0, cz = 0; for (let i = 0; i < n; i++) { cx += v[3 * i]; cy += v[3 * i + 1]; cz += v[3 * i + 2]; } cx /= n; cy /= n; cz /= n; for (let i = 0; i < n; i++) maxR = Math.max(maxR, Math.hypot(v[3 * i] - cx, v[3 * i + 1] - cy, v[3 * i + 2] - cz)); }
+  const a0 = DEMO.assets[stageRuns[0].id], mv = MeshViewer($("#mesh4d"), a0.verts, a0.faces, {fixedR: maxR});
+  $("#r4label").innerHTML = `<b>${esc(g.etiqueta)}.</b> Cada estadio es un embrión diferente (${P.map(p => esc(p.estadio)).join(", ")}). La secuencia ordena especímenes; no muestra el crecimiento de uno solo.`;
+  const sl = $("#st4"); sl.max = P.length - 1;
+  function show(i) { const p = P[i], r = stageRuns[i], a = DEMO.assets[r.id]; mv.set(a.verts, a.faces); sl.value = i;
+    $("#st4v").textContent = `${p.estadio} · ${p.dias} días post coito`;
+    $("#m4label").textContent = `${p.estadio}: archivo ${p.especimen}. Escala común entre estadios: el tamaño en pantalla es comparable.`;
+    $("#r4real").innerHTML = [["Estadio", p.estadio], ["Volumen", fmt(p.volumen_mm3, 1) + " mm³"], ["Superficie", fmt(p.superficie_mm2, 1) + " mm²"], ["β₀ β₁ β₂", r.result.betti_26_6.join(" · ")]].map(o => `<div><b>${o[1]}</b><span>${o[0]}</span></div>`).join("");
+    drawVol(i); }
+  function drawVol(sel) { const cv = $("#vol4d"), c = cv.getContext("2d"), W = cv.width, H = cv.height, pad = 40; c.clearRect(0, 0, W, H);
+    const xs = P.map(p => p.dias), ys = P.map(p => Math.log(p.volumen_mm3)), x0 = Math.min(...xs) - .3, x1 = Math.max(...xs) + .3, y0 = Math.min(...ys) - .3, y1 = Math.max(...ys) + .3;
+    const X = x => pad + (x - x0) / (x1 - x0) * (W - pad - 12), Y = y => H - pad + 10 - (y - y0) / (y1 - y0) * (H - pad - 10);
+    c.strokeStyle = css("--line"); c.fillStyle = css("--mineral"); c.font = "11px " + css("--f-mono"); c.lineWidth = 1;
+    for (const p of P) { c.beginPath(); c.moveTo(X(p.dias), 10); c.lineTo(X(p.dias), H - pad + 10); c.stroke(); c.fillText(p.estadio, X(p.dias) - 12, H - 12); }
+    for (const v of [25, 50, 100, 200]) { const y = Math.log(v); if (y < y0 || y > y1) continue; c.beginPath(); c.moveTo(pad, Y(y)); c.lineTo(W - 12, Y(y)); c.stroke(); c.fillText(v + " mm³", 2, Y(y) + 4); }
+    const mt = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length, k = g.tendencia_cohorte;
+    c.strokeStyle = css("--warn"); c.setLineDash([5, 4]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(x0 + .3), Y(my + k * (x0 + .3 - mt))); c.lineTo(X(x1 - .3), Y(my + k * (x1 - .3 - mt))); c.stroke(); c.setLineDash([]);
+    P.forEach((p, i) => { c.fillStyle = i === sel ? css("--signal") : css("--lumen"); c.beginPath(); c.arc(X(p.dias), Y(Math.log(p.volumen_mm3)), i === sel ? 7 : 5, 0, 6.283); c.fill(); c.strokeStyle = css("--deep"); c.lineWidth = 2; c.stroke(); }); }
+  sl.addEventListener("input", () => show(+sl.value));
+  let timer = null; const stop = () => { clearInterval(timer); timer = null; $("#pl4").textContent = "Reproducir"; $("#pl4").setAttribute("aria-pressed", "false"); };
+  $("#pl4").addEventListener("click", () => { if (timer) return stop(); $("#pl4").textContent = "Pausa"; $("#pl4").setAttribute("aria-pressed", "true"); timer = setInterval(() => { const i = +sl.value; if (i >= P.length - 1) return stop(); show(i + 1); }, RM ? 2500 : 1400); });
+  $("#rs4").addEventListener("click", () => { stop(); show(0); });
+  const ref = Object.entries(refused).map(([s, n]) => `${s} (${n} archivo${n > 1 ? "s" : ""})`).join(", ");
+  $("#n4real").innerHTML = `Tendencia de la cohorte: ln V crece ${fmt(g.tendencia_cohorte, 3)} por día (eje logarítmico; línea discontinua). <b>No es una tasa individual</b>: con un punto por embrión no se puede estimar cómo crece cada uno. ${ref ? `Estadios sin punto: ${esc(ref)} probados y rechazados por la comprobación de cabeceras (máscara con otro vóxel y origen desplazado, defecto documentado en H11). El motor no mide lo que no puede calibrar.` : ""} Selección: primer archivo de cada estadio que pasa esa comprobación; la regla no mira ninguna medida.`;
+  $("#r4rec").textContent = recJSON(S);
+  show(0);
+};
+
+/* ---------- laboratorio guiado ---------- */
+inits.laboratorio = async function () {
+  let live = false, demos = [];
+  try { const r = await fetch("api/health", {cache: "no-store"}); live = r.ok && (await r.json()).estado === "ok"; } catch (e) { live = false; }
+  if (live) { try { demos = (await (await fetch("api/demos", {cache: "no-store"})).json()).muestras; } catch (e) { live = false; } }
+  if (!live && DEMO) {
+    for (const r of runsOf("motor2d.hc18")) demos.push({demo_id: "hc18:" + r.input.archivo.replace(".png", ""), dataset: "HC18", licencia: r.input.licencia, tipo: "Ecografía fetal 2D (cabeza)", operaciones: ["motor2d"], _rec: {motor2d: r}});
+    const r3 = runsOf("motor3d.qiu2021").filter(r => !r.input.uso), r5 = runsOf("motor5d.escala")[0];
+    for (const r of r3) demos.push({demo_id: "qiu:" + r.input.archivo.replace(".nii", ""), dataset: "Qiu 2021", licencia: r.input.licencia, estadio: r.input.etapa, tipo: "Ecografía 3D de embrión de ratón", operaciones: ["motor3d", "motor5d"], _rec: {motor3d: r, motor5d: r5 && r5.input.origen === r.id ? r5 : null}});
+    for (const r of runsOf("motor3d.qiu2021").filter(r => r.input.uso === "serie 4D")) demos.push({demo_id: "qiu:" + r.input.archivo.replace(".nii", ""), dataset: "Qiu 2021", licencia: r.input.licencia, estadio: r.input.etapa_codigo, tipo: "Ecografía 3D de embrión de ratón", operaciones: ["motor3d"], _rec: {motor3d: r}});
+  }
+  $("#labMode").innerHTML = live ? `<b>Modo en directo.</b> Esta página la sirve la API local <code>geovida_api</code>: el botón ejecuta el motor en este equipo y devuelve un registro nuevo.`
+    : `<b>Modo sin servidor.</b> Esta copia del portal no tiene un motor detrás (un artefacto no puede ejecutar Python). El botón muestra el registro de una ejecución real ya hecha con el mismo código, con su fecha. Para ejecutar en directo: <code>python -m geovida_api.app</code> y abrir <code>http://127.0.0.1:8792/#laboratorio</code>.`;
+  if (!demos.length) { $("#ls1").innerHTML = `<p class="warnbox">No hay muestras disponibles en esta copia.</p>`; return; }
+  const OPS = {motor2d: "Medida 2D y certificado (red de H27, guardia, morfometría)", motor3d: "Volumen, superficie y topología 3D (tras comprobar cabeceras)", motor5d: "Eje de escala 5D: volumen, superficie y Betti a ×1, ×2, ×4"};
+  $("#ls1").innerHTML = `<select id="labDemo" aria-label="Muestra">${demos.map((d, i) => `<option value="${i}">${esc(d.dataset)} · ${esc(d.demo_id.split(":").pop())}${d.estadio ? " · " + esc(d.estadio) : ""}</option>`).join("")}</select>`;
+  $("#ls2").innerHTML = `<p>Las entradas son <b>muestras autorizadas</b> (licencia CC BY 4.0, anonimizadas por sus autores). El portal público <b>no acepta archivos de visitantes</b>: evita recibir imágenes clínicas identificables y que una demostración se confunda con un servicio clínico. La carga controlada de datos desidentificados queda para un entorno institucional con control de acceso.</p><dl class="kv" id="labMeta"></dl>`;
+  $("#ls4").innerHTML = `<select id="labOp" aria-label="Operación"></select><p class="muted" id="labOpInfo" style="margin-top:.4rem"></p>`;
+  let cur = null;
+  function pick() { const d = demos[+$("#labDemo").value]; $("#labMeta").innerHTML = [["Conjunto", d.dataset], ["Licencia", d.licencia], ["Tipo", d.tipo], ["Estadio", d.estadio || "—"], ["Identificador", d.demo_id]].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+    $("#labOp").innerHTML = d.operaciones.map(o => `<option value="${o}">${esc(OPS[o])}</option>`).join(""); opinfo(); clearOut(); }
+  function opinfo() { const o = $("#labOp").value, c = {motor2d: "geovida.demo_runs.run_2d_hc18 → h27.measure_case, guard_indices, inside, light · twod.measure_mask_2d", motor3d: "geovida.demo_runs.run_3d_volume → realdata.load_pair (calibcheck) · measure.measure_mask · topology.betti_numbers", motor5d: "geovida.demo_runs.run_scale → scaleaxis.block_mean · measure.measure_mask"}[o]; $("#labOpInfo").innerHTML = `Funciones: <code>${esc(c)}</code>`; clearOut(); }
+  function clearOut() { cur = null; for (const k of ["ls3", "ls6", "ls7", "ls8"]) $("#" + k).innerHTML = `<p class="muted">Pendiente de ejecutar.</p>`; $("#labStatus").textContent = ""; }
+  $("#labDemo").addEventListener("change", pick); $("#labOp").addEventListener("change", opinfo);
+  function qc(rec) { const r = rec.result || {};
+    if (rec.status === "error") return `<p class="lamp-line"><span class="tag neg">Rechazada</span> ${esc(rec.errors[0].split("\n")[0])}</p><p class="muted">La comprobación de cabeceras se negó a medir. Es el comportamiento previsto: sin calibración coherente no hay medida.</p>`;
+    if (rec.module === "motor2d.hc18") { const g = r.guardia || {}; return `<dl class="kv"><dt>Tamaño de píxel</dt><dd class="mono">${fmt(g.pixel_mm, 4)} mm</dd><dt>Contraste del borde</dt><dd class="mono">${fmt(g.contrast_abs, 3)}</dd><dt>Brillo del abanico</dt><dd class="mono">${fmt(g.fan_mean, 1)}</dd><dt>Dentro del dominio de calibración</dt><dd>${r.en_dominio ? "Sí" : "No"}</dd><dt>Forma de la imagen</dt><dd class="mono">${(r.forma_px || []).join(" × ")} px</dd></dl>`; }
+    if (rec.module === "motor3d.qiu2021") return `<dl class="kv"><dt>Matriz</dt><dd class="mono">${r.forma_vox.join(" × ")}</dd><dt>Vóxel</dt><dd class="mono">${r.voxel_mm.map(v => fmt(v * 1000, 0)).join(" × ")} µm</dd><dt>Avisos de cabecera</dt><dd>${r.avisos_cabecera.length ? esc(r.avisos_cabecera.map(a => a.replace(/^Issue\(.*message='([^']+)'.*$/, "$1")).join("; ")) : "ninguno"}</dd><dt>Unidades</dt><dd>${esc(rec.params.unidades_declaradas || "de la cabecera")}</dd></dl>`;
+    return `<p>Se parte de la máscara ya comprobada (${esc(rec.input.origen || "")}).</p>`; }
+  function vis(rec) { const r = rec.result || {}; if (rec.status === "error") return `<p class="muted">Sin salida: la ejecución se detuvo en el control de calidad.</p>`;
+    if (rec.module === "motor2d.hc18") return `<div class="readout"><div><b>${fmt(r.hc_mm, 1)} mm</b><span>HC del motor</span></div><div><b>${esc(r.luz)}</b><span>Semáforo</span></div><div><b>${fmt(r.dice_con_anotacion, 3)}</b><span>Dice con la anotación</span></div><div><b>${fmt(100 * r.error_relativo_hc, 1)} %</b><span>Error frente a HC18</span></div></div><p style="margin-top:.6rem"><a href="#motor-2d">Ver los paneles A–F en el motor 2D</a>${live ? " (muestran las ejecuciones precalculadas)" : ""}.</p>`;
+    if (rec.module === "motor3d.qiu2021") return `<div class="readout"><div><b>${fmt(r.volumen_mm3, 2)} mm³</b><span>Volumen</span></div><div><b>${fmt(r.superficie_mc_mm2, 1)} mm²</b><span>Superficie</span></div><div><b>${r.betti_26_6.join(" · ")}</b><span>β₀ β₁ β₂</span></div><div><b>${r.extension_mm.map(v => fmt(v, 1)).join(" · ")} mm</b><span>Extensión</span></div></div><p style="margin-top:.6rem"><a href="#motor-3d">Ver malla y cortes en el motor 3D</a>.</p>`;
+    return `<div class="scroll"><table><tr><th>k</th><th>Volumen</th><th>Deriva</th><th>Superficie</th><th>Deriva</th><th>Betti</th></tr>${r.niveles.map(l => `<tr><td class="mono">${l.k}</td><td class="mono">${fmt(l.volumen_mm3, 2)}</td><td class="mono">${fmt(100 * l.deriva_volumen, 1)} %</td><td class="mono">${fmt(l.superficie_mc_mm2, 1)}</td><td class="mono">${fmt(100 * l.deriva_superficie, 1)} %</td><td class="mono">${l.betti_26_6.join("·")}</td></tr>`).join("")}</table></div>`; }
+  function interp(rec) { const r = rec.result || {};
+    if (rec.status === "error") return `<p>El archivo no se puede medir con garantías: imagen y máscara no comparten la misma geometría. Corregir la cabecera a mano o admitir el defecto requiere una decisión documentada (como la sensibilidad D1 de H11), no un atajo en una demostración.</p>`;
+    if (rec.module === "motor2d.hc18") return `<p><b>Qué se midió:</b> la circunferencia de la elipse ajustada a la máscara de la cabeza fetal. <b>Semáforo ${esc(r.luz)}:</b> ${esc(r.motivo)} El color describe la fiabilidad de la medida bajo los criterios congelados de H27; no dice nada sobre el feto. <b>Límite:</b> una sola medida, ecografía 2D de cabeza; no es un embrión completo ni un uso clínico.</p>`;
+    if (rec.module === "motor3d.qiu2021") return `<p><b>Volumen</b> = vóxeles de la máscara × volumen del vóxel. <b>Superficie</b> por marching cubes. <b>β₁ = ${r.betti_26_6[1]}</b> cuenta túneles de la máscara: pueden ser estructuras reales o defectos de la segmentación manual, así que no se interpretan como anatomía. La máscara es la publicada por los autores, no una segmentación del motor.</p>`;
+    return `<p>Una deriva pequeña al engrosar indica que la medida ha convergido respecto al vóxel. Si el triple de Betti cambia entre escalas, la topología no debe informarse sin su escala. Es una ejecución descriptiva, no un estudio preregistrado.</p>`; }
+  function reportMd(rec) { return [`# Informe de ejecución ${rec.id}`, "", `- Módulo: ${rec.module} · estado: ${rec.status} · inicio: ${rec.started} · duración: ${rec.elapsed_s} s`, `- Versión: geovida ${rec.version.geovida}; ` + Object.entries(rec.version).filter(([k]) => k !== "geovida").map(([k, v]) => `${k} ${String(v).slice(0, 10)}`).join(", "), `- Entrada: ${rec.input.archivo || "—"} (SHA-256 ${String(rec.input.sha256 || "—").slice(0, 16)}…), licencia ${rec.input.licencia || "—"}`, `- Atribución: ${rec.input.atribucion || "—"}`, "", "## Parámetros", "", JSON.stringify(rec.params, null, 1), "", "## Resultado", "", JSON.stringify(rec.result, null, 1), "", ...(rec.errors.length ? ["## Errores", "", ...rec.errors.map(e => "- " + e.split("\n")[0]), ""] : []), "## Alcance", "", "Investigación metodológica sobre una muestra de demostración. La luz del certificado habla de la fiabilidad de la medida, no de la salud de ningún embrión o feto."].join("\n"); }
+  $("#labRun").addEventListener("click", async () => {
+    const d = demos[+$("#labDemo").value], op = $("#labOp").value; $("#labStatus").textContent = live ? "Ejecutando en el motor…" : "Cargando el registro de la ejecución…";
+    let rec = null;
+    if (live) { try { const r = await fetch("api/runs", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({demo_id: d.demo_id, operation: op})}); const b = await r.json(); if (!r.ok) { $("#labStatus").textContent = "Error " + r.status + ": " + b.error; return; } rec = b; } catch (e) { $("#labStatus").textContent = "No se pudo contactar con la API."; return; } }
+    else { rec = d._rec && d._rec[op]; if (!rec) { $("#labStatus").textContent = "Esta combinación no tiene ejecución precalculada; necesita la API local."; return; } }
+    cur = rec; $("#labStatus").textContent = `${live ? "Ejecutado ahora" : "Ejecución real del " + rec.started} · estado ${rec.status} · ${rec.elapsed_s} s`;
+    $("#ls3").innerHTML = qc(rec); $("#ls6").innerHTML = vis(rec); $("#ls7").innerHTML = interp(rec);
+    const md = reportMd(rec); $("#ls8").innerHTML = `<p class="muted">Informe reproducible (Markdown). En el artefacto las descargas están bloqueadas: use «Copiar».${live ? ` También en <a href="api/runs/${esc(rec.id)}/report" target="_blank" rel="noopener">api/runs/${esc(rec.id)}/report</a>.` : ""}</p><button class="btn" id="labCopy">Copiar informe</button> <span class="mono muted" id="labCopied"></span><pre id="labMd"></pre>`;
+    $("#labMd").textContent = md;
+    $("#labCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(md); $("#labCopied").textContent = "copiado"; } catch (e) { const s = getSelection(), rg = document.createRange(); rg.selectNodeContents($("#labMd")); s.removeAllRanges(); s.addRange(rg); $("#labCopied").textContent = "seleccionado: use Ctrl+C"; } });
+  });
+  pick();
+};
+
+/* ---------- galería de muestras (de las ejecuciones reales) ---------- */
+function galleryItems() {
+  if (!DEMO) return [];
+  const out = [];
+  for (const r of runsOf("motor2d.hc18")) out.push({run: r, img: DEMO.assets[r.id].img, contours: [[DEMO.assets[r.id].mask, "#33e3c8"]], route: "motor-2d", org: "Humano",
+    name: "HC18 · " + r.input.archivo.replace(".png", ""), meta: [["Organismo", "Homo sapiens, feto"], ["Etapa", "Periodo fetal (edad no publicada por imagen)"], ["Tipo", "Ecografía 2D"], ["Estructura", "Cabeza, plano de la circunferencia cefálica"], ["Procesamiento", "Red de H27, certificado, morfometría"], ["Resultado", `HC ${fmt(r.result.hc_mm, 1)} mm · luz ${r.result.luz}`], ["Fuente", "HC18 · van den Heuvel et al. 2018"], ["Licencia", r.input.licencia]]});
+  for (const r of runsOf("motor3d.qiu2021")) { if (r.status !== "ok" || r.input.uso || !DEMO.assets[r.id]?.planes) continue; const a = DEMO.assets[r.id];
+    for (const p of ["axial", "coronal", "sagital"]) out.push({run: r, img: a.planes[p].img, contours: [[a.planes[p].mask, "#33e3c8"]], route: "motor-3d", org: "Ratón", raw: true,
+      name: `Qiu 2021 · ${r.input.archivo.replace(".nii", "")} · ${p}`, meta: [["Organismo", "Mus musculus, embrión"], ["Etapa", r.input.etapa || "no registrada"], ["Tipo", "Ecografía 3D de alta frecuencia, corte " + p], ["Estructura", "Cuerpo del embrión (máscara publicada)"], ["Procesamiento", "Calibración, volumen, superficie, topología"], ["Resultado", `${fmt(r.result.volumen_mm3, 1)} mm³ · β ${r.result.betti_26_6.join("·")}`], ["Fuente", "Qiu et al., IEEE TUFFC 2021"], ["Licencia", r.input.licencia]]}); }
+  return out;
+}
+async function renderGallery(el, filter) {
+  const items = galleryItems().filter(it => !filter || it.org === filter);
+  if (!items.length) { el.innerHTML = `<p class="muted">${DEMO ? "Sin muestras de este organismo." : "Esta copia se generó sin las ejecuciones locales del motor."}</p>`; return; }
+  el.innerHTML = items.map((it, i) => `<a class="gcard" href="#${it.route}"><canvas data-g="${i}" width="400" height="300"></canvas><span class="gt">${esc(it.name)}</span><dl class="kv">${it.meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></a>`).join("");
+  for (const [i, it] of items.entries()) { const cv = el.querySelector(`[data-g="${i}"]`), im = await loadImg(it.img), c = cv.getContext("2d"); const s = Math.min(cv.width / im.width, cv.height / im.height), ox = (cv.width - im.width * s) / 2, oy = (cv.height - im.height * s) / 2;
+    c.fillStyle = "#000"; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(im, ox, oy, im.width * s, im.height * s); for (const [poly, col] of it.contours) polys(c, poly, [s, s, ox, oy], col); }
+}
+renderGallery($("#homeGallery"));
+inits.evidencia.real = function () {
+  const orgs = ["Todos", "Humano", "Ratón", "Pez cebra"], el = $("#evOrg");
+  el.innerHTML = orgs.map((o, i) => `<button class="chip" data-o="${o}" aria-pressed="${i === 0}">${o}</button>`).join("");
+  el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("button", el).forEach(x => x.setAttribute("aria-pressed", x === b)); renderGallery($("#evGallery"), b.dataset.o === "Todos" ? null : b.dataset.o); });
+  renderGallery($("#evGallery"));
+};
+
+/* ---------- asistente flotante ---------- */
+(function () {
+  const fab = $("#aiFab"), dr = $("#aiDrawer");
+  const toggle = open => { dr.hidden = !open; fab.setAttribute("aria-expanded", open); if (open) $("#aiDq").focus(); };
+  fab.addEventListener("click", () => toggle(dr.hidden)); $("#aiClose").addEventListener("click", () => toggle(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && !dr.hidden) toggle(false); });
+  dr.addEventListener("click", e => { if (e.target.closest("a[href^='#']")) toggle(false); });
+  $("#aiDForm").addEventListener("submit", e => { e.preventDefault(); const q = $("#aiDq").value, out = $("#aiDOut");
+    if (!q.trim()) return;
+    if (GUARD.test(norm(q))) { out.innerHTML = `<p class="warnbox">GeoVida no evalúa la salud de ningún embrión o feto ni interpreta imágenes clínicas. Para dudas sobre un embarazo, consulte a un profesional sanitario.</p>`; return; }
+    const hits = search(q).slice(0, 5);
+    out.innerHTML = hits.length ? hits.map(h => `<div class="hit"><span class="tag ${h.cls}">${esc(h.type)}</span><b>${esc(h.title)}</b><p>${esc(h.text.slice(0, 220))}${h.text.length > 220 ? "…" : ""}</p><p class="src">${h.route ? `<a href="#${esc(h.route)}">Ir a la sección</a>` : ""}${h.path ? (h.route ? " · " : "") + ghLink(h.path) : ""}</p></div>`).join("") : `<p class="warnbox">Información no disponible en los documentos indexados.</p>`; });
+})();
+
+function redrawAll() { hero.draw(); for (const k of ["motor-2d", "motor-4d", "motor-5d"]) if (inits[k] && inits[k].run) inits[k].run(); }
+$("#buildInfo").textContent = "Generado el " + D.built + " desde la rama geovida/v0.1-desde-cero · " + D.studies.length + " estudios · " + D.catalog.length + " conjuntos · " + D.passages.length + " pasajes indexados";
+route();
+</script>
