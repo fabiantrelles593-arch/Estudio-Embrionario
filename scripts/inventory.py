@@ -59,7 +59,7 @@ EVIDENCE = {
     "real2d": ("Exploratorio", "una ecografía 2D con escala", "CRL (n = 1)", "docs/RESULTADOS_V08.md"),
     "demo_runs": ("Exploratorio", "muestras HC18 y Qiu 2021", "registros de ejecución trazables", "docs/AUDITORIA_V5_2026-12-01.md"),
     "manual_landmarks": ("Bloqueado por falta de datos o evidencia", "anotación manual", "MT-D (sin anotar)", "docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md"),
-    "auto_transfer": ("En desarrollo", "transferencia por registro entre atlas", "MT-E (preregistrado, sin ejecutar)", "docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS.md"),
+    "auto_transfer": ("Validado con datos sintéticos", "transferencia por registro entre atlas", "MT-E no evaluable: falla el control sintético G1-s en E18.5", "docs/morpho_trace/RESULTADOS_TRANSFERENCIA_ATLAS.md"),
     "h26": ("Bloqueado por falta de datos o evidencia", "volúmenes de otro lote", "réplica (sin datos)", "docs/h26/PREREGISTRO_H26_BORRADOR.md"),
 }
 

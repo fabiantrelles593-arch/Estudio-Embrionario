@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**87 módulos.** Implementado y probado: 51 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 10 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · En desarrollo: 1 · Bloqueado por falta de datos o evidencia: 2
+**87 módulos.** Implementado y probado: 51 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 11 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@
 | `atlas` | Atlas de estadios de Carnegie del desarrollo embrionario humano. | ver docstring | ver docstring | `test_atlas.py`, `test_atlas_doc.py` | — | Implementado y probado |
 | `atlas_anchor` | MT-B (docs/morpho_trace/PREREGISTRO_ANCLAJE_ATLAS.md): ¿la separación entre estadios es la diferencia entre atlas? | ver docstring | ver docstring | `test_mtb_anclaje.py`, `test_mtc_homologos.py`, `test_mtd_anotacion.py` (+1) | — | Implementado y probado |
 | `atlas_effect` | MT-A (MORPHO-TRACE): efecto del atlas sobre la forma, con los mismos especímenes registrados a dos atlas. | ver docstring | ver docstring | `test_atlas_effect.py`, `test_atlas_stream.py`, `test_mta_v3.py` | — | Implementado y probado |
-| `auto_transfer` | MT-E (docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS.md): transferencia automática de los landmarks 17–22 | transferencia por registro entre atlas | MT-E (preregistrado, sin ejecutar) | `test_mte_transferencia.py` | `docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS.md` | En desarrollo |
+| `auto_transfer` | MT-E (docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS.md): transferencia automática de los landmarks 17–22 | transferencia por registro entre atlas | MT-E no evaluable: falla el control sintético G1-s en E18.5 | `test_mte_transferencia.py` | `docs/morpho_trace/RESULTADOS_TRANSFERENCIA_ATLAS.md` | Validado con datos sintéticos |
 | `biometry` | Biometría fetal temprana simulada (Programa B, H13). | ver docstring | ver docstring | `test_biometry.py`, `test_chainguard.py`, `test_h13.py` (+5) | — | Implementado y probado |
 | `budget` | Semáforo de adecuación de resolución (v0.3): el instrumento juzga su propia fiabilidad. | ver docstring | ver docstring | `test_budget.py`, `test_certificate.py`, `test_p3.py` | — | Implementado y probado |
 | `calibcheck` | Comprobación de la calibración espacial de un volumen y de su máscara (mandato v3, §6.2). | ver docstring | ver docstring | `test_calibcheck_incidents.py`, `test_formats.py` | — | Implementado y probado |

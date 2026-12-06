@@ -169,3 +169,7 @@ distinto) es mayor [HV para los vóxeles; HIP para la consecuencia].
     (5 semillas × 2 sentidos); en G1-s la spline deja quietas también las 8 esquinas del recorte; el mínimo del
     determinante jacobiano de la deformación sintética se informa (descriptivo, no es puerta). `gates` guarda los
     puntos transferidos sin calcular ningún q; q solo se calcula en `analyze`, si las puertas pasan.
+* **6 dic 2026 — puertas: MT-E no evaluable (G1-s).** 20 registros (10 reales, 10 sintéticos) en 4473 s. G1-s falló
+  en E18.5 con los tres candidatos (mediana de q_sim: C1 −0,12; C2 0,08; C3 −0,04); G1-r pasó con los tres. Según el
+  §6, no se ejecutó `analyze`: no se ha calculado ningún q ni ningún r con los puntos reales. Informe en
+  `docs/morpho_trace/RESULTADOS_TRANSFERENCIA_ATLAS.md`.
