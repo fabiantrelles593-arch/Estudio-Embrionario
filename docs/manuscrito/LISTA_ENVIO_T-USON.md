@@ -15,14 +15,17 @@
 > Highlight, la discusión y las declaraciones de datos y de ética. Cada cifra está comprobada contra su documento de
 > resultados y figura en `docs/REVIEWERS_GUIDE_EN.md`. **El autor debe revisar esta versión** y, si prefiere la v0.9
 > (solo ratón), recuperarla del historial de git. Pendientes que cambian: la fecha de envío vuelve a
-> **[TO BE COMPLETED]**; el `.tex` no se ha podido compilar en este equipo (no hay tectonic): hay que compilarlo y
-> revisar que no pase de 14 páginas. `MANUSCRIPT_MC_EN.md` quedó sincronizado con la v1.0 el mismo 5 dic (v1.0-en).
+> **[TO BE COMPLETED]**. **Compilado el 5 dic 2026** con Tectonic 0.17.0 (el mismo del 29 nov): sin errores, sin
+> referencias ni citas sin resolver, **7 páginas** de 14 gratuitas. Los avisos de cajas desbordadas en el bloque del
+> título salen igual al compilar la v0.9, así que vienen de la plantilla y no de la v1.0. El PDF está solo en local
+> (`data/private/envio_T-USON/manuscript_tuson_v1.0-draft.pdf`); Claude no pudo mirarlo página a página, así que la
+> revisión visual queda para el autor. `MANUSCRIPT_MC_EN.md` quedó sincronizado con la v1.0 el mismo 5 dic (v1.0-en).
 
 ## 1. Lo que ya está hecho
 
 | Elemento | Dónde | Estado |
 |---|---|---|
-| Manuscrito en la plantilla de T-USON | `docs/manuscrito/tuson/manuscript_tuson.tex` | Compila sin errores; 6 páginas de 14 gratuitas |
+| Manuscrito en la plantilla de T-USON | `docs/manuscrito/tuson/manuscript_tuson.tex` | v1.0-draft: compila sin errores; 7 páginas de 14 gratuitas (5 dic 2026; la v0.9 tenía 6) |
 | Versión de trabajo en Markdown | `docs/manuscrito/MANUSCRIPT_MC_EN.md` | Sincronizada con el `.tex` v1.0-draft el 5 dic 2026 (v1.0-en) |
 | Resumen (150–250 palabras) y 3 Highlights (≤ 200 caracteres) | En el `.tex` | 240 palabras; 165, 162 y 166 caracteres |
 | Figuras y resumen gráfico | `docs/figures/` (generados por `scripts/figure_manuscript.py`; no están en el repositorio) | Hechos: 660 × 295 px para la web y 1980 × 885 px para la plantilla |
