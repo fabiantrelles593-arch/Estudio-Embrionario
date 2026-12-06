@@ -85,3 +85,9 @@ sigue esperando a la persona de D1.
 [PROP] Si el autor quisiera otro intento automático, haría falta un preregistro nuevo, con G1-s como primera puerta y
 probado solo en el control sintético antes de tocar el par real: por ejemplo, el atlas E18.5 a resolución completa o
 reducido ×2, o un registrador distinto (elastix o ANTs, lo que exige pedir permiso para descargarlo).
+
+**6 dic 2026:** a petición del autor está redactado ese borrador, **sin aprobar**:
+`docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS_v2_BORRADOR.md` (MT-F). Reduce E18.5 solo ×2 (0,108 mm, la misma
+rejilla que E15.5 ×4), deja converger al optimizador y prueba solo el control sintético antes de tocar el
+par real. Al redactarlo se miró en `registros.json` cómo terminó cada optimizador (la afín llegó al máximo de
+iteraciones en todos los registros); no se calculó nada nuevo.
