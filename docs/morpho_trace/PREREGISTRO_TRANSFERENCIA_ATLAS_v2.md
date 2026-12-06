@@ -1,9 +1,9 @@
-# Preregistro (BORRADOR) — MT-F: segundo intento de transferencia automática de los landmarks 17–22, con el control sintético como primera etapa (6 dic 2026)
+# Preregistro — MT-F: segundo intento de transferencia automática de los landmarks 17–22, con el control sintético como primera etapa (6 dic 2026)
 
-> **Estado: borrador para la decisión del autor. No aprobado.** Al subirlo no se ha calculado nada nuevo: ningún
-> registro, ninguna imagen ×2, ningún q. MT-E §8 dice que **no se insiste con SimpleITK sin decisión del autor**; este
-> documento existe para que el autor pueda tomar esa decisión (§0) con el diseño completo delante. Si el autor no lo
-> aprueba, MT-F no se hace y MT-D sigue siendo el único camino.
+> **Aprobado por el autor el 6 dic 2026, tal como estaba escrito el borrador** (decisiones del §0: las cuatro
+> propuestas). Es la decisión del autor que pedía MT-E §8 para volver a usar SimpleITK. Al subirlo no se ha calculado
+> nada nuevo: ningún registro, ninguna imagen ×2, ningún q. Después se sube el código con sus pruebas y CI en verde,
+> y solo entonces se ejecuta.
 >
 > **Relación con MT-D y MT-E.** No sustituye a MT-D (`PREREGISTRO_ANOTACION_MANUAL.md`), que sigue aprobado y a la
 > espera de la persona de D1; MT-F no le enseña nada al anotador. Repite la pregunta de MT-E
@@ -15,7 +15,7 @@
 > Solo datos animales publicados (MusMorph/IMPC, FaceBase, CC BY 4.0, Devine et al. 2022, *Sci Data* 9:230,
 > doi:10.1038/s41597-022-01338-x). Nada humano ni clínico.
 
-## 0. Decisiones del autor (pendientes)
+## 0. Decisiones del autor (6 dic 2026: se aceptan las cuatro propuestas)
 
 | # | Decisión | Propuesta | Alternativa |
 |---|---|---|---|
@@ -140,6 +140,7 @@ predicción].
 ## 10. Ejecución (solo si el autor aprueba)
 
 1. Subir el preregistro aprobado (sin «BORRADOR» en el nombre ni en el título) antes de cualquier cálculo.
+   Hecho el 6 dic 2026: `PREREGISTRO_TRANSFERENCIA_ATLAS_v2.md`.
 2. Código: ampliar `ae.register_head` con `bspline_levels`, `bspline_sigmas` y las iteraciones como argumentos (por
    defecto, los valores actuales); `scripts/mtf_transferencia.py` con las órdenes `memcheck`, `synthetic` (etapa S),
    `real` (etapa R) y `analyze`, reutilizando `auto_transfer` sin cambios.
@@ -153,4 +154,4 @@ predicción].
 
 ## 11. Desviaciones
 
-(Ninguna: borrador.)
+(Ninguna al subir este preregistro.)
