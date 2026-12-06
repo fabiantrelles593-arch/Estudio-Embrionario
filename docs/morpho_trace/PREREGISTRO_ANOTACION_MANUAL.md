@@ -245,3 +245,7 @@ imágenes de embrión [HIP].
   * Probado con datos sintéticos (`tests/test_mtd_anotacion.py`) y de extremo a extremo con el fantoma real en una
     carpeta temporal: el formato y G0-c coinciden, y un punto lejano se detecta fuera del volumen. En
     `data/manual/mtd/annotations/` no se dejó ningún punto.
+* **5 dic 2026 — borrador para buscar a la persona de D1** (no cambia ningún criterio; no se ha enviado nada).
+  * `docs/morpho_trace/CONVOCATORIA_ANOTADOR_MTD.md`: mensaje de primer contacto, hoja informativa (tarea, tiempo,
+    materiales, ciego, privacidad, retirada) y lista de comprobación para el autor. No revela qué landmarks interesan
+    ni ningún resultado. El autor decide si lo usa, a quién y desde qué contacto (sin datos personales del autor).
