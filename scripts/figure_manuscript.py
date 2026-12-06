@@ -126,7 +126,7 @@ def main():
 
 def graphical_abstract():
     """Resumen gráfico de 660 × 295 px (norma de T-USON): el protocolo y dónde se paró cada estudio.
-    Los recuentos son los de los documentos de resultados de H19, H20, H23, H24 y H25.
+    Los recuentos son los de los documentos de resultados de H19, H20, H23, H24, H25 y (desde la v1.0) H28.
     Escribe además ``manuscript_graphical_abstract_300dpi.png`` (1980 × 885 px, misma proporción) para la caja de la
     plantilla LaTeX, que pide al menos 300 ppp."""
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
@@ -154,16 +154,16 @@ def graphical_abstract():
         (xs[2], "Stopped here,\ntest not opened:", "#d03b3b",
          "image observables\n(2 of 16 greens failed)\nventricles, first rules\n(0 and 3 greens of 34)"),
         (xs[4], "Opened once:", "#0ca30c",
-         "body: 1 of 21 greens\nfailed (CI 0–14%)\nventricles: 19 greens,\nnot evaluable"),
+         "mouse body: 1 of 21\ngreens failed (CI 0–14%)\nmouse ventricles:\nnot evaluable\nhuman head (other\ncentres): 36 of 824\ngreens failed"),
     ]
     for x, head, col, body in notes:
         ax.plot([x + w / 2, x + w / 2], [y - 2, 132], color=col, linewidth=1.2)
         ax.text(x + w / 2, 126, head, ha="center", va="top", fontsize=7.5, color=INK, weight="bold")
         ax.text(x + w / 2, 100, body, ha="center", va="top", fontsize=7.2, color=INK, linespacing=1.15)
-    ax.text(xs[5] + w / 2, 126, "Separation needs\n≥ 10 failures\n(rule S-1)", ha="center", va="top", fontsize=7.2,
-            color=MUTED, linespacing=1.15)
-    ax.text(14, 12, "3D high-frequency ultrasound, mouse embryos (public dataset). No human or clinical data.",
-            fontsize=7, color=MUTED)
+    ax.text(xs[5] + w / 2, 126, "Separation needs\n≥ 10 failures\n(rule S-1)\n\nhuman replication,\n50 failures:\nseparates", ha="center",
+            va="top", fontsize=7.2, color=MUTED, linespacing=1.15)
+    ax.text(14, 12, "Public datasets only: 3D high-frequency ultrasound of mouse embryos and 2D fetal ultrasound. "
+            "No new data collected; not a diagnostic tool.", fontsize=7, color=MUTED)
     fig.savefig(OUT / "manuscript_graphical_abstract.png", dpi=100, facecolor=fig.get_facecolor())
     fig.savefig(OUT / "manuscript_graphical_abstract_300dpi.png", dpi=DPI, facecolor=fig.get_facecolor())
     plt.close(fig)

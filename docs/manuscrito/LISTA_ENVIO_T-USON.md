@@ -21,6 +21,19 @@
 > (`data/private/envio_T-USON/manuscript_tuson_v1.0-draft.pdf`); Claude no pudo mirarlo página a página, así que la
 > revisión visual queda para el autor. `MANUSCRIPT_MC_EN.md` quedó sincronizado con la v1.0 el mismo 5 dic (v1.0-en).
 
+> **Revisión página a página del 6 dic 2026 (Claude, con pypdfium2 instalado fuera del proyecto con permiso del
+> autor).** Se miraron las 7 páginas como imagen. Dos correcciones:
+> 1. El **resumen gráfico** seguía siendo el de la v0.9 y decía «mouse embryos… No human or clinical data», en
+>    contra del título y del resumen de la v1.0. `scripts/figure_manuscript.py` lo dibuja ahora con el resultado
+>    humano de H28 (36 de 824 verdes fallaron; con 50 fallos, la luz separa) y el pie «Public datasets only… No new
+>    data collected; not a diagnostic tool». Se regeneraron las dos versiones (660 × 295 y 1980 × 885 px).
+> 2. En la **biografía** faltaba la coma tras el nombre («Ugarte Trelles, known as…»).
+>
+> Recompilado: sigue sin errores ni referencias sin resolver, 7 páginas. El PDF nuevo sustituye al del 5 dic en
+> `data/private/envio_T-USON/manuscript_tuson_v1.0-draft.pdf` (el anterior queda como `…_2026-12-05.pdf`). Lo demás
+> (tablas, figuras, referencias, cifras de la Tabla III: 824 + 80 + 11 = 915) se vio correcto. **Esto no sustituye a la
+> lectura del autor**, que debe aprobar el texto y la biografía.
+
 ## 1. Lo que ya está hecho
 
 | Elemento | Dónde | Estado |
