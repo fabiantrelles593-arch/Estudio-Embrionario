@@ -171,3 +171,8 @@ predicción].
     configuración de K1 y la semilla 0 (fuera del estudio), sin guardar puntos: así G0-m no toca el par real ni el
     control sintético. Al cargar la caché ×2 se comprueba que la rejilla es de 0,108 mm y que tiene la orientación de
     la ×4.
+* **6 dic 2026 — G0-m superada** con la CI en verde en 49a2c89: pico de memoria 0,76 GB (límite 2,5 GB), 119 s.
+  Rejilla de 0,108 mm en los dos atlas; recortes de cabeza de 98 × 111 × 90 (E15.5) y 79 × 133 × 103 vóxeles
+  (E18.5 ×2). Etapa S lanzada a continuación en segundo plano (`results/morpho_trace/mtf/synthetic.log`). Por los
+  primeros tiempos (configuración «base» ≈ 8 min y «converge» ≈ 39 min por llamada), la etapa S durará unas 8 h, más
+  que las 3–6 h estimadas en el §9; no cambia nada del diseño.
