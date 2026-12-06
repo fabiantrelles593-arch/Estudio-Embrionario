@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**86 módulos.** Implementado y probado: 51 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 10 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**87 módulos.** Implementado y probado: 51 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 10 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · En desarrollo: 1 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -10,8 +10,9 @@
 | `analysis` | Análisis preregistrado de H1 (ver docs/PREREGISTRO_H1.md, secciones 4-6). | ver docstring | ver docstring | `test_analysis.py`, `test_budget.py`, `test_logit_multi.py` (+1) | — | Implementado y probado |
 | `anatomy` | Catálogo anatómico jerárquico (Mandato V6.0 §5): organismo → región → sistema → órgano → subestructura. | ver docstring | ver docstring | `test_komp2.py`, `test_ontology_anatomy_coverage.py` | — | Implementado y probado |
 | `atlas` | Atlas de estadios de Carnegie del desarrollo embrionario humano. | ver docstring | ver docstring | `test_atlas.py`, `test_atlas_doc.py` | — | Implementado y probado |
-| `atlas_anchor` | MT-B (docs/morpho_trace/PREREGISTRO_ANCLAJE_ATLAS.md): ¿la separación entre estadios es la diferencia entre atlas? | ver docstring | ver docstring | `test_mtb_anclaje.py`, `test_mtc_homologos.py`, `test_mtd_anotacion.py` | — | Implementado y probado |
+| `atlas_anchor` | MT-B (docs/morpho_trace/PREREGISTRO_ANCLAJE_ATLAS.md): ¿la separación entre estadios es la diferencia entre atlas? | ver docstring | ver docstring | `test_mtb_anclaje.py`, `test_mtc_homologos.py`, `test_mtd_anotacion.py` (+1) | — | Implementado y probado |
 | `atlas_effect` | MT-A (MORPHO-TRACE): efecto del atlas sobre la forma, con los mismos especímenes registrados a dos atlas. | ver docstring | ver docstring | `test_atlas_effect.py`, `test_atlas_stream.py`, `test_mta_v3.py` | — | Implementado y probado |
+| `auto_transfer` | MT-E (docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS.md): transferencia automática de los landmarks 17–22 | transferencia por registro entre atlas | MT-E (preregistrado, sin ejecutar) | `test_mte_transferencia.py` | `docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS.md` | En desarrollo |
 | `biometry` | Biometría fetal temprana simulada (Programa B, H13). | ver docstring | ver docstring | `test_biometry.py`, `test_chainguard.py`, `test_h13.py` (+5) | — | Implementado y probado |
 | `budget` | Semáforo de adecuación de resolución (v0.3): el instrumento juzga su propia fiabilidad. | ver docstring | ver docstring | `test_budget.py`, `test_certificate.py`, `test_p3.py` | — | Implementado y probado |
 | `calibcheck` | Comprobación de la calibración espacial de un volumen y de su máscara (mandato v3, §6.2). | ver docstring | ver docstring | `test_calibcheck_incidents.py`, `test_formats.py` | — | Implementado y probado |
@@ -61,7 +62,7 @@
 | `labeling` | Rotulado: validación de manifiestos de anotación. | ver docstring | ver docstring | `test_labeling.py` | — | Implementado y probado |
 | `landmarks` | Morfometría geométrica de landmarks: lectura MNI .tag, Procrustes generalizado y trayectorias. | ver docstring | ver docstring | `test_landmarks.py`, `test_mtb_anclaje.py` | — | Implementado y probado |
 | `manifest` | Manifiesto de datos externos (ADR-005). | ver docstring | ver docstring | `test_manifest.py` | — | Implementado y probado |
-| `manual_landmarks` | MT-D (docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md): anotación manual independiente de los landmarks 17–22. | anotación manual | MT-D (sin anotar) | `test_mtd_anotacion.py` | `docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md` | Bloqueado por falta de datos o evidencia |
+| `manual_landmarks` | MT-D (docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md): anotación manual independiente de los landmarks 17–22. | anotación manual | MT-D (sin anotar) | `test_mtd_anotacion.py`, `test_mte_transferencia.py` | `docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md` | Bloqueado por falta de datos o evidencia |
 | `maskqc` | Control topológico de máscaras de referencia (Mandato V6.0 §11.4): ¿sirve su topología como verdad? | máscara | componentes, piezas diminutas, Betti con dos adyacencias | `test_komp2.py`, `test_maskqc.py` | `docs/maskqc/RESULTADOS_QIU_MASCARAS.md` | Evaluado con datos biológicos |
 | `measure` | Estimadores sobre una máscara binaria y comparación con la verdad. | máscara 3D + vóxel | volumen, superficie, Betti | `test_agreement.py`, `test_domain.py`, `test_h25.py` (+2) | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
 | `metrics` | Métricas de detección de fallos y de calibración (Mandato V6.0 §14.1) que faltaban en el motor. | ver docstring | ver docstring | `test_metrics.py` | — | Implementado y probado |
