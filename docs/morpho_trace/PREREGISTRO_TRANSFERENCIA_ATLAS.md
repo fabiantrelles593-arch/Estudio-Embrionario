@@ -1,8 +1,8 @@
-# Preregistro (BORRADOR) — MT-E: ¿una correspondencia automática entre las imágenes de los dos atlas reproduce la diferencia en los landmarks 17–22? (5 dic 2026)
+# Preregistro — MT-E: ¿una correspondencia automática entre las imágenes de los dos atlas reproduce la diferencia en los landmarks 17–22? (5 dic 2026)
 
-> **Borrador para el autor. No está aprobado y no se ha calculado nada:** ningún registro entre los atlas, ninguna
-> deformación sintética, ningún q. No hay código nuevo todavía. Si el autor lo aprueba (decisiones del §0), se sube
-> el texto aprobado, después el código con sus pruebas y CI en verde, y solo entonces se ejecuta.
+> **Aprobado por el autor el 6 dic 2026, tal como estaba escrito el borrador** (decisiones del §0: las cuatro
+> propuestas). Al subirlo no se ha calculado nada: ningún registro entre los atlas, ninguna deformación sintética,
+> ningún q. Después se sube el código con sus pruebas y CI en verde, y solo entonces se ejecuta.
 >
 > **Relación con MT-D.** No sustituye a MT-D (`PREREGISTRO_ANOTACION_MANUAL.md`), que sigue aprobado y a la espera de
 > la persona de D1. Responde a una pregunta más débil: si una **correspondencia entre imágenes**, sin ojo humano, lleva
@@ -19,7 +19,7 @@
 > Solo datos animales publicados (MusMorph/IMPC, FaceBase, CC BY 4.0, Devine et al. 2022, *Sci Data* 9:230,
 > doi:10.1038/s41597-022-01338-x). Nada humano ni clínico.
 
-## 0. Decisiones del autor (pendientes)
+## 0. Decisiones del autor (6 dic 2026: se aceptan las cuatro propuestas)
 
 | # | Decisión | Propuesta | Alternativa |
 |---|---|---|---|
@@ -153,4 +153,4 @@ distinto) es mayor [HV para los vóxeles; HIP para la consecuencia].
 
 ## 11. Desviaciones
 
-(Ninguna: borrador sin aprobar.)
+(Ninguna al subir este preregistro.)
