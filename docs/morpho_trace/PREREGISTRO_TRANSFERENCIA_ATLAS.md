@@ -154,3 +154,18 @@ distinto) es mayor [HV para los vóxeles; HIP para la consecuencia].
 ## 11. Desviaciones
 
 (Ninguna al subir este preregistro.)
+
+### Notas de ejecución
+
+* **6 dic 2026 — código, pruebas y CI antes de tocar los atlas** (no cambia ningún criterio).
+  * Preregistro aprobado en 4b2e498; código (`src/geovida/auto_transfer.py`, `scripts/mte_transferencia.py`) y
+    pruebas sintéticas (`tests/test_mte_transferencia.py`, 9) en 065ebac. Las pruebas cubren el §10.3 y, además, que
+    el campo de deformación de G1-s se pasa a ITK con el orden de ejes correcto (lleva Mᵢ + vᵢ a Mᵢ y deja quietos
+    los otros 16).
+  * La CI de la rama fallaba desde 0297600 (4 dic) por dos causas ajenas a MT-E: `portal/catalogo.json`, regenerado
+    el 1 dic, no se había subido (9c43c5d), y `test_portal_v2` aceptaba en Windows una ruta con «\» final que en Linux
+    no existe (f622349). Con las dos corregidas, CI en verde en f622349 (Python 3.12 y 3.13 y navegador).
+  * Detalles fijados en el código antes de ejecutar: la selección usa la mediana de los 10 errores de referencia
+    (5 semillas × 2 sentidos); en G1-s la spline deja quietas también las 8 esquinas del recorte; el mínimo del
+    determinante jacobiano de la deformación sintética se informa (descriptivo, no es puerta). `gates` guarda los
+    puntos transferidos sin calcular ningún q; q solo se calcula en `analyze`, si las puertas pasan.
