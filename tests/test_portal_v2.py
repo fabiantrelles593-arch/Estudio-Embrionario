@@ -107,7 +107,9 @@ def test_atlas_covers_23_carnegie_stages_with_one_phase_each(data):
 
 
 def test_every_cited_repository_path_exists(page):
-    for path in set(re.findall(re.escape(pv.GH) + r"([^\"<]+)", page)):
+    # La barra invertida queda fuera: en el JSON incrustado las comillas van escapadas (\"), y en Windows una «\»
+    # final se toma como separador y la comprobación pasaba aunque en Linux (CI) fallara.
+    for path in set(re.findall(re.escape(pv.GH) + r"([^\"<\\]+)", page)):
         assert (ROOT / path).exists(), path
 
 
