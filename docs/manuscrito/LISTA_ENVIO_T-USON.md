@@ -27,14 +27,14 @@
 |---|---|---|
 | Manuscrito en la plantilla de T-USON | `docs/manuscrito/tuson/manuscript_tuson.tex` | v1.0-draft: compila sin errores; 7 páginas de 14 gratuitas (5 dic 2026; la v0.9 tenía 6) |
 | Versión de trabajo en Markdown | `docs/manuscrito/MANUSCRIPT_MC_EN.md` | Sincronizada con el `.tex` v1.0-draft el 5 dic 2026 (v1.0-en) |
-| Resumen (150–250 palabras) y 3 Highlights (≤ 200 caracteres) | En el `.tex` | 240 palabras; 165, 162 y 166 caracteres |
+| Resumen (150–250 palabras) y 3 Highlights (≤ 200 caracteres) | En el `.tex` | v1.0: 248 palabras; 165, 161 y 166 caracteres (recontados el 6 dic 2026) |
 | Figuras y resumen gráfico | `docs/figures/` (generados por `scripts/figure_manuscript.py`; no están en el repositorio) | Hechos: 660 × 295 px para la web y 1980 × 885 px para la plantilla |
-| Referencias | En el `.tex` | 23 más el repositorio, estilo IEEE, cada una comprobada en PubMed, Crossref o PMLR |
-| Cifras de los ejemplos | Secciones III y IV | Comprobadas el 29 nov 2026 contra los documentos de resultados H11, H12R, H19, H20, H23, H24, H25 y el estudio de tamaño muestral |
+| Referencias | En el `.tex` | v1.0: 27 más el repositorio (28 entradas), estilo IEEE, cada una comprobada en PubMed, Crossref o PMLR; las 4 nuevas de la v1.0 ([25]–[28], ecografía humana) el 5 dic 2026 |
+| Cifras de los ejemplos | Secciones III y IV | Comprobadas el 29 nov 2026 contra los documentos de resultados H11, H12R, H19, H20, H23, H24, H25 y el estudio de tamaño muestral; las de III-F y III-G, contra H27–H31, el 5 dic 2026 |
 | Búsqueda bibliográfica | `BUSQUEDA_PUBMED_2026-11-27.md`, `BUSQUEDA_SCOPUS_2026-11-28.md` | PubMed, OpenAlex y Europe PMC. Scopus y Web of Science no se pudieron usar |
 | Declaraciones de ética, datos y uso de IA | En el `.tex` | Hechas |
 | Carta de presentación | `docs/manuscrito/COVER_LETTER_T-USON.md` | Borrador con campos por completar |
-| Pruebas automáticas del código | GitHub Actions | En verde en todos los envíos hasta el 28 nov 2026 |
+| Pruebas automáticas del código | GitHub Actions | En verde hasta el 1 dic 2026; en rojo del 4 al 6 dic por dos fallos ajenos al manuscrito (un archivo del portal sin subir y una prueba que solo fallaba en Linux); otra vez en verde desde f622349 (6 dic 2026) |
 
 ## 2. Lo que solo puede aportar el autor (antes del martes)
 
@@ -61,8 +61,9 @@ Cada campo aparece en el `.tex` como **[TO BE COMPLETED by the author: …]**. N
    trabajo (`https://github.com/fabiantrelles593-arch/Estudio-Embrionario/tree/geovida/v0.1-desde-cero`), en la
    referencia [24] y en la carta. Hay que tener en cuenta que la rama puede cambiar después del envío. Si la revista
    pide una versión fija, se puede crear una versión etiquetada más adelante, siempre con autorización del autor.
-7. ~~**Fecha de envío**~~: **hecho (29 nov 2026).** Se puso la fecha objetivo del autor, «December 1, 2026», en el `.tex`
-   (v0.9) y en la carta. Si el envío se retrasa, hay que cambiarla y volver a compilar.
+7. **Fecha de envío: pendiente otra vez (5 dic 2026).** El 29 nov se puso «December 1, 2026», pero el envío no se hizo;
+   en la v1.0 el `.tex` y la carta vuelven a decir **[TO BE COMPLETED]**. Cuando el autor la fije, se escribe y se
+   vuelve a compilar.
 7b. **Modalidad de publicación:** **tradicional, sin cargo** (decisión del autor, 29 nov 2026). No elegir el acceso
    abierto, que cuesta 2195 USD.
 8. **Revisores sugeridos u opuestos**, si el portal los pide. Se pueden dejar en blanco.
