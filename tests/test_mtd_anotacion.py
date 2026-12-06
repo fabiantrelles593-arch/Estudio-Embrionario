@@ -212,6 +212,38 @@ def test_kabsch_brings_specimen_offsets_to_atlas_frame():
     assert res["angle_with_atlas_offset_deg"] == pytest.approx(0.0, abs=1e-5)
 
 
+def test_check_annotation_flags_format_problems_only(tmp_path):
+    aff = np.diag([0.5, 0.5, 0.5, 1.0])
+    aff[:3, 3] = [10.0, -5.0, 2.0]
+    shape = (20, 20, 20)
+    inside = lambda i, j, k: aff[:3, :3] @ np.array([i, j, k], float) + aff[:3, 3]  # noqa: E731
+    exp = [17, 18, 10]
+    good = tmp_path / "T1.mrk.json"
+    ml.write_markups(good, {17: inside(3, 4, 5), 18: inside(10, 10, 10)})
+    r = ml.check_annotation(good, exp, shape, aff)
+    assert r["ok"] and r["placed"] == ["L17", "L18"] and r["missing"] == ["L10"] and not r["outside"]
+
+    bad = tmp_path / "T2.mrk.json"
+    ml.write_markups(bad, {17: inside(3, 4, 5), 18: inside(25, 1, 1), 5: inside(1, 1, 1)}, coordinate_system="RAS")
+    r = ml.check_annotation(bad, exp, shape, aff)
+    assert not r["ok"] and r["outside"] == ["L18"] and r["unexpected"] == ["L5"]
+
+    copy = tmp_path / "T3.mrk.json"
+    copy.write_text(good.read_text())
+    r = ml.check_annotation(copy, exp, shape, aff, others=[bad, good])
+    assert not r["ok"] and r["copy_of"] == "T1.mrk.json"
+
+    empty = tmp_path / "T4.mrk.json"
+    ml.write_template(empty, exp)
+    r = ml.check_annotation(empty, exp, shape, aff, others=[good])
+    assert not r["ok"] and r["error"] == "ningún punto colocado" and r["copy_of"] is None
+
+    broken = tmp_path / "T5.mrk.json"
+    broken.write_text("{no es json")
+    r = ml.check_annotation(broken, exp, shape, aff)
+    assert not r["ok"] and r["error"]
+
+
 def test_constants_match_preregistration():
     assert ml.SEED_MTD == 20261126 and ml.N_BOOT == 2000 and ml.TARGETS == (17, 18, 19, 20, 21, 22)
     assert (ml.Q_LOW, ml.Q_HIGH, ml.Q_NOT) == (0.75, 1.25, 0.50)

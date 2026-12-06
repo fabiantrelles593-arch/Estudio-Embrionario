@@ -109,6 +109,44 @@ def write_template(path, landmarks) -> None:
     Path(path).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
 
 
+def check_annotation(path, expected, shape, affine, others=()) -> dict:
+    """Revisión de formato de un ``.mrk.json`` recibido, **sin** mirar ningún punto de MusMorph ni ningún resultado.
+
+    Sirve para detectar pronto errores que harían perder horas de anotación, y no calcula nada que decida:
+    archivo ilegible, convención o etiqueta desconocida, etiquetas que no se pidieron, landmarks sin colocar (se
+    informan; no son error, §3.5), puntos fuera del volumen y una copia exacta de otra anotación del mismo volumen
+    (``others``: archivos ya recibidos), que rompería la regla de empezar cada tarea desde cero."""
+    out = {"file": Path(path).name, "placed": [], "missing": [], "unexpected": [], "outside": [], "copy_of": None,
+           "error": None}
+    try:
+        pts = read_markups(path)
+    except (ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        out["error"] = str(exc)
+        out["ok"] = False
+        return out
+    expected = [int(i) for i in expected]
+    out["placed"] = [label(i) for i in expected if i in pts]
+    out["missing"] = [label(i) for i in expected if i not in pts]
+    out["unexpected"] = [label(i) for i in sorted(pts) if i not in expected]
+    hi = np.asarray(shape, float) - 0.5
+    for i in sorted(pts):
+        idx = world_to_index(pts[i][None, :], affine)[0]
+        if np.any(idx < -0.5) or np.any(idx > hi):
+            out["outside"].append(label(i))
+    for other in others:
+        try:
+            q = read_markups(other)
+        except (ValueError, KeyError, TypeError, json.JSONDecodeError):
+            continue
+        if pts and set(q) == set(pts) and all(np.allclose(q[i], pts[i], atol=1e-6) for i in pts):
+            out["copy_of"] = Path(other).name
+            break
+    if not pts:
+        out["error"] = "ningún punto colocado"
+    out["ok"] = not (out["error"] or out["unexpected"] or out["outside"] or out["copy_of"])
+    return out
+
+
 def points_array(points: dict[int, np.ndarray], landmarks) -> np.ndarray:
     """(len(landmarks), 3) con NaN donde falta un landmark."""
     return np.array([points.get(int(i), np.full(3, np.nan)) for i in landmarks], float)

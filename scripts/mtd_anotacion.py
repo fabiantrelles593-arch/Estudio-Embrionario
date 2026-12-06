@@ -2,6 +2,7 @@
 
     python scripts/mtd_anotacion.py prepare      # referencias, muestra, códigos, volúmenes NIfTI y hoja de sesiones
     python scripts/mtd_anotacion.py templates    # plantillas de Slicer con etiquetas y hoja rehecha (sin reexportar)
+    python scripts/mtd_anotacion.py check        # formato de las anotaciones recibidas (no decide nada; no rompe el ciego)
     python scripts/mtd_anotacion.py gates-pre    # G0-e (espacio común) y G0-c (fantoma; necesita su anotación)
     python scripts/mtd_anotacion.py gates-post   # G0-ε y G0-r, con las anotaciones de los atlas
     python scripts/mtd_anotacion.py analyze      # MT-D1–MT-D3 (solo si las cuatro puertas pasaron)
@@ -66,6 +67,7 @@ def export_volume(src: Path, tags: np.ndarray, dst: Path) -> dict:
 def sheet(plan: dict, refs: list[int]) -> str:
     lines = ["# MT-D — hoja de sesiones para la persona que anota", "",
              "No abras `results/morpho_trace/mtd/` ni ningún resultado de MT-B o MT-C hasta terminar.", "",
+             "Cómo trabajar en 3D Slicer, paso a paso: `GUIA_ANOTADOR_MTD.md` (en esta misma carpeta).", "",
              "* Definiciones de los landmarks: Tabla S2 de Devine et al. 2022 (numeración de MusMorph).",
              f"* Coloca en cada volumen, con estas etiquetas exactas: {', '.join(ml.label(i) for i in ml.TARGETS)} "
              f"y {', '.join(ml.label(i) for i in refs)}.",
@@ -125,6 +127,47 @@ def run_prepare(a) -> dict:
     return {"step": "prepare", **refs, **plan, "volumes": vols,
             "phantom": {"code": PHANTOM, "truth_ras_mm": {k: v.tolist() for k, v in truth.items()},
                         "voxel_mm": float(np.max(np.linalg.norm(aff[:3, :3], axis=0)))}}
+
+
+# ---------------------------------------------------------------- revisión de formato (no decide nada)
+def run_check(manifest: dict, work: Path = WORK) -> tuple[dict, str]:
+    """Revisa las anotaciones recibidas: formato, etiquetas, puntos dentro del volumen y copias.
+
+    No lee ningún ``.tag`` de MusMorph ni ningún resultado, y escribe su informe junto a las anotaciones
+    (``annotations/CHEQUEO.md``), que el anotador puede leer sin romper el ciego."""
+    import nibabel as nib
+    expected = list(ml.TARGETS) + list(manifest["references"])
+    jobs = [(0, manifest["phantom"]["code"], manifest["phantom"]["code"], [1, 2, 3])]
+    jobs += [(t["session"], t["task"], t["volume"], expected) for t in manifest["tasks"]]
+    seen: dict[str, list[Path]] = {}
+    rows, sessions = [], {}
+    for sess, task, vol, exp in jobs:
+        f = work / "annotations" / f"{task}.mrk.json"
+        s = sessions.setdefault(sess, {"total": 0, "received": 0, "ok": 0})
+        s["total"] += 1
+        if not f.exists():
+            continue
+        s["received"] += 1
+        img = nib.load(str(work / "volumes" / f"{vol}.nii.gz"))
+        r = ml.check_annotation(f, exp, img.shape, img.affine, seen.get(vol, []))
+        seen.setdefault(vol, []).append(f)
+        s["ok"] += int(r["ok"])
+        rows.append({"session": sess, "task": task, **r})
+    lines = ["# MT-D — revisión de formato de las anotaciones", "",
+             "Generado por `python scripts/mtd_anotacion.py check`. Solo revisa el formato: no compara con ningún punto "
+             "de referencia ni dice si un landmark está bien colocado.", "",
+             "| Sesión | Recibidas | Sin problemas de formato |", "|---|---|---|"]
+    lines += [f"| {k} | {v['received']} de {v['total']} | {v['ok']} |" for k, v in sorted(sessions.items())]
+    lines += ["", "| Tarea | Estado | Colocados | Sin colocar | Problema |", "|---|---|---|---|---|"]
+    for r in rows:
+        prob = "; ".join(x for x in [
+            r["error"] or "",
+            f"etiquetas no pedidas: {', '.join(r['unexpected'])}" if r["unexpected"] else "",
+            f"fuera del volumen: {', '.join(r['outside'])}" if r["outside"] else "",
+            f"copia exacta de {r['copy_of']}" if r["copy_of"] else ""] if x)
+        lines.append(f"| {r['task']} | {'bien' if r['ok'] else 'REVISAR'} | {len(r['placed'])} | "
+                     f"{', '.join(r['missing']) or '—'} | {prob or '—'} |")
+    return {"step": "check", "sessions": sessions, "tasks": rows}, "\n".join(lines) + "\n"
 
 
 # ---------------------------------------------------------------- puertas
@@ -223,7 +266,7 @@ def run_analysis(a, manifest: dict) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["prepare", "templates", "gates-pre", "gates-post", "analyze"])
+    ap.add_argument("cmd", choices=["prepare", "templates", "check", "gates-pre", "gates-post", "analyze"])
     ap.add_argument("--mtc", default="results/morpho_trace/mtc/analisis.json", help="resultados de MT-C (referencias)")
     ap.add_argument("--atlas", default="data/external/musmorph/atlas")
     ap.add_argument("--images", default="data/external/musmorph/mta_images")
@@ -238,6 +281,12 @@ def main(argv=None) -> int:
     if a.cmd == "templates":
         print(json.dumps(run_templates(manifest), ensure_ascii=False))
         return 0
+    if a.cmd == "check":
+        res, report = run_check(manifest)
+        (WORK / "annotations").mkdir(parents=True, exist_ok=True)
+        (WORK / "annotations" / "CHEQUEO.md").write_text(report, encoding="utf-8")
+        print(report)
+        return 0 if all(r["ok"] for r in res["tasks"]) else 1
     if a.cmd == "gates-pre":
         res = run_gates_pre(a, manifest)
         _write(res, OUT / "gates_pre.json")

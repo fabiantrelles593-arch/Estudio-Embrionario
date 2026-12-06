@@ -234,3 +234,14 @@ imágenes de embrión [HIP].
     reproducirá la tabla.
 
   No cambia ningún criterio.
+* **5 dic 2026 — material para la persona que anota** (sin anotación todavía; no cambia ningún criterio).
+  * `docs/morpho_trace/GUIA_ANOTADOR_MTD.md`: cómo cargar, colocar, corregir, omitir y exportar los puntos en 3D
+    Slicer, con los nombres de la documentación oficial de Slicer (consultada ese día), el registro de sesiones y las
+    reglas del ciego. No indica dónde está ningún landmark. Se copia junto a `SESIONES.md`, que ahora la menciona.
+  * Orden `check` en `scripts/mtd_anotacion.py` (`ml.check_annotation`): revisa el formato de cada `.mrk.json`
+    recibido (archivo legible, etiquetas pedidas, puntos dentro del volumen, archivo no vacío, sin copias exactas de
+    otra tarea del mismo volumen). No lee ningún `.tag` ni ningún resultado y escribe su informe junto a las
+    anotaciones, de modo que el anotador puede leerlo sin romper el ciego. No sustituye a ninguna puerta.
+  * Probado con datos sintéticos (`tests/test_mtd_anotacion.py`) y de extremo a extremo con el fantoma real en una
+    carpeta temporal: el formato y G0-c coinciden, y un punto lejano se detecta fuera del volumen. En
+    `data/manual/mtd/annotations/` no se dejó ningún punto.
