@@ -60,6 +60,7 @@ EVIDENCE = {
     "demo_runs": ("Exploratorio", "muestras HC18 y Qiu 2021", "registros de ejecución trazables", "docs/AUDITORIA_V5_2026-12-01.md"),
     "manual_landmarks": ("Bloqueado por falta de datos o evidencia", "anotación manual", "MT-D (sin anotar)", "docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md"),
     "auto_transfer": ("Validado con datos sintéticos", "transferencia por registro entre atlas", "MT-E no evaluable: falla el control sintético G1-s en E18.5", "docs/morpho_trace/RESULTADOS_TRANSFERENCIA_ATLAS.md"),
+    "auto_transfer_v2": ("Validado con datos sintéticos", "transferencia por registro entre atlas (2.º intento)", "MT-F en ejecución: etapa S (control sintético) primero", "docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS_v2.md"),
     "h26": ("Bloqueado por falta de datos o evidencia", "volúmenes de otro lote", "réplica (sin datos)", "docs/h26/PREREGISTRO_H26_BORRADOR.md"),
 }
 

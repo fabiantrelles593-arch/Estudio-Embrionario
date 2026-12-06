@@ -155,3 +155,19 @@ predicción].
 ## 11. Desviaciones
 
 (Ninguna al subir este preregistro.)
+
+### Notas de ejecución
+
+* **6 dic 2026 — código y pruebas antes de tocar los atlas** (no cambia ningún criterio).
+  * Preregistro aprobado en 01c6ca6. Código: `src/geovida/auto_transfer_v2.py` (constantes, candidatos, G0-m) y
+    `scripts/mtf_transferencia.py` (órdenes `memcheck`, `synthetic`, `real`, `analyze`; cada una se niega a correr si
+    la anterior no está superada, y los registros se guardan uno a uno para reanudar sin repetir). Pruebas:
+    `tests/test_mtf_transferencia.py` (9).
+  * `ae.register_head` recibe la pirámide de la B-spline como argumento. Comprobado en un fantoma con un solo hilo:
+    la versión anterior (la de la rama antes de este cambio) y la nueva con los valores por defecto dan las mismas
+    transformadas y métricas con C1, C2 y C3, hasta el último decimal.
+  * Detalles fijados en el código antes de ejecutar: en K3/K4 la pirámide [4, 2, 1] de la B-spline lleva suavizado
+    [2, 1, 0] (el de la afín; el §3.3 no lo decía). El registro de prueba de G0-m es E18.5 ×2 contra sí mismo, con la
+    configuración de K1 y la semilla 0 (fuera del estudio), sin guardar puntos: así G0-m no toca el par real ni el
+    control sintético. Al cargar la caché ×2 se comprueba que la rejilla es de 0,108 mm y que tiene la orientación de
+    la ×4.

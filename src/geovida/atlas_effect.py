@@ -296,11 +296,12 @@ def affine_to_sitk(matrix) -> "object":
 
 def register_head(fixed, moving, *, fixed_mask, initial, meshes=(None, 4, 8), seed: int = 20261123,
                   sampling_percentage: float = 0.20, affine_iterations: int = 200,
-                  bspline_iterations: int = 50) -> dict:
+                  bspline_iterations: int = 50, bspline_levels=(2, 1), bspline_sigmas=(1, 0)) -> dict:
     """Registro de MT-A v3 (PREREGISTRO_ATLAS_v3.md §3.3). Afín desde ``initial`` (transformada fija → móvil) con
     información mutua de Mattes **solo dentro de** ``fixed_mask`` y muestreo regular; después, para cada malla de
     ``meshes`` distinta de ``None``, una B-spline sobre esa afín. Devuelve {malla o None: (transformada, info)}.
-    No cambia ``register`` (v1.0–v2)."""
+    No cambia ``register`` (v1.0–v2). La pirámide de la B-spline (``bspline_levels``, ``bspline_sigmas``) es
+    argumento desde MT-F (PREREGISTRO_TRANSFERENCIA_ATLAS_v2.md §3.3); sus valores por defecto son los de MT-A v3."""
     sitk = _sitk()
     f = sitk.Cast(fixed, sitk.sitkFloat32)
     m = sitk.Cast(moving, sitk.sitkFloat32)
@@ -331,7 +332,7 @@ def register_head(fixed, moving, *, fixed_mask, initial, meshes=(None, 4, 8), se
             out[None] = (affine_tx, {**base, "mesh": None})
             continue
         bs = sitk.BSplineTransformInitializer(f, [mesh] * 3, order=3)
-        r2 = _method([2, 1], [1, 0])
+        r2 = _method([int(x) for x in bspline_levels], [float(x) for x in bspline_sigmas])
         r2.SetOptimizerAsLBFGSB(gradientConvergenceTolerance=1e-5, numberOfIterations=bspline_iterations)
         r2.SetMovingInitialTransform(affine_tx)
         r2.SetInitialTransform(bs, inPlace=True)
