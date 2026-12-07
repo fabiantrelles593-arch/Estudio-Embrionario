@@ -33,6 +33,7 @@ no estaban presentes).
 | Medir un par imagen–máscara con registro trazable | `geovida measure IMAGEN MASCARA [--declared-units "mm: cita"] [--out registro.json]` |
 | Control topológico de una máscara | `geovida maskqc MASCARA` |
 | Inventario de módulos | `python scripts/inventory.py` |
+| Diccionario de variables (ejecuta sus comprobaciones y regenera `docs/DICCIONARIO_VARIABLES.md`) | `python scripts/variables_doc.py` |
 | Portal estático | `python scripts/portal_v2_build.py` |
 | API local con el portal | `python -m geovida_api.app`, y abrir http://127.0.0.1:8792/ |
 

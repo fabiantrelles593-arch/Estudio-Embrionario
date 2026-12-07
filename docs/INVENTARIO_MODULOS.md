@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**89 módulos.** Implementado y probado: 52 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**90 módulos.** Implementado y probado: 53 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -66,7 +66,7 @@
 | `manifest` | Manifiesto de datos externos (ADR-005). | ver docstring | ver docstring | `test_manifest.py` | — | Implementado y probado |
 | `manual_landmarks` | MT-D (docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md): anotación manual independiente de los landmarks 17–22. | anotación manual | MT-D (sin anotar) | `test_mtd_anotacion.py`, `test_mte_transferencia.py` | `docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md` | Bloqueado por falta de datos o evidencia |
 | `maskqc` | Control topológico de máscaras de referencia (Mandato V6.0 §11.4): ¿sirve su topología como verdad? | máscara | componentes, piezas diminutas, Betti con dos adyacencias | `test_komp2.py`, `test_maskqc.py` | `docs/maskqc/RESULTADOS_QIU_MASCARAS.md` | Evaluado con datos biológicos |
-| `measure` | Estimadores sobre una máscara binaria y comparación con la verdad. | máscara 3D + vóxel | volumen, superficie, Betti | `test_agreement.py`, `test_domain.py`, `test_h25.py` (+2) | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
+| `measure` | Estimadores sobre una máscara binaria y comparación con la verdad. | máscara 3D + vóxel | volumen, superficie, Betti | `test_agreement.py`, `test_domain.py`, `test_h25.py` (+3) | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
 | `metrics` | Métricas de detección de fallos y de calibración (Mandato V6.0 §14.1) que faltaban en el motor. | ver docstring | ver docstring | `test_metrics.py` | — | Implementado y probado |
 | `minc` | Lector de volúmenes MINC (.mnc) para el piloto con MusMorph (ADR-005). | ver docstring | ver docstring | `test_atlas_stream.py`, `test_minc.py` | — | Implementado y probado |
 | `onto_map` | ONTO-MAP, piloto P4 (``docs/onto_map/PROTOCOLO_ONTOMAP.md``): selección, comprobaciones y análisis. | landmarks MusMorph | ángulo alometría-desarrollo (negativo) | `test_onto_map.py` | `docs/onto_map/RESULTADOS_P4.md` | Evaluado con datos biológicos |
@@ -94,4 +94,5 @@
 | `traj4d` | Banco de pruebas 4D sintético (pseudo-tiempo). | cohorte simulada | trayectoria, sesgo, varianza | `test_traj4d.py` | `docs/RESULTADOS.md` | Validado con datos sintéticos |
 | `trajectory` | Trayectoria de referencia: dónde cae el tamaño de referencia poblacional en semanas posteriores, con la incertidumbre propagada. | ver docstring | ver docstring | `test_prototype_core.py`, `test_trajectory.py` | — | Implementado y probado |
 | `twod` | Módulo 2D (v0.2): fantomas planos con verdad exacta, imagen tipo ecografía | imagen 2D + píxel | máscara, área, perímetro, HC, Betti | `test_certsweep.py`, `test_h7.py`, `test_real2d.py` (+1) | `docs/RESULTADOS_V02.md` | Validado con datos sintéticos |
+| `variables` | Diccionario de variables del motor (fase 2 de la hoja de ruta, auditoría v4 §9): definición, unidades, supuestos, | ver docstring | ver docstring | `test_variables.py` | — | Implementado y probado |
 | `vent_signals` | Señales de fiabilidad candidatas para la medida de volumen de los ventrículos | filas de H25 (ventrículos) | 8 señales, AURC con IC por embrión, suelo de discretización | `test_vent_signals.py` | `docs/trace/RESULTADOS_SENALES_VENTRICULOS.md` | Evaluado con datos biológicos |
