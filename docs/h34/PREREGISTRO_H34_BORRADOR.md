@@ -1,6 +1,7 @@
 # Preregistro H34 (BORRADOR): ¿anticipa el desacuerdo topológico entre escalas el error topológico de una máscara experta engrosada? (línea A)
 
-> **Estado: BORRADOR, 7 dic 2026. Sin aprobar.** No necesita descargar nada: usa las máscaras de H33, ya descargadas
+> **Estado: APROBADO por el autor el 7 dic 2026, tal como estaba escrito** («Apruebo H34»). Este estado se sube a
+> GitHub antes de escribir código. *(Texto original del estado: «BORRADOR, 7 dic 2026. Sin aprobar.»)* No necesita descargar nada: usa las máscaras de H33, ya descargadas
 > y con su SHA-256 anotado. No se ha calculado nada de H34. Orden después de aprobar: código y pruebas con G1 → G0 →
 > huella del código anotada aquí → subida a GitHub y CI en verde → medida única.
 > **Solo investigación metodológica** sobre la medición. Sin uso clínico.
@@ -100,7 +101,7 @@ H34c se informa siempre, con sus IC, sin veredicto.
 
 | Id | Decisión | Quién |
 |---|---|---|
-| T-1 | Aprobar este preregistro, tal como está o con cambios | Autor |
+| T-1 | Aprobar este preregistro, tal como está o con cambios | Autor: **aprobado tal como está (7 dic)** |
 
 ## 10. Diferencias con H33
 
