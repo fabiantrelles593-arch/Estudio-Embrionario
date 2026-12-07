@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**88 módulos.** Implementado y probado: 51 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**89 módulos.** Implementado y probado: 52 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -62,6 +62,7 @@
 | `komp2` | Etiquetas KOMP2 del atlas de cuerpo E15.5 (IMPC) y su correspondencia con el catálogo anatómico de GEOVIDA. | segmentación KOMP2 propagada | máscaras de 12 estructuras del catálogo | `test_komp2.py` | `docs/trace/RESULTADOS_PERFILES_MUSMORPH.md` | Evaluado con datos biológicos |
 | `labeling` | Rotulado: validación de manifiestos de anotación. | ver docstring | ver docstring | `test_labeling.py` | — | Implementado y probado |
 | `landmarks` | Morfometría geométrica de landmarks: lectura MNI .tag, Procrustes generalizado y trayectorias. | ver docstring | ver docstring | `test_landmarks.py`, `test_mtb_anclaje.py` | — | Implementado y probado |
+| `local_contrast` | Contraste local de la imagen alrededor de puntos del mundo (MT-K, docs/morpho_trace/PREREGISTRO_CONTRASTE_LOCAL.md). | ver docstring | ver docstring | `test_mtk_contraste.py` | — | Implementado y probado |
 | `manifest` | Manifiesto de datos externos (ADR-005). | ver docstring | ver docstring | `test_manifest.py` | — | Implementado y probado |
 | `manual_landmarks` | MT-D (docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md): anotación manual independiente de los landmarks 17–22. | anotación manual | MT-D (sin anotar) | `test_mtd_anotacion.py`, `test_mte_transferencia.py` | `docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md` | Bloqueado por falta de datos o evidencia |
 | `maskqc` | Control topológico de máscaras de referencia (Mandato V6.0 §11.4): ¿sirve su topología como verdad? | máscara | componentes, piezas diminutas, Betti con dos adyacencias | `test_komp2.py`, `test_maskqc.py` | `docs/maskqc/RESULTADOS_QIU_MASCARAS.md` | Evaluado con datos biológicos |

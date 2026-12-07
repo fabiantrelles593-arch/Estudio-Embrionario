@@ -208,6 +208,9 @@ python scripts/mtf_transferencia.py memcheck   # G0-m, unos 2 min
 python scripts/mtf_transferencia.py synthetic  # etapa S, unas 5 h; reanudable (sintetico_parcial.json)
 python scripts/mtf_transferencia.py real       # se niega si ningún candidato pasó G1-s
 python scripts/mtf_transferencia.py analyze
+# MT-K (docs/morpho_trace/PREREGISTRO_CONTRASTE_LOCAL.md): contraste local, sin registro; usa las cachés de MT-F
+python scripts/mtk_contraste.py gates      # G0-c, G1 (fantoma), G0-s y G0-m (lectura nativa de los atlas)
+python scripts/mtk_contraste.py measure    # imprime solo el SHA-256 de contraste.json (decisión K2)
 ```
 
 Las imágenes humanas (FI-1, `docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md`) **no se pueden reproducir desde el
