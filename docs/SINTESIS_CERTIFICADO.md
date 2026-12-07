@@ -1,13 +1,15 @@
-# Síntesis: el certificado de fiabilidad de MORPHO-TRACE, de la simulación a la ecografía real (H6–H31)
+# Síntesis: el certificado de fiabilidad de MORPHO-TRACE, de la simulación a la ecografía real (H6–H34)
 
 - **Fecha:** 25 nov 2026; H24 y H25 añadidos el 26 nov 2026; la línea en ecografía 2D humana (H27–H31), en §8, el
-  5 dic 2026. Las secciones 1–7 cubren H6–H25 y no se han cambiado.
+  5 dic 2026; las señales de escala frente a máscaras expertas (H33–H34), en §9, el 7 dic 2026. Las secciones 1–7
+  cubren H6–H25 y no se han cambiado.
 - **Qué es:** un resumen de los veredictos ya publicados en cada `RESULTADOS_*.md`. No hay ningún análisis nuevo, ni
   ningún número recalculado ni reinterpretado. Si un número de aquí no coincide con su documento de origen, manda el
   documento de origen.
 - **Etiquetas:** [HV] verificado en el documento citado · [HIP] hipótesis · [PROP] propuesta.
-- **Datos:** solo simulación y datos animales publicados (Qiu et al. 2021, IEEE DataPort, doi:10.21227/drmd-xq36,
-  CC BY). Nada clínico.
+- **Datos:** simulación y datos animales publicados (§1–7: Qiu et al. 2021, IEEE DataPort, doi:10.21227/drmd-xq36,
+  CC BY; §9: Matula et al. 2021, GigaDB 10.5524/100862, CC0), más ecografía 2D humana pública en §8 (ADR-006). Nada
+  clínico.
 
 ## 1. La pregunta de la línea
 
@@ -135,3 +137,31 @@ absoluto.
 
 **Estado de la línea D tras H32:** no queda ningún conjunto público, sin usar y con tamaño de píxel, para seguir
 probando la guardia en datos humanos. Seguir exige datos nuevos (una colaboración o un conjunto que se publique).
+
+## 9. Las señales de escala frente a máscaras expertas (H33–H34), añadida el 7 dic 2026 [HV]
+
+Línea A de la auditoría v4. Se usaron máscaras manuales de la cápsula nasal de ratón de Matula et al. 2021 (GigaDB
+10.5524/100862, CC0): 5 cabezas válidas, E14.5–E18.5. Cada máscara se engrosó ×2 y ×4 con promedio de bloques y umbral
+0,5, y se midió en ventanas de 64 vóxeles. No se usa ninguna imagen: solo se mide la parte geométrica del error.
+
+| Estudio | Qué se probó | Veredicto principal | Fuente |
+|---|---|---|---|
+| H33 | ¿La deriva de volumen hacia más grueso anticipa el error de volumen > 10 %? | **No evaluable (G0-n):** solo 18 de 1221 ventanas (k₀ = 2) y 21 (k₀ = 4) superan el 10 %; hacían falta 30. No se calculó ninguna AUC | `docs/h33/RESULTADOS_H33.md` |
+| **H34** | ¿El desacuerdo de Betti entre k₀ y 2k₀ anticipa que la topología a k₀ esté mal? ¿Mejor que el margen topológico? | **H34a apoyada:** P(error) de 0,72 con desacuerdo frente a 0,25 sin él; ΔR = 0,47, IC 0,38–0,54. **H34b no apoyada:** el margen anticipa mejor, con AUC 0,76 (IC 0,73–0,78) frente a 0,67 (0,63–0,71) | `docs/h34/RESULTADOS_H34.md` |
+
+**Lo que aporta al certificado:**
+
+1. **Hay evidencia con formas anatómicas reales y anotadas a mano.** Antes, el margen topológico (H9) solo tenía
+   evidencia con fantomas sintéticos. En H34 era el comparador: con las máscaras gruesas de cartílago, sin ver la
+   nativa, ordenó las ventanas con error topológico mejor que al azar (AUC 0,76). No era una hipótesis preregistrada
+   sobre el margen, así que se informa como resultado del comparador, no como confirmación.
+2. **El desacuerdo entre escalas no se añade al certificado.** Anticipa el error, pero peor que el margen, y no ve más
+   de la mitad de los errores (sensibilidad 0,42): es el «fallo silencioso» de `scaleaxis`.
+3. **El error de volumen por discretización casi no aparece** a esta escala de ventana con este engrosamiento (H33).
+
+**Lo que NO está establecido:**
+
+- Nada sobre adquisiciones reales a menor resolución: engrosar una máscara no imita la PSF, el ruido ni la
+  segmentación de un escáner de vóxel mayor.
+- Nada sobre la anatomía de la cápsula nasal: los Betti son de cada ventana recortada.
+- Generalización a otros tejidos, equipos o anotadores: son 5 cabezas de un mismo laboratorio.

@@ -38,6 +38,7 @@ reanudables: guardan un archivo por caso y no repiten los que ya existen.
 | Ecografía 3D de embriones de ratón (Qiu et al. 2021) | IEEE DataPort, DOI 10.21227/drmd-xq36 | CC BY | Descarga **manual** con cuenta gratuita de IEEE DataPort (unos 1,94 GB); ver `docs/GUIA_DATOS_REALES.md` | H11, H12R, H18, H19, H20, H23, H24, H25 |
 | MusMorph IMPC, especímenes (imágenes, segmentaciones, landmarks) | FaceBase, registro 3-JZA6 (Devine et al. 2022) | CC BY 4.0 | Automática desde el catálogo público, con MD5 del catálogo (`scripts/p3_pilot.py download`, `scripts/onto_map_pilot.py download`, `scripts/landmark_qc.py download`, `scripts/atlas_effect_gates.py download-images`) | P3, ONTO-MAP, QC-LM, MT-A |
 | MusMorph, atlas E15.5 y E18.5 y sus landmarks | FaceBase, registro 6-2EPY | **No declarada** en la ficha. Rigen los términos de uso de FaceBase: el copyright es de los investigadores y no se redistribuyen los originales. Solo uso local (errata E32) | `scripts/atlas_effect_gates.py download`: exige antes el tamaño y el MD5 fijados en el preregistro | P3 (grupos), MT-A, MT-B, MT-C, MT-E, MT-F |
+| Atlas μCT de cabeza de ratón, máscaras manuales de la cápsula nasal (Matula et al. 2021) | GigaDB, DOI 10.5524/100862 | CC0 1.0 (readme y DataCite) | Descarga directa de `E1x5_Masks.tar.gz`, `E1x5_info.txt` y `readme_100862.txt` (32 MB; las imágenes no hacen falta) a `data/external/matula2021/raw`; SHA-256 en `docs/h33/PREREGISTRO_H33_BORRADOR.md` §11 | H33, H34 |
 | Metadatos de MusMorph | `MusMorph_Metadata_Mar2024.csv`, repositorio de MusMorph (SHA-256 en `docs/p3/RESULTADOS_PILOTO.md`) | La del repositorio | Manual | P3, ONTO-MAP |
 | Pesos de MEMOS | Enlace del README de SlicerMEMOS (Rolfe et al. 2023) | **No declarada** | Manual; **solo uso local**, no se redistribuyen ni se publica ninguna salida | P3 (segmentador B) |
 
@@ -211,6 +212,16 @@ python scripts/mtf_transferencia.py analyze
 # MT-K (docs/morpho_trace/PREREGISTRO_CONTRASTE_LOCAL.md): contraste local, sin registro; usa las cachés de MT-F
 python scripts/mtk_contraste.py gates      # G0-c, G1 (fantoma), G0-s y G0-m (lectura nativa de los atlas)
 python scripts/mtk_contraste.py measure    # imprime solo el SHA-256 de contraste.json (decisión K2)
+```
+
+### H33 y H34 — señales de escala frente a máscaras expertas (Matula et al. 2021)
+
+```bash
+python scripts/run_h33.py scan       # SHA-256, licencia, vóxel y caja de cada pila (unos 7 min, lectura desde el tar)
+python scripts/run_h33.py gates      # H33: no evaluable por G0-n; measure se niega
+python scripts/run_h34.py gates      # G1, G0-r, G0-m, G0-n y G0-s (unos 4 min)
+python scripts/run_h34.py freeze     # huellas: deben coincidir con docs/h34/PREREGISTRO_H34_BORRADOR.md §11
+python scripts/run_h34.py measure    # se niega si el código cambió o si ya existe results.json
 ```
 
 Las imágenes humanas (FI-1, `docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md`) **no se pueden reproducir desde el
