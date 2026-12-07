@@ -1,4 +1,4 @@
-# Resultados — MT-F: segundo intento de transferencia automática de los landmarks 17–22 (6–7 dic 2026)
+# Resultados — MT-F: segundo intento de transferencia automática de los landmarks 17–22 (6 dic 2026)
 
 > Preregistro: `docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS_v2.md`, aprobado por el autor el 6 dic y subido en
 > 01c6ca6, antes del código y de cualquier cálculo. Código: `src/geovida/auto_transfer_v2.py` y

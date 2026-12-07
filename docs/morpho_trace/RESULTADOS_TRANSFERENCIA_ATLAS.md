@@ -90,5 +90,5 @@ reducido ×2, o un registrador distinto (elastix o ANTs, lo que exige pedir perm
 `docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS_v2.md` (MT-F). Reduce E18.5 solo ×2 (0,108 mm, la misma
 rejilla que E15.5 ×4), deja converger al optimizador y prueba solo el control sintético antes de tocar el
 par real. Al redactarlo se miró en `registros.json` cómo terminó cada optimizador (la afín llegó al máximo de
-iteraciones en todos los registros); no se calculó nada nuevo. **7 dic: MT-F también es no evaluable** (falla
+iteraciones en todos los registros); no se calculó nada nuevo. **6 dic: MT-F también es no evaluable** (falla
 G1-s en E18.5 con los cuatro candidatos; `RESULTADOS_TRANSFERENCIA_ATLAS_v2.md`) y se cierra la vía SimpleITK.

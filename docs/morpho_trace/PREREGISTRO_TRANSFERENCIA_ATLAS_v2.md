@@ -176,7 +176,7 @@ predicción].
   (E18.5 ×2). Etapa S lanzada a continuación en segundo plano (`results/morpho_trace/mtf/synthetic.log`). Por los
   primeros tiempos (configuración «base» ≈ 8 min y «converge» ≈ 39 min por llamada), la etapa S durará unas 8 h, más
   que las 3–6 h estimadas en el §9; no cambia nada del diseño.
-* **7 dic 2026 — etapa S: MT-F no evaluable (G1-s).** 20 llamadas en 18 125 s. En E15.5, K3 0,971 y K4 0,955; en
+* **6 dic 2026 — etapa S: MT-F no evaluable (G1-s).** 20 llamadas en 18 125 s. En E15.5, K3 0,971 y K4 0,955; en
   E18.5 los cuatro candidatos dan q_sim negativo (K1 −0,132; K2 −0,153; K3 −0,177; K4 −0,206). Según el §4, no se
   registró el par real y no se ha calculado ningún q ni ningún r. Por F4 se cierra la transferencia automática con
   SimpleITK. Después de ver el resultado se comprobó, sin cambiar nada, que la deformación sintética está bien
