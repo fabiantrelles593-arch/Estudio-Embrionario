@@ -142,6 +142,12 @@ H34c se informa siempre, con sus IC, sin veredicto.
 
 La medida se hará después de subir esto y de que la CI pase en verde.
 
+**7 dic, medida única.**
+- La CI de `a6746c4` pasó en verde y después se ejecutó `run_h34.py measure`, una sola vez.
+- **H34a apoyada:** ΔR = 0,467 (IC 0,384–0,539).
+- **H34b no apoyada:** AUC(S) − AUC(−m) = −0,092 (IC −0,128 a −0,056).
+- Resultados en `docs/h34/RESULTADOS_H34.md`.
+
 ## 10. Diferencias con H33
 
 | | H33 | H34 |
