@@ -37,7 +37,7 @@ reanudables: guardan un archivo por caso y no repiten los que ya existen.
 |---|---|---|---|---|
 | Ecografía 3D de embriones de ratón (Qiu et al. 2021) | IEEE DataPort, DOI 10.21227/drmd-xq36 | CC BY | Descarga **manual** con cuenta gratuita de IEEE DataPort (unos 1,94 GB); ver `docs/GUIA_DATOS_REALES.md` | H11, H12R, H18, H19, H20, H23, H24, H25 |
 | MusMorph IMPC, especímenes (imágenes, segmentaciones, landmarks) | FaceBase, registro 3-JZA6 (Devine et al. 2022) | CC BY 4.0 | Automática desde el catálogo público, con MD5 del catálogo (`scripts/p3_pilot.py download`, `scripts/onto_map_pilot.py download`, `scripts/landmark_qc.py download`, `scripts/atlas_effect_gates.py download-images`) | P3, ONTO-MAP, QC-LM, MT-A |
-| MusMorph, atlas E15.5 y E18.5 y sus landmarks | FaceBase, registro 6-2EPY | **No declarada** en la ficha. Rigen los términos de uso de FaceBase: el copyright es de los investigadores y no se redistribuyen los originales. Solo uso local (errata E32) | `scripts/atlas_effect_gates.py download`: exige antes el tamaño y el MD5 fijados en el preregistro | P3 (grupos), MT-A |
+| MusMorph, atlas E15.5 y E18.5 y sus landmarks | FaceBase, registro 6-2EPY | **No declarada** en la ficha. Rigen los términos de uso de FaceBase: el copyright es de los investigadores y no se redistribuyen los originales. Solo uso local (errata E32) | `scripts/atlas_effect_gates.py download`: exige antes el tamaño y el MD5 fijados en el preregistro | P3 (grupos), MT-A, MT-B, MT-C, MT-E, MT-F |
 | Metadatos de MusMorph | `MusMorph_Metadata_Mar2024.csv`, repositorio de MusMorph (SHA-256 en `docs/p3/RESULTADOS_PILOTO.md`) | La del repositorio | Manual | P3, ONTO-MAP |
 | Pesos de MEMOS | Enlace del README de SlicerMEMOS (Rolfe et al. 2023) | **No declarada** | Manual; **solo uso local**, no se redistribuyen ni se publica ninguna salida | P3 (segmentador B) |
 
@@ -200,6 +200,14 @@ python scripts/mtd_anotacion.py templates    # plantillas de Slicer con las etiq
 python scripts/mtd_anotacion.py gates-pre    # G0-e y G0-c; G0-c necesita data/manual/mtd/annotations/P0000.mrk.json
 python scripts/mtd_anotacion.py gates-post   # G0-ε y G0-r, con las anotaciones de los atlas
 python scripts/mtd_anotacion.py analyze
+# MT-E (docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS.md): 20 registros, unos 75 min; cerrado como no evaluable
+python scripts/mte_transferencia.py gates      # G1-s, G1-r y selección; no calcula q
+python scripts/mte_transferencia.py analyze    # se niega si las puertas no pasaron
+# MT-F (docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS_v2.md): cerrado como no evaluable en la etapa S
+python scripts/mtf_transferencia.py memcheck   # G0-m, unos 2 min
+python scripts/mtf_transferencia.py synthetic  # etapa S, unas 5 h; reanudable (sintetico_parcial.json)
+python scripts/mtf_transferencia.py real       # se niega si ningún candidato pasó G1-s
+python scripts/mtf_transferencia.py analyze
 ```
 
 Las imágenes humanas (FI-1, `docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md`) **no se pueden reproducir desde el
