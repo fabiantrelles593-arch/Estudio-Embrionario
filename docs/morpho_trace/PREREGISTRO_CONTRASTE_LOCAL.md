@@ -146,4 +146,19 @@ enmienda aprobada antes de la primera sesión.
 
 ## 10. Notas de ejecución
 
-(vacío: nada calculado)
+* **6 dic 2026 — código.** `src/geovida/local_contrast.py`, `scripts/mtk_contraste.py` y
+  `tests/test_mtk_contraste.py` (11 pruebas, incluida la puerta G1), subidos en 118ea63 con la CI en verde antes de
+  leer ningún atlas.
+* **6 dic 2026 — `gates`: todas superadas** [HV, `results/morpho_trace/mtk/gates.json`]. G0-c: las comprobaciones de
+  MT-F, sin cambios. G1 en el fantoma: G en el borde 10,3 frente a 0,72 en el interior; cambio máximo de G y R con
+  I → 3·I + 5 de 3·10⁻⁶. G0-s: ninguna esfera de 0,8 mm queda fuera en ningún atlas. G0-m: pico 1,07 GB (límite
+  2,5 GB), así que se hace la sensibilidad nativa; recortes nativos de 390 × 447 × 360 vóxeles de 0,027 mm (E15.5) y
+  160 × 269 × 208 de 0,054 mm (E18.5).
+* **Detalle de implementación (declarado):** el recorte nativo se lee con `ml.box_slices` (la caja de índices que
+  contiene la caja de mundo de MT-F) y no con `ae.crop_to_box` (vóxeles cuyo centro cae en la caja). Cubre la misma
+  caja de mundo, con un borde de hasta un vóxel de diferencia; solo afecta a la sensibilidad nativa, a través de los
+  normalizadores del tejido.
+* **6 dic 2026 — `measure`, hecha una vez** (79 s, pico 1,18 GB). Por la decisión K2, los resultados quedan fuera de
+  git hasta que termine la parte A de MT-D. Compromiso: `results/morpho_trace/mtk/contraste.json`, **SHA-256
+  02f6f0b8cefe6c019b3c8af37cd712276e9327f480c31368f1355627697337e4**. El autor tiene el resumen. Al publicarlo se
+  comprobará que el archivo conserva esta huella.
