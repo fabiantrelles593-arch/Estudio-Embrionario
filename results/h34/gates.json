@@ -1,0 +1,79 @@
+{
+ "phantom": {
+  "delta_R": 0.23636363636363636,
+  "n": 48,
+  "n_error": 5,
+  "n_S": 15,
+  "passed": true
+ },
+ "heads": {
+  "E145": {
+   "g0_r_passed": true,
+   "peak_bytes": 347302467,
+   "g0_m_passed": true,
+   "n_rows": 286,
+   "seconds": 28.1
+  },
+  "E155": {
+   "g0_r_passed": true,
+   "peak_bytes": 304763331,
+   "g0_m_passed": true,
+   "n_rows": 302,
+   "seconds": 27.2
+  },
+  "E165": {
+   "g0_r_passed": true,
+   "peak_bytes": 585691013,
+   "g0_m_passed": true,
+   "n_rows": 518,
+   "seconds": 43.0
+  },
+  "E175": {
+   "g0_r_passed": true,
+   "peak_bytes": 803142307,
+   "g0_m_passed": true,
+   "n_rows": 610,
+   "seconds": 55.3
+  },
+  "E185": {
+   "g0_r_passed": true,
+   "peak_bytes": 1155209631,
+   "g0_m_passed": true,
+   "n_rows": 726,
+   "seconds": 67.8
+  }
+ },
+ "included": [
+  "E145",
+  "E155",
+  "E165",
+  "E175",
+  "E185"
+ ],
+ "g0_n": {
+  "2": {
+   "k0": 2,
+   "error": 422,
+   "no_error": 799,
+   "heads_error": 5,
+   "heads_no_error": 5,
+   "passed": true
+  },
+  "4": {
+   "k0": 4,
+   "error": 479,
+   "no_error": 742,
+   "heads_error": 5,
+   "heads_no_error": 5,
+   "passed": true
+  }
+ },
+ "primary_k0": 2,
+ "g0_s": {
+  "k0": 2,
+  "S": 248,
+  "no_S": 973,
+  "passed": true
+ },
+ "evaluable": true
+}

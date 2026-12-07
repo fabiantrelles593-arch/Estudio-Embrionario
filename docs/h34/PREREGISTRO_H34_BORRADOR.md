@@ -103,6 +103,45 @@ H34c se informa siempre, con sus IC, sin veredicto.
 |---|---|---|
 | T-1 | Aprobar este preregistro, tal como está o con cambios | Autor: **aprobado tal como está (7 dic)** |
 
+## 11. Notas de ejecución (fechadas)
+
+**7 dic 2026, después de subir la aprobación (`c372166`).**
+- **Código:** `src/geovida/h34.py`, `scripts/run_h34.py` y `tests/test_h34.py` (6 pruebas, en verde en local).
+  Reutiliza `h33.coarsen`, `h33.crop_box` y `h33.load_crop` sin cambiarlos.
+- **G1 superada, por poco:** ΔR = 0,236 frente al umbral de 0,2. Entran 48 de las 64 ventanas del fantoma; las 16
+  restantes tienen menos del 1 % de máscara. Solo 5 tienen error topológico y 15 tienen la señal S. No se tocó el
+  fantoma ni el umbral.
+- **Filas de H33 borradas sin abrir.** Eran 5 archivos `rows_E1x5.json` en `results/raw/h33` (894 KB en total). Nadie
+  los leyó.
+- **Precisión de implementación:** si en una réplica del bootstrap falta una de las dos clases de S o del error, esa
+  réplica no cuenta para el estadístico afectado. `results.json` informa cuántas réplicas válidas tiene cada
+  estadístico.
+
+**7 dic, puertas (`run_h34.py gates`; `results/h34/gates.json`).** Solo se miraron recuentos.
+
+| Puerta | Resultado |
+|---|---|
+| G1 | Superada (ΔR = 0,236) |
+| G0-r | Superada: las 5 pilas conservan el SHA-256 de H33 |
+| G0-m | Superada: pico de 1,16 GB (E18.5) |
+| G0-n, k₀ = 2 | Superada: 422 ventanas con error topológico y 799 sin él, las dos clases en las 5 cabezas |
+| G0-n, k₀ = 4 | Superada: 479 con error y 742 sin él |
+| G0-s, k₀ = 2 | Superada: 248 ventanas con S y 973 sin S |
+
+**k₀ primaria = 2; evaluable.** La de k₀ = 4 se informará como secundaria si su G0-s también pasa.
+
+**7 dic, congelado (`run_h34.py freeze`; SHA-256 del archivo de trabajo).** `measure` se niega si alguno cambia.
+
+| Archivo | SHA-256 |
+|---|---|
+| src/geovida/h34.py | 3de5ba91f13f525419d0815e25d9e57d73829c77fe926e0a999b015254939200 |
+| scripts/run_h34.py | 46ea01a9aaf28badb7e2008ec4c02ba356b629eed357e55fad33ae66e0e375a2 |
+| src/geovida/h33.py | 30893137ad1ef246ba75e30d222dbd50cd848710298dd4974acbdba444665391 |
+| src/geovida/topology.py | 558db5245280cbcee3dd0704f7b5a216e785934f8ef8d5abc0770b6cced1e1d8 |
+| src/geovida/topomargin.py | cf4d827f6c0890d32a84cda11719d02f1b3b2fd3e1aadf485d4f006fb9bd9763 |
+
+La medida se hará después de subir esto y de que la CI pase en verde.
+
 ## 10. Diferencias con H33
 
 | | H33 | H34 |
