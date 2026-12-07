@@ -1,7 +1,8 @@
-# Preregistro — MT-K: contraste local de la imagen en los landmarks 17–22 de los dos atlas (borrador, 6 dic 2026)
+# Preregistro — MT-K: contraste local de la imagen en los landmarks 17–22 de los dos atlas (6 dic 2026)
 
-> **BORRADOR, SIN APROBAR.** Al subirlo no se ha calculado nada: ningún gradiente, ningún percentil, ninguna razón.
-> Si el autor lo aprueba (§0), se sube el código con sus pruebas y la CI en verde, y solo después se ejecuta.
+> **Aprobado por el autor el 6 dic 2026, tal como estaba escrito el borrador** (decisiones del §0: las cuatro
+> propuestas). Al subir la aprobación no se ha calculado nada: ningún gradiente, ningún percentil, ninguna razón.
+> Después se sube el código con sus pruebas y la CI en verde, y solo entonces se ejecuta.
 >
 > **Qué es y qué no es.** Un estudio **descriptivo** de la imagen, sin registro y sin hipótesis biológica. No es un
 > intento más de transferencia automática: respeta la decisión F4 de MT-F (no más registros con SimpleITK). No coloca,
@@ -18,7 +19,7 @@
 > de FaceBase: **solo uso local**, no se redistribuye ninguna imagen; errata E32). Solo se publican cifras agregadas.
 > Nada humano ni clínico.
 
-## 0. Decisiones del autor (pendientes)
+## 0. Decisiones del autor (6 dic 2026: se aceptan las cuatro propuestas)
 
 | # | Decisión | Propuesta | Alternativa |
 |---|---|---|---|
