@@ -1,0 +1,11 @@
+﻿G1: {'auc_D': 0.8413379073756432, 'n': 64, 'n_high': 11, 'passed': True}
+E125 {'included': False, 'why': 'G0-f: una sola etiqueta que junta condensaciones mesenquimales y cartílago (readme)'}
+E135 {'included': False, 'why': 'G0-f: una sola etiqueta que junta condensaciones mesenquimales y cartílago (readme)'}
+E145 {'crop_start': [90, 175, 32], 'crop_size': [576, 640, 640], 'identical_fraction': {'0': 0.0, '1': 0.0, '2': 0.0}, 'g0_i_passed': True, 'peak_bytes': 850195537, 'g0_m_passed': True, 'n_rows': 286, 'seconds': 43.1, 'included': True}
+E155 {'crop_start': [70, 225, 85], 'crop_size': [576, 576, 640], 'identical_fraction': {'0': 0.0, '1': 0.0, '2': 0.0}, 'g0_i_passed': True, 'peak_bytes': 795343876, 'g0_m_passed': True, 'n_rows': 302, 'seconds': 41.8, 'included': True}
+E165 {'crop_start': [61, 155, 63], 'crop_size': [640, 768, 960], 'identical_fraction': {'0': 0.0, '1': 0.0, '2': 0.0}, 'g0_i_passed': True, 'peak_bytes': 1211906558, 'g0_m_passed': True, 'n_rows': 518, 'seconds': 77.4, 'included': True}
+E175 {'crop_start': [251, 246, 65], 'crop_size': [704, 832, 1088], 'identical_fraction': {'0': 0.0, '1': 0.0, '2': 0.0}, 'g0_i_passed': True, 'peak_bytes': 1508568570, 'g0_m_passed': True, 'n_rows': 610, 'seconds': 112.9, 'included': True}
+E185 {'crop_start': [154, 253, 122], 'crop_size': [832, 896, 1216], 'identical_fraction': {'0': 0.0, '1': 0.0, '2': 0.0}, 'g0_i_passed': True, 'peak_bytes': 2051047064, 'g0_m_passed': True, 'n_rows': 726, 'seconds': 157.2, 'included': True}
+G0 cabezas: {'included': ['E145', 'E155', 'E165', 'E175', 'E185'], 'passed': True} 
+G0-n: {'2': {'k0': 2, 'high': 18, 'low': 1203, 'heads_high': 5, 'heads_low': 5, 'passed': False}, '4': {'k0': 4, 'high': 21, 'low': 1200, 'heads_high': 5, 'heads_low': 5, 'passed': False}} 
+k0 primaria: None evaluable: False

@@ -129,3 +129,47 @@ Razón de H33b baja: en láminas finas, la profundidad y la deriva miden casi lo
 | A-2 | Autorizar la descarga de las 7 máscaras, los 7 `info.txt` y el readme (30,5 MB en total) desde GigaDB. Las imágenes (6,65 GB) **no** se piden | Autor: **autorizada (7 dic)** |
 
 ## 11. Notas de ejecución (fechadas)
+
+**7 dic 2026, descarga (después de subir la aprobación, `7c34684`).** Las 7 máscaras, los 7 `info.txt` y el readme
+están en `data/external/matula2021/raw` (fuera de git). Suman 32,0 MB. El SHA-256 de cada archivo está en
+`results/h33/scan.json`; los de las máscaras son:
+
+| Archivo | Bytes | SHA-256 |
+|---|---|---|
+| E125_Masks.tar.gz | 6116468 | 44f2e923111ff3dd92982bf235154903cb9493bb5af507545a573f483a847e22 |
+| E135_Masks.tar.gz | 6749548 | ccdda1a6efdf445ab16158f65e2bf8d0cf107cd39f0e6ca39ff0d690d16ef148 |
+| E145_Masks.tar.gz | 1964013 | 4141be262d58da7eddf87a594b748c25e752ceaa9fee106a53f91c65692bbf89 |
+| E155_Masks.tar.gz | 2203108 | 0052cc4a9894faccd44331450aa063a3b978da38a4831708884e62a6cc4a4854 |
+| E165_Masks.tar.gz | 2661465 | 8ebf316634245ab11decf63951a2e95fa3114e3cdc00f1fa47697b684e862429 |
+| E175_Masks.tar.gz | 4491613 | 701fa6fd7622d26ee2d2bbf131af5fc646bcab169594009694cc34bf0c8f5c64 |
+| E185_Masks.tar.gz | 7842164 | 0bb625d358f456ed1843f4ad9810fd76fcdc0f8286a81c2b2d6ce5b222416fe6 |
+
+**7 dic, G0-l superada.** El readme dice «CC0 1.0 Universal» para todos los archivos.
+
+**7 dic, G0-f (`run_h33.py scan`).**
+- Cada tar contiene una pila TIFF de 8 bits por cabeza, con cortes contiguos y sin rutas ni enlaces inseguros.
+- E18.5 trae además un `Thumbs.db`, una caché de miniaturas de Windows que se ignora.
+- El vóxel de `info.txt` coincide con la página en las 7 cabezas.
+- **Todas las pilas tienen un solo valor no nulo (1).**
+- El readme dice que en E12.5 y E13.5 las máscaras incluyen condensaciones mesenquimales; con una sola etiqueta no se
+  pueden separar del cartílago. Por la regla de G0-f, **E12.5 y E13.5 quedan fuera**.
+- **Quedan 5 cabezas (E14.5–E18.5)**, justo el mínimo. En ellas la etiqueta es el cartílago de la cápsula nasal.
+
+**7 dic, precisiones de implementación** (fijadas en el código antes de medir; no cambian ninguna definición del §3):
+1. **E y D cuando no queda máscara.** Si V_k₀ = 0, E = 2,0, el mismo tope que D. Si V_k₀ = V_2k₀ = 0, D = 0: a esa
+   escala ya no queda nada que observar. Es el «fallo silencioso» de `scaleaxis`, y cuenta en contra de D.
+2. **T sin máscara.** T = 0 (el riesgo más alto) si la ventana no tiene máscara a k₀.
+3. **G0-i.** Se evalúa en los tres ejes y vale el peor, porque el eje de dibujo no está documentado.
+4. **G0-n.** «En al menos 4 cabezas» se lee así: hay ventanas de error alto en ≥ 4 cabezas y de error bajo en
+   ≥ 4 cabezas.
+5. **Memoria.** La distancia interior para d_mean se calcula por bloques con margen. Es exacta: se repite con más
+   margen si hace falta, y una prueba la compara con la transformada completa.
+6. **Engrosamiento.** Se hace por lonchas. Una prueba comprueba que da lo mismo que aplicar `block_mean` y umbral 0,5.
+7. **G1.** Fantoma de 64 láminas inclinadas de grosor 1–12 vóxeles, semilla 0: AUC de D = 0,84, superada.
+
+**7 dic, puertas (`run_h33.py gates`).**
+- G0-i superada: 0 cortes idénticos en los tres ejes de las 5 cabezas.
+- G0-m superada: pico de 2,05 GB.
+- **G0-n no superada** con k₀ = 2 (18 ventanas de error alto) ni con k₀ = 4 (21 ventanas); hacían falta 30.
+- Según el §5, **H33 no es evaluable**. No se congeló el código ni se ejecutó `measure`.
+- Resultados en `docs/h33/RESULTADOS_H33.md`.

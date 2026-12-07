@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**90 módulos.** Implementado y probado: 53 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**91 módulos.** Implementado y probado: 54 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -53,6 +53,7 @@
 | `h3` | Veredictos de la confirmación H3 (Q) y de la evaluación H4 (área SDF). | ver docstring | ver docstring | `test_h3.py`, `test_h6.py` | — | Implementado y probado |
 | `h30` | H30: un índice de ESTRUCTURA para la guardia del certificado de H27. | fémur y abdomen | índice de estructura | `test_h30.py` | `docs/h30/RESULTADOS_H30.md` | Evaluado con datos humanos públicos |
 | `h31` | H31: umbral de estructura fijado de antemano para la guardia del certificado de H27 (``docs/h31/PREREGISTRO_H31_BORRADOR.md``, | barridos de abdomen (234 casos nuevos) | umbral de estructura fijado de antemano | `test_h31.py` | `docs/h31/RESULTADOS_H31.md` | Evaluado con datos humanos públicos |
+| `h33` | H33 (línea A): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? | ver docstring | ver docstring | `test_h33.py` | — | Implementado y probado |
 | `h5` | Veredictos de la prueba de estrés 2D (``docs/PREREGISTRO_2D.md``). | ver docstring | ver docstring | `test_h5.py` | — | Implementado y probado |
 | `h6` | Calibración y veredictos del semáforo H6 (``docs/PREREGISTRO_H6.md``, tal como está escrito). | ver docstring | ver docstring | `test_h6.py` | — | Implementado y probado |
 | `h7` | Veredictos de H7: limpieza 2D que escala con el objeto (``docs/PREREGISTRO_H7.md``). | ver docstring | ver docstring | `test_h7.py` | — | Implementado y probado |
@@ -83,7 +84,7 @@
 | `realdata` | Lector y comparador para imágenes reales (v0.5). | ver docstring | ver docstring | `test_calibcheck_incidents.py`, `test_formats.py`, `test_minc.py` (+1) | — | Implementado y probado |
 | `reference` | Estimadores de referencia independientes para verificar el motor 3D (tarea P1 del informe de progreso). | máscara | estimadores de referencia | `test_compare_sitk.py`, `test_h21.py`, `test_reference.py` | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
 | `samplesize` | Planificación de tamaño muestral para comparar volúmenes de órganos entre dos grupos (p. ej. mutantes frente a | CV de controles, n por grupo | cambio de volumen detectable, n necesario | `test_samplesize.py` | `docs/trace/RESULTADOS_PERFILES_MUSMORPH.md` | Validado con datos sintéticos |
-| `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | imagen o máscara + vóxel | deriva y Betti por escala | `test_komp2.py`, `test_mask_scale_profile.py`, `test_scaleaxis.py` | `docs/RESULTADOS_V04.md` | Validado con datos sintéticos |
+| `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | imagen o máscara + vóxel | deriva y Betti por escala | `test_h33.py`, `test_komp2.py`, `test_mask_scale_profile.py` (+1) | `docs/RESULTADOS_V04.md` | Validado con datos sintéticos |
 | `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | ver docstring | ver docstring | `test_budget.py`, `test_domain.py`, `test_h18.py` (+3) | — | Implementado y probado |
 | `series` | Series temporales con identidad del espécimen: la base de datos del motor 4D (x, y, z, t). | ver docstring | ver docstring | `test_series.py` | — | Implementado y probado |
 | `topology` | Topología digital 3D con adyacencia explícita. | máscara 3D | β0, β1, β2, χ | `test_h21.py`, `test_phantoms.py`, `test_phantoms_v04.py` (+3) | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
