@@ -1,6 +1,8 @@
 # Preregistro H33 (BORRADOR): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? (línea A)
 
-> **Estado: BORRADOR, 7 dic 2026. Sin aprobar.** No se ha descargado nada: los datos de §4 se leyeron en la página
+> **Estado: APROBADO por el autor el 7 dic 2026, tal como estaba escrito, con la descarga de A-2** («Apruebo y
+> descarga»). Este estado se sube a GitHub antes de descargar nada.
+> *(Texto original del estado: «BORRADOR, 7 dic 2026. Sin aprobar.»)* No se ha descargado nada: los datos de §4 se leyeron en la página
 > pública de GigaDB y en el registro de DataCite. Para pasar a definitivo hacen falta la aprobación del autor, tal como
 > esté escrito o con cambios, y las decisiones de §10. Orden después de aprobar: descarga de las máscaras (30,5 MB, sin
 > las imágenes) → G0 → código y pruebas con G1 → huella del código anotada aquí → subida a GitHub → medida única.
@@ -123,5 +125,7 @@ Razón de H33b baja: en láminas finas, la profundidad y la deriva miden casi lo
 
 | Id | Decisión | Quién |
 |---|---|---|
-| A-1 | Aprobar este preregistro, tal como está o con cambios | Autor |
-| A-2 | Autorizar la descarga de las 7 máscaras, los 7 `info.txt` y el readme (30,5 MB en total) desde GigaDB. Las imágenes (6,65 GB) **no** se piden | Autor |
+| A-1 | Aprobar este preregistro, tal como está o con cambios | Autor: **aprobado tal como está (7 dic)** |
+| A-2 | Autorizar la descarga de las 7 máscaras, los 7 `info.txt` y el readme (30,5 MB en total) desde GigaDB. Las imágenes (6,65 GB) **no** se piden | Autor: **autorizada (7 dic)** |
+
+## 11. Notas de ejecución (fechadas)
