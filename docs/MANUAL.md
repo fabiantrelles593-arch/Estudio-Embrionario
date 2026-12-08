@@ -32,6 +32,7 @@ no estaban presentes).
 | Ejecuciones de demostración con registro trazable | `python scripts/build_demo_runs.py` |
 | Medir un par imagen–máscara con registro trazable | `geovida measure IMAGEN MASCARA [--declared-units "mm: cita"] [--out registro.json]` |
 | Control topológico de una máscara | `geovida maskqc MASCARA` |
+| Leer solo la cabecera: vóxel, unidades y si el vóxel parece un valor por defecto | `geovida header VOLUMEN [--expect-um 14]` (sale con código 2 si el vóxel esperado no se puede confirmar) |
 | Inventario de módulos | `python scripts/inventory.py` |
 | Diccionario de variables (ejecuta sus comprobaciones y regenera `docs/DICCIONARIO_VARIABLES.md`) | `python scripts/variables_doc.py` |
 | Portal estático | `python scripts/portal_v2_build.py` |

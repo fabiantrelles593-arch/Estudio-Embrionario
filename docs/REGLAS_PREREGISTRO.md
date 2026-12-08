@@ -40,6 +40,22 @@ Las cifras de referencia están en la nota de tamaño muestral (§3).
 **Regla S-3. IC.** Se mantiene el bootstrap por embrión (percentiles, 2000 réplicas), con el umbral de «no separa»
 declarado en puntos.
 
+## 2b. Cabeceras (PROPUESTA del 8 dic 2026, sin aprobar)
+
+> Esta sección es una propuesta. No es regla hasta que el autor la apruebe, como pide el §3.
+
+**Regla D-1. Mirar la cabecera antes de poner condiciones sobre ella.** Si una puerta depende de lo que declara un
+archivo (vóxel, unidades, tipo, orientación):
+
+- si el archivo ya está en local, se ejecuta `geovida header ARCHIVO` y su salida se cita en el preregistro;
+- si no lo está, el preregistro dice expresamente que esa cabecera **no se ha visto**, y la predicción de que la
+  puerta pase se da con esa incertidumbre.
+
+Un vóxel de exactamente 1 sin unidades se trata como valor por defecto, no como calibración.
+
+*Por qué.* H35 quedó no evaluable porque el atlas de LAMA no declaraba su vóxel: los 14 µm solo figuraban en la
+descripción del repositorio (`docs/h35/RESULTADOS_H35.md`). Nadie había leído la cabecera antes de preregistrar.
+
 ## 3. Cómo se usa
 
 Al escribir un preregistro nuevo, copiar las reglas que apliquen en su sección de criterios, o citar este documento

@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**93 módulos.** Implementado y probado: 56 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**94 módulos.** Implementado y probado: 57 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@
 | `certificate` | Certificado vectorial de una medida (v0.4): volumen, topología y dominio. | imagen + vóxel | luz y señales | `test_certificate.py`, `test_h12.py`, `test_h22.py` | `docs/RESULTADOS_V04.md` | Validado con datos sintéticos |
 | `certsweep` | Barridos del certificado vectorial (v0.4): diseños, semillas y observables. | ver docstring | ver docstring | `test_certsweep.py`, `test_h12.py` | — | Implementado y probado |
 | `chainguard` | Guardia de cadena (H16): el certificado condiciona su incertidumbre a lo que la propia imagen delata (solo investigación y educación). | imagen 2D | detección de cadena pantalla-impresión | `test_chainguard.py`, `test_h16.py`, `test_prototype_core.py` | `docs/RESULTADOS_V10.md` | Validado con datos sintéticos |
-| `cli` | Línea de órdenes de geovida. | ver docstring | ver docstring | `test_cli.py`, `test_cli_measure.py`, `test_minc.py` (+2) | — | Implementado y probado |
+| `cli` | Línea de órdenes de geovida. | ver docstring | ver docstring | `test_cli.py`, `test_cli_measure.py`, `test_headercheck.py` (+3) | — | Implementado y probado |
 | `colorbar` | Linealización de un mapa de color con la barra de color de la propia captura (solo investigación y educación). | ver docstring | ver docstring | `test_colorbar.py` | — | Implementado y probado |
 | `contentcheck` | Comprobación del **contenido** imagen–máscara: ¿la máscara cae sobre la anatomía de su imagen? (paso E3). | imagen + máscara (micro-TC) | máscara desplazada sí/no | `test_contentcheck.py` | `docs/e3/RESULTADOS_E3.md` | Evaluado con datos biológicos |
 | `coverage` | Matriz de cobertura biológica (Mandato V6.0 §4.3 y §15.3): qué hay, qué está a medias y qué no tiene datos. | ver docstring | ver docstring | `test_ontology_anatomy_coverage.py` | — | Implementado y probado |
@@ -55,11 +55,12 @@
 | `h31` | H31: umbral de estructura fijado de antemano para la guardia del certificado de H27 (``docs/h31/PREREGISTRO_H31_BORRADOR.md``, | barridos de abdomen (234 casos nuevos) | umbral de estructura fijado de antemano | `test_h31.py` | `docs/h31/RESULTADOS_H31.md` | Evaluado con datos humanos públicos |
 | `h33` | H33 (línea A): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? | ver docstring | ver docstring | `test_h33.py` | — | Implementado y probado |
 | `h34` | H34 (línea A): ¿anticipa el desacuerdo topológico entre escalas el error topológico de una máscara experta engrosada? | ver docstring | ver docstring | `test_h34.py`, `test_h35.py` | — | Implementado y probado |
-| `h35` | H35 (línea A): ¿se replica H34a en un atlas embrionario de otro laboratorio? | ver docstring | ver docstring | `test_h35.py` | — | Implementado y probado |
+| `h35` | H35 (línea A): ¿se replica H34a en un atlas embrionario de otro laboratorio? | ver docstring | ver docstring | `test_h35.py`, `test_headercheck.py` | — | Implementado y probado |
 | `h5` | Veredictos de la prueba de estrés 2D (``docs/PREREGISTRO_2D.md``). | ver docstring | ver docstring | `test_h5.py` | — | Implementado y probado |
 | `h6` | Calibración y veredictos del semáforo H6 (``docs/PREREGISTRO_H6.md``, tal como está escrito). | ver docstring | ver docstring | `test_h6.py` | — | Implementado y probado |
 | `h7` | Veredictos de H7: limpieza 2D que escala con el objeto (``docs/PREREGISTRO_H7.md``). | ver docstring | ver docstring | `test_h7.py` | — | Implementado y probado |
 | `h9` | H9/H10: semáforo topológico por margen de persistencia y guardia de dominio. | ver docstring | ver docstring | `test_h12.py`, `test_h9.py` | — | Implementado y probado |
+| `headercheck` | Inspección de la cabecera de un solo volumen, antes de fijar puertas sobre él (lección de H35). | ver docstring | ver docstring | `test_headercheck.py` | — | Implementado y probado |
 | `imaging` | Simulación de adquisición: volumen parcial, anisotropía, PSF y ruido. | ver docstring | ver docstring | `test_budget.py`, `test_certificate.py`, `test_cli.py` (+9) | — | Implementado y probado |
 | `incidents` | Registro estructurado de incidencias del software (mandato v3, §6.1). | ver docstring | ver docstring | `test_calibcheck_incidents.py`, `test_h11.py` | — | Implementado y probado |
 | `komp2` | Etiquetas KOMP2 del atlas de cuerpo E15.5 (IMPC) y su correspondencia con el catálogo anatómico de GEOVIDA. | segmentación KOMP2 propagada | máscaras de 12 estructuras del catálogo | `test_komp2.py` | `docs/trace/RESULTADOS_PERFILES_MUSMORPH.md` | Evaluado con datos biológicos |

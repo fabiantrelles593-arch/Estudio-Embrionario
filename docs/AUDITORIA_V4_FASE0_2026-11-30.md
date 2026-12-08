@@ -234,6 +234,8 @@ Las decisiones vienen de los documentos del §5.1. Equivalencias con las reglas 
 > **Nota del 7 dic: estado de la tabla, sin cambiar sus criterios.**
 > - **Fase 2:** cumplida el 7 dic (`docs/DICCIONARIO_VARIABLES.md`, `tests/test_variables.py`).
 >   - Los lectores NRRD y OME-TIFF siguen sin hacer, porque ningún conjunto aprobado los necesita.
+>     **Corrección del 8 dic:** esto era falso para NRRD. `geovida.formats` lee NRRD y MetaImage desde el Mandato
+>     V6.0 §18, contrastado con SimpleITK (`tests/test_formats.py`), y H35 lo usó. Solo falta OME-TIFF.
 >   - `geovida.studies` no se hará. Mover los módulos de estudio cambiaría las rutas de archivos cuyas huellas SHA-256
 >     están anotadas en preregistros cerrados (H33, H34 y otros), y esas huellas dejarían de poder comprobarse.
 > - **Fase 4:** ya estaba cumplida desde el 1 dic, aunque esta tabla decía «por empezar». `geovida.series` distingue

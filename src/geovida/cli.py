@@ -313,6 +313,19 @@ def _maskqc(args) -> int:
     return 0
 
 
+def _header(args) -> int:
+    """Solo lee la cabecera. Código de salida 2 si el vóxel esperado queda contradicho o no se puede confirmar, o si
+    la cabecera es ilegible: así un guion puede pararse antes de preregistrar sobre un dato que no está."""
+    from . import headercheck
+    rec = headercheck.inspect(args.volume, expect_um=args.expect_um, tol_um=args.tol_um)
+    print(json.dumps(rec, ensure_ascii=False, indent=1))
+    if not rec["legible"]:
+        return 2
+    if "esperado" in rec and rec["esperado"]["veredicto"] != headercheck.EXPECT_CONFIRMED:
+        return 2
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="geovida", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -381,6 +394,11 @@ def main(argv=None) -> int:
     q.add_argument("--label", type=int, default=None)
     q.add_argument("--min-voxels", type=int, default=27)
     q.set_defaults(fn=_maskqc)
+    h = sub.add_parser("header", help="lee solo la cabecera: vóxel, unidades y si el vóxel parece un valor por defecto")
+    h.add_argument("volume", help="NIfTI, MINC, NRRD o MetaImage")
+    h.add_argument("--expect-um", type=float, default=None, help="vóxel isótropo esperado en µm (p. ej. el publicado)")
+    h.add_argument("--tol-um", type=float, default=None, help="tolerancia en µm (por defecto, el 5 %% del esperado)")
+    h.set_defaults(fn=_header)
     args = ap.parse_args(argv)
     return args.fn(args)
 
