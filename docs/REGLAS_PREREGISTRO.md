@@ -40,9 +40,10 @@ Las cifras de referencia están en la nota de tamaño muestral (§3).
 **Regla S-3. IC.** Se mantiene el bootstrap por embrión (percentiles, 2000 réplicas), con el umbral de «no separa»
 declarado en puntos.
 
-## 2b. Cabeceras (PROPUESTA del 8 dic 2026, sin aprobar)
+## 2b. Cabeceras (desde el 8 dic 2026)
 
-> Esta sección es una propuesta. No es regla hasta que el autor la apruebe, como pide el §3.
+> **Aprobada por el autor el 8 dic 2026, tal como estaba escrita** («Approve D-1»). Se aplica a los preregistros
+> nuevos; no cambia ningún estudio cerrado. *(Texto original: «PROPUESTA del 8 dic 2026, sin aprobar».)*
 
 **Regla D-1. Mirar la cabecera antes de poner condiciones sobre ella.** Si una puerta depende de lo que declara un
 archivo (vóxel, unidades, tipo, orientación):
