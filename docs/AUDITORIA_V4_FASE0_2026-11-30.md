@@ -231,6 +231,18 @@ Las decisiones vienen de los documentos del §5.1. Equivalencias con las reglas 
 | 7 · Humano retrospectivo | Segundo conjunto público con licencia (ADR-006) | Condiciones de ADR-006 anotadas antes de descargar | Depende de R1 |
 | 8 · Validación externa | Protocolo y requisitos de colaboración institucional | Documento revisado por el autor; **nada de reclutamiento ni de pruebas en pacientes** | No empieza sin las anteriores |
 
+> **Nota del 7 dic: estado de la tabla, sin cambiar sus criterios.**
+> - **Fase 2:** cumplida el 7 dic (`docs/DICCIONARIO_VARIABLES.md`, `tests/test_variables.py`).
+>   - Los lectores NRRD y OME-TIFF siguen sin hacer, porque ningún conjunto aprobado los necesita.
+>   - `geovida.studies` no se hará. Mover los módulos de estudio cambiaría las rutas de archivos cuyas huellas SHA-256
+>     están anotadas en preregistros cerrados (H33, H34 y otros), y esas huellas dejarían de poder comprobarse.
+> - **Fase 4:** ya estaba cumplida desde el 1 dic, aunque esta tabla decía «por empezar». `geovida.series` distingue
+>   los tipos `longitudinal`, `transversal`, `pseudotiempo` y `simulacion`, y rechaza una serie declarada
+>   longitudinal sin especímenes repetidos (`tests/test_series.py`; `docs/AUDITORIA_V5_2026-12-01.md`).
+> - **Fase 5:** la línea A está preregistrada y ejecutada. H33 no fue evaluable y H34 se cerró el 7 dic.
+> - **§5.3:** R2 y R3 se ejecutaron el 7 dic (`docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md`). Ningún conjunto
+>   cumple los criterios de R2 siendo independiente de Matula 2021, y ningún recurso de pez cebra sirve hoy.
+
 **Ramas:** el trabajo de las fases 2 en adelante se hará en ramas nuevas creadas desde `geovida/v0.1-desde-cero`
 (por ejemplo `geovida/fase2-diccionario`), revisables por separado. No se fusiona, cierra ni cambia ninguna PR sin
 autorización expresa.
