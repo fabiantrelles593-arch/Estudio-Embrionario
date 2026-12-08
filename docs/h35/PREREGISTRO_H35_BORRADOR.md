@@ -146,4 +146,47 @@ H35c se informa siempre, con sus IC, sin veredicto.
 
 ## 11. Notas de ejecución (fechadas)
 
-*(Vacío hasta que se apruebe.)*
+**8 dic 2026, después de subir la aprobación (`6347324`), antes de descargar.**
+- **Código:** `src/geovida/h35.py`, `scripts/run_h35.py` y `tests/test_h35.py` (7 pruebas, en verde en local).
+  Reutiliza `h34.window_rows`, `h34.delta_r`, `h34.sens_spec`, `h34.gate_phantom`, `h34.gate_signal`, `h33.auc` y
+  `formats.read_nrrd` sin cambiarlos.
+- **G1 superada:** el fantoma de H34 da el mismo ΔR que en H34 (0,236 frente al umbral de 0,2). La prueba de lectura escribe un NRRD gzip de 3
+  etiquetas y comprueba que se lee igual vóxel a vóxel y que las filas de cada etiqueta recortada coinciden con las de
+  su máscara en el volumen entero.
+- **Precisiones de implementación, fijadas antes de descargar:**
+  - *Unidades del vóxel (G0-v).* Si la cabecera declara `space units`, se usan. Si no, el valor crudo se lee en mm,
+    que es la convención de ITK; si el valor crudo está a menos de 0,5 de 14, se lee en µm. `gates.json` dice qué
+    regla se aplicó.
+  - *G0-v sin 14 µm.* Si el vóxel es isótropo y el tipo es entero pero no mide 14 µm, se informa y el estudio queda
+    no evaluable, como dice el §5. Solo la anisotropía o la falta de tipo entero cortan el cálculo antes de contar
+    ventanas.
+  - *G0-r.* Decide el md5 del atlas. Si el CSV no coincidiera, solo se perderían los nombres de las etiquetas, que no
+    entran en ningún cálculo; se informaría.
+  - *Memoria.* El atlas se guarda como `uint16` si las etiquetas caben. La comprobación de que son enteras se hace
+    por lonchas.
+  - *Réplicas sin una de las clases.* Igual que en H34: no cuentan para el estadístico afectado, y `results.json`
+    informa cuántas réplicas válidas tiene cada uno.
+
+**8 dic, descarga.** Los dos archivos se bajaron de Zenodo a `data/external/lama_e145`, con el md5 del registro.
+Manifiesto con el SHA-256: `data/manifests/lama_e145.csv`.
+
+**8 dic, puertas (`run_h35.py gates`; `results/h35/gates.json`).** Solo se miraron recuentos.
+- **G0-v no superada:** la cabecera tiene `space directions: (1,0,0) (0,1,0) (0,0,1)` y ninguna `space units`. El
+  vóxel no está declarado; los 14 µm solo aparecen en la descripción de Zenodo.
+- G1, G0-r, G0-m, G0-n y G0-s superadas (recuentos en `RESULTADOS_H35.md` §3).
+- **No evaluable.** `measure` se niega. Las filas por ventana se borraron sin abrir.
+
+**8 dic, huella del código usado en las puertas (`run_h35.py freeze`).** Solo para trazabilidad: no habrá medida.
+Las de `h34.py`, `h33.py`, `topology.py` y `topomargin.py` coinciden con las congeladas en H34.
+
+| Archivo | SHA-256 |
+|---|---|
+| src/geovida/h35.py | 525e38457bb796d59e73924518da565270d0983b0a1052edc6b210a60220389e |
+| scripts/run_h35.py | 8c04fb15e729a08dc0d7939498418f3d96e4058897bb1a8d09a7ded31d6da823 |
+| src/geovida/h34.py | 3de5ba91f13f525419d0815e25d9e57d73829c77fe926e0a999b015254939200 |
+| src/geovida/h33.py | 30893137ad1ef246ba75e30d222dbd50cd848710298dd4974acbdba444665391 |
+| src/geovida/topology.py | 558db5245280cbcee3dd0704f7b5a216e785934f8ef8d5abc0770b6cced1e1d8 |
+| src/geovida/topomargin.py | cf4d827f6c0890d32a84cda11719d02f1b3b2fd3e1aadf485d4f006fb9bd9763 |
+| src/geovida/formats.py | 4d4a809476ff7c29eea2ace452dfcff44411496f007b18b5338980c2e41a71b8 |
+
+Resultados en `docs/h35/RESULTADOS_H35.md`.

@@ -39,10 +39,11 @@ reanudables: guardan un archivo por caso y no repiten los que ya existen.
 | MusMorph IMPC, especímenes (imágenes, segmentaciones, landmarks) | FaceBase, registro 3-JZA6 (Devine et al. 2022) | CC BY 4.0 | Automática desde el catálogo público, con MD5 del catálogo (`scripts/p3_pilot.py download`, `scripts/onto_map_pilot.py download`, `scripts/landmark_qc.py download`, `scripts/atlas_effect_gates.py download-images`) | P3, ONTO-MAP, QC-LM, MT-A |
 | MusMorph, atlas E15.5 y E18.5 y sus landmarks | FaceBase, registro 6-2EPY | **No declarada** en la ficha. Rigen los términos de uso de FaceBase: el copyright es de los investigadores y no se redistribuyen los originales. Solo uso local (errata E32) | `scripts/atlas_effect_gates.py download`: exige antes el tamaño y el MD5 fijados en el preregistro | P3 (grupos), MT-A, MT-B, MT-C, MT-E, MT-F |
 | Atlas μCT de cabeza de ratón, máscaras manuales de la cápsula nasal (Matula et al. 2021) | GigaDB, DOI 10.5524/100862 | CC0 1.0 (readme y DataCite) | Descarga directa de `E1x5_Masks.tar.gz`, `E1x5_info.txt` y `readme_100862.txt` (32 MB; las imágenes no hacen falta) a `data/external/matula2021/raw`; SHA-256 en `docs/h33/PREREGISTRO_H33_BORRADOR.md` §11 | H33, H34 |
+| Atlas de etiquetas E14.5 de LAMA (Horner et al. 2021, *Development*, DOI 10.1242/dev.192955) | Zenodo, DOI 10.5281/zenodo.4559800 | CC BY 4.0 (API de Zenodo); exige atribución | Descarga directa de `E14_5_atlas_v24_40.nrrd` y `E14_5_atlas_v24_40_4_label_info.csv` (1,8 MB; el promedio de 70 MB no hace falta) a `data/external/lama_e145`; md5 de Zenodo comprobado en G0-r | H35 |
 | Metadatos de MusMorph | `MusMorph_Metadata_Mar2024.csv`, repositorio de MusMorph (SHA-256 en `docs/p3/RESULTADOS_PILOTO.md`) | La del repositorio | Manual | P3, ONTO-MAP |
 | Pesos de MEMOS | Enlace del README de SlicerMEMOS (Rolfe et al. 2023) | **No declarada** | Manual; **solo uso local**, no se redistribuyen ni se publica ninguna salida | P3 (segmentador B) |
 
-Manifiestos SHA-256 de lo descargado: `data/manifests/musmorph_atlas.csv`, `data/manifests/musmorph_mta_images.csv`
+Manifiestos SHA-256 de lo descargado: `data/manifests/musmorph_atlas.csv`, `data/manifests/lama_e145.csv`, `data/manifests/musmorph_mta_images.csv`
 y `data/manifests/musmorph_qc_images.csv`. Licencias de otros conjuntos evaluados y no usados:
 `docs/estado_del_arte/LICENCIAS_DATOS_EXTERNOS.md`.
 
@@ -222,6 +223,14 @@ python scripts/run_h33.py gates      # H33: no evaluable por G0-n; measure se ni
 python scripts/run_h34.py gates      # G1, G0-r, G0-m, G0-n y G0-s (unos 4 min)
 python scripts/run_h34.py freeze     # huellas: deben coincidir con docs/h34/PREREGISTRO_H34_BORRADOR.md §11
 python scripts/run_h34.py measure    # se niega si el código cambió o si ya existe results.json
+```
+
+### H35 — réplica de H34a en el atlas E14.5 de LAMA
+
+```bash
+python scripts/run_h35.py gates      # G1, G0-r (md5 de Zenodo), G0-v, G0-m, G0-n y G0-s
+python scripts/run_h35.py freeze     # huellas: deben coincidir con docs/h35/PREREGISTRO_H35_BORRADOR.md §11
+python scripts/run_h35.py measure    # se niega si el código cambió o si ya existe results.json
 ```
 
 Las imágenes humanas (FI-1, `docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md`) **no se pueden reproducir desde el

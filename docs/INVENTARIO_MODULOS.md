@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**92 módulos.** Implementado y probado: 55 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**93 módulos.** Implementado y probado: 56 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -54,7 +54,8 @@
 | `h30` | H30: un índice de ESTRUCTURA para la guardia del certificado de H27. | fémur y abdomen | índice de estructura | `test_h30.py` | `docs/h30/RESULTADOS_H30.md` | Evaluado con datos humanos públicos |
 | `h31` | H31: umbral de estructura fijado de antemano para la guardia del certificado de H27 (``docs/h31/PREREGISTRO_H31_BORRADOR.md``, | barridos de abdomen (234 casos nuevos) | umbral de estructura fijado de antemano | `test_h31.py` | `docs/h31/RESULTADOS_H31.md` | Evaluado con datos humanos públicos |
 | `h33` | H33 (línea A): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? | ver docstring | ver docstring | `test_h33.py` | — | Implementado y probado |
-| `h34` | H34 (línea A): ¿anticipa el desacuerdo topológico entre escalas el error topológico de una máscara experta engrosada? | ver docstring | ver docstring | `test_h34.py` | — | Implementado y probado |
+| `h34` | H34 (línea A): ¿anticipa el desacuerdo topológico entre escalas el error topológico de una máscara experta engrosada? | ver docstring | ver docstring | `test_h34.py`, `test_h35.py` | — | Implementado y probado |
+| `h35` | H35 (línea A): ¿se replica H34a en un atlas embrionario de otro laboratorio? | ver docstring | ver docstring | `test_h35.py` | — | Implementado y probado |
 | `h5` | Veredictos de la prueba de estrés 2D (``docs/PREREGISTRO_2D.md``). | ver docstring | ver docstring | `test_h5.py` | — | Implementado y probado |
 | `h6` | Calibración y veredictos del semáforo H6 (``docs/PREREGISTRO_H6.md``, tal como está escrito). | ver docstring | ver docstring | `test_h6.py` | — | Implementado y probado |
 | `h7` | Veredictos de H7: limpieza 2D que escala con el objeto (``docs/PREREGISTRO_H7.md``). | ver docstring | ver docstring | `test_h7.py` | — | Implementado y probado |

@@ -90,7 +90,10 @@ Cualquiera de los dos exige una decisión del autor antes de descargar nada:
 
 **8 dic: el autor eligió la opción A.** El borrador está en `docs/h35/PREREGISTRO_H35_BORRADOR.md`. Al leer la
 lista de archivos del registro se vio que H35 solo necesita el atlas de etiquetas y su tabla (1,8 MB en total), no el
-promedio de población de 70 MB. No se ha descargado nada.
+promedio de población de 70 MB.
+
+**8 dic, resultado:** H35 se aprobó y se ejecutó, y quedó **no evaluable**. La cabecera del atlas no declara el
+vóxel; los 14 µm solo figuran en la descripción del registro (`docs/h35/RESULTADOS_H35.md`).
 
 ## 3. R3: recursos de pez cebra con volúmenes, estadio y segmentación
 

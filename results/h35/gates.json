@@ -1,0 +1,84 @@
+{
+ "g1": {
+  "phantom_h34": {
+   "delta_R": 0.23636363636363636,
+   "n": 48,
+   "n_error": 5,
+   "n_S": 15,
+   "passed": true
+  },
+  "reader": {
+   "identical_volume": true,
+   "voxels_per_label_kept": true,
+   "crop_equals_full": true,
+   "voxel_gate_on_phantom": true,
+   "passed": true
+  },
+  "passed": true
+ },
+ "files": {
+  "E14_5_atlas_v24_40.nrrd": {
+   "bytes": 1792973,
+   "md5": "0522877bd4fadf8648f934f3b81cfe72",
+   "sha256": "bdb363943b6f08115b93351922d003f0febfb989931dc83f9d7ceace9292f81a",
+   "g0_r_passed": true
+  },
+  "E14_5_atlas_v24_40_4_label_info.csv": {
+   "bytes": 11900,
+   "md5": "0393db5257332c0f300745f8e68b8328",
+   "sha256": "92216096c63004f95bda3680102ed121cea63e8141fe0a8282d44158075bcd1e",
+   "g0_r_passed": true
+  }
+ },
+ "g0_r_passed": true,
+ "evaluable": false,
+ "shape": [
+  421,
+  550,
+  932
+ ],
+ "g0_v": {
+  "voxel_um": [
+   1000.0,
+   1000.0,
+   1000.0
+  ],
+  "rule": "sin unidades; valor crudo leído en mm",
+  "dtype": "uint16",
+  "isotropic": true,
+  "is_14um": false,
+  "integer_type": true,
+  "passed": false,
+  "evaluable": true
+ },
+ "n_labels_present": 183,
+ "peak_bytes": 1298930575,
+ "g0_m_passed": true,
+ "seconds": 81.8,
+ "n_labels_with_windows": 104,
+ "g0_n": {
+  "2": {
+   "k0": 2,
+   "error": 334,
+   "no_error": 271,
+   "labels_error": 88,
+   "labels_no_error": 69,
+   "passed": true
+  },
+  "4": {
+   "k0": 4,
+   "error": 366,
+   "no_error": 239,
+   "labels_error": 89,
+   "labels_no_error": 64,
+   "passed": true
+  }
+ },
+ "primary_k0": 2,
+ "g0_s": {
+  "k0": 2,
+  "S": 205,
+  "no_S": 400,
+  "passed": true
+ }
+}
