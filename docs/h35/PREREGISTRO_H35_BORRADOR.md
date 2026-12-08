@@ -1,6 +1,8 @@
 # Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A)
 
-> **Estado: BORRADOR, 8 dic 2026. Sin aprobar.** No se ha descargado nada ni se ha calculado nada de H35.
+> **Estado: APROBADO por el autor el 8 dic 2026, tal como estaba escrito, con la descarga autorizada** («Approve and
+> download»). Este estado se sube a GitHub antes de escribir código. *(Texto original del estado: «BORRADOR, 8 dic
+> 2026. Sin aprobar.»)* No se ha descargado nada ni se ha calculado nada de H35.
 > Orden después de aprobar: autorización de la descarga (T-2) → código y pruebas con G1 → descarga y G0 → huella del
 > código anotada aquí → subida a GitHub y CI en verde → medida única.
 > **Solo investigación metodológica** sobre la medición. Sin uso clínico.
@@ -139,8 +141,8 @@ H35c se informa siempre, con sus IC, sin veredicto.
 
 | Id | Decisión | Quién |
 |---|---|---|
-| T-1 | Aprobar este preregistro, tal como está o con cambios | Autor |
-| T-2 | Autorizar la descarga de los 2 archivos del §2 (1 804 873 bytes en total) desde Zenodo | Autor |
+| T-1 | Aprobar este preregistro, tal como está o con cambios | Autor: **aprobado tal como está (8 dic)** |
+| T-2 | Autorizar la descarga de los 2 archivos del §2 (1 804 873 bytes en total) desde Zenodo | Autor: **autorizada (8 dic)** |
 
 ## 11. Notas de ejecución (fechadas)
 
