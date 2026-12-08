@@ -88,6 +88,10 @@ Cualquiera de los dos exige una decisión del autor antes de descargar nada:
 | B · FeTA | Crear la cuenta de Synapse y aceptar los términos (decisión del autor con un adulto responsable; yo no creo cuentas) | Leer los términos de uso y comprobar ADR-006 |
 | C · Ninguno | Dejar H34 como evidencia de una sola fuente, declarada así | Nada |
 
+**8 dic: el autor eligió la opción A.** El borrador está en `docs/h35/PREREGISTRO_H35_BORRADOR.md`. Al leer la
+lista de archivos del registro se vio que H35 solo necesita el atlas de etiquetas y su tabla (1,8 MB en total), no el
+promedio de población de 70 MB. No se ha descargado nada.
+
 ## 3. R3: recursos de pez cebra con volúmenes, estadio y segmentación
 
 **Cadena (literal, la del §5.3):**
