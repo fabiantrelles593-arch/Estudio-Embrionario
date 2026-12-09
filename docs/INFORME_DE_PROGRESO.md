@@ -16,6 +16,9 @@ y uno de cuatro estados:
 
 Resumen: **3 cerradas, 7 parciales o en curso, 1 no iniciada** de 11 fases.
 
+**8 dic:** lo que falta para la versión 1.0 de investigación, fase por fase y con quién lo desbloquea, está en
+`docs/QUE_FALTA_PARA_CULMINAR.md`.
+
 ## 2. Estado por fase
 
 | Fase (§14 v1) | Estado | Evidencia | Qué falta para cerrar la puerta |
