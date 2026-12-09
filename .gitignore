@@ -29,6 +29,9 @@ data/hc18/
 
 # Portal generado (scripts/portal_build.py); se regenera desde el repositorio
 portal/site/
+# Portal v2 y exportación multipágina: llevan imágenes de HC18 incrustadas (ADR-006), nunca en git
+portal/site_v2/
+portal/site_multi/
 data/mcfb/
 data/acouslic/
 

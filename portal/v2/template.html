@@ -985,7 +985,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
 <script id="geodata" type="application/json">/*__DATA__*/</script>
 <script>
 "use strict";
-const D = JSON.parse(document.getElementById("geodata").textContent);
+const D = window.GEODATA || JSON.parse(document.getElementById("geodata").textContent);  // GEODATA: exportación multipágina
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1009,7 +1009,7 @@ const inits = {};
 function route() {
   let h = location.hash.slice(1);
   let anchor = null;
-  if (!VIEWS.includes(h)) { anchor = h; h = "inicio"; }
+  if (!VIEWS.includes(h)) { anchor = h; h = window.GEO_PAGE || "inicio"; }
   $$("[data-view]").forEach(v => v.hidden = v.dataset.view !== h);
   $$(".nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h) || a.removeAttribute("aria-current"));
   $$(".nav a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });

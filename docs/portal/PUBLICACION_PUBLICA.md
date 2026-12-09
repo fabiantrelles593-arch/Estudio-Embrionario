@@ -1,7 +1,7 @@
 # Publicación pública y buscadores: qué falta y cómo hacerlo (1 dic 2026)
 
-> Orden V5.0 §20. **Nada de esto está hecho**: no se ha comprado dominio, no hay alojamiento de producción y no se
-> ha creado ninguna cuenta. Cada uno de esos pasos lo decide y lo ejecuta el autor con un adulto responsable.
+> Orden V5.0 §20. **Actualización del 9 dic:** la exportación multipágina ya existe (§2 bis). Sigue sin hacerse
+> todo lo demás: no se ha comprado dominio, no hay alojamiento de producción y no se ha creado ninguna cuenta. Cada uno de esos pasos lo decide y lo ejecuta el autor con un adulto responsable.
 > Ningún buscador garantiza indexar una página ni su posición.
 
 ## 1. Situación actual
@@ -26,6 +26,31 @@
 | `sitemap.xml` | Lista de las URL públicas, generada con las rutas reales |
 | `robots.txt` | `User-agent: *` / `Allow: /` / `Sitemap: https://DOMINIO/sitemap.xml` |
 | HTTPS | Lo da el alojamiento |
+
+## 2 bis. Exportación multipágina (hecha el 9 dic 2026)
+
+`python scripts/portal_multipage.py --base-url https://DOMINIO/` escribe `portal/site_multi/`, fuera de git:
+
+| Requisito de §2 | Estado |
+|---|---|
+| URL limpias | Hecho: la portada en la raíz y una carpeta por vista (`/atlas/`, `/motor-2d/`, `/evidencia/`…), 20 páginas |
+| Títulos y descripciones únicos | Hecho, y comprobado en las pruebas |
+| Canonical | Hecho, pero solo con `--base-url`; sin dominio no se genera |
+| Open Graph | `og:title`, `og:description`, `og:url`. **Sin `og:image`**: el proyecto no tiene una imagen propia para eso |
+| Schema.org | `SoftwareSourceCode` en la portada (repositorio, versión 1.0.0, licencia MIT, autor). Sin organización ni afiliación |
+| `sitemap.xml`, `robots.txt` | Hechos; el sitemap solo con `--base-url` |
+| Imágenes como archivos | **Pendiente**: las imágenes de las ejecuciones siguen incrustadas en `assets/geodata.js` |
+
+Detalles:
+
+- **Datos compartidos.** Los datos van una sola vez, en `assets/geodata.js` (unos 2,4 MB); el sitio entero ocupa unos 5 MB.
+- **Vista visible sin JavaScript.** Cada página trae su vista visible en el HTML.
+- **Enlaces.** Los enlaces de navegación apuntan a URL limpias, y un enlace `#vista` generado por JavaScript lleva a
+  la página de esa vista.
+- **Imágenes humanas.** `assets/geodata.js` contiene imágenes de HC18. Por ADR-006, la carpeta no entra en git, y
+  `.gitignore` la excluye (igual que `portal/site_v2/`).
+- **Probado** en local con `python -m http.server` el 9 dic: vista correcta por página, canónicos, redirección de
+  enlaces y ejecuciones reales del motor 2D, sin errores en la consola. Pruebas en `tests/test_portal_multipage.py`.
 
 ## 3. Decisiones del autor antes de publicar
 

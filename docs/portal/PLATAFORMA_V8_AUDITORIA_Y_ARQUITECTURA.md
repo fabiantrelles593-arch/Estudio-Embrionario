@@ -33,7 +33,7 @@
 | Hoja de ruta, colaboración, ruta clínica futura | **Hecho el 9 dic** [HV] | vista `hoja-de-ruta` | — |
 | Textos legales | Borradores | vista `legal`, `docs/portal/LEGAL_BORRADORES.md` | Revisión adulta y jurídica [DA] |
 | Trazabilidad web → motor | Existe y se prueba | `docs/portal/TRAZABILIDAD_PORTAL.md`, `tests/test_trazabilidad_portal.py` | Filas de las vistas nuevas |
-| Multipágina, SEO, sitemap, dominio | No | `docs/portal/PUBLICACION_PUBLICA.md` (plan) | Alojamiento y dominio [DA] |
+| Multipágina, SEO, sitemap, dominio | **Exportación hecha el 9 dic** [HV] | `scripts/portal_multipage.py`, `docs/portal/PUBLICACION_PUBLICA.md` §2 bis | Alojamiento y dominio [DA]; imágenes como archivos |
 | Accesibilidad WCAG 2.2 AA | Parcial: foco, teclado en el visor, `prefers-reduced-motion`, temas | plantilla | Auditoría completa con lector de pantalla |
 
 ## 3. Principios que no cambian
@@ -101,7 +101,7 @@ servidor, y esa afirmación se puede comprobar en el navegador. C solo si B no b
 | **A (hecha el 9 dic)** | Portada con lema, vista de hoja de ruta, catálogo con 10 conjuntos, este documento | — |
 | **B (hecha el 9 dic)** | Fichas por estudio desde la matriz, vista de métodos desde `docs/METODOS.md`, estado de publicaciones, H36 en 4D. Cortes 3D: pendiente | — |
 | **C (hecha el 9 dic)** | Evaluación de la capa 1: fuente en los 8 primeros pasajes en 5 de 11 preguntas (6 fuentes sin indexar), abstención 0 de 2 (`docs/asistente/RESULTADOS_EVALUACION_V1.md`) | — |
-| D | Exportación multipágina con SEO | No; publicarla, sí |
+| **D (hecha el 9 dic)** | Exportación multipágina con SEO (`scripts/portal_multipage.py`); canónicos y sitemap a la espera del dominio | Publicarla, sí |
 | E | Prueba de Pyodide con el motor real | Probar en local, no; publicarlo, sí |
 | F | Asistente con modelo de lenguaje | Sí |
 | G | Publicación oficial con alojamiento y dominio | Sí |
