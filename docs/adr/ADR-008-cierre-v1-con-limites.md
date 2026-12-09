@@ -1,6 +1,7 @@
 # ADR-008: cerrar la versión 1.0 de investigación con límites declarados
 
-- **Estado:** **Propuesta** (8 dic 2026). Sin aprobar.
+- **Estado:** **Aceptada** (8 dic 2026). El autor la aprobó en el chat tal como estaba escrita («Approve both»).
+  *(Estado original: «Propuesta, sin aprobar».)*
 - **Fecha:** 8 de diciembre de 2026
 - **Decisor:** autor del proyecto
 - **Depende de:** `docs/QUE_FALTA_PARA_CULMINAR.md`, `docs/REGLAS_PREREGISTRO.md`, ADR-006 (datos humanos) y la

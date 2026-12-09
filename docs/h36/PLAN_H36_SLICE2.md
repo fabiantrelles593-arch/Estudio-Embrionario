@@ -1,6 +1,8 @@
 # Plan H36 (BORRADOR): ¿cubre el rango simulado de error de estadificación el caso real? (fase 6)
 
-> **Estado: BORRADOR, 8 dic 2026. Sin aprobar.** No se ha descargado nada ni se ha calculado nada. Este documento
+> **Estado: etapa 0 APROBADA por el autor el 8 dic 2026, tal como estaba escrita, con la descarga de 13 KB
+> autorizada** («Approve both»). Se sube a GitHub antes de descargar. *(Texto original: «BORRADOR, 8 dic 2026. Sin
+> aprobar.»)* No se ha descargado nada ni se ha calculado nada. Este documento
 > todavía **no es un preregistro**: propone una etapa 0 de diseño con un solo embrión, que se excluye después de la
 > prueba, y fija desde ya lo que se podrá mirar en esa etapa. El preregistro se escribirá al acabar la etapa 0 y
 > necesitará otra aprobación.
@@ -72,5 +74,5 @@ para que salga.
 
 | Id | Decisión | Quién |
 |---|---|---|
-| T-1 | Aprobar esta etapa 0, tal como está o con cambios | Autor |
-| T-2 | Autorizar la descarga de `Kraemer2026A-DS0001-Metadata.xlsx` (13 475 bytes) desde Zenodo | Autor |
+| T-1 | Aprobar esta etapa 0, tal como está o con cambios | Autor: **aprobada tal como está (8 dic)** |
+| T-2 | Autorizar la descarga de `Kraemer2026A-DS0001-Metadata.xlsx` (13 475 bytes) desde Zenodo | Autor: **autorizada (8 dic)** |

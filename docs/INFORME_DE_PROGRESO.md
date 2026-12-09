@@ -35,6 +35,26 @@ Resumen: **3 cerradas, 7 parciales o en curso, 1 no iniciada** de 11 fases.
 | 9 · Validación externa y traslación | **Parcial** (solo preparación documental) | `docs/clinico/USO_PREVISTO_Y_RIESGOS.md`, `docs/clinico/PLAN_DE_VALIDACION.md`, `docs/clinico/FICHA_DEL_MODELO.md` | Especialistas externos, comité de ética, validación independiente; registro sanitario DIGEMID si hubiera uso clínico (DS 003-2020-SA: el software autónomo es dispositivo médico activo) |
 | 10 · Publicación | **Parcial; manuscrito v1.0-draft pendiente de la revisión del autor, del correo y de la fecha** (6 dic). La v1.0 (5 dic) añade la ecografía humana pública (H27–H31), 7 de 14 páginas, 28 referencias; revisada página a página el 6 dic (`docs/manuscrito/LISTA_ENVIO_T-USON.md`). El envío no se hizo el 1 dic porque falta el correo del proyecto. Lo que sigue de esta celda describe la v0.8 del 29 nov | Presentación v2 (`docs/exposicion/GUION_V2.md`), 31 erratas públicas (`docs/ERRATA.md`), licencia MIT, manual de reproducción (`docs/REPRODUCCION.md`). **Manuscrito** para IEEE Transactions on Ultrasonics, categoría Methods and Concepts (decisión del autor, 26 nov): `docs/manuscrito/tuson/manuscript_tuson.tex` v0.8 en la plantilla oficial, 6 de 14 páginas, 23 referencias comprobadas en PubMed, Crossref o PMLR, cifras contrastadas con cada documento de resultados el 29 nov; versión de trabajo `docs/manuscrito/MANUSCRIPT_MC_EN.md`; carta `docs/manuscrito/COVER_LETTER_T-USON.md`; lista de envío `docs/manuscrito/LISTA_ENVIO_T-USON.md`; guía en inglés para revisores `docs/REVIEWERS_GUIDE_EN.md`. Financiación y conflictos declarados (ninguno, 29 nov) | Datos de autor completos (29 nov: autor único; revisión previa al envío con la errata E31 corregida); falta la fecha. Envío por el IEEE Author Portal (el autor; objetivo: 1 dic 2026). Recomendado: revisión del inglés y un revisor externo. Versión etiquetada (requiere autorización del autor), comprobación de la reproducción en un segundo equipo |
 
+> **8 dic: estado tras ADR-008** (aceptada; `docs/adr/ADR-008-cierre-v1-con-limites.md`). No cambia ningún
+> veredicto: cierra con su límite escrito las fases que solo un tercero podía hacer avanzar.
+>
+> | Fase | Estado tras ADR-008 | Límite declarado |
+> |---|---|---|
+> | 0 · Auditoría | Cerrada | — |
+> | 1 · Estado del arte | **Cerrada con límite** | Sin Scopus ni Web of Science; un solo cribador |
+> | 2 · Pregunta y protocolo | **Cerrada** | Sin asesor externo (recomendado, no obligatorio) |
+> | 3 · Motor 2D | Parcial: abierta mientras se valida `real2d` con HC18 | — |
+> | 4 · Motor 3D | Cerrada | — |
+> | 5 · MORPHO-TRACE | **Cerrada con límite** | Sin anotación independiente; MT-C sin resolver; MT-K sin publicar (K2). MT-D se puede ejecutar si aparece un anotador |
+> | 6 · 4D | Parcial: abierta mientras H36 (SLICE-2) esté en curso | — |
+> | 7 · Eje de escala | **Cerrada con límite** | H34, una sola fuente; H35 no evaluable; FeTA no se usa |
+> | 7 · Modelo contextual | **Cerrada con límite: no se inicia** | Dependía de MT-D |
+> | 8 · Prenatal | **Cerrada con límite** | FI-1 sin ética completa; H26 sin respuesta de NYU |
+> | 9 · Validación externa | **Cerrada en su parte documental** | Fuera de la meta 1.0 |
+> | 10 · Publicación | Pendiente del autor | — |
+>
+> Quedan abiertas la 3, la 6 y la 10. La 10 depende del autor.
+
 Proyecto asociado **ONTO-MAP (P4): cerrado con resultado negativo** [HV] — hipótesis contrarias, factor de
 confusión del atlas identificado, método no original (`docs/onto_map/RESULTADOS_P4.md`,
 `docs/onto_map/REVISION_ORIGINALIDAD.md`).
