@@ -22,6 +22,11 @@ detrás.
 Esta definición es una propuesta: el autor puede cambiarla. **8 dic:** `docs/adr/ADR-008-cierre-v1-con-limites.md`
 propone cómo cerrar cada fase que hoy depende de terceros, con su límite escrito.
 
+> **8 dic, al final del día:** ADR-008 está aceptada. H36 cerró la fase 6 (σ_s real = 0,20) y H37 cerró la fase 3
+> con un resultado negativo (`real2d` falla en ecografía real). Ya solo queda abierta la fase 10, que depende del
+> autor: manuscrito, correo del proyecto, envío y versión etiquetada. Las tablas de abajo son anteriores a esta nota;
+> el estado al día está en `docs/INFORME_DE_PROGRESO.md` §2.
+
 ## 2. Estado por fase
 
 | Fase | Estado | Lo que falta | Quién lo desbloquea |

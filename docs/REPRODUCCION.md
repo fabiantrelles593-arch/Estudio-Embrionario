@@ -242,6 +242,14 @@ python scripts/run_h36.py freeze     # huellas: deben coincidir con docs/h36/PRE
 python scripts/run_h36.py measure    # se niega si el código cambió o si ya existe results.json
 ```
 
+### H37 — `real2d` en HC18
+
+```bash
+python scripts/run_h37.py gates      # G1, G0-r, G0-ref, G0-n (no ejecuta real2d en HC18)
+python scripts/run_h37.py freeze     # huellas: deben coincidir con docs/h37/PREREGISTRO_H37_BORRADOR.md §11
+python scripts/run_h37.py measure    # se niega si el código cambió o si ya existe results.json
+```
+
 Las imágenes humanas (FI-1, `docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md`) **no se pueden reproducir desde el
 repositorio**: no están en él y solo se usan con las condiciones de `docs/DATOS_REALES_Y_ETICA.md` §3. La
 anonimización se hace en local con `python scripts/anonimizar_imagen.py preview|apply ...`, que solo escribe en
