@@ -1,6 +1,7 @@
 # Preregistro H36 (BORRADOR): error de estadificación real en SLICE-2 (fase 6)
 
-> **Estado: BORRADOR, 8 dic 2026. Sin aprobar.** Escrito al terminar la etapa 0 aprobada
+> **Estado: APROBADO por el autor el 8 dic 2026, tal como estaba escrito, con la descarga autorizada**
+> («Approve both»). Se sube a GitHub antes de descargar. *(Texto original: «BORRADOR, 8 dic 2026. Sin aprobar.»)* Escrito al terminar la etapa 0 aprobada
 > (`docs/h36/PLAN_H36_SLICE2.md` §7). Solo se ha mirado el embrión de diseño, DS0001. De los 15 embriones de prueba
 > no se ha descargado nada: solo se han leído en la API de Zenodo el nombre, el tamaño y el md5 de sus archivos de
 > metadatos, para la puerta G0-r.
@@ -98,5 +99,5 @@ G1 ya pasa con el código actual: estimación 0,29, IC [0,21; 0,33].
 
 | Id | Decisión | Quién |
 |---|---|---|
-| H36-1 | Aprobar este preregistro, tal como está o con cambios | Autor |
-| H36-2 | Autorizar la descarga de los 15 archivos de metadatos (unos 202 KB, Zenodo, CC BY 4.0) | Autor |
+| H36-1 | Aprobar este preregistro, tal como está o con cambios | Autor: **aprobado tal como está (8 dic)** |
+| H36-2 | Autorizar la descarga de los 15 archivos de metadatos (unos 202 KB, Zenodo, CC BY 4.0) | Autor: **autorizada (8 dic)** |
