@@ -1,6 +1,7 @@
 # Preregistro H37 (BORRADOR): la cadena de medida de `real2d` en ecografía real (HC18, fase 3)
 
-> **Estado: BORRADOR, 8 dic 2026. Sin aprobar.** No se ha ejecutado `real2d` sobre ninguna imagen de HC18. El código
+> **Estado: APROBADO por el autor el 8 dic 2026, tal como estaba escrito** («Approve H37»). Se sube a GitHub antes
+> de ejecutar las puertas. *(Texto original: «BORRADOR, 8 dic 2026. Sin aprobar.»)* No se ha ejecutado `real2d` sobre ninguna imagen de HC18. El código
 > y sus pruebas existen, pero solo se han probado con cortes sintéticos.
 > **Solo investigación metodológica.** Nada de esto es diagnóstico, cribado ni ayuda clínica, y el software no es un
 > dispositivo médico.
@@ -106,4 +107,4 @@ ajusta las elipses de referencia y las compara con el CSV.
 
 | Id | Decisión | Quién |
 |---|---|---|
-| H37-1 | Aprobar este preregistro, tal como está o con cambios | Autor |
+| H37-1 | Aprobar este preregistro, tal como está o con cambios | Autor: **aprobado tal como está (8 dic)** |
