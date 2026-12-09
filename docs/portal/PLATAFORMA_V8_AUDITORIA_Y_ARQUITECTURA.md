@@ -87,8 +87,8 @@ servidor, y esa afirmación se puede comprobar en el navegador. C solo si B no b
 
 - **Capa 1 (hecha):** búsqueda sobre 800 pasajes del repositorio, con fuente en cada respuesta, sin modelo de
   lenguaje. Rechaza consultas diagnósticas.
-- **Siguiente paso sin decisiones:** evaluar la capa 1 contra las 13 preguntas de `docs/asistente/EVALUACION_V1.json`
-  (recuperación de la fuente correcta, abstención en las de tipo `sin_respuesta`) y ampliar el conjunto.
+- **Evaluación de la capa 1 (hecha el 9 dic):** `docs/asistente/RESULTADOS_EVALUACION_V1.md`. Siguiente paso: ampliar el
+  índice y probar un umbral de abstención, evaluados con un conjunto nuevo escrito antes del cambio.
 - **Capa 2 (decisión del autor):** un modelo de lenguaje que redacte la respuesta solo a partir de los pasajes
   recuperados y cite cada uno. Necesita un servidor propio, porque la clave del proveedor no puede ir en el
   navegador, una cuenta con un proveedor de modelos, un presupuesto, límites de uso y la aprobación de un adulto
@@ -100,7 +100,7 @@ servidor, y esa afirmación se puede comprobar en el navegador. C solo si B no b
 |---|---|---|
 | **A (hecha el 9 dic)** | Portada con lema, vista de hoja de ruta, catálogo con 10 conjuntos, este documento | — |
 | **B (hecha el 9 dic)** | Fichas por estudio desde la matriz, vista de métodos desde `docs/METODOS.md`, estado de publicaciones, H36 en 4D. Cortes 3D: pendiente | — |
-| C | Evaluación automática del asistente (capa 1) | No |
+| **C (hecha el 9 dic)** | Evaluación de la capa 1: fuente en los 8 primeros pasajes en 5 de 11 preguntas (6 fuentes sin indexar), abstención 0 de 2 (`docs/asistente/RESULTADOS_EVALUACION_V1.md`) | — |
 | D | Exportación multipágina con SEO | No; publicarla, sí |
 | E | Prueba de Pyodide con el motor real | Probar en local, no; publicarlo, sí |
 | F | Asistente con modelo de lenguaje | Sí |

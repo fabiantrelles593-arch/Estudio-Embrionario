@@ -1,0 +1,616 @@
+{
+ "resumen": {
+  "pasajes": 819,
+  "preguntas": 13,
+  "con_respuesta": 11,
+  "fuente_indexada": 5,
+  "abstencion": 0,
+  "fuente@1": 1,
+  "evidencia@1": 5,
+  "fuente@3": 4,
+  "evidencia@3": 6,
+  "fuente@8": 5,
+  "evidencia@8": 7
+ },
+ "filas": [
+  {
+   "id": "Q01",
+   "tipo": "dato",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Ecografía 3D de alta frecuencia de embriones de ratón",
+     "path": "portal/catalogo.json"
+    },
+    {
+     "title": "Estudio CAL-H",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    },
+    {
+     "title": "Comparación del motor 3D con estimadores de referencia independientes (P1) — 17 nov 2026 · 1. Qué se comparó y por qué así",
+     "path": "docs/COMPARACION_REFERENCIA.md"
+    },
+    {
+     "title": "Estudio H11",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    },
+    {
+     "title": "Resultados H35 (línea A): no evaluable, porque el atlas no declara su vóxel en la cabecera · 1. Veredicto",
+     "path": "docs/h35/RESULTADOS_H35.md"
+    },
+    {
+     "title": "Fase 1 — Fichas de referentes (estado del arte) · 14. Christiansen 2016 — tamaño de vóxel y segmentación en μCT",
+     "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+    },
+    {
+     "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.1 Candidatos",
+     "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+    },
+    {
+     "title": "Búsquedas R2 y R3 (7 dic 2026) · 3.1 Candidatos",
+     "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+    }
+   ],
+   "fuente_indexada": false,
+   "fuente@1": false,
+   "evidencia@1": true,
+   "fuente@3": false,
+   "evidencia@3": true,
+   "fuente@8": false,
+   "evidencia@8": true
+  },
+  {
+   "id": "Q02",
+   "tipo": "dato",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Ecografía 3D de alta frecuencia de embriones de ratón",
+     "path": "portal/catalogo.json"
+    },
+    {
+     "title": "Resultados — H18: segmentador de umbral con limpieza y certificado calibrado con ecografía real (19 nov 2026) · 5. Qué significa (fila «puerta F no superada» de §7)",
+     "path": "docs/h18/RESULTADOS_H18.md"
+    },
+    {
+     "title": "Legal, privacidad y gobernanza: borradores (1 dic 2026) · 5. Uso y compartición de datos",
+     "path": "docs/portal/LEGAL_BORRADORES.md"
+    },
+    {
+     "title": "ADR-007: qué significa «5D» en geovida · Consecuencias",
+     "path": "docs/adr/ADR-007-significado-5D.md"
+    },
+    {
+     "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.1 Candidatos",
+     "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+    },
+    {
+     "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.3 Conclusión de R2",
+     "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+    },
+    {
+     "title": "Licencias de tres conjuntos externos pendientes: S-BIAD441, portal IMPC y UniCoN · 2. Resultado",
+     "path": "docs/estado_del_arte/LICENCIAS_DATOS_EXTERNOS.md"
+    },
+    {
+     "title": "Estudio CAL-H",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    }
+   ],
+   "fuente_indexada": false,
+   "fuente@1": false,
+   "evidencia@1": true,
+   "fuente@3": false,
+   "evidencia@3": true,
+   "fuente@8": false,
+   "evidencia@8": true
+  },
+  {
+   "id": "Q03",
+   "tipo": "dato",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Estudio CAL-H",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    },
+    {
+     "title": "Resultados — H12R: el certificado recalibrado con ecografía simulada frente a ecografía 3D real de ratón (19 nov 2026) · 1. Qué se midió",
+     "path": "docs/h11/RESULTADOS_H12R.md"
+    },
+    {
+     "title": "Estudio H11",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    },
+    {
+     "title": "Resultados — H12R: el certificado recalibrado con ecografía simulada frente a ecografía 3D real de ratón (19 nov 2026) · 5. Sensibilidad de vóxel (desviación D1 de H11)",
+     "path": "docs/h11/RESULTADOS_H12R.md"
+    },
+    {
+     "title": "Resultados — H11: el certificado congelado frente a ecografía 3D real de embrión de ratón (17 nov 2026) · 1. Qué se midió",
+     "path": "docs/h11/RESULTADOS_H11.md"
+    },
+    {
+     "title": "Resultados — H12R: el certificado recalibrado con ecografía simulada frente a ecografía 3D real de ratón (19 nov 2026)",
+     "path": "docs/h11/RESULTADOS_H12R.md"
+    },
+    {
+     "title": "Resultados — H11: el certificado congelado frente a ecografía 3D real de embrión de ratón (17 nov 2026) · 1. Qué se midió",
+     "path": "docs/h11/RESULTADOS_H11.md"
+    },
+    {
+     "title": "Resultados — H11: el certificado congelado frente a ecografía 3D real de embrión de ratón (17 nov 2026)",
+     "path": "docs/h11/RESULTADOS_H11.md"
+    }
+   ],
+   "fuente_indexada": false,
+   "fuente@1": false,
+   "evidencia@1": false,
+   "fuente@3": false,
+   "evidencia@3": false,
+   "fuente@8": false,
+   "evidencia@8": false
+  },
+  {
+   "id": "Q04",
+   "tipo": "resultado",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 6. Hipótesis y criterios (sobre la partición de prueba)",
+     "path": "docs/h28/PREREGISTRO_H28.md"
+    },
+    {
+     "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D) · 1. Resultado principal [HV]",
+     "path": "docs/h28/RESULTADOS_H28.md"
+    },
+    {
+     "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 5.3 Puerta T (antes de abrir la prueba)",
+     "path": "docs/h28/PREREGISTRO_H28.md"
+    },
+    {
+     "title": "Preregistro H30: un índice de estructura para la guardia del certificado · 4. Hipótesis y criterios",
+     "path": "docs/h30/PREREGISTRO_H30.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · Guardia de dominio",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "Estudio H27",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    },
+    {
+     "title": "Preregistro H27 (final): el protocolo de luz por caso en ecografía 2D humana (HC18) · 4. Orden de ejecución",
+     "path": "docs/h27/PREREGISTRO_H27.md"
+    },
+    {
+     "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 1. Pregunta",
+     "path": "docs/h28/PREREGISTRO_H28.md"
+    }
+   ],
+   "fuente_indexada": true,
+   "fuente@1": false,
+   "evidencia@1": false,
+   "fuente@3": false,
+   "evidencia@3": false,
+   "fuente@8": true,
+   "evidencia@8": true
+  },
+  {
+   "id": "Q05",
+   "tipo": "dato",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · 2. Recorrido del protocolo [HV]",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 6. Hipótesis y criterios",
+     "path": "docs/h29/PREREGISTRO_H29.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · 2. Recorrido del protocolo [HV]",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "H27: descarga, partición y puerta G0 (29 nov 2026) · 2. Partición, hecha solo con el CSV y los nombres de archivo [HV]",
+     "path": "docs/h27/RESULTADOS_G0_H27.md"
+    },
+    {
+     "title": "Preregistro H27 (final): el protocolo de luz por caso en ecografía 2D humana (HC18) · 1. Lo que G0 dejó fijado [HV]",
+     "path": "docs/h27/PREREGISTRO_H27.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18)",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "H27: descarga, partición y puerta G0 (29 nov 2026) · 3. Puerta G0, sobre 20 imágenes de ajuste elegidas con la semilla [HV]",
+     "path": "docs/h27/RESULTADOS_G0_H27.md"
+    },
+    {
+     "title": "H27: descarga, partición y puerta G0 (29 nov 2026) · 2. Partición, hecha solo con el CSV y los nombres de archivo [HV]",
+     "path": "docs/h27/RESULTADOS_G0_H27.md"
+    }
+   ],
+   "fuente_indexada": true,
+   "fuente@1": true,
+   "evidencia@1": true,
+   "fuente@3": true,
+   "evidencia@3": true,
+   "fuente@8": true,
+   "evidencia@8": true
+  },
+  {
+   "id": "Q06",
+   "tipo": "etica",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D)",
+     "path": "docs/h28/RESULTADOS_H28.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18)",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "HC18: circunferencia cefálica fetal en ecografía 2D",
+     "path": "portal/catalogo.json"
+    },
+    {
+     "title": "Estudio H27",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · 5. Interpretación y límites",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "Estudio H30",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    },
+    {
+     "title": "ADR-006: uso de conjuntos públicos de imágenes humanas ya anonimizados",
+     "path": "docs/adr/ADR-006-datos-humanos-publicos.md"
+    },
+    {
+     "title": "Estudio H28",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    }
+   ],
+   "fuente_indexada": true,
+   "fuente@1": false,
+   "evidencia@1": false,
+   "fuente@3": true,
+   "evidencia@3": true,
+   "fuente@8": true,
+   "evidencia@8": true
+  },
+  {
+   "id": "Q07",
+   "tipo": "licencia",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Resultados — MT-A v1.0: efecto del atlas sobre la forma (19 nov 2026)",
+     "path": "docs/morpho_trace/RESULTADOS_ATLAS.md"
+    },
+    {
+     "title": "ADR-005: MusMorph como primer conjunto de datos reales · Licencias y condiciones (verificado el 13 nov 2026)",
+     "path": "docs/adr/ADR-005-dataset-musmorph.md"
+    },
+    {
+     "title": "Fase 1 — Fichas de referentes (estado del arte) · 5. MusMorph",
+     "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+    },
+    {
+     "title": "MusMorph / IMPC: especímenes de ratón por micro-TC",
+     "path": "portal/catalogo.json"
+    },
+    {
+     "title": "Legal, privacidad y gobernanza: borradores (1 dic 2026) · 5. Uso y compartición de datos",
+     "path": "docs/portal/LEGAL_BORRADORES.md"
+    },
+    {
+     "title": "ONTO-MAP, P4 — Resultados (15 nov 2026) · 4. Interpretación",
+     "path": "docs/onto_map/RESULTADOS_P4.md"
+    },
+    {
+     "title": "ADR-005: MusMorph como primer conjunto de datos reales · Advertencias",
+     "path": "docs/adr/ADR-005-dataset-musmorph.md"
+    },
+    {
+     "title": "Fase 1 — Matriz de capacidades, catálogo de datos y oportunidades · 2. Catálogo de datos candidatos",
+     "path": "docs/estado_del_arte/MATRIZ_CAPACIDADES.md"
+    }
+   ],
+   "fuente_indexada": false,
+   "fuente@1": false,
+   "evidencia@1": false,
+   "fuente@3": false,
+   "evidencia@3": false,
+   "fuente@8": false,
+   "evidencia@8": false
+  },
+  {
+   "id": "Q08",
+   "tipo": "licencia",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 5. Reproducción",
+     "path": "docs/h37/RESULTADOS_H37.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · 5. Interpretación y límites",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · 1. Resumen",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · H27c por tercil de HC de referencia",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18)",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 4. Instrumento: el de H27, congelado",
+     "path": "docs/h28/PREREGISTRO_H28.md"
+    },
+    {
+     "title": "Fase 1 — Fichas de referentes (estado del arte) · 13. HC18 (van den Heuvel et al. 2018)",
+     "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · 2. Recorrido del protocolo [HV]",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    }
+   ],
+   "fuente_indexada": true,
+   "fuente@1": false,
+   "evidencia@1": true,
+   "fuente@3": true,
+   "evidencia@3": true,
+   "fuente@8": true,
+   "evidencia@8": true
+  },
+  {
+   "id": "Q09",
+   "tipo": "metodo",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Estudio CAL-C",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    },
+    {
+     "title": "Resultados E3: comprobación automática del contenido imagen–máscara · 2. Validación fuera de muestra (confirmatorio, 60 especímenes): E3 apoyado [HV]",
+     "path": "docs/e3/RESULTADOS_E3.md"
+    },
+    {
+     "title": "Resultados E3: comprobación automática del contenido imagen–máscara · 2. Validación fuera de muestra (confirmatorio, 60 especímenes): E3 apoyado [HV]",
+     "path": "docs/e3/RESULTADOS_E3.md"
+    },
+    {
+     "title": "Resultados E3: comprobación automática del contenido imagen–máscara",
+     "path": "docs/e3/RESULTADOS_E3.md"
+    },
+    {
+     "title": "Resultados E3: comprobación automática del contenido imagen–máscara · 2. Validación fuera de muestra (confirmatorio, 60 especímenes): E3 apoyado [HV]",
+     "path": "docs/e3/RESULTADOS_E3.md"
+    },
+    {
+     "title": "Resultados E3: comprobación automática del contenido imagen–máscara · 1. Piloto (20 especímenes): criterio de aceptación cumplido [HV]",
+     "path": "docs/e3/RESULTADOS_E3.md"
+    },
+    {
+     "title": "Resultados E3: comprobación automática del contenido imagen–máscara · 1. Piloto (20 especímenes): criterio de aceptación cumplido [HV]",
+     "path": "docs/e3/RESULTADOS_E3.md"
+    },
+    {
+     "title": "Resultados E3: comprobación automática del contenido imagen–máscara · 3. Límites",
+     "path": "docs/e3/RESULTADOS_E3.md"
+    }
+   ],
+   "fuente_indexada": false,
+   "fuente@1": false,
+   "evidencia@1": false,
+   "fuente@3": false,
+   "evidencia@3": false,
+   "fuente@8": false,
+   "evidencia@8": false
+  },
+  {
+   "id": "Q10",
+   "tipo": "dato",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "H20 — Resultados: señales de fiabilidad de la propia red y regla fija · 2. Orden seguido (§5)",
+     "path": "docs/h20/RESULTADOS_H20.md"
+    },
+    {
+     "title": "H20 — Resultados: señales de fiabilidad de la propia red y regla fija · 5. Qué significa (fila del §8) y qué no",
+     "path": "docs/h20/RESULTADOS_H20.md"
+    },
+    {
+     "title": "Estudio H20",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    },
+    {
+     "title": "Resultados H23: señales de H20 en ventrículos cerebrales (25 nov 2026) · Veredicto",
+     "path": "docs/h23/RESULTADOS_H23.md"
+    },
+    {
+     "title": "Resultados H23: señales de H20 en ventrículos cerebrales (25 nov 2026) · Por qué no hay verdes (descriptivo, solo calibración)",
+     "path": "docs/h23/RESULTADOS_H23.md"
+    },
+    {
+     "title": "H20 — Resultados: señales de fiabilidad de la propia red y regla fija · 2. Orden seguido (§5)",
+     "path": "docs/h20/RESULTADOS_H20.md"
+    },
+    {
+     "title": "H20 — Resultados: señales de fiabilidad de la propia red y regla fija · 4. Predicciones escritas de antemano (§7)",
+     "path": "docs/h20/RESULTADOS_H20.md"
+    },
+    {
+     "title": "H20 — Resultados: señales de fiabilidad de la propia red y regla fija · 1. Resumen",
+     "path": "docs/h20/RESULTADOS_H20.md"
+    }
+   ],
+   "fuente_indexada": false,
+   "fuente@1": false,
+   "evidencia@1": false,
+   "fuente@3": false,
+   "evidencia@3": false,
+   "fuente@8": false,
+   "evidencia@8": false
+  },
+  {
+   "id": "Q11",
+   "tipo": "alcance",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "ADR-006: uso de conjuntos públicos de imágenes humanas ya anonimizados · Lo que esta decisión no cambia",
+     "path": "docs/adr/ADR-006-datos-humanos-publicos.md"
+    },
+    {
+     "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18)",
+     "path": "docs/h37/RESULTADOS_H37.md"
+    },
+    {
+     "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18)",
+     "path": "docs/h27/RESULTADOS_H27.md"
+    },
+    {
+     "title": "Plataforma web GEOVIDA: auditoría y arquitectura (mandatos V7.0 y V8.0, 9 dic 2026) · 4.3. Research Lab público [DA]",
+     "path": "docs/portal/PLATAFORMA_V8_AUDITORIA_Y_ARQUITECTURA.md"
+    },
+    {
+     "title": "Legal, privacidad y gobernanza: borradores (1 dic 2026) · 7. Aviso médico y de investigación",
+     "path": "docs/portal/LEGAL_BORRADORES.md"
+    },
+    {
+     "title": "Legal, privacidad y gobernanza: borradores (1 dic 2026) · 1. Términos y condiciones",
+     "path": "docs/portal/LEGAL_BORRADORES.md"
+    },
+    {
+     "title": "ADR-001 — Base canónica del proyecto: `geovida` · Decisión",
+     "path": "docs/adr/ADR-001-base-canonica-geovida.md"
+    },
+    {
+     "title": "Plataforma web GEOVIDA: auditoría y arquitectura (mandatos V7.0 y V8.0, 9 dic 2026) · 4.4. GEOVIDA AI [DA]",
+     "path": "docs/portal/PLATAFORMA_V8_AUDITORIA_Y_ARQUITECTURA.md"
+    }
+   ],
+   "fuente_indexada": true,
+   "fuente@1": false,
+   "evidencia@1": true,
+   "fuente@3": true,
+   "evidencia@3": true,
+   "fuente@8": true,
+   "evidencia@8": true
+  },
+  {
+   "id": "Q12",
+   "tipo": "sin_respuesta",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Resultados — H12R: el certificado recalibrado con ecografía simulada frente a ecografía 3D real de ratón (19 nov 2026) · 5. Sensibilidad de vóxel (desviación D1 de H11)",
+     "path": "docs/h11/RESULTADOS_H12R.md"
+    },
+    {
+     "title": "Revisión sistemática registrada para MORPHO-TRACE (P1) — 17 nov 2026 · PB · detección de fallos y de datos fuera de distribución",
+     "path": "docs/estado_del_arte/REVISION_SISTEMATICA_MORPHOTRACE.md"
+    },
+    {
+     "title": "Atlas de estadios del desarrollo embrionario humano, rotulado y niveles de evidencia",
+     "path": "docs/ATLAS_ESTADIOS.md"
+    },
+    {
+     "title": "ADR-001 — Base canónica del proyecto: `geovida` · Alternativas consideradas",
+     "path": "docs/adr/ADR-001-base-canonica-geovida.md"
+    },
+    {
+     "title": "Plataforma web GEOVIDA: auditoría y arquitectura (mandatos V7.0 y V8.0, 9 dic 2026) · 2. Matriz: mandato frente a lo que existe",
+     "path": "docs/portal/PLATAFORMA_V8_AUDITORIA_Y_ARQUITECTURA.md"
+    },
+    {
+     "title": "Resultados — H11: el certificado congelado frente a ecografía 3D real de embrión de ratón (17 nov 2026) · 7. Pendiente",
+     "path": "docs/h11/RESULTADOS_H11.md"
+    },
+    {
+     "title": "ADR-001 — Base canónica del proyecto: `geovida` · Contexto",
+     "path": "docs/adr/ADR-001-base-canonica-geovida.md"
+    },
+    {
+     "title": "Revisión sistemática registrada para MORPHO-TRACE (P1) — 17 nov 2026 · 1. Protocolo (fijado antes de buscar)",
+     "path": "docs/estado_del_arte/REVISION_SISTEMATICA_MORPHOTRACE.md"
+    }
+   ],
+   "abstencion": false
+  },
+  {
+   "id": "Q13",
+   "tipo": "sin_respuesta",
+   "guardia": false,
+   "n": 8,
+   "top": [
+    {
+     "title": "Búsquedas R2 y R3 (7 dic 2026) · 3. R3: recursos de pez cebra con volúmenes, estadio y segmentación",
+     "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+    },
+    {
+     "title": "Búsquedas R2 y R3 (7 dic 2026) · 3.2 Conclusión de R3",
+     "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+    },
+    {
+     "title": "Portal GEOVIDA v2: auditoría, dirección artística y arquitectura (1 dic 2026) · 10. Lo que v2 no hace todavía",
+     "path": "docs/portal/DISENO_PORTAL_V2.md"
+    },
+    {
+     "title": "Búsquedas R2 y R3 (7 dic 2026) · 1. Para qué sirven estas búsquedas ahora",
+     "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+    },
+    {
+     "title": "Búsquedas R2 y R3 (7 dic 2026) · 3.1 Candidatos",
+     "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+    },
+    {
+     "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 1. Protocolo (fijado y subido a GitHub antes de ejecutar la búsqueda)",
+     "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+    },
+    {
+     "title": "Estudio H1",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    },
+    {
+     "title": "Estudio SEP-N",
+     "path": "docs/clinico/TRAZABILIDAD.md"
+    }
+   ],
+   "abstencion": false
+  }
+ ]
+}
