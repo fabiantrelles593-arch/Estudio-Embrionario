@@ -58,6 +58,8 @@ Resumen: **3 cerradas, 7 parciales o en curso, 1 no iniciada** de 11 fases.
 > **9 dic:** preparada la fase 10 en lo que no depende del autor: lista de cierre de la v1.0
 > (`docs/LISTA_CIERRE_V1.md`), propuesta de añadir H37 al manuscrito (`docs/manuscrito/PROPUESTA_V1_1_H37.md`),
 > README, CITATION.cff (sin el nombre del colegio; autor como en el manuscrito) y trazabilidad de H35–H37 al día.
+> El mismo día, por decisión del autor, H37 entra en el manuscrito: **v1.1-draft** (sección III-H; 7 de 14
+> páginas; `docs/manuscrito/LISTA_ENVIO_T-USON.md`). Sigue pendiente de su lectura y aprobación.
 
 Proyecto asociado **ONTO-MAP (P4): cerrado con resultado negativo** [HV] — hipótesis contrarias, factor de
 confusión del atlas identificado, método no original (`docs/onto_map/RESULTADOS_P4.md`,

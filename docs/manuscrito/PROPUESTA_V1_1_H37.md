@@ -1,7 +1,8 @@
 # Propuesta para el manuscrito: incluir H37 (9 dic 2026)
 
-> **Propuesta [PROP], no aplicada.** `docs/manuscrito/tuson/manuscript_tuson.tex` sigue siendo la v1.0-draft del
-> 5 dic, pendiente de tu lectura. Esta página solo deja escrito el texto por si decides añadir H37. No cambia ningún
+> **Aplicada el 9 dic 2026 por decisión del autor** («Yes, add H37»): el texto de §2 está en
+> `docs/manuscrito/tuson/manuscript_tuson.tex` v1.1-draft (sección III-H) y en `MANUSCRIPT_MC_EN.md` v1.1-en, con la
+> frase de la conclusión de §3. La versión entera sigue pendiente de tu lectura y aprobación. No cambia ningún
 > veredicto. Si el texto y `docs/h37/RESULTADOS_H37.md` no coinciden, manda el documento de resultados.
 
 ## 1. Qué estudios entran y cuáles no

@@ -9,13 +9,13 @@
 | # | Criterio | Estado el 9 dic | Evidencia | Falta |
 |---|---|---|---|---|
 | 1 | Cada fase está cerrada o cerrada con su límite declarado | **Cumplido para las fases 0–9** | `docs/INFORME_DE_PROGRESO.md` §2, tabla «estado tras ADR-008» | La fase 10 se cierra con los criterios 2 y 3 |
-| 2 | Manuscrito enviado a T-USON | **Pendiente del autor** | v1.0-draft en `docs/manuscrito/tuson/manuscript_tuson.tex`; propuesta de añadir H37 en `docs/manuscrito/PROPUESTA_V1_1_H37.md` | Leer y aprobar; correo del proyecto (con visto bueno de un adulto responsable); fecha; foto; envío por el IEEE Author Portal |
+| 2 | Manuscrito enviado a T-USON | **Pendiente del autor** | v1.1-draft en `docs/manuscrito/tuson/manuscript_tuson.tex` (9 dic: añade H37, sección III-H; 7 de 14 páginas) | Leer y aprobar; correo del proyecto (con visto bueno de un adulto responsable); fecha; foto; envío por el IEEE Author Portal |
 | 3 | Versión etiquetada, CI en verde y reproducción comprobada | **Preparada; falta autorizar** | Suite local del 9 dic: 1452 pruebas correctas y 28 omitidas; CI en verde en la rama | Autorización del autor; la comprobación en un segundo equipo es recomendable, no obligatoria (§3) |
 
 ## 2. Lo que solo puede hacer el autor
 
-- [ ] Leer el manuscrito v1.0-draft y la biografía, y decir «apruebo» por escrito.
-- [ ] Decidir si entra H37 (propuesta en `docs/manuscrito/PROPUESTA_V1_1_H37.md`).
+- [ ] Leer el manuscrito v1.1-draft y la biografía, y decir «apruebo» por escrito.
+- [x] Decidir si entra H37: sí (9 dic); aplicado en la v1.1-draft.
 - [ ] Crear el correo del proyecto, con el visto bueno de un adulto responsable. Nunca el correo personal.
 - [ ] Elegir la fecha de envío y la foto, o enviar sin foto si la revista lo permite.
 - [ ] Enviar por el IEEE Author Portal, con la tutora legal si la revista pide firmar formularios.

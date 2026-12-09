@@ -8,6 +8,7 @@
 >
 > Written 29 Nov 2026 for the mouse examples; rows III-F, III-G and IV-B added on 5 Dec 2026 for manuscript
 > v1.0-draft, which adds public, de-identified human fetal ultrasound (HC18, Multicentre Fetal Biometry, ACOUSLIC-AI).
+> Row III-H added on 9 Dec 2026 for v1.1-draft (H37).
 > No clinical data and no clinical claims.
 
 ## 1. Where each number in the manuscript comes from
@@ -30,6 +31,7 @@ column gives the Spanish wording to search for in the document (Ctrl+F).
 | III-G | ACOUSLIC-AI: 12 greens of 114 annotated abdominal frames | `docs/h29/RESULTADOS_H29.md` | «12 verdes», «114» |
 | III-G | Structure guard: 17 → 6 greens of 425 (1.4%, CI 0.5–2.6%); ratio 0.35 (CI 0.12–0.60), co-primary not supported | `docs/h31/RESULTADOS_H31.md` | «17 de 425», «6 de 425», «0,35» |
 | III-G | The same design defect occurred before | `docs/h30/RESULTADOS_H30.md` | «fallo de diseño» |
+| III-H | Classical pipeline on 999 HC18 images: median error 11.2% (CI 10.6–12.3%), rejected; mean signed error −7.0% (5% margin) and +16.5% (30% margin); 11.0% without blur resampling | `docs/h37/RESULTADOS_H37.md`, `results/h37/results.json` | «11,2 %», «[10,6 %; 12,3 %]», «−7,0 %», «+16,5 %», «11,0 %» |
 | IV-B | A further study closed before downloading any image (overlap with used data) | `docs/h32/PREREGISTRO_H32_BORRADOR.md` §10–11 | «1562 de 1565» |
 | IV-C | A direct replication is preregistered as a base document | `docs/h26/PREREGISTRO_H26_BORRADOR.md` | (whole document) |
 

@@ -8,6 +8,15 @@
 > de la revista se leyeron el 26 nov 2026 (`docs/manuscrito/NOTAS_ENVIO_T-USON.md`) y conviene volver a mirarlas el día
 > del envío.
 
+> **Actualización del 9 dic 2026 — versión v1.1-draft.** Por decisión del autor del 9 dic se añade la sección III-H
+> (H37: resultado negativo preregistrado de la cadena clásica 2D en HC18) y una frase en la conclusión
+> (`docs/manuscrito/PROPUESTA_V1_1_H37.md`). No cambian el resumen, los Highlights, las figuras ni las referencias.
+> Compila sin errores con Tectonic y sigue en **7 de 14 páginas**. Comprobado por extracción de texto que la sección
+> y la frase salen en el PDF (págs. 5–6); la revisión visual página a página queda para el autor. Fila III-H
+> añadida en `docs/REVIEWERS_GUIDE_EN.md`; `MANUSCRIPT_MC_EN.md` sincronizado (v1.1-en). PDF solo en local:
+> `data/private/envio_T-USON/manuscript_tuson_v1.1-draft.pdf` (también `manuscript_tuson.pdf`), con las fuentes y
+> el zip de la carpeta actualizados.
+>
 > **Actualización del 5 dic 2026 — versión v1.0-draft del `.tex`.** El envío no se hizo el 1 dic (falta el correo del
 > proyecto). La v1.0 añade los estudios con ecografía humana pública: H27 y H28 en una sección III-F nueva (traslado y
 > réplica externa, donde la luz por fin separa aciertos de fallos) y H29–H31 en III-G (pruebas fuera de propósito y la

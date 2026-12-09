@@ -1,5 +1,9 @@
-# Manuscript draft, Methods and Concepts (v1.0-en, IEEE T-USON, 5 Dec 2026)
+# Manuscript draft, Methods and Concepts (v1.1-en, IEEE T-USON, 9 Dec 2026)
 
+> **9 Dec 2026, v1.1-en:** synchronized with `docs/manuscrito/tuson/manuscript_tuson.tex` v1.1-draft. Adds
+> Section III-H (H37, a preregistered negative result on the classical 2-D pipeline) and one sentence to the
+> Conclusion, by the author's decision of 9 Dec 2026. No other change. **The author must review this version.**
+>
 > **5 Dec 2026, v1.0-en:** synchronized with `docs/manuscrito/tuson/manuscript_tuson.tex` v1.0-draft. Adds the human
 > 2-D fetal ultrasound studies: H27 and H28 in a new Section III-F (transfer and external replication, where the flag
 > separates correct from failed measurements for the first time) and H29–H31 in Section III-G (off-purpose stress
@@ -348,6 +352,19 @@ An HC flag should not give green on images that are not heads.
 the new instrument with the original on the same cases; a criterion that the original already meets cannot show added
 value. The same defect had occurred once before in this series [`docs/h30/RESULTADOS_H30.md`].
 
+### H. A preregistered negative result on the classical pipeline
+
+The same protocol was applied to the project's classical 2-D measurement chain (smoothed Otsu thresholding and
+maximum Feret length, without learning), which had been tested only in simulation and on a single real image. On 999
+HC18 images, with the declared pixel size and a region of interest centred on the reference ellipse with a 15% margin,
+the hypothesis was a median absolute error of at most 5% of the reference length [`docs/h37/RESULTADOS_H37.md`]. The
+median error was 11.2% (CI 10.6–12.3%), so the hypothesis was rejected. In the preregistered sensitivity analyses the
+mean signed error moved from −7.0% to +16.5% as the margin went from 5% to 30%: the segmentation absorbs bright tissue
+that is not skull. Removing the blur resampling step left the median error almost unchanged (11.0%).
+
+**Lesson (step 10):** the negative result is reported with the same weight as the positive ones, and it changes what
+the software may claim: the classical chain never returns a green flag on real images.
+
 ## IV. Discussion
 
 **What the protocol buys.**
@@ -398,6 +415,7 @@ tolerance, rule and minimums are fixed in advance, gates protect the test set, t
 and the test is opened once. Whether a flag separates correct from failed measurements is a separate question that
 needs enough failures to be evaluable; rules S-1 to S-3 make that requirement explicit before the data are collected.
 The same steps transferred to human fetal biometry, where an external replication made that question answerable.
+The protocol also reports a negative result on the classical pipeline.
 
 ## Data and code availability
 
