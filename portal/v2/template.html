@@ -111,6 +111,10 @@ main{min-height:70vh}
 .hero .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; align-items:center}
 @media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero h1 span{color:var(--signal)}
+.hero h1.brand-hero{font-size:clamp(3.2rem,11vw,7.5rem); letter-spacing:.06em; line-height:.95}
+.hero .motto{font:500 clamp(1.05rem,2.4vw,1.45rem)/1.3 var(--f-display); letter-spacing:.08em; text-transform:uppercase; color:var(--paper); margin:0}
+.roadmap{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.roadmap ol{margin:.4rem 0 0; padding-left:1.2rem; display:grid; gap:.35rem}
 .hero .ctas{display:flex; gap:.6rem; flex-wrap:wrap}
 .stage{position:relative; aspect-ratio:1/1; max-width:100%; border:1px solid var(--line); border-radius:10px; background:radial-gradient(circle at 50% 45%,var(--glow),transparent 62%),var(--deep); overflow:hidden}
 .stage canvas{width:100%; height:100%; display:block; cursor:grab; touch-action:none}
@@ -292,6 +296,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <a href="#datos">Data Resources</a>
       <a href="#biblioteca">Publications</a>
       <a href="#geovida-ai">GeoVida AI</a>
+      <a href="#hoja-de-ruta">Hoja de ruta</a>
     </nav>
     <button class="theme-btn" id="themeBtn" aria-label="Cambiar entre tema claro y oscuro">tema</button>
   </div>
@@ -304,14 +309,13 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
   <div class="hero">
     <div class="wrap">
       <div style="display:grid; gap:1.3rem; min-width:0">
-        <p class="eyebrow">Scientific Research &amp; Computational Embryology Platform</p>
-        <h1>Geometría de la Vida: explorando la arquitectura <span>matemática</span> del desarrollo biológico.</h1>
-        <p class="lede">Geometría de la Vida integra matemática aplicada, biología del desarrollo, morfometría, topología y computación científica para investigar las transformaciones que experimentan las estructuras biológicas a lo largo del desarrollo embrionario y fetal.</p>
+        <p class="eyebrow">Geometría de la Vida · Plataforma de investigación · v1.0.0</p>
+        <h1 class="brand-hero">GEO<span>VIDA</span></h1>
+        <p class="motto">El futuro está en nuestras manos.</p>
+        <p class="lede">Una nueva perspectiva computacional para estudiar la forma, la organización y las transformaciones del desarrollo biológico, midiendo también cuándo una medida merece confianza.</p>
         <div class="ctas">
-          <a class="btn primary" href="#que-es" data-scroll="que-es">Explore GeoVida</a>
-          <a class="btn" href="#motores">Enter Computational Lab</a>
-          <a class="btn" href="#atlas">Explore Developmental Atlas</a>
-          <a class="btn" href="#evidencia">Discover Research Results</a>
+          <a class="btn primary" href="#que-es" data-scroll="que-es">Explorar GEOVIDA</a>
+          <a class="btn" href="#laboratorio">Ingresar al Research Lab</a>
         </div>
         <p class="note">Plataforma de investigación con orientación biomédica. Qué hace hoy y qué falta para un uso clínico: <a href="#alcance" data-scroll="alcance">alcance y traslación clínica</a>.</p>
       </div>
@@ -878,6 +882,57 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
 </section>
 
 <!-- ============================== LEGAL ============================== -->
+<section class="view" data-view="hoja-de-ruta" hidden aria-label="Hoja de ruta, colaboración y versiones">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Roadmap &amp; Collaboration</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Futuro y hoja de ruta</p>
+      <h1>Dónde está GEOVIDA hoy y qué haría falta para llegar a la clínica.</h1>
+      <p class="lede">GEOVIDA aspira a contribuir, a largo plazo, a herramientas con utilidad biomédica. Hoy es una plataforma de investigación y educación: ningún resultado es diagnóstico y el software no es un dispositivo médico.</p>
+    </div>
+    <div class="roadmap">
+      <article class="ds">
+        <p class="eyebrow">Estado actual · 9 dic 2026</p>
+        <h3>Versión 1.0.0 de investigación</h3>
+        <ol>
+          <li>Fases 0–9 cerradas o cerradas con su límite escrito (ADR-008).</li>
+          <li>Estudios H1–H37 con criterios fijados antes de medir; los negativos y los no evaluables se publican igual.</li>
+          <li>Manuscrito para IEEE Transactions on Ultrasonics aprobado por el autor; <strong>todavía no enviado</strong>.</li>
+        </ol>
+        <p class="note"><a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/v1.0.0/docs/NOTAS_VERSION_1_0.md" rel="noopener">Notas de la versión 1.0.0</a> · <a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/geovida/v0.1-desde-cero/docs/INFORME_DE_PROGRESO.md" rel="noopener">informe de progreso</a></p>
+      </article>
+      <article class="ds">
+        <p class="eyebrow">Límites declarados</p>
+        <h3>Lo que todavía no demuestra</h3>
+        <ol>
+          <li>La cadena clásica 2D falla en ecografía real (H37 rechazada: mediana de error del 11,2 % frente al 5 %).</li>
+          <li>Sin anotación manual independiente de los landmarks 17–22 (MT-D).</li>
+          <li>El eje de escala tiene evidencia de una sola fuente (H34); el tiempo real, solo en un insecto (H36).</li>
+          <li>Sin revisión científica externa ni validación clínica.</li>
+        </ol>
+      </article>
+      <article class="ds">
+        <p class="eyebrow">Camino hacia una eventual aplicación clínica</p>
+        <h3>Una línea de largo plazo, no una capacidad adquirida</h3>
+        <ol>
+          <li>Respaldo de una universidad u hospital, con un especialista en ecografía obstétrica.</li>
+          <li>Aprobación de un comité de ética y protocolo preregistrado.</li>
+          <li>Validación independiente con pacientes nuevos, entre operadores y centros, con análisis de sesgos.</li>
+          <li>Seguridad del software, gestión de riesgos y protección de datos.</li>
+          <li>Evaluación regulatoria: en Perú, el software con finalidad médica es un dispositivo médico (DIGEMID).</li>
+        </ol>
+        <p class="note">El respaldo de una institución sería valioso, pero por sí solo no demuestra seguridad ni eficacia clínica.</p>
+      </article>
+      <article class="ds">
+        <p class="eyebrow">Colaboración científica</p>
+        <h3>Abierta a estudios conjuntos y evaluaciones externas</h3>
+        <p>GEOVIDA no tiene hoy convenios ni afiliaciones institucionales. Le interesan evaluaciones independientes, revisión de protocolos, anotación experta (MT-D) y conjuntos de datos con licencia verificada.</p>
+        <p class="note">Contacto del proyecto: <span class="mono">exilyungeovida@gmail.com</span>. No envíes imágenes de pacientes ni datos personales.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="view" data-view="legal" hidden aria-label="Legal, privacidad y gobernanza">
   <div class="wrap">
     <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Legal, Privacy &amp; Governance</span></nav>

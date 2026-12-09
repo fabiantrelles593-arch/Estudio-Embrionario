@@ -13,7 +13,7 @@ pv = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pv)
 
 VIEWS = ["inicio", "acerca", "atlas", "motores", "motor-2d", "motor-3d", "motor-4d", "motor-5d", "laboratorio", "morpho-trace",
-         "topologia", "semaforo", "fronteras", "evidencia", "datos", "biblioteca", "geovida-ai", "legal"]
+         "topologia", "semaforo", "fronteras", "evidencia", "datos", "biblioteca", "geovida-ai", "hoja-de-ruta", "legal"]
 
 
 @pytest.fixture(scope="module")
@@ -50,9 +50,23 @@ def test_no_storage_tracking_upload_or_network_calls(page):
     assert calls and all(re.match(r'["`]api/', c.strip()) for c in calls), calls
 
 
-def test_no_email_address_is_published(page):
-    assert not re.search(r"[\w.+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", page)
-    assert "gmail" not in page.lower()
+PROJECT_EMAIL = "exilyungeovida" + "@" + "gmail.com"   # correo del proyecto, aprobado para uso público (9 dic 2026)
+
+
+def test_no_email_address_is_published_but_the_project_one(page):
+    found = set(re.findall(r"[\w.+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", page))
+    assert found <= {PROJECT_EMAIL}, found
+
+
+def test_hero_carries_brand_motto_and_two_entry_points(page):
+    assert 'class="brand-hero"' in page and "El futuro está en nuestras manos." in page
+    assert "Explorar GEOVIDA" in page and "Ingresar al Research Lab" in page
+
+
+def test_roadmap_keeps_clinical_use_as_future_and_states_no_affiliation(page):
+    view = page.split('data-view="hoja-de-ruta"')[1].split('data-view="legal"')[0]
+    assert "no es un dispositivo médico" in view and "todavía no enviado" in view
+    assert "no tiene hoy convenios ni afiliaciones" in view and PROJECT_EMAIL in view
 
 
 def test_payload_is_valid_json_and_matches_the_sources(page, data):
