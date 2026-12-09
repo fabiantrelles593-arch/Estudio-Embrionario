@@ -13,11 +13,13 @@ las que vio al calibrarse.
 > cribado, estimación de riesgo fetal ni selección de embriones. Un software con finalidad médica
 > es un dispositivo médico regulado.
 >
-> **Estado (23 nov 2026): datos sintéticos y datos reales de ratón publicados.** Desde el 16 nov se han
-> procesado ecografías 3D reales de embriones de ratón (Qiu et al. 2021, CC BY) y micro-TC de embriones de
-> ratón de MusMorph/IMPC (CC BY 4.0); resumen en la sección «v0.12 · Datos reales de ratón». **Ningún dato
-> humano** se ha procesado salvo la imagen 2D n = 1 del piloto REAL2D, que queda fuera del repositorio. No hay
-> revisión científica externa.
+> **Estado (9 dic 2026): fases 0–9 cerradas o cerradas con su límite declarado; queda la fase 10 (publicación),
+> que depende del autor.** Datos usados, siempre públicos y con licencia comprobada: ecografía 3D y micro-TC de
+> embriones de ratón (Qiu et al. 2021; MusMorph/IMPC), ecografía fetal 2D humana pública y anonimizada (HC18,
+> Multicentre Fetal Biometry, ACOUSLIC-AI; [ADR-006](docs/adr/ADR-006-datos-humanos-publicos.md)), máscaras
+> expertas de ratón (Matula et al. 2021) y embriones de *Tribolium* con tiempo real (SLICE-2). Estado al día:
+> [`INFORME_DE_PROGRESO.md`](docs/INFORME_DE_PROGRESO.md) y [`QUE_FALTA_PARA_CULMINAR.md`](docs/QUE_FALTA_PARA_CULMINAR.md).
+> No hay revisión científica externa.
 
 ## Qué puede hacer hoy
 
@@ -183,14 +185,30 @@ Cómo rehacerlos: [`REPRODUCCION.md`](docs/REPRODUCCION.md).
 | Portal y asistente | Prototipo estático del portal, generado desde el repositorio (`scripts/portal_build.py`), y un conjunto de evaluación del futuro asistente (`docs/asistente/EVALUACION_V1.json`), escrito antes de construirlo |
 | Errata E32 ([fe de erratas](docs/ERRATA.md)) | El atlas de MusMorph (FaceBase 6-2EPY) no declara licencia. Ahora se anota la licencia por registro de la fuente, no por proyecto |
 
+## v0.14 · Réplicas, eje de escala y cierre de fases con límite (1–8 dic 2026)
+
+| Estudio | Datos | Qué se aprendió |
+|---|---|---|
+| H28 ([resultados](docs/h28/RESULTADOS_H28.md)) | Multicentre Fetal Biometry (otros centros, equipos y operadores) | El certificado congelado de H27 mantiene la luz verde segura: fallan 36 de 824 verdes (4,4 %) |
+| H29, H30, H31 ([H29](docs/h29/RESULTADOS_H29.md), [H30](docs/h30/RESULTADOS_H30.md), [H31](docs/h31/RESULTADOS_H31.md)) | ACOUSLIC-AI y cortes que no son cabeza | Fuera de propósito el certificado se abstiene casi siempre; una guardia de estructura con umbral fijado de antemano deja 6 verdes falsas de 425 (1,4 %), pero no retira tantas como se predijo (H31b no apoyada) |
+| H32 ([preregistro](docs/h32/PREREGISTRO_H32_BORRADOR.md)) | — | No evaluable por diseño: no había cabezas nuevas sin usar. Se cerró sin descargar nada |
+| H33, H34, H35 ([H33](docs/h33/RESULTADOS_H33.md), [H34](docs/h34/RESULTADOS_H34.md), [H35](docs/h35/RESULTADOS_H35.md)) | Máscaras expertas de ratón (Matula 2021); atlas de LAMA | El eje de escala anticipa el error topológico (H34a apoyada), pero no mejor que el margen del certificado (H34b no apoyada). La réplica (H35) no fue evaluable porque la cabecera no declaraba el vóxel; de ahí la regla D-1 y `geovida header` |
+| H36 ([resultados](docs/h36/RESULTADOS_H36.md)) | SLICE-2, 15 embriones de *Tribolium* con tiempo real | Primer error de estadificación real: σ_s = 0,20 (IC 0,13–0,26), dentro del rango que H2 simuló. Insecto, y probablemente subestimado por censura |
+| H37 ([resultados](docs/h37/RESULTADOS_H37.md)) | HC18, 999 ecografías con escala y ROI conocidas | **Rechazada:** `real2d` mide con una mediana de error del 11,2 % (umbral 5 %) y depende mucho del margen de la ROI. Sigue sin dar luz verde en imagen real |
+
+Con [ADR-008](docs/adr/ADR-008-cierre-v1-con-limites.md) (aceptada el 8 dic), las fases que solo un tercero podía
+hacer avanzar quedan **cerradas con su límite escrito**, y pueden reabrirse si llegan datos o personas.
+
 ## Lo que este proyecto NO afirma
 
 * No reconstruye embriones humanos. Mide embriones de ratón reales solo a partir de conjuntos publicados, con fines
   de método, y no extrae conclusiones biológicas que esos estudios no autoricen. La única imagen humana usada es la
-  de HC18 en H27: ecografías fetales 2D públicas y anonimizadas por sus autores, medidas como ejercicio metodológico.
+  de conjuntos públicos de ecografía fetal 2D anonimizados por sus autores (HC18, Multicentre Fetal Biometry,
+  ACOUSLIC-AI), medidos como ejercicio metodológico.
   Este proyecto no tuvo evaluación institucional propia
   ([ADR-006](docs/adr/ADR-006-datos-humanos-publicos.md)).
-* «4D» es **pseudo-tiempo transversal**: cada espécimen se mide una vez y se asigna a una etapa.
+* «4D» es **pseudo-tiempo transversal**: cada espécimen se mide una vez y se asigna a una etapa. La única medida con
+  tiempo real del mismo individuo (H36) es de embriones de insecto y solo estima el error de estadificación.
 * «5D» no es una dimensión biológica. En bioimagen ya significa x, y, z, canal y tiempo. Lo que
   aquí se añade es un **eje de escala de medición**: la misma imagen, medida otra vez más gruesa.
 * Las ideas sueltas no son nuevas (persistencia topológica, convergencia entre escalas, detección
@@ -209,7 +227,7 @@ Cómo rehacerlos: [`REPRODUCCION.md`](docs/REPRODUCCION.md).
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest                                           # 1120 casos (30 nov 2026); el prototipo en navegador necesita Playwright y Chromium
+pytest                                           # 1452 casos y 28 omitidos (9 dic 2026); el prototipo en navegador necesita Playwright y Chromium
 python scripts/run_h6.py --phase test && python scripts/analyze_h6.py     # ~17 min, 2 núcleos
 python scripts/run_h7.py && python scripts/analyze_h7.py                  # ~1 min
 python scripts/run_h8.py && python scripts/analyze_h8.py                  # ~5 min
@@ -262,10 +280,10 @@ tenido revisión científica humana externa.** Autor del proyecto: Fabián Trell
 
 ## Siguiente paso real
 
-El certificado ya se probó con ecografía real de ratón (H11–H25): con una red aprendida mide bien el cuerpo y los
-ventrículos, pero no se ha demostrado que la luz verde separe aciertos de fallos, porque la red casi no falla. Las
-pruebas selladas de este conjunto ya están usadas. Lo siguiente es un segundo conjunto con licencia verificada, la
-anotación manual independiente de MT-D y conseguir revisión externa. Las prioridades están en [`INFORME_DE_PROGRESO.md`](docs/INFORME_DE_PROGRESO.md). Esto sigue siendo una
+Lo que queda para la versión 1.0 de investigación lo decide el autor: aprobar y enviar el manuscrito, crear el
+correo del proyecto y autorizar la versión etiquetada. La lista de comprobación está en
+[`LISTA_CIERRE_V1.md`](docs/LISTA_CIERRE_V1.md). Más allá de la 1.0, lo que más aportaría es la anotación manual
+independiente de MT-D, un segundo conjunto con licencia verificada y revisión externa. Esto sigue siendo una
 herramienta de método, no un resultado biológico ni clínico.
 
 ## Licencia

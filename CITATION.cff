@@ -1,18 +1,22 @@
 cff-version: 1.2.0
 message: "Si usas este software, cítalo como se indica."
-title: "geovida: presupuesto de incertidumbre morfométrica/topológica con fantomas de verdad conocida y banco de pruebas 4D sintético"
+title: "geovida (Geometría de la Vida): presupuesto de incertidumbre morfométrica y topológica, certificado por medida y protocolo preregistrado de luz por caso"
 version: 0.11.0
 date-released: 2026-11-12
 license: MIT
+repository-code: "https://github.com/fabiantrelles593-arch/Estudio-Embrionario"
 authors:
-  - family-names: Trelles
-    given-names: Fabián
-    affiliation: "Colegio Adventista José Pardo, Lima, Perú"
+  - family-names: "Ugarte Trelles"
+    given-names: "Benjamín F."
+    alias: "Fabián Trelles"
+    affiliation: "Independent Researcher, Cusco, Peru"
 abstract: >
   Marco abierto para cuantificar cuánto error de volumen, área y topología
-  introduce la resolución, la anisotropía y la segmentación en imágenes 3D
-  (fantomas con verdad analítica), y banco de pruebas sintético para medir el
-  efecto del error de estadificación sobre trayectorias medias en pseudo-tiempo.
-  Desarrollado con asistencia de IA (Claude, Anthropic); revisión científica
-  humana pendiente.
-keywords: [morfometría, topología digital, metrología, embriología, pseudo-tiempo, reproducibilidad]
+  introducen la resolución, la anisotropía y la segmentación en imágenes de
+  embriones (fantomas con verdad analítica), con un certificado por medida que
+  se abstiene fuera de su calibración y un protocolo de estudios preregistrados
+  aplicado a datos públicos de ratón, de insecto y de ecografía fetal humana
+  anonimizada. Solo investigación y educación; no es un dispositivo médico.
+  Desarrollado con asistencia de IA (Claude, Anthropic); sin revisión científica
+  humana externa.
+keywords: [morfometría, topología digital, metrología, embriología, pseudo-tiempo, preregistro, reproducibilidad]

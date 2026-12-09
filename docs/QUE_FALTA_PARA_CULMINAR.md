@@ -26,6 +26,10 @@ propone cómo cerrar cada fase que hoy depende de terceros, con su límite escri
 > con un resultado negativo (`real2d` falla en ecografía real). Ya solo queda abierta la fase 10, que depende del
 > autor: manuscrito, correo del proyecto, envío y versión etiquetada. Las tablas de abajo son anteriores a esta nota;
 > el estado al día está en `docs/INFORME_DE_PROGRESO.md` §2.
+>
+> **9 dic:** la lista de comprobación de la v1.0, con lo que hace el autor y lo que hago yo tras su autorización,
+> está en `docs/LISTA_CIERRE_V1.md`. La propuesta de añadir H37 al manuscrito está en
+> `docs/manuscrito/PROPUESTA_V1_1_H37.md`. README, CITATION.cff y la trazabilidad (H35–H37) están al día.
 
 ## 2. Estado por fase
 

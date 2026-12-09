@@ -54,6 +54,10 @@ Resumen: **3 cerradas, 7 parciales o en curso, 1 no iniciada** de 11 fases.
 > | 10 · Publicación | Pendiente del autor | — |
 >
 > Queda abierta la 10, que depende del autor. *(El mismo 8 dic se cerraron la 6, tras H36, y la 3, tras H37.)*
+>
+> **9 dic:** preparada la fase 10 en lo que no depende del autor: lista de cierre de la v1.0
+> (`docs/LISTA_CIERRE_V1.md`), propuesta de añadir H37 al manuscrito (`docs/manuscrito/PROPUESTA_V1_1_H37.md`),
+> README, CITATION.cff (sin el nombre del colegio; autor como en el manuscrito) y trazabilidad de H35–H37 al día.
 
 Proyecto asociado **ONTO-MAP (P4): cerrado con resultado negativo** [HV] — hipótesis contrarias, factor de
 confusión del atlas identificado, método no original (`docs/onto_map/RESULTADOS_P4.md`,
