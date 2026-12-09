@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**94 módulos.** Implementado y probado: 57 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**95 módulos.** Implementado y probado: 58 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -56,6 +56,7 @@
 | `h33` | H33 (línea A): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? | ver docstring | ver docstring | `test_h33.py` | — | Implementado y probado |
 | `h34` | H34 (línea A): ¿anticipa el desacuerdo topológico entre escalas el error topológico de una máscara experta engrosada? | ver docstring | ver docstring | `test_h34.py`, `test_h35.py` | — | Implementado y probado |
 | `h35` | H35 (línea A): ¿se replica H34a en un atlas embrionario de otro laboratorio? | ver docstring | ver docstring | `test_h35.py`, `test_headercheck.py` | — | Implementado y probado |
+| `h36` | H36 (docs/h36/PREREGISTRO_H36_BORRADOR.md): error de estadificación real en SLICE-2. | ver docstring | ver docstring | `test_h36.py` | — | Implementado y probado |
 | `h5` | Veredictos de la prueba de estrés 2D (``docs/PREREGISTRO_2D.md``). | ver docstring | ver docstring | `test_h5.py` | — | Implementado y probado |
 | `h6` | Calibración y veredictos del semáforo H6 (``docs/PREREGISTRO_H6.md``, tal como está escrito). | ver docstring | ver docstring | `test_h6.py` | — | Implementado y probado |
 | `h7` | Veredictos de H7: limpieza 2D que escala con el objeto (``docs/PREREGISTRO_H7.md``). | ver docstring | ver docstring | `test_h7.py` | — | Implementado y probado |

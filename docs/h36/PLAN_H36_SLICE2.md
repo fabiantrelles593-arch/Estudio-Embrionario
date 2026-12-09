@@ -76,3 +76,18 @@ para que salga.
 |---|---|---|
 | T-1 | Aprobar esta etapa 0, tal como está o con cambios | Autor: **aprobada tal como está (8 dic)** |
 | T-2 | Autorizar la descarga de `Kraemer2026A-DS0001-Metadata.xlsx` (13 475 bytes) desde Zenodo | Autor: **autorizada (8 dic)** |
+
+## 7. Etapa 0 ejecutada (8 dic 2026)
+
+- **Descarga:** `Kraemer2026A-DS0001-Metadata.xlsx`, 13 475 bytes. El md5 `609d6021…a4d8` coincide con Zenodo;
+  SHA-256 `117384dc…7df1`. Está en `data/manifests/slice2.csv`.
+- **Lectura:** con la biblioteca estándar de Python (un .xlsx es un zip de XML). No se instaló nada.
+- **Lo que da DS0001:**
+  - incubación total de ~16:00 h a 23 ± 1 °C;
+  - ventana de puesta de 01:00 h;
+  - 49 tiempos cada 30 min;
+  - seis campos de inicio de suceso (I–VI), cada uno con un TP o un «-». En DS0001 solo está el III, en TP0028.
+- **Viabilidad:** hay edad nominal, así que H36 es viable (§3).
+- **Lo que no se miró:** el contenido de los metadatos de DS0002–DS0016 y la tabla 1 del artículo. De esos 15 se
+  leyeron en la API de Zenodo solo el nombre, el tamaño y el md5 de cada archivo, para G0-r.
+- **Siguiente paso:** `docs/h36/PREREGISTRO_H36_BORRADOR.md`, pendiente de aprobación.
