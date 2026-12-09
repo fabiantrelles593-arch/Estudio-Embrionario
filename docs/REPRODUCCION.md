@@ -40,6 +40,7 @@ reanudables: guardan un archivo por caso y no repiten los que ya existen.
 | MusMorph, atlas E15.5 y E18.5 y sus landmarks | FaceBase, registro 6-2EPY | **No declarada** en la ficha. Rigen los términos de uso de FaceBase: el copyright es de los investigadores y no se redistribuyen los originales. Solo uso local (errata E32) | `scripts/atlas_effect_gates.py download`: exige antes el tamaño y el MD5 fijados en el preregistro | P3 (grupos), MT-A, MT-B, MT-C, MT-E, MT-F |
 | Atlas μCT de cabeza de ratón, máscaras manuales de la cápsula nasal (Matula et al. 2021) | GigaDB, DOI 10.5524/100862 | CC0 1.0 (readme y DataCite) | Descarga directa de `E1x5_Masks.tar.gz`, `E1x5_info.txt` y `readme_100862.txt` (32 MB; las imágenes no hacen falta) a `data/external/matula2021/raw`; SHA-256 en `docs/h33/PREREGISTRO_H33_BORRADOR.md` §11 | H33, H34 |
 | Atlas de etiquetas E14.5 de LAMA (Horner et al. 2021, *Development*, DOI 10.1242/dev.192955) | Zenodo, DOI 10.5281/zenodo.4559800 | CC BY 4.0 (API de Zenodo); exige atribución | Descarga directa de `E14_5_atlas_v24_40.nrrd` y `E14_5_atlas_v24_40_4_label_info.csv` (1,8 MB; el promedio de 70 MB no hace falta) a `data/external/lama_e145`; md5 de Zenodo comprobado en G0-r | H35 |
+| Metadatos de SLICE-2, 16 embriones de *Tribolium* (Krämer, Münster y Strobl 2026, *Sci Data*, DOI 10.1038/s41597-026-08047-9) | Zenodo, un registro por embrión (lista en `data/manifests/slice2.csv`) | CC BY 4.0 (API de Zenodo); exige atribución | Descarga directa de los 16 `Kraemer2026A-DS00NN-Metadata.xlsx` (unos 216 KB; ninguna imagen) a `data/external/slice2`; md5 de Zenodo comprobado en G0-r | H36 |
 | Metadatos de MusMorph | `MusMorph_Metadata_Mar2024.csv`, repositorio de MusMorph (SHA-256 en `docs/p3/RESULTADOS_PILOTO.md`) | La del repositorio | Manual | P3, ONTO-MAP |
 | Pesos de MEMOS | Enlace del README de SlicerMEMOS (Rolfe et al. 2023) | **No declarada** | Manual; **solo uso local**, no se redistribuyen ni se publica ninguna salida | P3 (segmentador B) |
 
@@ -231,6 +232,14 @@ python scripts/run_h34.py measure    # se niega si el código cambió o si ya ex
 python scripts/run_h35.py gates      # G1, G0-r (md5 de Zenodo), G0-v, G0-m, G0-n y G0-s
 python scripts/run_h35.py freeze     # huellas: deben coincidir con docs/h35/PREREGISTRO_H35_BORRADOR.md §11
 python scripts/run_h35.py measure    # se niega si el código cambió o si ya existe results.json
+```
+
+### H36 — error de estadificación real en SLICE-2
+
+```bash
+python scripts/run_h36.py gates      # G1, G0-r (md5 de Zenodo por embrión), G0-n
+python scripts/run_h36.py freeze     # huellas: deben coincidir con docs/h36/PREREGISTRO_H36_BORRADOR.md §11
+python scripts/run_h36.py measure    # se niega si el código cambió o si ya existe results.json
 ```
 
 Las imágenes humanas (FI-1, `docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md`) **no se pueden reproducir desde el

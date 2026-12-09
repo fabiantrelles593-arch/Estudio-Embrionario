@@ -46,14 +46,14 @@ Resumen: **3 cerradas, 7 parciales o en curso, 1 no iniciada** de 11 fases.
 > | 3 · Motor 2D | Parcial: abierta mientras se valida `real2d` con HC18 | — |
 > | 4 · Motor 3D | Cerrada | — |
 > | 5 · MORPHO-TRACE | **Cerrada con límite** | Sin anotación independiente; MT-C sin resolver; MT-K sin publicar (K2). MT-D se puede ejecutar si aparece un anotador |
-> | 6 · 4D | Parcial: abierta mientras H36 (SLICE-2) esté en curso | — |
+> | 6 · 4D | **Cerrada con límite** (8 dic, tras H36) | El σ_s real (0,20) viene de un insecto, con dos sucesos y censura por la ventana; sin datos longitudinales de mamífero |
 > | 7 · Eje de escala | **Cerrada con límite** | H34, una sola fuente; H35 no evaluable; FeTA no se usa |
 > | 7 · Modelo contextual | **Cerrada con límite: no se inicia** | Dependía de MT-D |
 > | 8 · Prenatal | **Cerrada con límite** | FI-1 sin ética completa; H26 sin respuesta de NYU |
 > | 9 · Validación externa | **Cerrada en su parte documental** | Fuera de la meta 1.0 |
 > | 10 · Publicación | Pendiente del autor | — |
 >
-> Quedan abiertas la 3, la 6 y la 10. La 10 depende del autor.
+> Quedan abiertas la 3 y la 10. La 10 depende del autor. *(La 6 se cerró el mismo 8 dic, tras medir H36.)*
 
 Proyecto asociado **ONTO-MAP (P4): cerrado con resultado negativo** [HV] — hipótesis contrarias, factor de
 confusión del atlas identificado, método no original (`docs/onto_map/RESULTADOS_P4.md`,
@@ -114,7 +114,7 @@ confusión del atlas identificado, método no original (`docs/onto_map/RESULTADO
 | **P2** | ~~Preregistro H35: replicar H34a en el atlas E14.5 de LAMA~~ **aprobado, ejecutado y no evaluable el 8 dic** (`docs/h35/RESULTADOS_H35.md`). Falló G0-v: la cabecera del atlas no declara el vóxel (direcciones identidad, sin unidades); los 14 µm solo están en la descripción de Zenodo. Las demás puertas pasaron (G0-n: 334 ventanas con error y 271 sin él en k₀ = 2). No se midió nada y no habrá H36 sobre este atlas. H34 queda como evidencia de una sola fuente | Solo queda la opción B (FeTA: cuenta en Synapse, términos sin leer, datos humanos) | No evaluable |
 | **P2** | Lección de H35: comprobar cabeceras antes de preregistrar. **Hecho el 8 dic:** `geovida.headercheck` y la orden `geovida header` leen solo la cabecera, marcan un vóxel de 1 sin unidades como valor por defecto y contrastan un vóxel esperado (confirmado, contradicho o no confirmable; 6 pruebas). Sobre el atlas de LAMA da «no confirmable», que habría evitado H35. Corregido además el estado de la hoja de ruta: el lector NRRD existe desde el Mandato V6.0 | — (regla D-1 aprobada por el autor el 8 dic; `docs/REGLAS_PREREGISTRO.md` §2b) | Cumplido |
 | **P2** | Búsqueda R5 de datos longitudinales reales (mismo espécimen en varios tiempos) para la fase 6. **Hecha el 8 dic** (`docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md`; protocolo subido antes de ejecutarla en `52e73a3`): 74 registros en PubMed, 19 con imagen repetida del mismo individuo, **un candidato: SLICE-2** (16 embriones de *Tribolium* en gastrulación, volúmenes 3D fusionados, CC BY 4.0, desde 19 MB por embrión). Es un insecto y las etiquetas son núcleos. Nada de mamífero ni de humano cumple los criterios | Decidir si se redacta un preregistro sobre SLICE-2 (pseudotiempo frente a tiempo real) y si se baja el ZIP más pequeño (19 MB) para comprobar la cabecera (D-1) | Cumplido |
-| **P1** | Plan H36 sobre SLICE-2 (fase 6). **Borrador del 8 dic** (`docs/h36/PLAN_H36_SLICE2.md`): medir por primera vez el error de estadificación real σ_s y ver si cae en el rango que simuló H2 (≤ 0,5). Etapa 0 de diseño solo con los metadatos de DS0001 (13 KB), que después se excluye de la prueba | **Etapa 0 hecha el 8 dic**: DS0001 da edad nominal (~16 h a 23 °C), Δt de 30 min e inicios de suceso por TP, así que es viable. Preregistro en borrador (`docs/h36/PREREGISTRO_H36_BORRADOR.md`), con código y 8 pruebas; G1 pasa. El autor: aprobar H36-1 y la descarga de unos 202 KB (H36-2) | Pendiente del autor |
+| **P1** | **H36 medido el 8 dic** (`docs/h36/RESULTADOS_H36.md`): primer error de estadificación real de la fase 6. 15 embriones de *Tribolium* (SLICE-2); **σ_s = 0,20, IC 95 % [0,13; 0,26], dentro del rango de H2**. Reserva: la censura por la ventana de filmación probablemente lo infraestima | — | **Hecho** |
 | **P1** | ADR-008: cerrar la v1.0 con límites declarados donde solo un tercero podría avanzar. **Propuesta del 8 dic** (`docs/adr/ADR-008-cierre-v1-con-limites.md`) | El autor: aceptarla o no | Pendiente del autor |
 | **P3** | Modelo contextual (ADR-007; antes «contextual 5D») | Fase 5 cerrada y factor de atlas medido | Preregistro |
 | **P3** | Línea de topología persistente | Pregunta en la que Betti y Euler no basten | Comparación contra métricas simples |
