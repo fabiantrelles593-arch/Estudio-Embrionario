@@ -40,7 +40,9 @@ def load_catalog(path=ROOT / "portal" / "catalogo.json") -> dict:
 
 
 def _cells(line: str) -> list[str]:
-    return [c.strip() for c in line.strip().strip("|").split("|")]
+    """Celdas de una fila de tabla Markdown; una barra precedida de barra invertida es literal dentro de la celda, no un separador."""
+    cells = re.split(r"(?<!\\)\|", line.strip().strip("|"))
+    return [c.strip().replace("\\|", "|") for c in cells]
 
 
 def load_studies(path=ROOT / "docs" / "clinico" / "TRAZABILIDAD.md") -> list[dict]:

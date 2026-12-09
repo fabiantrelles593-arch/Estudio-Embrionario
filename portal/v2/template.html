@@ -197,6 +197,10 @@ dl.kv dd{margin:0}
 .study .id{font:700 .95rem var(--f-mono); color:var(--signal)}
 .study .q{display:grid; gap:.4rem}
 .study .q .st{font-size:.88rem; color:var(--mineral)}
+.ficha summary{cursor:pointer; font:600 .78rem var(--f-mono); color:var(--signal); min-height:44px; display:flex; align-items:center}
+.ficha dd{overflow-wrap:anywhere}
+.pubs{display:grid; gap:.8rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); margin:0 0 1.6rem}
+.pubs .ds{align-content:start} .pubs .tag{justify-self:start; align-self:start}
 .state{font:600 .7rem var(--f-mono); text-transform:uppercase; letter-spacing:.06em}
 .state.done{color:var(--ok)} .state.open{color:var(--warn)}
 .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem}
@@ -223,8 +227,8 @@ dl.kv dd{margin:0}
 /* legal */
 .doc{display:grid; grid-template-columns:14rem minmax(0,1fr); gap:2rem}
 @media (max-width:860px){.doc{grid-template-columns:minmax(0,1fr)}}
-.doc nav{position:sticky; top:calc(env(safe-area-inset-top,0px) + 76px); align-self:start; display:grid; gap:.25rem; font:500 .8rem var(--f-display)}
-.doc nav button{background:none; border:0; color:var(--mineral); text-align:left; cursor:pointer; padding:.35rem 0; font:inherit}
+.doc nav{position:sticky; top:calc(env(safe-area-inset-top,0px) + 76px); align-self:start; display:grid; gap:.25rem; font:500 .88rem var(--f-display)}
+.doc nav button{background:none; border:0; color:var(--mineral); text-align:left; cursor:pointer; padding:.35rem 0; min-height:2.4rem; font:inherit}
 .doc nav button:hover{color:var(--signal)}
 .mdx{display:grid; gap:.9rem; max-width:72ch}
 .mdx h1{font-size:var(--s3)} .mdx h2{font-size:var(--s2); margin-top:1.4rem}
@@ -232,7 +236,7 @@ dl.kv dd{margin:0}
 .mdx ul,.mdx ol{padding-left:1.2rem; margin:0; display:grid; gap:.35rem}
 
 /* ejecuciones reales */
-.real{display:grid; gap:1rem; padding:1.4rem; margin-bottom:2rem; border:1px solid color-mix(in srgb,var(--signal) 40%,var(--line)); border-radius:10px; background:linear-gradient(180deg,color-mix(in srgb,var(--signal) 6%,var(--panel)),var(--panel))}
+section.real{display:grid; gap:1rem; padding:1.4rem; margin-bottom:2rem; border:1px solid color-mix(in srgb,var(--signal) 40%,var(--line)); border-radius:10px; background:linear-gradient(180deg,color-mix(in srgb,var(--signal) 6%,var(--panel)),var(--panel))}
 .realhead{display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:end}
 .realhead > div:first-child{display:grid; gap:.4rem; min-width:0}
 .panels{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:.8rem}
@@ -297,6 +301,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <a href="#datos">Data Resources</a>
       <a href="#biblioteca">Publications</a>
       <a href="#geovida-ai">GeoVida AI</a>
+      <a href="#metodos">Métodos</a>
       <a href="#hoja-de-ruta">Hoja de ruta</a>
     </nav>
     <button class="theme-btn" id="themeBtn" aria-label="Cambiar entre tema claro y oscuro">tema</button>
@@ -858,6 +863,13 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <h1>Referencias externas y documentos del proyecto, separados.</h1>
       <p class="lede">Los documentos del proyecto son informes internos: preregistros, resultados y decisiones. No están revisados por pares.</p>
     </div>
+    <section aria-labelledby="pubsTitle">
+      <h2 id="pubsTitle">Publicaciones del proyecto</h2>
+      <div class="pubs">
+        <article class="ds"><span class="tag neg">No enviado</span><h3>Manuscrito de métodos y conceptos</h3><p>Para IEEE Transactions on Ultrasonics. Versión v1.1-draft aprobada por el autor el 9 dic 2026; el envío lo hace el autor con su tutor. <strong>No está publicado ni revisado por pares.</strong></p><p class="note"><a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/geovida/v0.1-desde-cero/docs/manuscrito/tuson/manuscript_tuson.tex" rel="noopener">Fuente LaTeX</a> · <a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/geovida/v0.1-desde-cero/docs/REVIEWERS_GUIDE_EN.md" rel="noopener">guía para revisores</a></p></article>
+        <article class="ds"><span class="tag doc">Publicado en GitHub</span><h3>Software GEOVIDA 1.0.0</h3><p>Código, pruebas, preregistros y resultados en GitHub, con la etiqueta <code>v1.0.0</code> y metadatos de cita (CITATION.cff).</p><p class="note"><a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/v1.0.0/docs/NOTAS_VERSION_1_0.md" rel="noopener">Notas de la versión</a> · <a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/v1.0.0/CITATION.cff" rel="noopener">CITATION.cff</a></p></article>
+      </div>
+    </section>
     <div class="filters"><input type="search" id="bq" placeholder="Filtrar por autor, tema o método" aria-label="Filtrar referencias">
       <button class="chip" data-bk="all" aria-pressed="true">Todo</button><button class="chip" data-bk="ext" aria-pressed="false">Publicaciones externas</button><button class="chip" data-bk="int" aria-pressed="false">Documentos del proyecto</button></div>
     <div class="refs" id="refs" style="margin-top:1rem"></div>
@@ -883,6 +895,18 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
 </section>
 
 <!-- ============================== LEGAL ============================== -->
+<section class="view" data-view="metodos" hidden aria-label="Métodos del motor">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Methods</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Biblioteca de métodos</p>
+      <h1>Cómo mide el motor, con sus supuestos escritos.</h1>
+      <p class="lede">Texto completo de <a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/geovida/v0.1-desde-cero/docs/METODOS.md" rel="noopener"><code>docs/METODOS.md</code></a>, generado desde el repositorio. Las referencias externas de cada método están en Publicaciones.</p>
+    </div>
+    <div class="doc"><nav id="metToc" aria-label="Secciones de métodos"></nav><article class="mdx" id="metBody"></article></div>
+  </div>
+</section>
+
 <section class="view" data-view="hoja-de-ruta" hidden aria-label="Hoja de ruta, colaboración y versiones">
   <div class="wrap">
     <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Roadmap &amp; Collaboration</span></nav>
@@ -1286,7 +1310,7 @@ inits.evidencia = function () {
   let st = "all"; const S = D.studies;
   const run = () => { const q = norm($("#evq").value); const list = S.filter(s => (st === "all" || s.kind === st) && (!q || norm(s.text).includes(q)));
     $("#evn").textContent = list.length + " de " + S.length;
-    $("#evRows").innerHTML = list.map(s => `<article class="study"><div class="id">${esc(s.id)}</div><div class="q"><p>${s.q}</p><p class="st">${s.estado}</p><p class="mono muted" style="font-size:.74rem">${s.prereg}</p></div><div><span class="state ${s.kind}">${s.kind === "done" ? "Cerrado" : "Abierto"}</span></div></article>`).join(""); };
+    $("#evRows").innerHTML = list.map(s => `<article class="study"><div class="id">${esc(s.id)}</div><div class="q"><p>${s.q}</p><p class="st">${s.estado}</p><details class="ficha"><summary>Ficha del estudio</summary><dl class="kv">${Object.entries(s.card).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></details></div><div><span class="state ${s.kind}">${s.kind === "done" ? "Cerrado" : "Abierto"}</span></div></article>`).join(""); };
   $("#evq").addEventListener("input", run); $$("[data-evs]").forEach(b => b.addEventListener("click", () => { st = b.dataset.evs; $$("[data-evs]").forEach(x => x.setAttribute("aria-pressed", x === b)); run(); })); run();
 };
 
@@ -1339,6 +1363,12 @@ inits["geovida-ai"] = function () {
 };
 
 /* ---------- legal ---------- */
+inits.metodos = function () {
+  $("#metBody").innerHTML = D.methods;
+  const hs = $$("h2", $("#metBody")); $("#metToc").innerHTML = hs.map((h, i) => `<button data-i="${i}">${esc(h.textContent)}</button>`).join("");
+  $("#metToc").addEventListener("click", e => { const b = e.target.closest("button"); if (b) hs[+b.dataset.i].scrollIntoView({behavior: RM ? "auto" : "smooth"}); });
+};
+
 inits.legal = function () {
   $("#legalBody").innerHTML = D.legal;
   const hs = $$("h2", $("#legalBody")); $("#legalToc").innerHTML = hs.map((h, i) => `<button data-i="${i}">${esc(h.textContent)}</button>`).join("");

@@ -99,7 +99,7 @@ servidor, y esa afirmación se puede comprobar en el navegador. C solo si B no b
 | Entrega | Contenido | Necesita decisión |
 |---|---|---|
 | **A (hecha el 9 dic)** | Portada con lema, vista de hoja de ruta, catálogo con 10 conjuntos, este documento | — |
-| B | Fichas completas por estudio, biblioteca de métodos, estado de publicaciones, H36 en 4D, cortes 3D | No |
+| **B (hecha el 9 dic)** | Fichas por estudio desde la matriz, vista de métodos desde `docs/METODOS.md`, estado de publicaciones, H36 en 4D. Cortes 3D: pendiente | — |
 | C | Evaluación automática del asistente (capa 1) | No |
 | D | Exportación multipágina con SEO | No; publicarla, sí |
 | E | Prueba de Pyodide con el motor real | Probar en local, no; publicarlo, sí |

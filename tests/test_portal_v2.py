@@ -13,7 +13,7 @@ pv = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pv)
 
 VIEWS = ["inicio", "acerca", "atlas", "motores", "motor-2d", "motor-3d", "motor-4d", "motor-5d", "laboratorio", "morpho-trace",
-         "topologia", "semaforo", "fronteras", "evidencia", "datos", "biblioteca", "geovida-ai", "hoja-de-ruta", "legal"]
+         "topologia", "semaforo", "fronteras", "evidencia", "datos", "biblioteca", "geovida-ai", "metodos", "hoja-de-ruta", "legal"]
 
 
 @pytest.fixture(scope="module")
@@ -176,3 +176,28 @@ def test_cert_table_percentages_appear_in_their_result_documents():
         nums = re.findall(r"\d+,\d+ %", c["cov"] + " " + c["fail"])
         for num in nums:
             assert num in doc, (c["id"], num)
+
+
+def test_every_study_has_a_card_built_only_from_the_matrix(data):
+    for s in data["studies"]:
+        assert set(s["card"]) == {"Preregistro", "Código", "Pruebas", "Estado y resultado"}, s["id"]
+        assert s["doc"] is None or (ROOT / s["doc"]).exists()
+
+
+def test_four_d_engine_cites_h36_as_the_only_real_time_series(data):
+    ev = data["engines"]["4d"]["evidence"]
+    assert "H36" in ev and "0,20" in ev and "Tribolium" in ev
+
+
+def test_methods_view_is_the_repository_methods_document(data):
+    assert "Fantomas" in data["methods"] and "Topología digital" in data["methods"]
+
+
+def test_manuscript_is_not_presented_as_published(page):
+    lib = page.split('data-view="biblioteca"')[1].split('<section class="view"')[0]
+    assert "No enviado" in lib and "No está publicado ni revisado por pares" in lib
+
+
+def test_escaped_pipes_do_not_cut_a_matrix_cell(data):
+    h37 = next(s for s in data["studies"] if s["id"] == "H37")
+    assert "11,2" in h37["estado"] and "|e|" in h37["estado"]

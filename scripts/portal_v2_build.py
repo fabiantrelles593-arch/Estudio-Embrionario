@@ -48,12 +48,31 @@ def gh(path: str, label: str | None = None) -> str:
 
 # --- Estudios -----------------------------------------------------------------------------------------------
 
+def linkify(cell: str) -> str:
+    """Celda de la matriz con cada ruta `entre comillas invertidas` que existe enlazada a GitHub."""
+    parts = re.split(r"(`[^`]+`)", cell)
+    out = []
+    for p in parts:
+        if p.startswith("`") and p.endswith("`"):
+            path = p[1:-1]
+            out.append(gh(path) if (ROOT / path).exists() and not path.endswith("/") else f"<code>{html.escape(path)}</code>")
+        else:
+            out.append(pb.md_inline(p))
+    return "".join(out)
+
+
 def studies_payload(studies: list[dict]) -> list[dict]:
+    """Una ficha por fila de docs/clinico/TRAZABILIDAD.md: pregunta, preregistro, código, pruebas y estado, con las
+    rutas enlazadas. No añade nada que no esté en la matriz."""
     out = []
     for s in studies:
         kind = pb.status_kind(s["estado"])
+        doc = study_doc(studies, s["id"])
         out.append({"id": s["id"], "q": pb.md_inline(s["pregunta"]), "estado": pb.md_inline(s["estado"]),
                     "prereg": pb.md_inline(s["preregistro"]), "kind": "open" if kind == "open" else "done",
+                    "card": {"Preregistro": linkify(s["preregistro"]), "Código": linkify(s["codigo"]),
+                             "Pruebas": linkify(s["pruebas"]), "Estado y resultado": linkify(s["estado"])},
+                    "doc": doc,
                     "text": " ".join([s["id"], s["pregunta"], s["estado"], s["preregistro"]])})
     return out
 
@@ -95,9 +114,10 @@ def engines(studies: list[dict]) -> dict:
                                ("REF (P1)", "contraste de las métricas 3D con estimadores de referencia independientes"),
                                ("CAL-C", "detección de máscaras publicadas desplazadas, en micro-TC de ratón, fuera de muestra")])},
         "4d": {"route": "motor-4d", "dim": "4D", "name": "Trayectorias espacio-temporales", "math": "(x, y, z, t)",
-               "summary": "Crecimiento y cambio de forma en el tiempo. Hoy solo en simulación y pseudo-tiempo.",
-               "steps": [0, 1, 2, 3, 4], "flag": "Exploratorio con datos reales: serie transversal de ratón; sin seguimiento longitudinal",
+               "summary": "Crecimiento y cambio de forma en el tiempo: simulación, pseudo-tiempo y una serie con tiempo real conocido (insecto).",
+               "steps": [0, 1, 2, 3, 4], "flag": "Tiempo real solo en Tribolium (H36); en ratón, serie transversal sin seguimiento longitudinal",
                "evidence": ev([("H2", "cuánto distorsiona el error de estadificación una trayectoria, en simulación"),
+                               ("H36", "error de estadificación real con tiempo conocido (SLICE-2, Tribolium): σ_s = 0,20, IC 0,13–0,26, dentro del rango que simuló H2; la censura de sucesos probablemente lo subestima"),
                                ("H8", "el semáforo aplicado a la estimación de crecimiento, en simulación"),
                                ("H17", "cobertura de una envolvente con datos seriados reales: pendiente, sin fuente de datos")])},
         "5d": {"route": "motor-5d", "dim": "5D", "name": "Eje de escala de la medición", "math": "(x, y, z, t, s), s ∈ {1, 2, 4}",
@@ -442,6 +462,8 @@ PAGES = [
     ("datos", "Recursos de datos", "Catálogo de conjuntos: Qiu 2021, MusMorph, HC18, MEMOS, Multicentre Fetal Biometry, ACOUSLIC-AI; licencia, acceso, uso, especie, embriones de ratón, ecografía fetal."),
     ("biblioteca", "Publicaciones y documentación", "Referencias externas con DOI y documentos del proyecto (preregistros, resultados, decisiones)."),
     ("geovida-ai", "GeoVida AI", "Geo-Help y Geo-Research: búsqueda documental en el navegador, sin modelo de lenguaje."),
+    ("metodos", "Métodos", "Documento de métodos del motor: fantomas, simulación de adquisición, segmentación, medición, topología digital, diseño experimental, banco 4D, certificado y reproducibilidad."),
+    ("hoja-de-ruta", "Hoja de ruta", "Estado de la versión 1.0.0, límites declarados, camino hacia una eventual aplicación clínica y colaboración científica."),
     ("legal", "Legal, privacidad y cookies", "Borradores: términos, privacidad, cookies, propiedad intelectual, uso de datos, transparencia sobre IA, aviso médico, contribuciones, seguridad, reembolsos."),
 ]
 
@@ -552,6 +574,7 @@ def build_data() -> dict:
         "studies": studies_payload(studies), "catalog": catalog["conjuntos"], "refs": refs_payload(),
         "passages": passages(catalog, studies),
         "legal": md_block((ROOT / "docs" / "portal" / "LEGAL_BORRADORES.md").read_text(encoding="utf-8")),
+        "methods": md_block((ROOT / "docs" / "METODOS.md").read_text(encoding="utf-8")),
         "demo": demo_payload(),
     }
     for f in FLOW:
