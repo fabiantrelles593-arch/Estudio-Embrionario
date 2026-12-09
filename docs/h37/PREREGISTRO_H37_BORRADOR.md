@@ -108,3 +108,25 @@ ajusta las elipses de referencia y las compara con el CSV.
 | Id | Decisión | Quién |
 |---|---|---|
 | H37-1 | Aprobar este preregistro, tal como está o con cambios | Autor: **aprobado tal como está (8 dic)** |
+
+## 11. Notas fechadas
+
+**8 dic 2026: puertas.**
+- G1 pasa (errores de 1.2 %, 1.6 %, 1.1 %).
+- G0-r pasa: los md5 coinciden con Zenodo.
+- G0-ref pasa: el 100 % de las imágenes queda a ≤ 2 % del perímetro del CSV, con una diferencia mediana de
+  0.004 %. La elipse no se pudo ajustar en 0 imágenes.
+- G0-n pasa: 999 imágenes de 806 grupos.
+- **Evaluable.** `real2d` no se ejecutó sobre HC18 antes de congelar.
+
+**Congelado** (`results/h37/freeze.json`):
+
+| Archivo | SHA-256 |
+|---|---|
+| `src/geovida/h37.py` | `147d7d55f30e9412b87fa560e4cfac4e5c5ebca23f24e6e3e74374cbc3e389a2` |
+| `scripts/run_h37.py` | `62fd6149a3d82e20a27d8b126f135903db64d0fbf399b68072bca31c98a4594d` |
+| `src/geovida/real2d.py` | `2e9018b71127d0d6b6e2bf1ffd58b9c6eca0a128d61db27b0fb8682e527356c0` |
+| `src/geovida/h27.py` | `b2601a45da5672affbb9bc5121d78ba62634389395b546c0969fdf4aaf91ae84` |
+| `src/geovida/biometry.py` | `44e82319b48354f55dcadd5a0252fc3455896f5ada0cdc548a857576fe4425db` |
+| `src/geovida/twod.py` | `9808250a57635e6a37be2fdefc654e6ed335d6b3e8ca3a2da73adaa05b6a93e5` |
+| `results/summary/h14_frozen.json` | `676c7c841b8a3d2b85e25cdfa8347fe5659df13179229308f2ed7f736d7aeb97` |
