@@ -101,3 +101,19 @@ G1 ya pasa con el código actual: estimación 0,29, IC [0,21; 0,33].
 |---|---|---|
 | H36-1 | Aprobar este preregistro, tal como está o con cambios | Autor: **aprobado tal como está (8 dic)** |
 | H36-2 | Autorizar la descarga de los 15 archivos de metadatos (unos 202 KB, Zenodo, CC BY 4.0) | Autor: **autorizada (8 dic)** |
+
+## 11. Notas fechadas
+
+**8 dic 2026: descarga y puertas.**
+- Se bajaron los 15 archivos, de 13 470 a 13 562 bytes. Las huellas SHA-256 están en `results/h36/gates.json`.
+- G1 pasa. G0-r pasa en los 15 y no se excluye ninguno.
+- G0-n1: 15 embriones con edad e inicio válido (pasa).
+- G0-n2: 14 embriones con un par de sucesos consecutivos (pasa).
+- **Evaluable.** La salida de las puertas no se miró más allá de estos recuentos antes de congelar.
+
+**Congelado del código** (`results/h36/freeze.json`):
+
+| Archivo | SHA-256 |
+|---|---|
+| `src/geovida/h36.py` | `c9d100b6925c57da119265522c07391d0970fb803d6db0b97b79a4a26102919d` |
+| `scripts/run_h36.py` | `cf5ea20ec770e70329ef7f34d71b3cc31ebddf6da3765377bbb4ea065358b9d7` |
