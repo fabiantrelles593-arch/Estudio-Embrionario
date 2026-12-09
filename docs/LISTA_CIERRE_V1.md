@@ -11,7 +11,7 @@
 | # | Criterio | Estado el 9 dic | Evidencia | Falta |
 |---|---|---|---|---|
 | 1 | Cada fase está cerrada o cerrada con su límite declarado | **Cumplido para las fases 0–9** | `docs/INFORME_DE_PROGRESO.md` §2, tabla «estado tras ADR-008» | La fase 10 se cierra con los criterios 2 y 3 |
-| 2 | Manuscrito enviado a T-USON | **Aprobado (9 dic); falta el envío** | v1.1-draft aprobada en `docs/manuscrito/tuson/manuscript_tuson.tex` (sección III-H con H37; 7 de 14 páginas), con el correo del proyecto | La fecha de envío (único campo por completar), la foto o «sin foto», y el envío por el IEEE Author Portal |
+| 2 | Manuscrito enviado a T-USON | **Aprobado (9 dic); falta el envío** | v1.1-draft aprobada en `docs/manuscrito/tuson/manuscript_tuson.tex` (sección III-H con H37; 7 de 14 páginas), con el correo del proyecto | La foto o «sin foto» y el envío por el IEEE Author Portal (fecha fijada: 9 dic 2026) |
 | 3 | Versión etiquetada, CI en verde y reproducción comprobada | **Autorizada el 9 dic: etiqueta `v1.0.0`** | Notas en `docs/NOTAS_VERSION_1_0.md`; suite local y CI en verde antes de etiquetar | La comprobación en un segundo equipo queda como límite escrito (§3) |
 
 ## 2. Lo que solo puede hacer el autor
@@ -19,7 +19,8 @@
 - [x] Leer el manuscrito v1.1-draft y la biografía, y decir «apruebo» por escrito (9 dic).
 - [x] Decidir si entra H37: sí (9 dic); aplicado en la v1.1-draft.
 - [x] Crear el correo del proyecto, con el visto bueno de un adulto responsable (9 dic): exilyungeovida@gmail.com.
-- [ ] Elegir la fecha de envío y la foto, o enviar sin foto si la revista lo permite.
+- [x] Elegir la fecha de envío: 9 dic 2026.
+- [ ] Elegir la foto, o enviar sin foto si la revista lo permite.
 - [ ] Enviar por el IEEE Author Portal, con la tutora legal si la revista pide firmar formularios.
 - [x] Autorizar la etiqueta `v1.0.0` (9 dic, sin fusionar la PR #3).
 
