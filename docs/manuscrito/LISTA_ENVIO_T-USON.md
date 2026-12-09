@@ -8,6 +8,11 @@
 > de la revista se leyeron el 26 nov 2026 (`docs/manuscrito/NOTAS_ENVIO_T-USON.md`) y conviene volver a mirarlas el día
 > del envío.
 
+> **9 dic 2026 — aprobada por el autor.** El autor aprobó por escrito la v1.1-draft y la biografía y confirmó el
+> correo del proyecto (exilyungeovida@gmail.com) con el visto bueno de un adulto responsable. El correo ya está en el
+> `.tex` y en la carta. Queda un solo campo **[TO BE COMPLETED]**: la fecha de envío, que se pone el día en que el
+> autor envíe. Después, foto o «sin foto» y el envío por el IEEE Author Portal, que hace el autor.
+>
 > **Actualización del 9 dic 2026 — versión v1.1-draft.** Por decisión del autor del 9 dic se añade la sección III-H
 > (H37: resultado negativo preregistrado de la cadena clásica 2D en HC18) y una frase en la conclusión
 > (`docs/manuscrito/PROPUESTA_V1_1_H37.md`). No cambian el resumen, los Highlights, las figuras ni las referencias.

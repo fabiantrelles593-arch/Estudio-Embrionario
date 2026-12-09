@@ -30,6 +30,9 @@ propone cómo cerrar cada fase que hoy depende de terceros, con su límite escri
 > **9 dic:** la lista de comprobación de la v1.0, con lo que hace el autor y lo que hago yo tras su autorización,
 > está en `docs/LISTA_CIERRE_V1.md`. La propuesta de añadir H37 al manuscrito está en
 > `docs/manuscrito/PROPUESTA_V1_1_H37.md`. README, CITATION.cff y la trazabilidad (H35–H37) están al día.
+>
+> **9 dic, más tarde:** el autor aprobó el manuscrito v1.1-draft, confirmó el correo del proyecto y autorizó la
+> etiqueta `v1.0.0` (`docs/NOTAS_VERSION_1_0.md`). Para la meta 1.0 solo falta **el envío** a T-USON, con su fecha.
 
 ## 2. Estado por fase
 

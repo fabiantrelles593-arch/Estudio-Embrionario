@@ -1,4 +1,4 @@
-# Geometría de la Vida (`geovida`) v0.11
+# Geometría de la Vida (`geovida`) v1.0.0
 
 **Un instrumento de medida de formas que sabe cuándo no fiarse de sí mismo.**
 
@@ -280,8 +280,9 @@ tenido revisión científica humana externa.** Autor del proyecto: Fabián Trell
 
 ## Siguiente paso real
 
-Lo que queda para la versión 1.0 de investigación lo decide el autor: aprobar y enviar el manuscrito, crear el
-correo del proyecto y autorizar la versión etiquetada. La lista de comprobación está en
+Esta es la **versión 1.0.0 de investigación** (9 dic 2026; notas en [`NOTAS_VERSION_1_0.md`](docs/NOTAS_VERSION_1_0.md)).
+El manuscrito está aprobado por el autor y falta enviarlo a IEEE Transactions on Ultrasonics. Contacto del proyecto:
+exilyungeovida@gmail.com. La lista de comprobación está en
 [`LISTA_CIERRE_V1.md`](docs/LISTA_CIERRE_V1.md). Más allá de la 1.0, lo que más aportaría es la anotación manual
 independiente de MT-D, un segundo conjunto con licencia verificada y revisión externa. Esto sigue siendo una
 herramienta de método, no un resultado biológico ni clínico.

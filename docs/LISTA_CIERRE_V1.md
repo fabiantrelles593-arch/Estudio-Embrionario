@@ -2,24 +2,26 @@
 
 > Documento de gestión. Aplica la definición de «culminar» de `docs/QUE_FALTA_PARA_CULMINAR.md` §1 y la decisión
 > ADR-008. No contiene resultados nuevos.
-> **Nada de esta lista crea la etiqueta ni envía el manuscrito.** Las dos cosas las autoriza o hace el autor.
+> **9 dic 2026:** el autor aprobó por escrito el manuscrito v1.1-draft y la biografía, confirmó el correo del
+> proyecto con el visto bueno de un adulto responsable y autorizó la etiqueta `v1.0.0` sin fusionar la PR #3.
+> El envío a la revista lo sigue haciendo el autor.
 
 ## 1. Los tres criterios de la v1.0
 
 | # | Criterio | Estado el 9 dic | Evidencia | Falta |
 |---|---|---|---|---|
 | 1 | Cada fase está cerrada o cerrada con su límite declarado | **Cumplido para las fases 0–9** | `docs/INFORME_DE_PROGRESO.md` §2, tabla «estado tras ADR-008» | La fase 10 se cierra con los criterios 2 y 3 |
-| 2 | Manuscrito enviado a T-USON | **Pendiente del autor** | v1.1-draft en `docs/manuscrito/tuson/manuscript_tuson.tex` (9 dic: añade H37, sección III-H; 7 de 14 páginas) | Leer y aprobar; correo del proyecto (con visto bueno de un adulto responsable); fecha; foto; envío por el IEEE Author Portal |
-| 3 | Versión etiquetada, CI en verde y reproducción comprobada | **Preparada; falta autorizar** | Suite local del 9 dic: 1452 pruebas correctas y 28 omitidas; CI en verde en la rama | Autorización del autor; la comprobación en un segundo equipo es recomendable, no obligatoria (§3) |
+| 2 | Manuscrito enviado a T-USON | **Aprobado (9 dic); falta el envío** | v1.1-draft aprobada en `docs/manuscrito/tuson/manuscript_tuson.tex` (sección III-H con H37; 7 de 14 páginas), con el correo del proyecto | La fecha de envío (único campo por completar), la foto o «sin foto», y el envío por el IEEE Author Portal |
+| 3 | Versión etiquetada, CI en verde y reproducción comprobada | **Autorizada el 9 dic: etiqueta `v1.0.0`** | Notas en `docs/NOTAS_VERSION_1_0.md`; suite local y CI en verde antes de etiquetar | La comprobación en un segundo equipo queda como límite escrito (§3) |
 
 ## 2. Lo que solo puede hacer el autor
 
-- [ ] Leer el manuscrito v1.1-draft y la biografía, y decir «apruebo» por escrito.
+- [x] Leer el manuscrito v1.1-draft y la biografía, y decir «apruebo» por escrito (9 dic).
 - [x] Decidir si entra H37: sí (9 dic); aplicado en la v1.1-draft.
-- [ ] Crear el correo del proyecto, con el visto bueno de un adulto responsable. Nunca el correo personal.
+- [x] Crear el correo del proyecto, con el visto bueno de un adulto responsable (9 dic): exilyungeovida@gmail.com.
 - [ ] Elegir la fecha de envío y la foto, o enviar sin foto si la revista lo permite.
 - [ ] Enviar por el IEEE Author Portal, con la tutora legal si la revista pide firmar formularios.
-- [ ] Autorizar la etiqueta `v1.0.0` (texto de la autorización en §4).
+- [x] Autorizar la etiqueta `v1.0.0` (9 dic, sin fusionar la PR #3).
 
 ## 3. Lo que preparo yo cuando el autor autorice la etiqueta
 
