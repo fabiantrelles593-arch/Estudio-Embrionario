@@ -38,3 +38,5 @@ data/acouslic/
 # Ejecuciones de demostración: imágenes y resultados por imagen en local (ADR-006)
 results/demo/
 results/api/
+# Sonda de Pyodide: incluye medidas de una anotación de HC18 (ADR-006), solo en local
+results/pyodide/

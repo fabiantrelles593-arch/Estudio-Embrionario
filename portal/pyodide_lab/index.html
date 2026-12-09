@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEOVIDA · prueba del motor en el navegador</title>
+<style>
+  :root{color-scheme:light dark;--bg:#f6f8fb;--ink:#0d1726;--mute:#536175;--ok:#0b7a52;--bad:#b42318;--line:#d5dbe4}
+  @media (prefers-color-scheme:dark){:root{--bg:#0b1220;--ink:#e6edf6;--mute:#9aa7b8;--ok:#43d98a;--bad:#ff7a70;--line:#25324a}}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+  main{max-width:60rem;margin:0 auto;padding:2rem max(16px,env(safe-area-inset-left))}
+  h1{font-size:1.6rem;margin:0 0 .4rem} p{max-width:70ch}
+  .note{color:var(--mute);font-size:.92rem}
+  button{font:600 1rem system-ui;padding:.7rem 1.1rem;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+  button:disabled{opacity:.5;cursor:wait}
+  pre{background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid var(--line);border-radius:8px;padding:1rem;overflow-x:auto;font-size:.82rem}
+  .ok{color:var(--ok);font-weight:700} .bad{color:var(--bad);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <h1>Prueba local: el motor de GEOVIDA ejecutado en el navegador</h1>
+  <p>Esta página carga Pyodide (Python compilado a WebAssembly) desde <code>cdn.jsdelivr.net/pyodide</code>, copia el código de
+    <code>src/geovida</code> servido en local y ejecuta <code>scripts/pyodide_probe.py</code>. Después compara el resultado con el
+    de CPython guardado en <code>results/pyodide/probe_cpython.json</code>.</p>
+  <p class="note">Solo para pruebas en local. No envía ningún archivo a ningún servidor: la anotación de HC18 se lee de la copia local y
+    se procesa en este navegador. Es un experimento técnico, no una herramienta clínica.</p>
+  <p><button id="go" type="button">Cargar Pyodide y ejecutar la sonda</button></p>
+  <pre id="log" aria-live="polite">Pulse el botón para empezar.</pre>
+</main>
+<script>
+{
+  const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+  const MODULES = ["__init__", "demo_runs", "provenance", "twod", "measure", "phantoms", "topology", "h27", "scaleaxis", "segment"];
+  const R = "../../";
+  const log = document.getElementById("log"), btn = document.getElementById("go");
+  const say = s => { log.textContent += "\n" + s; };
+  const t = () => (performance.now() / 1000).toFixed(1) + " s";
+  const loadScript = src => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error("no se pudo cargar " + src)); document.head.append(s); });
+  btn.addEventListener("click", async () => {
+    btn.disabled = true; log.textContent = "Inicio: " + t(); window.__probe = {status: "running"};
+    try {
+      await loadScript(PYODIDE + "pyodide.js");
+      const py = await loadPyodide({indexURL: PYODIDE});
+      say("Pyodide " + py.version + " cargado: " + t());
+      await py.loadPackage(["numpy", "scipy", "scikit-image", "pandas", "pillow"]);
+      say("Paquetes cargados: " + t());
+      py.FS.mkdirTree("/repo/src/geovida"); py.FS.mkdirTree("/repo/scripts");
+      for (const m of MODULES) py.FS.writeFile(`/repo/src/geovida/${m}.py`, await (await fetch(`${R}src/geovida/${m}.py`)).text());
+      py.FS.writeFile("/repo/scripts/pyodide_probe.py", await (await fetch(`${R}scripts/pyodide_probe.py`)).text());
+      const png = new Uint8Array(await (await fetch(`${R}data/hc18/training_set/004_HC_Annotation.png`)).arrayBuffer());
+      py.globals.set("png_bytes", png);
+      const ref = await (await fetch(`${R}results/pyodide/probe_cpython.json`)).text();
+      py.globals.set("ref_text", ref);
+      say("Código y entradas copiados: " + t());
+      const res = py.runPython(`
+import sys, json
+sys.path[:0] = ["/repo/src", "/repo/scripts"]
+import pyodide_probe as pp
+out = pp.probe(bytes(png_bytes.to_py()))
+ref = json.loads(ref_text)
+diffs = pp.compare(out, ref)
+json.dumps({"entorno": out["entorno"], "diffs": diffs, "out": out})`);
+      const r = JSON.parse(res);
+      const bytes = performance.getEntriesByType("resource").filter(e => e.name.startsWith(PYODIDE)).reduce((a, e) => a + (e.transferSize || 0), 0);
+      say("Sonda ejecutada: " + t());
+      say("Entorno: " + JSON.stringify(r.entorno));
+      say("Descargado de jsdelivr en esta carga: " + (bytes / 1048576).toFixed(1) + " MiB (0 si venía de la caché)");
+      say(r.diffs.length ? "DIFERENCIAS con CPython (" + r.diffs.length + "):\n" + r.diffs.join("\n") : "Sin diferencias con CPython (tolerancia relativa 1e-6).");
+      window.__probe = {status: "done", entorno: r.entorno, diffs: r.diffs, out: r.out, mib: bytes / 1048576, seconds: performance.now() / 1000};
+    } catch (e) {
+      say("ERROR: " + e.message); window.__probe = {status: "error", error: String(e && e.message || e)};
+    } finally { btn.disabled = false; }
+  });
+}
+</script>
+</body>
+</html>

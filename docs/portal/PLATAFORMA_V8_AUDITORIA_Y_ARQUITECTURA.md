@@ -77,7 +77,7 @@ El artefacto de claude.ai es una sola URL: sirve para enseñar, no para buscador
 | Opción | Qué ejecuta | Coste | Riesgo | Estado |
 |---|---|---|---|---|
 | A. Ejecuciones precalculadas | Motor real, ya ejecutado; el registro de cada ejecución se publica | Cero | Ninguno nuevo | **Hecho** |
-| B. Motor en el navegador (Pyodide) | El mismo código Python, en el dispositivo del visitante | Cero | Descarga de decenas de MB la primera vez (sin medir); requiere alojamiento propio (la política del artefacto bloquea esas descargas) | Por probar: `numpy`, `scipy` y `scikit-image` existen para Pyodide; hay que verificar `geovida` entero |
+| B. Motor en el navegador (Pyodide) | El mismo código Python, en el dispositivo del visitante | Cero | Descarga de 47 MiB la primera vez (medida el 9 dic); en el artefacto de claude.ai no probado (admite el script de Pyodide, pero bloquea `fetch` a otros sitios); seguro en alojamiento propio | **Probado en local el 9 dic** (`docs/portal/PRUEBA_PYODIDE.md`): morfometría 2D, 3D, topología y escala dan lo mismo que en CPython; la red de H27 (PyTorch) no corre |
 | C. API pública | El servidor ejecuta el motor | Servidor de pago o con límites | Abuso, costes, seguridad (OWASP API Top 10) | No recomendado todavía |
 
 **Recomendación:** A ya existe; B es la siguiente, porque ejecuta el motor real sin enviar ningún archivo a ningún
@@ -102,7 +102,7 @@ servidor, y esa afirmación se puede comprobar en el navegador. C solo si B no b
 | **B (hecha el 9 dic)** | Fichas por estudio desde la matriz, vista de métodos desde `docs/METODOS.md`, estado de publicaciones, H36 en 4D. Cortes 3D: pendiente | — |
 | **C (hecha el 9 dic)** | Evaluación de la capa 1: fuente en los 8 primeros pasajes en 5 de 11 preguntas (6 fuentes sin indexar), abstención 0 de 2 (`docs/asistente/RESULTADOS_EVALUACION_V1.md`) | — |
 | **D (hecha el 9 dic)** | Exportación multipágina con SEO (`scripts/portal_multipage.py`); canónicos y sitemap a la espera del dominio | Publicarla, sí |
-| E | Prueba de Pyodide con el motor real | Probar en local, no; publicarlo, sí |
+| **E (hecha el 9 dic)** | Pyodide en local: 108 de 108 números iguales a CPython; 47 MiB y 33 s en la primera carga; sin la red de H27 (`PRUEBA_PYODIDE.md`) | Publicarlo, sí |
 | F | Asistente con modelo de lenguaje | Sí |
 | G | Publicación oficial con alojamiento y dominio | Sí |
 
