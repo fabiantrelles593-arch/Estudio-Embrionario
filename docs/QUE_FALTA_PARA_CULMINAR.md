@@ -19,7 +19,8 @@ comité de ética, validación independiente y, si hubiera uso clínico, registr
 proyecto solo se puede cerrar su parte documental. Llevarla más lejos sería otro proyecto, con una institución
 detrás.
 
-Esta definición es una propuesta: el autor puede cambiarla.
+Esta definición es una propuesta: el autor puede cambiarla. **8 dic:** `docs/adr/ADR-008-cierre-v1-con-limites.md`
+propone cómo cerrar cada fase que hoy depende de terceros, con su límite escrito.
 
 ## 2. Estado por fase
 
