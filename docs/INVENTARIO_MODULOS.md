@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**95 módulos.** Implementado y probado: 58 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**96 módulos.** Implementado y probado: 59 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@
 | `atlas_effect` | MT-A (MORPHO-TRACE): efecto del atlas sobre la forma, con los mismos especímenes registrados a dos atlas. | ver docstring | ver docstring | `test_atlas_effect.py`, `test_atlas_stream.py`, `test_mta_v3.py` (+1) | — | Implementado y probado |
 | `auto_transfer` | MT-E (docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS.md): transferencia automática de los landmarks 17–22 | transferencia por registro entre atlas | MT-E no evaluable: falla el control sintético G1-s en E18.5 | `test_mte_transferencia.py`, `test_mtf_transferencia.py` | `docs/morpho_trace/RESULTADOS_TRANSFERENCIA_ATLAS.md` | Validado con datos sintéticos |
 | `auto_transfer_v2` | MT-F (docs/morpho_trace/PREREGISTRO_TRANSFERENCIA_ATLAS_v2.md): segundo intento de transferencia automática de | transferencia por registro entre atlas (2.º intento) | MT-F no evaluable: falla G1-s en E18.5; se cierra la vía SimpleITK | `test_mtf_transferencia.py` | `docs/morpho_trace/RESULTADOS_TRANSFERENCIA_ATLAS_v2.md` | Validado con datos sintéticos |
-| `biometry` | Biometría fetal temprana simulada (Programa B, H13). | ver docstring | ver docstring | `test_biometry.py`, `test_chainguard.py`, `test_h13.py` (+5) | — | Implementado y probado |
+| `biometry` | Biometría fetal temprana simulada (Programa B, H13). | ver docstring | ver docstring | `test_biometry.py`, `test_chainguard.py`, `test_h13.py` (+6) | — | Implementado y probado |
 | `budget` | Semáforo de adecuación de resolución (v0.3): el instrumento juzga su propia fiabilidad. | ver docstring | ver docstring | `test_budget.py`, `test_certificate.py`, `test_p3.py` | — | Implementado y probado |
 | `calibcheck` | Comprobación de la calibración espacial de un volumen y de su máscara (mandato v3, §6.2). | ver docstring | ver docstring | `test_calibcheck_incidents.py`, `test_formats.py` | — | Implementado y probado |
 | `certificate` | Certificado vectorial de una medida (v0.4): volumen, topología y dominio. | imagen + vóxel | luz y señales | `test_certificate.py`, `test_h12.py`, `test_h22.py` | `docs/RESULTADOS_V04.md` | Validado con datos sintéticos |
@@ -57,6 +57,7 @@
 | `h34` | H34 (línea A): ¿anticipa el desacuerdo topológico entre escalas el error topológico de una máscara experta engrosada? | ver docstring | ver docstring | `test_h34.py`, `test_h35.py` | — | Implementado y probado |
 | `h35` | H35 (línea A): ¿se replica H34a en un atlas embrionario de otro laboratorio? | ver docstring | ver docstring | `test_h35.py`, `test_headercheck.py` | — | Implementado y probado |
 | `h36` | H36 (docs/h36/PREREGISTRO_H36_BORRADOR.md): error de estadificación real en SLICE-2. | ver docstring | ver docstring | `test_h36.py` | — | Implementado y probado |
+| `h37` | H37 (docs/h37/PREREGISTRO_H37_BORRADOR.md): validar la cadena de medida de ``real2d`` en ecografía real (HC18). | ver docstring | ver docstring | `test_h37.py` | — | Implementado y probado |
 | `h5` | Veredictos de la prueba de estrés 2D (``docs/PREREGISTRO_2D.md``). | ver docstring | ver docstring | `test_h5.py` | — | Implementado y probado |
 | `h6` | Calibración y veredictos del semáforo H6 (``docs/PREREGISTRO_H6.md``, tal como está escrito). | ver docstring | ver docstring | `test_h6.py` | — | Implementado y probado |
 | `h7` | Veredictos de H7: limpieza 2D que escala con el objeto (``docs/PREREGISTRO_H7.md``). | ver docstring | ver docstring | `test_h7.py` | — | Implementado y probado |
