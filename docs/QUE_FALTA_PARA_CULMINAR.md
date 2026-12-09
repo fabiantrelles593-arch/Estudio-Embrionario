@@ -31,7 +31,7 @@ Esta definición es una propuesta: el autor puede cambiarla.
 | 3 · Motor 2D | Parcial | Validar `real2d` con más de una imagen real (hoy n = 1) | Claude puede proponer un preregistro; aprueba el autor |
 | 4 · Motor 3D | Cerrada | — | — |
 | 5 · MORPHO-TRACE | Parcial | **MT-D**: anotación manual independiente de los landmarks 17–22. Después, publicar MT-K (decisión K2) | Un anotador con formación; lo busca el autor |
-| 6 · Modelado 4D | Parcial | Datos longitudinales reales del mismo espécimen; hoy solo hay pseudotiempo y simulación | Un conjunto público que no se ha buscado de forma sistemática (Claude puede buscarlo) |
+| 6 · Modelado 4D | Parcial | Datos longitudinales reales del mismo espécimen; hoy solo hay pseudotiempo y simulación. **R5 (8 dic)** encontró un candidato: SLICE-2, embriones de *Tribolium* con licencia CC BY 4.0 (`docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md`) | El autor: decidir si se preregistra un estudio sobre SLICE-2 |
 | 7 · Eje de escala (5D) | Parcial | H34 apoyó el eje como descriptor con **una sola fuente**. H35 no fue evaluable. La única réplica posible es FeTA | El autor, con un adulto responsable: cuenta en Synapse y términos (datos humanos, ADR-006) |
 | 7 · Modelo contextual | No iniciado | Por diseño espera a que se cierre la fase 5 | MT-D |
 | 8 · Investigación prenatal | Parcial | FI-1 (fotos de impresión) bloqueado por G0-ética; H26 (réplica en NYU) espera respuesta | El autor: ética y consentimiento; enviar la solicitud a NYU |
@@ -71,7 +71,7 @@ En el orden en que más desbloquean:
 
 | Tarea | Fase | Qué sale |
 |---|---|---|
-| Búsqueda registrada de datos longitudinales reales de embriones (mismo espécimen en varios tiempos), con licencia | 6 | Documento de búsqueda; si hay candidato, borrador de preregistro sin descargar nada |
+| ~~Búsqueda registrada de datos longitudinales reales~~ hecha el 8 dic (R5): un candidato, SLICE-2 | 6 | Si el autor quiere, borrador de preregistro sobre SLICE-2 |
 | Estudiar si HC18, ya descargado y permitido por ADR-006, sirve para validar `real2d` con muchas imágenes | 3 | Borrador de preregistro para que lo apruebes |
 | Mantener al día el informe, la trazabilidad y las erratas | todas | Documentos coherentes con el código |
 | Mantener la CI en verde y revisar el código ante cada cambio | todas | — |

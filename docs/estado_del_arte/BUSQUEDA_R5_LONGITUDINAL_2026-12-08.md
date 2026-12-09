@@ -35,6 +35,55 @@ tamaño de la descarga.
 Los repositorios de datos que no están ligados a un artículo indexado (Zenodo, IDR, BioImage Archive) no entran en
 PubMed. Si se mira alguno fuera de las cadenas, se declara aparte, como se hizo en R2 §2.2.
 
-## 2. Resultados
+## 2. Resultados (ejecutada el 8 dic, después de subir el §1 en `52e73a3`)
 
-*(Se rellena después de ejecutar las cadenas.)*
+| Paso | R5a | R5b | Unión |
+|---|---|---|---|
+| Encontrados | 60 | 25 | **74** (11 en las dos) |
+| Cribados | 60 | 25 | 74: ninguna cadena pasó de 200, no quedó nada sin mirar |
+| Fuera de tema por título y resumen | | | 55 |
+| Con imagen repetida del mismo individuo | | | 19 |
+
+**Fuera de tema (55):** cromatina, cardiotocografía, selección de embriones de FIV por vídeo 2D, rangos de
+referencia con medidas sueltas (sin imagen), Doppler, atlas poblacionales de cerebro fetal sin individuos repetidos,
+cerebro en la infancia o la edad adulta, y métodos sin conjunto propio.
+
+### 2.1 Los 19 con imagen repetida del mismo individuo
+
+| Grupo | Registros | Criterio que falla |
+|---|---|---|
+| Resonancia fetal humana repetida (cohortes clínicas: ventriculomegalia, diabetes tipo 1, placenta) | 39832168, 43018733, 37021577, 40030183 | 3: ninguno ofrece descarga pública. Además son datos humanos (ADR-006) |
+| Resonancia o ecografía repetida de huevos de pollo y de tití | 26208519, 37429051, 29796725, 42188254, 38446290 | 3: no consta descarga pública [PV] |
+| Microscopía de embriones a escala celular (C. elegans, Ciona, abeja, ratón preimplantación) | 33288755, 26051157, 16267822, 41001830, 39373366, 26063786 | Cumplen 1 y 2, pero la pregunta es de linaje y núcleos, no de forma de órganos. Licencia de los datos [PV] |
+| Embrión de ratón postimplantación en hoja de luz (McDole et al. 2018, *Cell*, [10.1016/j.cell.2018.09.031](https://doi.org/10.1016/j.cell.2018.09.031)) | 30318151 | 3: disponibilidad y licencia de los volúmenes [PV] |
+| **Colecciones de hoja de luz de embriones de insecto en *Scientific Data*** | 35705572, 41398413, 42728270 | Ver §2.2 |
+
+### 2.2 Las tres colecciones de insecto (licencia comprobada el 8 dic)
+
+| Colección | Contenido | Licencia | Tamaño | ¿Cumple? |
+|---|---|---|---|---|
+| Mosca de la fruta mediterránea (Strobl et al. 2022, [10.1038/s41597-022-01443-x](https://doi.org/10.1038/s41597-022-01443-x)) | 9 embriones, hasta 126 tiempos cada uno, pilas z en bruto desde 4 direcciones | **CC BY 4.0** (API de Zenodo, registro 6448019) | ~33 GB por embrión, en un solo ZIP | Cumple 1–4, pero cada embrión es un ZIP de 33 GB sin fusionar: inviable con 3,9 GB de RAM |
+| *Tribolium*, SLICE-1 (Strobl et al. 2025, [10.1038/s41597-025-06406-6](https://doi.org/10.1038/s41597-025-06406-6)) | 50 embriones, embriogénesis completa, multivista en bruto | No comprobada registro a registro [PV] | 2,7 TB | Mismo problema de tamaño y sin fusionar |
+| ***Tribolium*, SLICE-2** (Krämer et al. 2026, [10.1038/s41597-026-08047-9](https://doi.org/10.1038/s41597-026-08047-9)) | 16 embriones durante la gastrulación. Volúmenes 3D fusionados, casi isótropos, alineados con los ejes del embrión y recortados a 600 × 1000 × 600 vóxeles. Núcleos segmentados en 14 embriones | **CC BY 4.0** (API de Zenodo, registro de segmentación 18015798, hoy versión 20391579) | Colección completa ~1,65 TB; **el registro de segmentación pesa 2,1 GB**, con un ZIP por embrión de entre 19 y 706 MB que incluye los volúmenes fusionados usados para segmentar | **Sí, es el único candidato.** Criterio 4: el tiempo está en la tabla 1 del artículo; el vóxel se declara en el artículo, pero la cabecera de los TIFF **no se ha visto** (regla D-1) |
+
+## 3. Conclusión
+
+- **Un candidato: SLICE-2.** Tiene el mismo embrión en muchos tiempos, volúmenes 3D ya fusionados, licencia CC BY
+  4.0 verificada y una descarga por embrión asumible (desde 19 MB).
+- **Sus límites, antes de proponer nada:**
+  - Es un **insecto** en gastrulación. Sirve para poner a prueba la maquinaria 4D de geovida con datos reales, no
+    para decir nada del desarrollo de mamíferos ni del humano.
+  - Las etiquetas son **núcleos**, no órganos. La geometría disponible es la nube de núcleos y la forma del embrión
+    entero.
+  - El vóxel de la cabecera no se ha comprobado. Si se sigue, lo primero es bajar el ZIP más pequeño (19 MB) y
+    pasar `geovida header` (D-1).
+- **Pregunta que podría responder (propuesta, sin preregistrar):** ¿el pseudotiempo que geovida construye con
+  instantáneas de embriones distintos ordena los estados igual que el tiempo real de un mismo embrión? Hoy la fase 6
+  solo tiene pseudotiempo, y esta sería la primera vez que se contrasta con un tiempo real.
+- **Nada de mamífero ni de humano cumple los cuatro criterios** con lo que indexa PubMed.
+
+## 4. Lo que esta búsqueda no permite afirmar
+
+- Que no existan otros conjuntos longitudinales: es una sola base, y repositorios como IDR o el BioImage Archive no
+  se miraron.
+- Nada sobre la calidad de la segmentación de SLICE-2: solo se leyeron el artículo y la ficha de Zenodo.
