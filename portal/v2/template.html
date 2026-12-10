@@ -280,6 +280,69 @@ section.real{display:grid; gap:1rem; padding:1.4rem; margin-bottom:2rem; border:
 footer{border-top:1px solid var(--line); padding-block:2rem 3rem; font-size:.86rem; color:var(--mineral)}
 footer .wrap{display:grid; gap:1rem}
 footer .links{display:flex; flex-wrap:wrap; gap:1rem}
+.hero .tagline{font:600 clamp(1.25rem,2.6vw,1.75rem)/1.25 var(--f-display); color:var(--paper); margin:0; text-wrap:balance; max-width:30ch}
+.hero .stage.real3d{aspect-ratio:1/1; min-height:0}
+.stagechips{display:flex; flex-wrap:wrap; gap:.4rem}
+.ecosys{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:2rem; align-items:center}
+@media (max-width:900px){.ecosys{grid-template-columns:minmax(0,1fr)}}
+.ecosys svg{width:100%; height:auto; display:block}
+.ecosys svg a:focus-visible circle, .ecosys svg a:hover circle{stroke-width:3}
+.ecodesc{display:grid; gap:.9rem}
+.ecodesc .dimrow{display:grid; grid-template-columns:3.2rem minmax(0,1fr); gap:.8rem; align-items:start; padding-bottom:.8rem; border-bottom:1px solid var(--line)}
+.ecodesc .dimrow b.dimk{font:700 1.5rem/1 var(--f-display); color:var(--signal)}
+.ecodesc .dimrow p{margin:.15rem 0 0; font-size:.92rem; color:var(--mineral)}
+.cls{display:inline-block; font:600 .72rem/1 var(--f-mono, ui-monospace, monospace); letter-spacing:.06em; text-transform:uppercase; padding:.32rem .5rem; border-radius:3px; border:1px solid var(--line); color:var(--paper); background:var(--raise); justify-self:start}
+.cls.op{border-color:var(--signal); color:var(--signal)}
+.cls.ex{border-color:var(--lumen); color:var(--lumen)}
+.cls.inv, .cls.dev{border-color:var(--violet); color:var(--violet)}
+.cls.plan, .cls.ne{color:var(--mineral)}
+.featured{display:grid; gap:2.6rem}
+.feat{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.8rem; align-items:center}
+.feat:nth-child(even) .featvis{order:2}
+@media (max-width:900px){.feat{grid-template-columns:minmax(0,1fr)} .feat:nth-child(even) .featvis{order:0}}
+.featvis{border:1px solid var(--line); border-radius:var(--r); background:var(--deep); min-height:14rem; display:grid; place-items:center; overflow:hidden; position:relative}
+.featvis canvas, .featvis img{width:100%; height:auto; display:block}
+.featvis .bignum{font:700 clamp(2.6rem,7vw,4.4rem)/1 var(--f-display); color:var(--signal); text-align:center; padding:2rem 1rem}
+.featvis .bignum small{display:block; font:500 .95rem/1.4 var(--f-body, inherit); color:var(--mineral); margin-top:.8rem; letter-spacing:0}
+.feattext{display:grid; gap:.7rem; min-width:0}
+.feattext dl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:.3rem 1rem; margin:0; font-size:.9rem}
+.feattext dt{color:var(--mineral)} .feattext dd{margin:0}
+.team{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr); gap:1rem}
+@media (max-width:900px){.team{grid-template-columns:minmax(0,1fr)}}
+.person{border:1px solid var(--line); border-radius:var(--r); padding:1.3rem; background:var(--panel); display:grid; gap:.5rem; align-content:start}
+.person .mono-av{width:3.4rem; height:3.4rem; border-radius:50%; display:grid; place-items:center; font:700 1.15rem var(--f-display); background:var(--raise); color:var(--signal); border:1px solid var(--line)}
+.person h3{margin:0} .person .role{color:var(--signal); font-size:.88rem; margin:0}
+.chrono{list-style:none; margin:0; padding:0; border-left:2px solid var(--line); display:grid; gap:1.1rem}
+.chrono li{position:relative; padding-left:1.4rem}
+.chrono li::before{content:""; position:absolute; left:-7px; top:.35rem; width:12px; height:12px; border-radius:50%; background:var(--deep); border:2px solid var(--signal)}
+.chrono time{font:600 .8rem/1 var(--f-mono, ui-monospace, monospace); color:var(--signal); letter-spacing:.05em}
+.chrono p{margin:.25rem 0 0; font-size:.93rem}
+.phases{display:grid; gap:1rem}
+.phase{display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:1.4rem; border:1px solid var(--line); border-radius:var(--r); padding:1.2rem; background:var(--panel); align-items:start}
+@media (max-width:760px){.phase{grid-template-columns:minmax(0,1fr)}}
+.phase svg{width:100%; height:auto; display:block; background:var(--deep); border-radius:4px}
+.phase .k{font:700 .78rem/1 var(--f-mono, ui-monospace, monospace); color:var(--signal); letter-spacing:.08em}
+.phase ul{margin:.4rem 0 0; padding-left:1.1rem; font-size:.93rem}
+.phase .when{font-size:.88rem; color:var(--mineral); margin:.3rem 0 0}
+.ages{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem}
+@media (max-width:760px){.ages{grid-template-columns:minmax(0,1fr)}}
+.ages div{border:1px solid var(--line); border-radius:var(--r); padding:1rem; background:var(--panel)}
+.ages b{display:block; font-family:var(--f-display); margin-bottom:.3rem}
+.cmp{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+@media (max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp select{width:100%; padding:.5rem; background:var(--raise); color:var(--paper); border:1px solid var(--line); border-radius:4px; font:inherit}
+.propbars{display:grid; gap:.5rem}
+.propbars .bar{display:grid; grid-template-columns:7rem minmax(0,1fr); gap:.6rem; align-items:center; font-size:.88rem}
+.propbars .bar span.track{display:flex; height:1.1rem; border-radius:3px; overflow:hidden; border:1px solid var(--line)}
+.propbars .bar i{display:block; height:100%}
+.closing{padding-block:5rem 4rem; text-align:center; display:grid; gap:1.2rem; justify-items:center; border-top:1px solid var(--line)}
+.closing .brand-hero{font:800 clamp(2.8rem,9vw,6rem)/.95 var(--f-display); letter-spacing:.06em; margin:0}
+.closing .brand-hero span{color:var(--signal)}
+.closing .motto{font:500 clamp(1rem,2.2vw,1.35rem)/1.3 var(--f-display); letter-spacing:.1em; text-transform:uppercase; margin:0}
+.relyband{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; align-items:start}
+@media (max-width:900px){.relyband{grid-template-columns:minmax(0,1fr)}}
+.lamps{display:flex; gap:.8rem; align-items:center}
+.lamps i{width:2.2rem; height:2.2rem; border-radius:50%; display:block; border:2px solid var(--line)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important; scroll-behavior:auto!important}}
 </style>
 
@@ -291,17 +354,18 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
     </a>
     <button class="btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menú</button>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#acerca">About</a>
-      <a href="#atlas">Developmental Atlas</a>
-      <a href="#motores">Computational Engines</a>
-      <a href="#laboratorio">Laboratory</a>
-      <a href="#fronteras">Research Frontiers</a>
-      <a href="#evidencia">Experimental Evidence</a>
-      <a href="#morpho-trace">Methods</a>
-      <a href="#datos">Data Resources</a>
-      <a href="#biblioteca">Publications</a>
-      <a href="#geovida-ai">GeoVida AI</a>
+      <a href="#acerca">Acerca y equipo</a>
+      <a href="#atlas">Desarrollo humano</a>
+      <a href="#evidencia">Estudios</a>
+      <a href="#motores">Motores</a>
+      <a href="#semaforo">Motor X · Fiabilidad</a>
+      <a href="#laboratorio">Research Lab</a>
+      <a href="#datos">Datos</a>
       <a href="#metodos">Métodos</a>
+      <a href="#morpho-trace">MORPHO-TRACE</a>
+      <a href="#fronteras">Líneas de investigación</a>
+      <a href="#biblioteca">Publicaciones</a>
+      <a href="#geovida-ai">GEOVIDA AI</a>
       <a href="#hoja-de-ruta">Hoja de ruta</a>
     </nav>
     <button class="theme-btn" id="themeBtn" aria-label="Cambiar entre tema claro y oscuro">tema</button>
@@ -315,38 +379,34 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
   <div class="hero">
     <div class="wrap">
       <div style="display:grid; gap:1.3rem; min-width:0">
-        <p class="eyebrow">Geometría de la Vida · Plataforma de investigación · v1.0.0</p>
+        <p class="eyebrow">Geometría de la Vida · investigación computacional del desarrollo biológico</p>
         <h1 class="brand-hero">GEO<span>VIDA</span></h1>
         <p class="motto">El futuro está en nuestras manos.</p>
-        <p class="lede">Una nueva perspectiva computacional para estudiar la forma, la organización y las transformaciones del desarrollo biológico, midiendo también cuándo una medida merece confianza.</p>
+        <p class="tagline">La geometría de la vida, interpretada mediante ciencia y computación.</p>
+        <p class="lede">Estudiamos cómo cambia la forma de las estructuras biológicas durante el desarrollo, cómo puede medirse con modelos geométricos y topológicos, y bajo qué condiciones una medida computacional merece confianza. Cada cifra de este portal sale de un estudio preregistrado o de una ejecución real del software, con sus resultados negativos incluidos.</p>
         <div class="ctas">
-          <a class="btn primary" href="#que-es" data-scroll="que-es">Explorar GEOVIDA</a>
+          <a class="btn primary" href="#evidencia">Explorar las investigaciones</a>
           <a class="btn" href="#laboratorio">Ingresar al Research Lab</a>
         </div>
-        <p class="note">Plataforma de investigación con orientación biomédica. Qué hace hoy y qué falta para un uso clínico: <a href="#alcance" data-scroll="alcance">alcance y traslación clínica</a>.</p>
+        <p class="note">Investigación y educación; no es un dispositivo médico. Qué hace hoy y qué faltaría para un uso clínico: <a href="#alcance" data-scroll="alcance">alcance y traslación clínica</a>.</p>
       </div>
       <div style="display:grid; gap:.7rem; min-width:0">
-        <div class="stage" id="stage">
-          <canvas id="hero3d" tabindex="0" role="img" aria-label="Estructura procedural en 3D que se transforma entre cuatro formas del desarrollo temprano. Arrastre o use las flechas para girarla."></canvas>
+        <div class="stage real3d" id="stage">
+          <canvas id="hero3d" tabindex="0" role="img" aria-label="Superficie reconstruida de un embrión de ratón a partir de ecografía 3D de alta frecuencia. Arrastre o use las flechas para girarla."></canvas>
           <div class="cap">
-            <p class="label" id="morphLabel">Modelo procedural conceptual. No es una reconstrucción de un embrión real.</p>
-            <div class="zoom"><button class="btn" id="zoomOut" aria-label="Alejar">−</button><button class="btn" id="zoomIn" aria-label="Acercar">+</button></div>
+            <p class="label" id="heroLabel">Reconstrucción 3D basada en datos.</p>
           </div>
         </div>
-        <div class="morphs" role="group" aria-label="Forma de la estructura">
-          <button class="chip" data-morph="0" aria-pressed="true">Segmentación</button>
-          <button class="chip" data-morph="1" aria-pressed="false">Blastocisto</button>
-          <button class="chip" data-morph="2" aria-pressed="false">Gastrulación</button>
-          <button class="chip" data-morph="3" aria-pressed="false">Eje embrionario</button>
-        </div>
+        <div class="stagechips" id="heroStages" role="group" aria-label="Estadio del embrión de ratón"></div>
+        <p class="muted" style="font-size:.84rem; margin:0" id="heroCredit"></p>
       </div>
     </div>
   </div>
 
   <div class="wrap">
     <section class="section" id="que-es">
-      <p class="eyebrow">What is Geometría de la Vida?</p>
-      <h2>Convertir imágenes del desarrollo en medidas que se puedan comparar, y decir cuándo esas medidas son fiables.</h2>
+      <p class="eyebrow">La ciencia detrás de la forma</p>
+      <h2>El desarrollo es un cambio de forma. Medirlo bien exige saber también cuánto de cada medida es el instrumento.</h2>
       <div class="two">
         <div class="prose">
           <p><b>El problema.</b> El desarrollo es un cambio de forma. Para estudiarlo con números hace falta medir estructuras en imágenes, y cada medida depende de la resolución, de la segmentación, de la calibración y de quién o qué traza el contorno. Muchos estudios publican la medida y omiten cuánto de ella es técnica.</p>
@@ -366,12 +426,27 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
     </section>
 
     <section class="section" aria-labelledby="flowTitle">
-      <p class="eyebrow">De la biología a la interpretación</p>
-      <h2 id="flowTitle">Seis etapas, y qué parte del código hace cada una.</h2>
+      <p class="eyebrow">De la observación biológica al modelado computacional</p>
+      <h2 id="flowTitle">De los datos a la evidencia, en seis etapas, con el módulo del código que hace cada una.</h2>
       <div class="flow" id="flow" role="group" aria-label="Etapas del proceso"></div>
       <div class="panel" id="flowDetail" aria-live="polite"></div>
     </section>
 
+    <section class="section" aria-labelledby="ecoTitle">
+      <p class="eyebrow">Un ecosistema de investigación</p>
+      <h2 id="ecoTitle">Cuatro escalas de representación y una capa que decide cuándo creer una medida.</h2>
+      <div class="ecosys">
+        <svg id="ecoSvg" viewBox="0 0 520 470" role="group" aria-label="Diagrama del ecosistema: motores 2D, 3D, 4D y 5D alrededor de los datos, rodeados por la capa X de fiabilidad"></svg>
+        <div class="ecodesc" id="ecoDesc"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featTitle">
+      <p class="eyebrow">Investigaciones destacadas</p>
+      <h2 id="featTitle">Estudios reales, con su organismo, sus datos y un alcance distinto cada uno.</h2>
+      <p class="muted" style="max-width:76ch">Cuatro de los 37 estudios registrados. Ninguno valida una aplicación clínica, y los estudios en animales no validan nada en humanos. La lista completa, con los resultados negativos y los no evaluables, está en <a href="#evidencia">Estudios</a>.</p>
+      <div class="featured" id="featured"></div>
+    </section>
     <section class="section" aria-labelledby="impactTitle">
       <p class="eyebrow">Scientific Impact</p>
       <h2 id="impactTitle">Por qué importa medir bien el desarrollo.</h2>
@@ -385,6 +460,26 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <div class="gallery" id="homeGallery"></div>
     </section>
 
+    <section class="section" aria-labelledby="relyTitle">
+      <p class="eyebrow">Motor X · Fiabilidad</p>
+      <h2 id="relyTitle">Que el software devuelva un número no basta para aceptarlo.</h2>
+      <div class="relyband">
+        <div class="prose">
+          <p>Cada medida de circunferencia cefálica lleva un certificado. Comprueba tres cosas: si la medida cambia al voltear la imagen (<code>s_flip</code>), si la máscara tiene la forma esperada (<code>s_fit</code>) y si la imagen cae dentro del dominio en que se calibró la guardia. Con las tres en orden, la luz es verde. Si falla alguna, el sistema se abstiene.</p>
+          <p>Es un control interno del software. <b>No es una certificación sanitaria, ni una acreditación, ni una validación clínica</b>, y el color habla de la medida, nunca del feto.</p>
+          <p><a class="btn" href="#semaforo">Ver el certificado y sus resultados</a></p>
+        </div>
+        <div class="panel">
+          <div class="lamps" aria-hidden="true"><i style="background:#2fbf71"></i><i style="background:#e8b931"></i><i style="background:#e5484d"></i></div>
+          <dl class="kv" style="margin-top:1rem">
+            <dt>HC18, verdes que fallan</dt><dd class="mono">3 de 187 (1,6 %)</dd>
+            <dt>Otros centros (H28)</dt><dd class="mono">36 de 824 (4,4 %)</dd>
+            <dt>Fuera de su propósito (H29)</dt><dd>se abstiene en casi 9 de cada 10 imágenes</dd>
+            <dt>Clase</dt><dd><span class="cls ex">Experimental</span></dd>
+          </dl>
+        </div>
+      </div>
+    </section>
     <section class="section" id="alcance" aria-labelledby="scopeTitle">
       <p class="eyebrow">Alcance, evidencia y traslación clínica</p>
       <h2 id="scopeTitle">Orientación biomédica, con cada módulo en el escalón que ha demostrado.</h2>
@@ -410,55 +505,140 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
     </section>
 
     <section class="section" aria-labelledby="enginesTitle">
-      <p class="eyebrow">The Morphological Computing Lab</p>
+      <p class="eyebrow">Ecosistema computacional</p>
       <h2 id="enginesTitle">Motores y laboratorios, con su estado real.</h2>
       <div class="labgrid" id="homeEngines"></div>
     </section>
   </div>
+  <div class="closing">
+    <p class="brand-hero">GEO<span>VIDA</span></p>
+    <p class="motto">El futuro está en nuestras manos.</p>
+    <p class="lede" style="text-align:center">Las investigaciones, los datos y el código están abiertos para que cualquiera los revise. Empiece por un estudio, un motor o el laboratorio.</p>
+    <div class="ctas" style="display:flex; gap:.6rem; flex-wrap:wrap; justify-content:center"><a class="btn primary" href="#evidencia">Estudios</a><a class="btn" href="#motores">Motores</a><a class="btn" href="#laboratorio">Research Lab</a><a class="btn" href="#acerca">Acerca y equipo</a></div>
+  </div>
 </section>
 
 <!-- ============================== ACERCA ============================== -->
-<section class="view" data-view="acerca" hidden aria-label="Acerca">
+<section class="view" data-view="acerca" hidden aria-label="Acerca y equipo">
   <div class="wrap">
-    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>About</span></nav>
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Acerca y equipo</span></nav>
     <div class="pagehead">
-      <p class="eyebrow">About the Founder and Project</p>
-      <h1>Benjamín Fabián Ugarte Trelles</h1>
-      <p class="lede">Founder and Project Lead — Geometría de la Vida.</p>
+      <p class="eyebrow">Acerca de GEOVIDA</p>
+      <h1>Un proyecto de investigación sobre la forma del desarrollo, construido en abierto.</h1>
+      <p class="lede">GEOVIDA (Geometría de la Vida) estudia cómo medir la forma de estructuras embrionarias y fetales con geometría, topología y estadística, y cómo saber cuándo esa medida es fiable. Es un proyecto independiente con sede en Cusco, Perú. No es una institución ni una empresa, y no tiene afiliaciones, patrocinios ni acuerdos institucionales.</p>
     </div>
-    <div class="two">
-      <div class="prose">
-        <p>Geometría de la Vida es un proyecto de investigación computacional personal sobre la forma del desarrollo embrionario y fetal. No es una institución ni una empresa, y no tiene afiliaciones, patrocinios ni colaboraciones institucionales.</p>
-        <p><b>Historia.</b> El trabajo empezó con prototipos de medida y visualización. En noviembre de 2026 se tomó como base canónica la biblioteca <code>geovida</code> (ADR-001), y desde entonces cada estudio se preregistra antes de abrir los datos y se publica con su resultado, sea positivo o negativo. A fecha de este portal hay más de treinta estudios registrados, una errata pública y un manuscrito preparado para IEEE Transactions on Ultrasonics, que no está revisado por pares.</p>
-        <p><b>Líneas de trabajo.</b> Fiabilidad de la medida (certificado y guardia de dominio), morfometría 3D, topología digital, análisis multiescala y variación técnica frente a biológica (MORPHO-TRACE).</p>
-        <p><b>Contacto.</b> Por ahora, mediante las incidencias del repositorio: <a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/issues" target="_blank" rel="noopener">github.com/fabiantrelles593-arch/Estudio-Embrionario/issues</a>. El proyecto tendrá un correo propio, que se publicará aquí cuando exista y lo apruebe un adulto responsable.</p>
+
+    <section class="section" style="border-top:0; padding-top:0" aria-labelledby="originTitle">
+      <div class="two">
+        <div class="prose">
+          <h2 id="originTitle">Origen y motivación</h2>
+          <p><b>El problema.</b> Muchas medidas de imagen biomédica se publican como si el número fuera la biología, sin decir cuánto depende de la resolución, de la segmentación o del instrumento. GEOVIDA nace para medir la forma del desarrollo y, a la vez, medir la fiabilidad de esa medida.</p>
+          <p><b>La idea.</b> La forma se puede describir con herramientas matemáticas precisas: área y volumen, curvatura, conectividad (números de Betti y característica de Euler) y comparación de formas. Si además se conoce el error de cada medida, se pueden comparar especímenes y etapas con un lenguaje común.</p>
+          <p><b>Cómo se trabaja.</b> Desde noviembre de 2026 cada estudio se preregistra antes de abrir los datos y se publica con su resultado, positivo, negativo o no evaluable. El código, los preregistros y los resultados están en un repositorio público con licencia MIT.</p>
+          <p><b>Hacia dónde va.</b> Réplicas con nuevos conjuntos públicos, separación de la variación técnica y biológica (MORPHO-TRACE) y, a largo plazo, una línea biomédica que solo podría llegar a la clínica con una institución, aprobación ética y validación independiente (<a href="#hoja-de-ruta">hoja de ruta</a>).</p>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:1rem">Hitos documentados</h3>
+          <ol class="chrono">
+            <li><time datetime="2026-11-13">13 nov 2026</time><p>La biblioteca <code>geovida</code> pasa a ser la base canónica del proyecto (ADR-001).</p></li>
+            <li><time datetime="2026-11-29">29 nov 2026</time><p>Reglas para usar conjuntos públicos de imágenes humanas ya anonimizados (ADR-006).</p></li>
+            <li><time datetime="2026-11-30">30 nov 2026</time><p>La quinta dimensión se define como escala de medición (ADR-007).</p></li>
+            <li><time datetime="2026-12-01">1 dic 2026</time><p>H29: la guardia del certificado, puesta a prueba fuera de su propósito.</p></li>
+            <li><time datetime="2026-12-08">8 dic 2026</time><p>H36: primer error de estadificación con tiempo real conocido (<i>Tribolium</i>).</p></li>
+            <li><time datetime="2026-12-09">9 dic 2026</time><p>Versión 1.0.0 del software y publicación de este portal.</p></li>
+          </ol>
+        </div>
       </div>
-      <div class="panel">
-        <h3 style="margin-bottom:.8rem">Quién hizo qué</h3>
-        <div class="scroll"><table>
-          <tr><th>Elemento</th><th>Autoría</th></tr>
-          <tr><td>Dirección, preguntas e interpretación</td><td>El fundador</td></tr>
-          <tr><td>Código de <code>geovida</code></td><td>El fundador, con ayuda de asistentes de IA (Claude, de Anthropic) bajo su revisión</td></tr>
-          <tr><td>Colaboradores</td><td>Ninguno registrado a esta fecha</td></tr>
-          <tr><td>Conjuntos de datos</td><td>Sus autores originales (ver Data Resources)</td></tr>
-          <tr><td>Bibliotecas de software</td><td>Sus proyectos (NumPy, SciPy, scikit-image, PyTorch, OpenCV, nibabel, GUDHI…)</td></tr>
-          <tr><td>Publicaciones citadas</td><td>Sus autores (ver Publications)</td></tr>
-        </table></div>
+    </section>
+
+    <section class="section" aria-labelledby="teamTitle">
+      <p class="eyebrow">Equipo</p>
+      <h2 id="teamTitle">Fundador y colaboradores.</h2>
+      <div class="team">
+        <article class="person">
+          <span class="mono-av" aria-hidden="true">BU</span>
+          <h3>Benjamín F. Ugarte Trelles</h3>
+          <p class="role">Fundador e impulsor de GEOVIDA</p>
+          <p>Formula las preguntas de investigación, decide los preregistros, interpreta los resultados y dirige el desarrollo del software. Investigador independiente.</p>
+          <p class="muted" style="font-size:.88rem">El código se escribe con ayuda de asistentes de IA (Claude, de Anthropic) bajo su revisión.</p>
+        </article>
+        <article class="person">
+          <span class="mono-av" aria-hidden="true">FG</span>
+          <h3>Fran Eduardo Guanacuni</h3>
+          <p class="role">Colaborador del proyecto GEOVIDA</p>
+          <p class="muted">Colaboración y apoyo al desarrollo del proyecto.</p>
+        </article>
+        <article class="person">
+          <span class="mono-av" aria-hidden="true">DA</span>
+          <h3>Darío Alata Quispe</h3>
+          <p class="role">Colaborador del proyecto GEOVIDA</p>
+          <p class="muted">Colaboración y apoyo al desarrollo del proyecto.</p>
+        </article>
       </div>
-    </div>
+    </section>
+
+    <section class="section" aria-labelledby="whoTitle">
+      <div class="two">
+        <div class="panel">
+          <h3 id="whoTitle" style="margin-bottom:.8rem">Quién hizo qué</h3>
+          <div class="scroll"><table>
+            <tr><th>Elemento</th><th>Autoría</th></tr>
+            <tr><td>Dirección, preguntas e interpretación</td><td>El fundador</td></tr>
+            <tr><td>Código de <code>geovida</code></td><td>El fundador, con ayuda de asistentes de IA bajo su revisión</td></tr>
+            <tr><td>Conjuntos de datos</td><td>Sus autores originales (ver <a href="#datos">Datos</a>)</td></tr>
+            <tr><td>Bibliotecas de software</td><td>Sus proyectos (NumPy, SciPy, scikit-image, PyTorch, OpenCV, nibabel, GUDHI…)</td></tr>
+            <tr><td>Publicaciones citadas</td><td>Sus autores (ver <a href="#biblioteca">Publicaciones</a>)</td></tr>
+          </table></div>
+        </div>
+        <div class="prose">
+          <h3>Contacto y colaboración</h3>
+          <p>Correo del proyecto: <span class="mono">exilyungeovida@gmail.com</span>. También se pueden abrir incidencias en el <a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/issues" target="_blank" rel="noopener">repositorio</a>.</p>
+          <p>Las solicitudes de colaboración o de acceso a datos se atienden por correo mientras no exista un sistema de solicitudes con revisión registrada. El portal no recibe imágenes de pacientes.</p>
+        </div>
+      </div>
+    </section>
   </div>
 </section>
 
 <!-- ============================== ATLAS ============================== -->
-<section class="view" data-view="atlas" hidden aria-label="Atlas del desarrollo">
+<section class="view" data-view="atlas" hidden aria-label="Desarrollo humano">
   <div class="wrap">
-    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Developmental Atlas</span></nav>
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Desarrollo humano</span></nav>
     <div class="pagehead">
-      <p class="eyebrow">Developmental Atlas · Homo sapiens · estadios de Carnegie</p>
-      <h1>Del cigoto al final del periodo embrionario, en 23 estadios.</h1>
-      <p class="lede">Edad embrionaria en días post ovulación; la edad gestacional clínica suma 14 días. Las edades y longitudes proceden de la tabla de estadios de Carnegie; los rasgos son paráfrasis orientativas.</p>
-      <div class="statusline"><span class="tag doc">Datos tabulados de una fuente pública</span><span class="tag synth">Sin imágenes reales</span></div>
+      <p class="eyebrow">Desarrollo humano · del cigoto al periodo fetal</p>
+      <h1>Seis fases, de una sola célula a un feto a término.</h1>
+      <p class="lede">Un recorrido didáctico por el desarrollo humano, con las edades bien distinguidas. Las figuras son esquemas dibujados para este portal; no son especímenes ni reconstrucciones. GEOVIDA no ha medido embriones humanos tempranos: sus datos humanos son ecografías fetales públicas de cabeza y abdomen.</p>
+      <div class="statusline"><span class="tag doc">Datos tabulados de una fuente pública</span><span class="tag synth">Ilustraciones conceptuales</span><span class="tag doc">Sin imágenes de embriones humanos</span></div>
     </div>
+
+    <section class="section" style="border-top:0; padding-top:0" aria-labelledby="agesTitle">
+      <h2 id="agesTitle">Tres maneras de contar la edad, que no se deben mezclar</h2>
+      <div class="ages">
+        <div><b>Edad tras la fecundación</b>La que usan la embriología y las tablas de Carnegie. En días o semanas desde la fecundación (en la práctica, desde la ovulación).</div>
+        <div><b>Edad gestacional</b>La clínica. Se cuenta desde el primer día de la última menstruación y suma unas 2 semanas a la anterior: un feto de 38 semanas tras la fecundación está a término, a unas 40 semanas de gestación.</div>
+        <div><b>Estadio de Carnegie</b>Clasifica 23 estadios del periodo embrionario por sus rasgos morfológicos, no por el calendario. No son semanas: dos embriones de la misma edad pueden estar en estadios distintos.</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="phasesTitle">
+      <h2 id="phasesTitle">Las seis fases</h2>
+      <div class="phases" id="devPhases"></div>
+      <p class="muted" style="font-size:.86rem; max-width:80ch">Rasgos parafraseados de la tabla de estadios de Carnegie usada en el atlas (fuente al pie de cada estadio) y, para el periodo fetal, de los intervalos descriptivos de Moore, Persaud y Torchia, <i>The Developing Human</i>, capítulo del periodo fetal. Son orientativos: verifique con la fuente antes de citarlos.</p>
+    </section>
+
+    <section class="section" aria-labelledby="cmpTitle">
+      <h2 id="cmpTitle">Comparar dos estadios de Carnegie</h2>
+      <div class="cmp">
+        <div><label for="cmpA" class="muted">Estadio anterior</label><select id="cmpA"></select><div class="panel" id="cmpAOut" style="margin-top:.6rem"></div></div>
+        <div><label for="cmpB" class="muted">Estadio posterior</label><select id="cmpB"></select><div class="panel" id="cmpBOut" style="margin-top:.6rem"></div></div>
+      </div>
+      <p class="panel" id="cmpDelta" aria-live="polite" style="margin-top:1rem"></p>
+    </section>
+
+    <section class="section" aria-labelledby="carTitle">
+      <h2 id="carTitle">Los 23 estadios de Carnegie, uno a uno</h2>
+      <p class="muted">Edad embrionaria en días post ovulación; la edad gestacional clínica suma 14 días. Edades y longitudes de la tabla de estadios de Carnegie.</p>
+    </section>
     <div class="legend" id="phaseLegend"></div>
     <div class="timeline" id="timeline" role="group" aria-label="Estadios de Carnegie" style="margin-top:.8rem"></div>
     <div class="section" style="border-top:0">
@@ -470,7 +650,8 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
     <section class="section">
       <h2>Otros organismos</h2>
       <div class="prose">
-        <p>El ratón se describe con los estadios de Theiler (TS1–TS28) y el pez cebra con las etapas de Kimmel et al. (1995), en horas después de la fecundación. El proyecto ha medido ratón E15.5 (micro-TC de MusMorph) y embriones de ratón por ecografía de alta frecuencia (Qiu 2021). No tiene datos de pez cebra.</p>
+        <p>El ratón se describe con los estadios de Theiler (TS1–TS28) y el pez cebra con las etapas de Kimmel et al. (1995), en horas después de la fecundación. El proyecto ha medido ratón E15.5 (micro-TC de MusMorph), embriones de ratón por ecografía de alta frecuencia (Qiu 2021, ver la <a href="#motor-4d">serie en el motor 4D</a>) y metadatos temporales de <i>Tribolium castaneum</i> (H36). No tiene datos de pez cebra.</p>
+        <p><b>Lo que GEOVIDA puede medir del desarrollo</b>, cuando hay datos compatibles: área, volumen y superficie; forma y proporciones; conectividad (números de Betti); trayectorias en el tiempo con su error de estadificación; y la escala a la que una medida converge. Ninguna de estas medidas se ha aplicado todavía a embriones humanos tempranos.</p>
         <p><b>Las escalas de distintas especies no se convierten entre sí.</b> Un estadio de Carnegie y un estadio de Theiler no son equivalentes directos aunque compartan rasgos.</p>
       </div>
     </section>
@@ -482,9 +663,10 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
   <div class="wrap">
     <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Computational Engines</span></nav>
     <div class="pagehead">
-      <p class="eyebrow">The Morphological Computing Lab</p>
-      <h1>Cuatro motores, tres laboratorios de método.</h1>
-      <p class="lede">El estado de cada motor sale de los resultados del repositorio. Los escalones encendidos son los que tienen evidencia.</p>
+      <p class="eyebrow">Ecosistema computacional</p>
+      <h1>Cuatro motores de representación, el motor X de fiabilidad y dos laboratorios de método.</h1>
+      <p class="lede">El estado de cada motor sale de los resultados del repositorio. Los escalones encendidos son los que tienen evidencia; la etiqueta da su clase.</p>
+      <div class="statusline" id="clsLegend"></div>
     </div>
     <div class="labgrid" id="allEngines"></div>
   </div>
@@ -768,11 +950,11 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
 </section>
 
 <!-- ============================== SEMÁFORO ============================== -->
-<section class="view" data-view="semaforo" hidden aria-label="Certificado de fiabilidad">
+<section class="view" data-view="semaforo" hidden aria-label="Motor X · Fiabilidad">
   <div class="wrap">
-    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Reliability Certificate</span></nav>
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#motores">Motores</a><span>/</span><span>Motor X · Fiabilidad</span></nav>
     <div class="pagehead">
-      <p class="eyebrow">Reliability Certificate / Traffic Light System</p>
+      <p class="eyebrow">Motor X · Reliability Engine · guardia de dominio, semáforo y certificado</p>
       <h1>Un color que habla de la medida, nunca del embrión.</h1>
       <p class="lede">Verde significa que la medida es estable, tiene la forma esperada y cae dentro del dominio de calibración. No significa normal, sano ni viable. Amarillo y rojo significan que el sistema se abstiene en distinto grado.</p>
       <div class="statusline" data-status="cert"></div>
@@ -791,6 +973,26 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
           <p class="mono" style="font-size:.82rem; line-height:1.7">roja si s_flip &gt; 2τ o s_fit &gt; 3τ, o si una señal no se puede calcular<br>verde si dentro del dominio, s_flip ≤ τ/2 y s_fit ≤ τ<br>amarilla en el resto</p></div>
       </div>
     </div>
+    <section class="section" aria-labelledby="xWhat">
+      <h2 id="xWhat">Qué es el motor X</h2>
+      <div class="two">
+        <div class="prose">
+          <p>El motor X agrupa la capa transversal de fiabilidad de GEOVIDA. No mide la anatomía: decide si una medida de los otros motores se puede aceptar. En el código son tres piezas: las señales de estabilidad (<code>s_flip</code>, <code>s_fit</code>), la guardia de dominio (índices de la imagen comparados con una envolvente calibrada) y el certificado, que reúne todo en un informe por medida.</p>
+          <p><b>Entrada:</b> la imagen, la máscara del motor 2D y el tamaño de píxel. <b>Salida:</b> verde, amarillo o rojo, con el motivo y las señales que lo explican. <b>Pruebas:</b> preregistros H27 a H30, más las pruebas automáticas del repositorio.</p>
+          <p class="muted" style="font-size:.9rem">«Motor X» es el nombre que el proyecto da en este portal a esa capa (decisión del autor, 9 dic 2026). En el código no hay un módulo con ese nombre.</p>
+        </div>
+        <div class="panel">
+          <div class="scroll"><table>
+            <tr><th>Qué evalúa</th><th>Qué no evalúa</th></tr>
+            <tr><td>Si la medida es estable ante volteos de la imagen</td><td>Si el feto o el embrión es normal</td></tr>
+            <tr><td>Si la máscara tiene la forma esperada</td><td>Ningún diagnóstico, cribado ni pronóstico</td></tr>
+            <tr><td>Si la imagen cae dentro del dominio de calibración</td><td>Exactitud médica garantizada</td></tr>
+            <tr><td>Fallos entre las verdes, con un instrumento congelado</td><td>Una certificación sanitaria, una acreditación ni una validación clínica</td></tr>
+          </table></div>
+          <p style="margin-top:.8rem"><span class="cls ex">Experimental</span> <span class="muted" style="font-size:.88rem">Evaluado con datos humanos públicos; sin validación clínica.</span></p>
+        </div>
+      </div>
+    </section>
     <section class="section"><h2>Resultados reales</h2><div class="scroll"><table id="certTable"></table></div></section>
   </div>
 </section>
@@ -1032,10 +1234,11 @@ function statusHTML(key) {
 }
 $$("[data-status]").forEach(el => el.innerHTML = statusHTML(el.dataset.status));
 function engineTiles(el, keys) {
-  el.innerHTML = keys.map(k => { const e = D.engines[k]; return `<a href="#${e.route}"><span class="dim">${esc(e.dim)}</span><h3>${esc(e.name)}</h3><span class="math">${esc(e.math)}</span><p class="muted" style="font-size:.9rem">${esc(e.summary)}</p>${statusHTML(k)}</a>`; }).join("");
+  el.innerHTML = keys.map(k => { const e = D.engines[k]; return `<a href="#${e.route}"><span class="dim">${esc(e.dim)}</span><h3>${esc(e.name)}</h3><span class="cls ${esc(e.cls)}">${esc(e.clsName)}</span><span class="math">${esc(e.math)}</span><p class="muted" style="font-size:.9rem">${esc(e.summary)}</p>${statusHTML(k)}</a>`; }).join("");
 }
-engineTiles($("#homeEngines"), ["2d", "3d", "4d", "5d", "topo", "cert"]);
+engineTiles($("#homeEngines"), ["2d", "3d", "4d", "5d", "topo", "cert", "mt"]);
 engineTiles($("#allEngines"), ["2d", "3d", "4d", "5d", "topo", "cert", "mt"]);
+$("#clsLegend").innerHTML = Object.entries({op: "funciona y está comprobado", ex: "funciona, con limitaciones documentadas", dev: "implementación parcial", inv: "en estudio metodológico", plan: "propuesta sin implementar", ne: "sin evidencia suficiente"}).map(([k, t]) => `<span class="cls ${k}" title="${esc(t)}">${esc(D.capability[k])}</span>`).join(" ");
 for (const [k, id] of [["2d", "ev2d"], ["3d", "ev3d"], ["4d", "ev4d"], ["5d", "ev5d"], ["topo", "evtopo"]]) $("#" + id).innerHTML = D.engines[k].evidence;
 
 /* ---------- proceso ---------- */
@@ -1106,13 +1309,78 @@ function Viewer(canvas, opts = {}) {
 }
 const MORPHS = makeMorphs(1900);
 const MORPH_TEXT = ["Segmentación: ocho blastómeros, sin crecimiento del conjunto.", "Blastocisto: cavidad, trofectodermo y masa celular interna.", "Gastrulación: invaginación y una línea media (ilustrativa).", "Eje embrionario: cuerpo curvado con segmentos, tipo somitas."];
-const hero = Viewer($("#hero3d"), {points: MORPHS[0]});
-$$("[data-morph]").forEach(b => b.addEventListener("click", () => { $$("[data-morph]").forEach(x => x.setAttribute("aria-pressed", x === b)); hero.set(MORPHS[+b.dataset.morph]); $("#morphLabel").textContent = MORPH_TEXT[+b.dataset.morph] + " Modelo procedural conceptual, no una reconstrucción."; }));
-$("#zoomIn").addEventListener("click", () => hero.zoom(1.15)); $("#zoomOut").addEventListener("click", () => hero.zoom(1 / 1.15));
+let hero = {draw() {}};
+
+
+/* ---------- desarrollo humano: seis fases y comparación ---------- */
+const DEV_SVG = (() => {
+  const st = `stroke="var(--signal)" fill="none" stroke-width="1.6"`, soft = `fill="var(--raise)" stroke="var(--lumen)" stroke-width="1.2"`;
+  const lbl = (x, y, t, a = "start") => `<text x="${x}" y="${y}" fill="var(--mineral)" text-anchor="${a}" style="font:10px var(--f-display)">${t}</text>`;
+  const cells = (cx, cy, r, n, rr) => Array.from({length: n}, (_, i) => { const a = i / n * 6.283; return `<circle cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="${rr}" ${soft}/>`; }).join("");
+  return [
+    // A: cigoto, mórula, blastocisto
+    `<svg viewBox="0 0 240 150" role="img" aria-label="Esquema: cigoto con dos pronúcleos, mórula y blastocisto con masa celular interna y cavidad">
+      <circle cx="42" cy="62" r="30" ${st}/><circle cx="42" cy="62" r="25" ${soft}/><circle cx="34" cy="60" r="6" fill="none" stroke="var(--violet)" stroke-width="1.4"/><circle cx="50" cy="64" r="6" fill="none" stroke="var(--violet)" stroke-width="1.4"/>${lbl(42, 108, "cigoto", "middle")}
+      <circle cx="120" cy="62" r="30" ${st}/>${cells(120, 62, 12, 7, 9)}<circle cx="120" cy="62" r="8" ${soft}/>${lbl(120, 108, "mórula", "middle")}
+      <circle cx="198" cy="62" r="30" ${st}/>${cells(198, 62, 23, 16, 4.6)}<path d="M184 46 q14 -8 28 0 q-4 14 -14 15 q-10 -1 -14 -15z" fill="var(--violet)" opacity=".7"/>${lbl(198, 108, "blastocisto", "middle")}
+      ${lbl(10, 132, "zona pelúcida · pronúcleos ·")}${lbl(10, 144, "masa celular interna · blastocele")}</svg>`,
+    // B: disco bilaminar
+    `<svg viewBox="0 0 240 150" role="img" aria-label="Esquema: disco embrionario bilaminar entre la cavidad amniótica y el saco vitelino">
+      <path d="M24 62 Q90 10 156 62" ${st}/><rect x="24" y="62" width="132" height="9" fill="var(--signal)" opacity=".75"/><rect x="24" y="71" width="132" height="7" fill="var(--lumen)" opacity=".75"/>
+      <path d="M24 78 Q90 140 156 78" fill="none" stroke="var(--lumen)" stroke-width="1.6"/>
+      ${lbl(90, 50, "cavidad amniótica", "middle")}${lbl(164, 69, "epiblasto")}${lbl(164, 81, "hipoblasto")}${lbl(90, 108, "saco vitelino", "middle")}</svg>`,
+    // C: gastrulación
+    `<svg viewBox="0 0 240 150" role="img" aria-label="Esquema: vista dorsal del disco con la línea primitiva y corte con las tres capas germinales">
+      <ellipse cx="62" cy="68" rx="40" ry="52" ${st}/><line x1="62" y1="74" x2="62" y2="112" stroke="var(--violet)" stroke-width="3"/><circle cx="62" cy="72" r="4" fill="var(--violet)"/>
+      <path d="M56 98 l-16 -6 M68 98 l16 -6 M56 86 l-16 -8 M68 86 l16 -8" stroke="var(--mineral)" stroke-width="1"/>
+      <rect x="130" y="50" width="96" height="10" fill="var(--signal)" opacity=".8"/><rect x="130" y="60" width="96" height="10" fill="var(--violet)" opacity=".7"/><rect x="130" y="70" width="96" height="10" fill="var(--lumen)" opacity=".8"/>
+      ${lbl(62, 140, "línea primitiva y nodo", "middle")}${lbl(130, 46, "corte transversal")}${lbl(130, 96, "ectodermo")}${lbl(130, 108, "mesodermo")}${lbl(130, 120, "endodermo")}</svg>`,
+    // D: neurulación y somitas
+    `<svg viewBox="0 0 240 150" role="img" aria-label="Esquema: vista dorsal con pliegues neurales y pares de somitas">
+      <path d="M120 14 C 70 20 64 70 84 136 L156 136 C 176 70 170 20 120 14z" ${st}/>
+      <path d="M110 24 C 100 60 104 100 112 130 M130 24 C 140 60 136 100 128 130" stroke="var(--violet)" stroke-width="2" fill="none"/>
+      ${Array.from({length: 7}, (_, i) => `<rect x="${92 - i * .4}" y="${62 + i * 9}" width="12" height="7" rx="2" ${soft}/><rect x="${136 + i * .4}" y="${62 + i * 9}" width="12" height="7" rx="2" ${soft}/>`).join("")}
+      ${lbl(178, 40, "pliegues")}${lbl(178, 52, "neurales")}${lbl(178, 92, "somitas")}</svg>`,
+    // E: se sustituye en devPhases() por la curva de longitud de la tabla de Carnegie (datos tabulados)
+    "",
+    // F: proporciones fetales
+    `<svg viewBox="0 0 240 150" role="img" aria-label="Esquema: la cabeza ocupa cerca de la mitad de la longitud a las 9 semanas y cerca de un cuarto al nacer">
+      ${[["9 sem", 0.5, 22], ["nacimiento", 0.25, 92]].map(([t, h, y]) => `<rect x="20" y="${y}" width="${200 * h}" height="22" fill="var(--violet)" opacity=".75"/><rect x="${20 + 200 * h}" y="${y}" width="${200 * (1 - h)}" height="22" fill="var(--lumen)" opacity=".45"/>${lbl(20, y - 5, t)}`).join("")}
+      ${lbl(20, 136, "violeta: cabeza; azul: resto")}${lbl(20, 148, "fracción de la longitud total")}</svg>`,
+  ];
+})();
+const DEV_PHASES = [
+  {k: "A", name: "Fecundación y desarrollo preimplantatorio", when: "Semana 1 tras la fecundación · estadios de Carnegie 1 a 4", items: ["Cigoto: una sola célula con dos pronúcleos dentro de la zona pelúcida.", "Segmentación en blastómeros, sin crecimiento del conjunto, hasta la mórula.", "Blastocisto: trofoblasto, masa celular interna y cavidad; eclosión de la zona pelúcida.", "Inicio de la implantación al final de la semana."]},
+  {k: "B", name: "Segunda semana: organización inicial", when: "Semana 2 · estadio 5", items: ["La implantación se completa.", "Disco embrionario bilaminar: epiblasto e hipoblasto.", "Cavidad amniótica y saco vitelino; estructuras extraembrionarias."]},
+  {k: "C", name: "Gastrulación y plan corporal", when: "Semana 3 · estadios 6 a 9", items: ["Línea primitiva y nodo.", "Tres capas germinales: ectodermo, mesodermo y endodermo.", "Ejes del cuerpo y notocorda; comienza la neurulación."]},
+  {k: "D", name: "Neurulación y organogénesis temprana", when: "Semanas 3 y 4 · estadios 9 a 13", items: ["Pliegues neurales que se cierran en el tubo neural.", "Somitas a ambos lados del eje.", "Plegamiento del embrión; el corazón empieza a latir; arcos faríngeos.", "Aparecen los esbozos de las extremidades."]},
+  {k: "E", name: "Periodo embrionario tardío", when: "Semanas 5 a 8 · estadios 14 a 23", items: ["Las extremidades se alargan y se diferencian manos y pies.", "La cara y los órganos principales toman forma.", "El estadio 23 cierra el periodo embrionario, hacia el día 56 tras la fecundación."]},
+  {k: "F", name: "Periodo fetal", when: "Semana 9 tras la fecundación hasta el nacimiento (unas 38 semanas; unas 40 de gestación)", items: ["9–12 semanas: la cabeza ocupa cerca de la mitad de la longitud; se diferencian los genitales externos.", "13–20 semanas: crecimiento rápido y osificación; la madre suele notar los movimientos hacia el final.", "21–29 semanas: aumento de peso; los pulmones empiezan a producir surfactante y a poder intercambiar gases.", "30–38 semanas: depósito de grasa, maduración funcional; al nacer la cabeza es cerca de un cuarto de la longitud."]},
+];
+function growthSvg() {
+  const S = D.atlas.stages.filter(s => s.n >= 14), mid = t => { const v = String(t).split("–").map(Number); return v.reduce((x, y) => x + y, 0) / v.length; };
+  const mx = Math.max(...S.map(s => mid(s.len))), w = 200 / S.length;
+  const bars = S.map((s, i) => { const h = 100 * mid(s.len) / mx; return `<rect x="${20 + i * w + 2}" y="${118 - h}" width="${w - 4}" height="${h}" rx="2" fill="var(--signal)" opacity=".8"><title>Estadio ${s.n}: ${s.len} mm</title></rect><text x="${20 + i * w + w / 2}" y="131" text-anchor="middle" fill="var(--mineral)" style="font:9px var(--f-display)">${s.n}</text>`; }).join("");
+  return `<svg viewBox="0 0 240 150" role="img" aria-label="Longitud del embrión por estadio de Carnegie, del 14 al 23, según la tabla del atlas">${bars}<text x="20" y="12" fill="var(--mineral)" style="font:10px var(--f-display)">longitud (mm), hasta ${fmt(mx, 0)} mm</text><text x="20" y="146" fill="var(--mineral)" style="font:10px var(--f-display)">estadio de Carnegie</text></svg>`;
+}
+(function devPhases() {
+  const cap = i => i === 4 ? "Datos tabulados de la tabla de Carnegie del atlas (puntos medios de cada intervalo). No son medidas de GEOVIDA." : "Ilustración conceptual dibujada para el portal. No es un espécimen ni una reconstrucción.";
+  $("#devPhases").innerHTML = DEV_PHASES.map((p, i) => `<article class="phase"><figure style="margin:0">${i === 4 ? growthSvg() : DEV_SVG[i]}<figcaption class="muted" style="font-size:.78rem; margin-top:.3rem">${cap(i)}</figcaption></figure>
+    <div><span class="k">FASE ${p.k}</span><h3 style="margin:.3rem 0 0">${esc(p.name)}</h3><p class="when">${esc(p.when)}</p><ul>${p.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("");
+})();
 
 /* ---------- atlas ---------- */
 inits.atlas = function () {
   const S = D.atlas.stages, PH = D.atlas.phases;
+  const opt = S.map(s => `<option value="${s.n}">Estadio ${s.n} · ${esc(s.age)} días</option>`).join("");
+  $("#cmpA").innerHTML = opt; $("#cmpB").innerHTML = opt; $("#cmpA").value = 10; $("#cmpB").value = 16;
+  const card = s => { const p = PH.find(q => q.stages.includes(s.n)); return `<p class="eyebrow">Estadio ${s.n} · ${esc(p ? p.name : "")}</p><p>${esc(s.features)}</p><dl class="kv"><dt>Edad tras la fecundación</dt><dd class="mono">${esc(s.age)} días</dd><dt>Edad gestacional</dt><dd class="mono">${esc(s.ga)} días</dd><dt>Longitud</dt><dd class="mono">${esc(s.len)} mm</dd></dl>`; };
+  const mid = t => { const v = String(t).split("–").map(Number); return v.reduce((a, b) => a + b, 0) / v.length; };
+  function cmp() { let a = S.find(s => s.n == $("#cmpA").value), b = S.find(s => s.n == $("#cmpB").value); if (a.n > b.n) [a, b] = [b, a];
+    $("#cmpAOut").innerHTML = card(a); $("#cmpBOut").innerHTML = card(b);
+    const la = mid(a.len), lb = mid(b.len), da = mid(b.age) - mid(a.age);
+    $("#cmpDelta").innerHTML = a.n === b.n ? "Elija dos estadios distintos." : `Del estadio ${a.n} al ${b.n} pasan unos <b>${fmt(da, 0)} días</b> y la longitud aproximada pasa de <b>${fmt(la, 1)}</b> a <b>${fmt(lb, 1)} mm</b> (×${fmt(lb / la, 1)}, con los puntos medios de los intervalos de la tabla). Los rasgos de cada tarjeta indican qué estructuras aparecen o se reorganizan. Datos tabulados, no medidas de GEOVIDA.`; }
+  $("#cmpA").addEventListener("change", cmp); $("#cmpB").addEventListener("change", cmp); cmp();
   $("#phaseLegend").innerHTML = PH.map(p => `<span><i style="background:${p.color}"></i>${esc(p.name)}</span>`).join("") + `<span><i style="background:var(--mineral)"></i>Periodo fetal</span>`;
   const tl = $("#timeline");
   const color = n => (PH.find(p => p.stages.includes(n)) || {}).color || "var(--line)";
@@ -1452,11 +1720,13 @@ function MeshViewer(canvas, verts, faces, opts = {}) {
       ctx.fillStyle = `rgb(${Math.round(30 + 40 * lum)},${Math.round(90 + 140 * lum)},${Math.round(120 + 120 * lum)})`; ctx.beginPath(); ctx.moveTo(P[a], P[a + 1]); ctx.lineTo(P[b], P[b + 1]); ctx.lineTo(P[cc], P[cc + 1]); ctx.closePath(); ctx.fill();
       if (wire) { ctx.strokeStyle = "rgba(10,20,35,.55)"; ctx.lineWidth = .6; ctx.stroke(); } else { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = .5; ctx.stroke(); } }
   }
-  canvas.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+  let auto = !!opts.auto && !RM;
+  canvas.addEventListener("pointerdown", e => { auto = false; drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+  if (opts.auto) (function spin() { if (!canvas.isConnected) return; if (auto && canvas.offsetParent !== null) { ry += .004; draw(); } requestAnimationFrame(spin); })();
   canvas.addEventListener("pointermove", e => { if (!drag) return; ry += (e.clientX - drag[0]) * .01; rx += (e.clientY - drag[1]) * .01; drag = [e.clientX, e.clientY]; draw(); });
   canvas.addEventListener("pointerup", () => drag = null);
   canvas.addEventListener("wheel", e => { e.preventDefault(); zoom = Math.min(3, Math.max(.4, zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1))); draw(); }, {passive: false});
-  canvas.addEventListener("keydown", e => { const m = {ArrowLeft: [0, -.15], ArrowRight: [0, .15], ArrowUp: [-.15, 0], ArrowDown: [.15, 0]}[e.key]; if (m) { e.preventDefault(); rx += m[0]; ry += m[1]; draw(); } });
+  canvas.addEventListener("keydown", e => { const m = {ArrowLeft: [0, -.15], ArrowRight: [0, .15], ArrowUp: [-.15, 0], ArrowDown: [.15, 0]}[e.key]; if (m) { e.preventDefault(); auto = false; rx += m[0]; ry += m[1]; draw(); } });
   addEventListener("resize", draw); draw();
   return {view(v) { [rx, ry] = {front: [0, 0], side: [0, Math.PI / 2], top: [Math.PI / 2, 0]}[v]; draw(); }, wire(on) { wire = on; draw(); }, draw,
     set(v, f) { load(v, f); draw(); }};
@@ -1529,6 +1799,53 @@ inits["motor-4d"].real = function () {
 };
 
 /* ---------- laboratorio guiado ---------- */
+
+/* ---------- inicio: héroe con mallas reales, ecosistema e investigaciones destacadas ---------- */
+(function heroReal() {
+  const S = runsOf("motor4d.serie_transversal")[0];
+  if (!S || S.status !== "ok") { $("#heroLabel").textContent = "Esta copia se generó sin las ejecuciones locales del motor; la reconstrucción 3D no está disponible."; return; }
+  const byId = Object.fromEntries(DEMO.runs.map(r => [r.id, r])), P = S.result.puntos, runs = S.input.origen.map(id => byId[id]);
+  let maxR = 0; for (const r of runs) { const v = DEMO.assets[r.id].verts, n = v.length / 3; let cx = 0, cy = 0, cz = 0; for (let i = 0; i < n; i++) { cx += v[3 * i]; cy += v[3 * i + 1]; cz += v[3 * i + 2]; } cx /= n; cy /= n; cz /= n; for (let i = 0; i < n; i++) maxR = Math.max(maxR, Math.hypot(v[3 * i] - cx, v[3 * i + 1] - cy, v[3 * i + 2] - cz)); }
+  const last = runs.length - 1, a = DEMO.assets[runs[last].id];
+  hero = MeshViewer($("#hero3d"), a.verts, a.faces, {fixedR: maxR, auto: true});
+  const chips = $("#heroStages");
+  chips.innerHTML = P.map((p, i) => `<button class="chip" data-hs="${i}" aria-pressed="${i === last}">${esc(p.estadio)}</button>`).join("");
+  function show(i) { const r = runs[i], p = P[i]; hero.set(DEMO.assets[r.id].verts, DEMO.assets[r.id].faces); $$("[data-hs]").forEach(b => b.setAttribute("aria-pressed", b.dataset.hs == i));
+    $("#heroLabel").textContent = `Reconstrucción 3D basada en datos · ratón ${p.estadio} (${p.dias} días post coito) · volumen ${fmt(p.volumen_mm3, 1)} mm³. Cada estadio es un embrión distinto, a la misma escala.`; }
+  chips.addEventListener("click", e => { const b = e.target.closest("[data-hs]"); if (b) show(+b.dataset.hs); });
+  show(last);
+  $("#heroCredit").innerHTML = `Superficie de la máscara publicada (marching cubes sobre una copia suavizada, solo para verla). Datos: Qiu et al. 2021, ecografía 3D de alta frecuencia de embriones de ratón, CC BY 4.0. <a href="#motor-4d">Serie completa en el motor 4D</a>.`;
+})();
+
+(function ecosystem() {
+  const E = D.engines, svg = $("#ecoSvg"), cx = 260, cy = 235;
+  const nodes = [["2d", 260, 85], ["3d", 410, 235], ["4d", 260, 385], ["5d", 110, 235]];
+  let g = `<circle cx="${cx}" cy="${cy}" r="205" fill="none" stroke="var(--violet)" stroke-width="1.5" stroke-dasharray="5 6"/>`;
+  g += `<text x="${cx}" y="${cy - 212}" text-anchor="middle" fill="var(--violet)" style="font:700 13px var(--f-display); letter-spacing:.12em">X · FIABILIDAD</text>`;
+  for (const [, x, y] of nodes) g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)" stroke-width="2"/>`;
+  g += `<line x1="260" y1="85" x2="410" y2="235" stroke="var(--line)"/><line x1="410" y1="235" x2="260" y2="385" stroke="var(--line)"/><line x1="260" y1="385" x2="110" y2="235" stroke="var(--line)"/><line x1="110" y1="235" x2="260" y2="85" stroke="var(--line)"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="52" fill="var(--panel)" stroke="var(--lumen)" stroke-width="1.5"/><text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--paper)" style="font:600 13px var(--f-display)">Datos</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="var(--mineral)" style="font:12px var(--f-display)">e imágenes</text>`;
+  for (const [k, x, y] of nodes) { const e = E[k];
+    g += `<a href="#${e.route}" aria-label="${esc(e.dim + " · " + e.name)}"><circle cx="${x}" cy="${y}" r="46" fill="var(--deep)" stroke="var(--signal)" stroke-width="1.8"/><text x="${x}" y="${y + 2}" text-anchor="middle" fill="var(--signal)" style="font:800 26px var(--f-display)">${esc(e.dim)}</text><text x="${x}" y="${y + 22}" text-anchor="middle" fill="var(--mineral)" style="font:11px var(--f-display)">${esc(e.short || "")}</text></a>`; }
+  g += `<a href="#semaforo" aria-label="Motor X: guardia, semáforo y certificado"><circle cx="440" cy="70" r="30" fill="var(--deep)" stroke="var(--violet)" stroke-width="1.8"/><text x="440" y="79" text-anchor="middle" fill="var(--violet)" style="font:800 24px var(--f-display)">X</text></a>`;
+  svg.innerHTML = g;
+  $("#ecoDesc").innerHTML = ["2d", "3d", "4d", "5d", "cert"].map(k => { const e = E[k];
+    return `<div class="dimrow"><b class="dimk">${esc(k === "cert" ? "X" : e.dim)}</b><div><a href="#${e.route}"><b>${esc(e.name)}</b></a> <span class="cls ${esc(e.cls)}">${esc(e.clsName)}</span><p>${esc(e.summary)}</p></div></div>`; }).join("");
+})();
+
+(function featured() {
+  const F = D.featured || [], el = $("#featured");
+  el.innerHTML = F.map((f, i) => `<article class="feat"><div class="featvis" id="fv${i}">${f.big ? `<div class="bignum">${esc(f.big)}<small>${esc(f.bigNote)}</small></div>` : ""}</div>
+    <div class="feattext"><p class="eyebrow">${esc(f.ids)} · ${esc(f.organism)}</p><h3 style="font-size:var(--s2, 1.5rem)">${esc(f.title)}</h3><span class="cls ${esc(f.cls)}">${esc(f.clsName)}</span>
+    <p>${f.result}</p><dl><dt>Organismo</dt><dd>${esc(f.organism)}</dd><dt>Modalidad</dt><dd>${esc(f.modality)}</dd><dt>Datos</dt><dd>${esc(f.data)}</dd><dt>Alcance</dt><dd>${esc(f.scope)}</dd></dl>
+    <p style="font-size:.9rem">${f.doc ? `<a href="${esc(f.doc)}" target="_blank" rel="noopener">Documento de resultados</a> · ` : ""}<a href="#${esc(f.route)}">${esc(f.routeName)}</a></p></div></article>`).join("");
+  F.forEach(async (f, i) => {
+    const box = $("#fv" + i);
+    if (f.vis === "hc18") { const r = runsOf("motor2d.hc18").find(r => DEMO.assets[r.id] && DEMO.assets[r.id].img); if (!r) return; const a = DEMO.assets[r.id], im = await loadImg(a.img), cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d"); c.drawImage(im, 0, 0); polys(c, a.ref || [], [1, 1, 0, 0], css("--warn"), [6, 4]); polys(c, a.mask || [], [1, 1, 0, 0], css("--signal")); box.appendChild(cv); box.insertAdjacentHTML("beforeend", `<p class="label" style="position:absolute; left:.6rem; bottom:.4rem; margin:0; font-size:.78rem; background:var(--panel); padding:.2rem .45rem; border-radius:3px">HC18 · contorno del motor y anotación del conjunto</p>`); }
+    if (f.vis === "qiu") { const r = runsOf("motor3d.qiu2021").find(r => DEMO.assets[r.id] && DEMO.assets[r.id].planes); if (!r) return; const pl = DEMO.assets[r.id].planes.sagital, im = await loadImg(pl.img), cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d"); c.drawImage(im, 0, 0); polys(c, pl.mask, [1, 1, 0, 0], css("--signal")); box.appendChild(cv); box.insertAdjacentHTML("beforeend", `<p class="label" style="position:absolute; left:.6rem; bottom:.4rem; margin:0; font-size:.78rem; background:var(--panel); padding:.2rem .45rem; border-radius:3px">Corte sagital real con el contorno de la máscara publicada</p>`); }
+  });
+})();
+
 inits.laboratorio = async function () {
   let live = false, demos = [];
   try { const r = await fetch("api/health", {cache: "no-store"}); live = r.ok && (await r.json()).estado === "ok"; } catch (e) { live = false; }

@@ -60,7 +60,27 @@ def test_no_email_address_is_published_but_the_project_one(page):
 
 def test_hero_carries_brand_motto_and_two_entry_points(page):
     assert 'class="brand-hero"' in page and "El futuro está en nuestras manos." in page
-    assert "Explorar GEOVIDA" in page and "Ingresar al Research Lab" in page
+    assert "Explorar las investigaciones" in page and "Ingresar al Research Lab" in page
+
+
+def test_version_does_not_dominate_the_hero(page):
+    """Mandato V9 §3: la versión 1.0.0 no es el título ni el mensaje de la portada."""
+    hero = page.split('<div class="hero">')[1].split('id="que-es"')[0]
+    assert "1.0.0" not in hero and "v1.0" not in hero
+
+
+def test_team_names_and_motor_x_are_the_author_decisions(page):
+    about = page.split('data-view="acerca"')[1].split('data-view="atlas"')[0]
+    for name in ("Benjamín F. Ugarte Trelles", "Fran Eduardo Guanacuni", "Darío Alata Quispe"):
+        assert name in about
+    assert about.count("Colaborador del proyecto GEOVIDA") == 2
+    x = page.split('data-view="semaforo"')[1].split('data-view="fronteras"')[0]
+    assert "Motor X" in x and "no es una certificación sanitaria" in x.lower() or "Una certificación sanitaria" in x
+
+
+def test_human_development_labels_illustrations_and_age_conventions(page):
+    atlas = page.split('data-view="atlas"')[1].split('data-view="motores"')[0]
+    assert "Ilustraciones conceptuales" in atlas and "Edad gestacional" in atlas and "No son semanas" in atlas
 
 
 def test_roadmap_keeps_clinical_use_as_future_and_states_no_affiliation(page):
@@ -88,7 +108,7 @@ def test_who_figures_carry_source_date_population_and_link(data):
 
 
 def test_founder_role_and_no_invented_affiliation(page):
-    assert "Benjamín Fabián Ugarte Trelles" in page and "Founder and Project Lead" in page
+    assert "Benjamín F. Ugarte Trelles" in page and "Fundador e impulsor de GEOVIDA" in page
     assert "no tiene afiliaciones" in page
     assert "Perelman" not in page
 

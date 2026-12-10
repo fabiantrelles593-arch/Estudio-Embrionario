@@ -130,7 +130,7 @@ def engines(studies: list[dict]) -> dict:
                  "steps": [0, 1, 2, 3, 4, 6], "flag": "",
                  "evidence": ev([("H9, H10", "semáforo de topología y guardia de dominio, en simulación")],
                                 "<p>El margen topológico (<code>geovida.topomargin</code>) se contrastó con la persistencia calculada por GUDHI. La característica de Euler se comprueba con un recuento independiente de vértices, aristas y caras.</p>")},
-        "cert": {"route": "semaforo", "dim": "◐", "name": "Certificado de fiabilidad", "math": "s_flip, s_fit, guardia de dominio",
+        "cert": {"route": "semaforo", "dim": "X", "name": "Motor X · Fiabilidad (guardia, semáforo y certificado)", "math": "s_flip, s_fit, guardia de dominio",
                  "summary": "Verde, amarillo o rojo sobre la medida: estable, con la forma esperada y dentro del dominio, o abstención.",
                  "steps": [0, 1, 2, 3, 4, 5], "flag": "",
                  "evidence": ""},
@@ -574,13 +574,62 @@ def demo_payload() -> dict | None:
     return {"runs": json.loads(runs.read_text(encoding="utf-8")), "assets": json.loads(assets.read_text(encoding="utf-8"))}
 
 
+# Clasificación de capacidades del mandato V9 §4.2. Se asigna a mano desde la evidencia de cada motor (campo
+# "evidence" y docs/clinico/TRAZABILIDAD.md); no se deduce de los escalones.
+CAPABILITY = {
+    "op": "Operativo", "ex": "Experimental", "dev": "En desarrollo", "inv": "En investigación",
+    "plan": "Planificado", "ne": "No evaluado",
+}
+ENGINE_CLASS = {
+    "2d": ("ex", "plano"), "3d": ("ex", "volumen"), "4d": ("ex", "tiempo"), "5d": ("ex", "escala"),
+    "topo": ("op", "topología"), "cert": ("ex", "fiabilidad"), "mt": ("inv", "variación"),
+}
+
+# Investigaciones destacadas del inicio (mandato V9 §11.5). Cada cifra está en el documento de resultados enlazado.
+FEATURED = [
+    {"ids": "H27 · H28", "sid": "H27", "organism": "Humano (feto)", "title": "Circunferencia cefálica en ecografía 2D, con un certificado que puede abstenerse",
+     "result": "Con el instrumento congelado, <b>3 de 187</b> luces verdes fallan en HC18 (1,6 %) y <b>36 de 824</b> en otros centros (4,4 %).",
+     "modality": "Ecografía fetal 2D, plano de la cabeza", "data": "HC18 (CC BY 4.0) y Multicentre Fetal Biometry v2 (CC BY-NC-SA 4.0), públicos y anonimizados",
+     "scope": "Solo la cabeza fetal. Validación analítica parcial; no es validación clínica", "cls": "ex", "vis": "hc18",
+     "route": "motor-2d", "routeName": "Motor 2D"},
+    {"ids": "Qiu 2021 · motor 3D", "sid": None, "organism": "Ratón", "title": "Volumen, superficie y topología de embriones reconstruidos por ecografía de alta frecuencia",
+     "result": "El motor lee el volumen, comprueba sus cabeceras, mide la máscara publicada y construye la malla. La serie de estadios ordena <b>embriones distintos</b>; no sigue a uno solo.",
+     "modality": "Ecografía 3D de alta frecuencia", "data": "Qiu et al. 2021 (CC BY 4.0); máscaras de los autores del conjunto",
+     "scope": "Ejecución exploratoria del motor; sin seguimiento longitudinal", "cls": "ex", "vis": "qiu",
+     "route": "motor-3d", "routeName": "Motor 3D"},
+    {"ids": "H36", "sid": "H36", "organism": "Tribolium castaneum (insecto)", "title": "Error de estadificación con tiempo real conocido",
+     "result": "A partir de los inicios de sucesos anotados por los autores del conjunto, el error de estadificación vale <b>σ_s = 0,20</b> (IC 0,13–0,26), dentro del rango que había simulado H2.",
+     "modality": "Metadatos de microscopía de lámina de luz; no se usan imágenes", "data": "SLICE-2, Krämer, Münster y Strobl 2026 (CC BY 4.0)",
+     "scope": "Una especie de insecto; nada se traslada a mamíferos ni a humanos", "cls": "ex", "big": "σ_s = 0,20", "bigNote": "15 embriones, medida única el 8 dic 2026",
+     "route": "motor-4d", "routeName": "Motor 4D"},
+    {"ids": "H29", "sid": "H29", "organism": "Humano (feto)", "title": "La guardia, puesta a prueba fuera de su propósito",
+     "result": "Ante barridos de abdomen para los que no se calibró, el sistema <b>se abstiene en casi 9 de cada 10 imágenes</b>. No se afirma que mida la circunferencia abdominal.",
+     "modality": "Barridos ecográficos a ciegas de abdomen", "data": "ACOUSLIC-AI (CC BY-NC-SA 4.0), 60 casos",
+     "scope": "Prueba de estrés de la guardia; uso deliberadamente fuera de propósito", "cls": "ex", "big": "≈ 9 de 10", "bigNote": "imágenes con abstención fuera del dominio",
+     "route": "semaforo", "routeName": "Motor X · Fiabilidad"},
+]
+
+
+def featured_payload(studies: list[dict]) -> list[dict]:
+    out = []
+    for f in FEATURED:
+        g = dict(f)
+        g["clsName"] = CAPABILITY[f["cls"]]
+        doc = study_doc(studies, f["sid"]) if f["sid"] else None
+        g["doc"] = f"{GH}{doc}" if doc else None
+        out.append(g)
+    return out
+
+
 def build_data() -> dict:
     catalog = pb.load_catalog()
     studies = pb.load_studies()
     eng = engines(studies)
+    for k, (c, short) in ENGINE_CLASS.items():
+        eng[k].update(cls=c, clsName=CAPABILITY[c], short=short)
     data = {
         "built": dt.date.today().isoformat(),
-        "engines": eng, "flow": FLOW, "facts": FACTS, "atlas": atlas_payload(), "cert": CERT,
+        "engines": eng, "featured": featured_payload(studies), "capability": CAPABILITY, "flow": FLOW, "facts": FACTS, "atlas": atlas_payload(), "cert": CERT,
         "factors": FACTORS, "mtText": mt_text(studies), "lines": lines(studies),
         "studies": studies_payload(studies), "catalog": catalog["conjuntos"], "refs": refs_payload(),
         "passages": passages(catalog, studies), "abstainC": ABSTAIN_C,
