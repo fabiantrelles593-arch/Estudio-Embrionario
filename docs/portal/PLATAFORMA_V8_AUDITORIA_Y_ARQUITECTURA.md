@@ -33,7 +33,7 @@
 | Hoja de ruta, colaboración, ruta clínica futura | **Hecho el 9 dic** [HV] | vista `hoja-de-ruta` | — |
 | Textos legales | Borradores | vista `legal`, `docs/portal/LEGAL_BORRADORES.md` | Revisión adulta y jurídica [DA] |
 | Trazabilidad web → motor | Existe y se prueba | `docs/portal/TRAZABILIDAD_PORTAL.md`, `tests/test_trazabilidad_portal.py` | Filas de las vistas nuevas |
-| Multipágina, SEO, sitemap, dominio | **Exportación hecha el 9 dic** [HV] | `scripts/portal_multipage.py`, `docs/portal/PUBLICACION_PUBLICA.md` §2 bis | Alojamiento y dominio [DA]; imágenes como archivos |
+| Multipágina, SEO, sitemap, dominio | **Exportación y publicación en https://geovida.netlify.app hechas el 9 dic** [HV] | `scripts/portal_multipage.py`, `docs/portal/PUBLICACION_PUBLICA.md` §2 bis y §2 ter | Dominio propio [DA]; imágenes como archivos |
 | Accesibilidad WCAG 2.2 AA | Parcial: foco, teclado en el visor, `prefers-reduced-motion`, temas | plantilla | Auditoría completa con lector de pantalla |
 
 ## 3. Principios que no cambian
@@ -109,7 +109,7 @@ servidor, y esa afirmación se puede comprobar en el navegador. C solo si B no b
 | **D (hecha el 9 dic)** | Exportación multipágina con SEO (`scripts/portal_multipage.py`); canónicos y sitemap a la espera del dominio | Publicarla, sí |
 | **E (hecha el 9 dic)** | Pyodide en local: 108 de 108 números iguales a CPython; 47 MiB y 33 s en la primera carga; sin la red de H27 (`PRUEBA_PYODIDE.md`) | Publicarlo, sí |
 | F | Asistente con modelo de lenguaje | Sí |
-| G | Publicación oficial con alojamiento y dominio | Sí |
+| **G (alojamiento hecho el 9 dic)** | Publicado en https://geovida.netlify.app (gratuito). Dominio propio: pendiente | Sí, para el dominio |
 
 ## 6. Lo que no se afirma
 
