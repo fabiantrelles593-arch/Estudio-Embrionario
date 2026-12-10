@@ -154,9 +154,10 @@ main{min-height:70vh}
 .timeline button[aria-pressed="true"]{background:var(--raise); outline:1px solid var(--signal)}
 .legend{display:flex; flex-wrap:wrap; gap:.8rem; font:500 .72rem var(--f-mono); color:var(--mineral)}
 .legend i{display:inline-block; width:.8rem; height:.8rem; border-radius:2px; margin-right:.3rem; vertical-align:-1px}
-dl.kv{display:grid; grid-template-columns:auto minmax(0,1fr); gap:.45rem 1rem; margin:0}
+dl.kv{display:grid; grid-template-columns:minmax(0,max-content) minmax(0,1fr); gap:.45rem 1rem; margin:0; min-width:0}
+@media (max-width:480px){dl.kv{grid-template-columns:minmax(0,1fr)} dl.kv dd{margin-bottom:.35rem}}
 dl.kv dt{font:500 .76rem var(--f-mono); color:var(--mineral)}
-dl.kv dd{margin:0}
+dl.kv dd{margin:0; min-width:0; overflow-wrap:anywhere}
 
 /* laboratorio de motores */
 .labgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
@@ -335,6 +336,47 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
 .propbars .bar{display:grid; grid-template-columns:7rem minmax(0,1fr); gap:.6rem; align-items:center; font-size:.88rem}
 .propbars .bar span.track{display:flex; height:1.1rem; border-radius:3px; overflow:hidden; border:1px solid var(--line)}
 .propbars .bar i{display:block; height:100%}
+.stbars{display:grid; gap:.45rem; max-width:60rem}
+.stbars button{display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr) 2.5rem; gap:.7rem; align-items:center; background:none; border:0; padding:.15rem 0; color:inherit; font:inherit; text-align:left; cursor:pointer}
+.stbars button[aria-pressed="true"] .lab{font-weight:700; color:var(--signal)}
+.stbars .track{height:.9rem; background:var(--raise); border-radius:3px; overflow:hidden}
+.stbars .track i{display:block; height:100%; border-radius:0 4px 4px 0; background:var(--signal)}
+.stbars .num{font:600 .85rem var(--f-mono, ui-monospace, monospace); text-align:right}
+@media (max-width:600px){.stbars button{grid-template-columns:minmax(0,1fr) 2.5rem}.stbars .track{grid-column:1 / -1; grid-row:2}}
+.st-badge{display:inline-block; font:600 .74rem/1.2 var(--f-mono, ui-monospace, monospace); letter-spacing:.03em; padding:.25rem .5rem; border-radius:3px; border:1px solid currentColor}
+.st-apoyado{color:var(--ok, #1f8a5b)} .st-no_apoyado,.st-contrario{color:var(--bad, #b5452f)} .st-no_evaluable,.st-no_interpretable,.st-no_concluyente{color:var(--warn, #9a6b00)}
+.st-limitaciones{color:var(--violet)} .st-en_curso,.st-pendiente_datos{color:var(--lumen)} .st-archivado,.st-verificado{color:var(--mineral)}
+.reg{display:grid; gap:.6rem}
+.regrow{display:grid; grid-template-columns:6.5rem minmax(0,1fr) minmax(0,13rem); gap:1rem; align-items:start; padding:1rem; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); color:inherit; text-decoration:none}
+.regrow:hover,.regrow:focus-visible{border-color:var(--signal)}
+.regrow .id{font:700 .95rem var(--f-mono, ui-monospace, monospace); color:var(--signal)}
+.regrow h3{margin:0 0 .25rem; font-size:1.02rem} .regrow p{margin:0; font-size:.9rem}
+.regrow .meta{font-size:.82rem; color:var(--mineral); margin-top:.3rem}
+@media (max-width:700px){.regrow{grid-template-columns:minmax(0,1fr)}}
+.regfilters{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:1rem 0}
+.regfilters select,.regfilters input{padding:.45rem .55rem; background:var(--raise); color:var(--paper); border:1px solid var(--line); border-radius:4px; font:inherit; max-width:100%}
+.evtags{display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.4rem}
+.evtags span{font-size:.74rem; padding:.15rem .4rem; border-radius:3px; background:var(--raise); color:var(--mineral)}
+.ficha-head{display:grid; gap:.6rem; margin-bottom:1.5rem}
+.chain{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.5rem; margin:0; padding:0}
+.chain li{list-style:none; border:1px solid var(--line); border-radius:var(--r); padding:1rem; background:var(--panel); position:relative}
+.chain li b{display:block; font-family:var(--f-display); margin-bottom:.3rem}
+.chain li span{font-size:.88rem}
+@media (max-width:760px){.chain{grid-template-columns:minmax(0,1fr)}}
+.whofig{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem}
+@media (max-width:760px){.whofig{grid-template-columns:minmax(0,1fr)}}
+.whofig div{border-left:3px solid var(--signal); padding:.4rem 0 .4rem 1rem}
+.whofig .v{font:700 clamp(1.8rem,4vw,2.6rem)/1.05 var(--f-display); display:block}
+.whofig p{margin:.35rem 0 0; font-size:.9rem}
+.capgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem}
+@media (max-width:760px){.capgrid{grid-template-columns:minmax(0,1fr)}}
+.capgrid div{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.6rem; align-items:start; padding:.75rem .9rem; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); font-size:.92rem}
+.emb3d{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+@media (max-width:860px){.emb3d{grid-template-columns:minmax(0,1fr)}}
+.emb3d figure{margin:0; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); padding:.8rem; display:grid; gap:.6rem; min-width:0}
+.emb3d canvas{width:100%; aspect-ratio:1/1; max-width:min(100%,34rem); margin-inline:auto; background:radial-gradient(circle at 50% 40%, var(--raise), var(--deep)); border-radius:4px; touch-action:none; cursor:grab; display:block}
+.emb3d .ctl{display:flex; flex-wrap:wrap; gap:.4rem; align-items:center}
+.emb3d .ctl select{padding:.4rem; background:var(--raise); color:var(--paper); border:1px solid var(--line); border-radius:4px; font:inherit}
 .closing{padding-block:5rem 4rem; text-align:center; display:grid; gap:1.2rem; justify-items:center; border-top:1px solid var(--line)}
 .closing .brand-hero{font:800 clamp(2.8rem,9vw,6rem)/.95 var(--f-display); letter-spacing:.06em; margin:0}
 .closing .brand-hero span{color:var(--signal)}
@@ -366,6 +408,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <a href="#fronteras">Líneas de investigación</a>
       <a href="#biblioteca">Publicaciones</a>
       <a href="#geovida-ai">GEOVIDA AI</a>
+      <a href="#impacto">Ciencia e impacto</a>
       <a href="#hoja-de-ruta">Hoja de ruta</a>
     </nav>
     <button class="theme-btn" id="themeBtn" aria-label="Cambiar entre tema claro y oscuro">tema</button>
@@ -444,7 +487,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
     <section class="section" aria-labelledby="featTitle">
       <p class="eyebrow">Investigaciones destacadas</p>
       <h2 id="featTitle">Estudios reales, con su organismo, sus datos y un alcance distinto cada uno.</h2>
-      <p class="muted" style="max-width:76ch">Cuatro de los 37 estudios registrados. Ninguno valida una aplicación clínica, y los estudios en animales no validan nada en humanos. La lista completa, con los resultados negativos y los no evaluables, está en <a href="#evidencia">Estudios</a>.</p>
+      <p class="muted" style="max-width:76ch">Cuatro de los <span id="featN">60</span> estudios del registro. Ninguno valida una aplicación clínica, y los estudios en animales no validan nada en humanos. La lista completa, con los resultados negativos y los no evaluables, está en <a href="#evidencia">Estudios</a>.</p>
       <div class="featured" id="featured"></div>
     </section>
     <section class="section" aria-labelledby="impactTitle">
@@ -452,6 +495,20 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <h2 id="impactTitle">Por qué importa medir bien el desarrollo.</h2>
       <div class="facts" id="facts"></div>
       <p class="muted" style="max-width:72ch">Estas cifras describen la carga de los trastornos congénitos en el mundo; no significan que todos se puedan prevenir ni que un software los detecte. Estudiar cómo se forman las estructuras exige medirlas de forma reproducible y saber cuándo una medida no es fiable. Ahí trabaja GeoVida: herramientas que pueden ayudar a investigar y caracterizar alteraciones del desarrollo.</p>
+      <p><a class="btn" href="#impacto">Ciencia e impacto: el problema, la necesidad y lo que es nuevo</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="devPrevTitle">
+      <div class="two">
+        <div class="prose">
+          <p class="eyebrow">Desarrollo humano</p>
+          <h2 id="devPrevTitle">Del cigoto al periodo fetal, con cada figura rotulada.</h2>
+          <p>Seis fases explicadas con esquemas, las tres formas de contar la edad, los 23 estadios de Carnegie y seis embriones humanos en 3D (estadios 12 a 23) para girar y comparar. Los modelos 3D son segmentaciones de referencia de la Carnegie Collection publicadas por NIH 3D (CC BY 4.0), no datos de GEOVIDA.</p>
+          <p><a class="btn primary" href="#atlas">Explorar el desarrollo humano</a></p>
+        </div>
+        <figure style="margin:0"><canvas id="devPrev" style="width:100%; max-width:26rem; aspect-ratio:1/1; display:block; margin-inline:auto; touch-action:none; cursor:grab" tabindex="0" aria-label="Modelo 3D de referencia de un embrión humano en el estadio 16 de Carnegie. Arrastre para girarlo."></canvas>
+          <figcaption class="muted" style="font-size:.84rem; text-align:center">Estadio 16 de Carnegie · modelo de referencia, NIH 3D 3DPX-016953 (CC BY 4.0)</figcaption></figure>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="galTitle">
@@ -607,8 +664,8 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
     <div class="pagehead">
       <p class="eyebrow">Desarrollo humano · del cigoto al periodo fetal</p>
       <h1>Seis fases, de una sola célula a un feto a término.</h1>
-      <p class="lede">Un recorrido didáctico por el desarrollo humano, con las edades bien distinguidas. Las figuras son esquemas dibujados para este portal; no son especímenes ni reconstrucciones. GEOVIDA no ha medido embriones humanos tempranos: sus datos humanos son ecografías fetales públicas de cabeza y abdomen.</p>
-      <div class="statusline"><span class="tag doc">Datos tabulados de una fuente pública</span><span class="tag synth">Ilustraciones conceptuales</span><span class="tag doc">Sin imágenes de embriones humanos</span></div>
+      <p class="lede">Un recorrido didáctico por el desarrollo humano, con las edades bien distinguidas. Cada figura dice qué es: los esquemas de las fases son ilustraciones conceptuales dibujadas para este portal, y los modelos 3D de los estadios 12 a 23 son segmentaciones de referencia publicadas por NIH 3D. GEOVIDA no ha medido embriones humanos tempranos: sus datos humanos son ecografías fetales públicas de cabeza y abdomen.</p>
+      <div class="statusline"><span class="tag doc">Datos tabulados de una fuente pública</span><span class="tag synth">Ilustraciones conceptuales</span><span class="tag doc">Modelos 3D de referencia (NIH 3D, CC BY 4.0)</span></div>
     </div>
 
     <section class="section" style="border-top:0; padding-top:0" aria-labelledby="agesTitle">
@@ -624,6 +681,20 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <h2 id="phasesTitle">Las seis fases</h2>
       <div class="phases" id="devPhases"></div>
       <p class="muted" style="font-size:.86rem; max-width:80ch">Rasgos parafraseados de la tabla de estadios de Carnegie usada en el atlas (fuente al pie de cada estadio) y, para el periodo fetal, de los intervalos descriptivos de Moore, Persaud y Torchia, <i>The Developing Human</i>, capítulo del periodo fetal. Son orientativos: verifique con la fuente antes de citarlos.</p>
+    </section>
+
+    <section class="section" aria-labelledby="emb3dTitle" id="emb3dSec">
+      <p class="eyebrow">Modelos 3D de referencia · estadios de Carnegie 12 a 23</p>
+      <h2 id="emb3dTitle">Embriones humanos reconstruidos de cortes histológicos</h2>
+      <p style="max-width:80ch">Seis segmentaciones tridimensionales de embriones de la Carnegie Collection of Embryology, publicadas por NIH 3D con licencia CC BY 4.0. Gírelas con el ratón, el dedo o las flechas; la rueda acerca. Elija un estadio en cada visor para compararlos.</p>
+      <p class="statusline"><span class="tag doc">Modelo de referencia anatómica</span><span class="tag synth">No son datos ni medidas de GEOVIDA</span><span class="tag doc">Sin escala: las unidades no están declaradas</span></p>
+      <div class="emb3d">
+        <figure><div class="ctl"><label class="muted" for="embA">Visor 1</label><select id="embA"></select><button class="chip" data-emb="0" data-v="front">Frente</button><button class="chip" data-emb="0" data-v="side">Lado</button><button class="chip" data-emb="0" data-w>Malla</button></div>
+          <canvas id="embCanA" tabindex="0" aria-label="Modelo 3D del estadio elegido en el visor 1. Use las flechas para girarlo."></canvas><figcaption id="embCapA" class="muted" style="font-size:.88rem"></figcaption></figure>
+        <figure><div class="ctl"><label class="muted" for="embB">Visor 2</label><select id="embB"></select><button class="chip" data-emb="1" data-v="front">Frente</button><button class="chip" data-emb="1" data-v="side">Lado</button><button class="chip" data-emb="1" data-w>Malla</button></div>
+          <canvas id="embCanB" tabindex="0" aria-label="Modelo 3D del estadio elegido en el visor 2. Use las flechas para girarlo."></canvas><figcaption id="embCapB" class="muted" style="font-size:.88rem"></figcaption></figure>
+      </div>
+      <p class="muted" style="font-size:.84rem; margin-top:.8rem" id="embCredit"></p>
     </section>
 
     <section class="section" aria-labelledby="cmpTitle">
@@ -1034,11 +1105,133 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <div class="gallery" id="evGallery"></div>
       <p class="muted" style="font-size:.88rem">Pez cebra: el proyecto no tiene imágenes ni experimentos registrados de pez cebra. Si existen archivos con su permiso de uso, se prepararán sus fichas; aquí no se inventa ninguno.</p>
     </section>
-    <h2 style="margin-bottom:1rem">Estudios</h2>
-    <div class="filters"><input type="search" id="evq" placeholder="Buscar en preguntas y resultados" aria-label="Buscar estudios">
-      <button class="chip" data-evs="all" aria-pressed="true">Todos</button><button class="chip" data-evs="done" aria-pressed="false">Cerrados</button><button class="chip" data-evs="open" aria-pressed="false">Abiertos</button>
-      <span class="muted mono" id="evn"></span></div>
-    <div class="rows" id="evRows"></div>
+    <section class="section" aria-labelledby="regTitle">
+      <p class="eyebrow">Centro de investigaciones</p>
+      <h2 id="regTitle">Todos los estudios, con su resultado tal como salió.</h2>
+      <p class="muted" style="max-width:80ch">Cada estudio tiene una página con su pregunta, sus datos, su veredicto, sus limitaciones y los enlaces a su preregistro, su código, sus pruebas y su documento de resultados. «No evaluable» no es «no apoyado»: significa que no se cumplieron las condiciones para medir. El estado y el tipo de evidencia están escritos a mano en <code>portal/estudios.json</code> a partir de los documentos de resultados; el portal no los deduce.</p>
+      <h3 style="margin-top:1.4rem">Resultados por estado</h3>
+      <div class="stbars" id="regBars" role="group" aria-label="Filtrar por estado"></div>
+      <div class="regfilters">
+        <input type="search" id="regQ" placeholder="Buscar por código, título o resultado" aria-label="Buscar estudios">
+        <select id="regG" aria-label="Grupo"></select><select id="regE" aria-label="Tipo de evidencia"></select><select id="regM" aria-label="Motor"></select>
+        <span class="muted mono" id="regN" aria-live="polite"></span>
+      </div>
+      <div class="reg" id="regRows"></div>
+      <p class="muted" style="font-size:.86rem; margin-top:1rem" id="regExcl"></p>
+    </section>
+  </div>
+</section>
+
+<!-- ============================== CIENCIA E IMPACTO ============================== -->
+<section class="view" data-view="impacto" hidden aria-label="Ciencia e impacto">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Ciencia e impacto</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Ciencia e impacto</p>
+      <h1>Por qué importa medir bien la forma del desarrollo.</h1>
+      <p class="lede">Un problema de salud mundial, una necesidad científica concreta y lo que GEOVIDA puede aportar hoy, separados para que ninguna promesa ocupe el lugar de la evidencia.</p>
+    </div>
+
+    <ol class="chain" aria-label="Del problema a las posibilidades">
+      <li><b>Problema mundial</b><span>Los trastornos congénitos causan cientos de miles de muertes infantiles al año, con una carga desigual.</span></li>
+      <li><b>Necesidad científica</b><span>Estudiar el desarrollo exige medidas comparables, con su error conocido.</span></li>
+      <li><b>Propuesta de GEOVIDA</b><span>Medir la forma con geometría y topología y decir cuándo esa medida es fiable.</span></li>
+      <li><b>Evidencia actual</b><span>Estudios en ratón, en un insecto y en ecografía fetal pública, con sus negativos.</span></li>
+      <li><b>Posibilidades futuras</b><span>Herramientas de investigación reproducibles; cualquier uso clínico requiere validación aparte.</span></li>
+    </ol>
+
+    <section class="section" aria-labelledby="whoFactsTitle">
+      <p class="eyebrow">1 · El problema mundial</p>
+      <h2 id="whoFactsTitle">Trastornos congénitos: lo que dice la Organización Mundial de la Salud</h2>
+      <div class="whofig">
+        <div><span class="v">240 000</span><p>recién nacidos mueren cada año en el mundo, en sus primeros 28 días, por trastornos congénitos (estimación).</p></div>
+        <div><span class="v">170 000</span><p>muertes más de niños de 1 mes a 5 años se atribuyen a trastornos congénitos.</p></div>
+        <div><span class="v">≈ 94 %</span><p>de los trastornos congénitos <b>graves</b> se producen en países de ingresos bajos y medianos (estimación). No es el 94 % de todos los trastornos congénitos.</p></div>
+      </div>
+      <p class="muted" style="font-size:.86rem; margin-top:1rem">Fuente: OMS, nota descriptiva «Congenital disorders», fechada el 27 de febrero de 2023 (<a href="https://www.who.int/news-room/fact-sheets/detail/birth-defects" target="_blank" rel="noopener">who.int</a>), consultada el 9 dic 2026. La misma nota resume también que nueve de cada diez niños nacidos con un trastorno congénito grave están en esos países.</p>
+      <div class="two" style="margin-top:1.5rem">
+        <div class="prose">
+          <h3>Las causas son varias, y a menudo desconocidas</h3>
+          <p>Según la OMS, una minoría se debe a alteraciones genéticas (cromosómicas o de un solo gen). Otras se relacionan con infecciones de la madre (sífilis, rubéola, zika), deficiencias nutricionales (yodo, folato), diabetes materna, algunos fármacos, el alcohol, la radiación o ciertos contaminantes. <b>La mayoría de los trastornos congénitos no tiene una causa conocida</b>, entre ellos muchas cardiopatías congénitas, la fisura labiopalatina o el pie zambo.</p>
+          <p>Los ingresos bajos actúan sobre todo de forma indirecta: menos acceso a alimentos nutritivos, más exposición a infecciones y alcohol, y peor acceso a la atención sanitaria y al cribado. La atención y la cirugía disponibles también varían entre países y entre niveles del sistema de salud. Parte de estos trastornos se puede prevenir (ácido fólico, yodo, vacuna contra la rubéola, control de la diabetes, cribado de infecciones).</p>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:.6rem">Factores que la OMS asocia a la desigualdad</h3>
+          <ul style="margin:0; padding-left:1.1rem; font-size:.93rem">
+            <li>Acceso desigual a la atención prenatal y al cribado</li>
+            <li>Nutrición materna (yodo, folato)</li>
+            <li>Infecciones durante el embarazo</li>
+            <li>Exposición a alcohol, fármacos, radiación y contaminantes</li>
+            <li>Acceso a prevención (vacunas, suplementos)</li>
+            <li>Acceso al tratamiento y a la cirugía</li>
+          </ul>
+          <p class="muted" style="font-size:.86rem; margin-top:.8rem">GEOVIDA no trabaja sobre estas causas ni sobre la atención clínica. Se citan para situar el problema, no como algo que el software resuelva.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="needTitle">
+      <p class="eyebrow">2 · La necesidad científica</p>
+      <h2 id="needTitle">Una medida de imagen también tiene error</h2>
+      <div class="two">
+        <div class="prose">
+          <p>La investigación del desarrollo depende de imágenes y de lo que se mide en ellas. El mismo embrión puede dar números distintos según cómo se adquirió y procesó la imagen. Si ese error no se conoce, dos medidas pueden parecer diferentes por razones técnicas, o iguales cuando no lo son.</p>
+          <p>GEOVIDA lo ha visto en sus propios datos: en H37 el motor 2D se equivocó un 11,2 % de mediana en ecografía real; en P3 la parte técnica de la variación es mayor en las estructuras pequeñas; en ONTO-MAP y MORPHO-TRACE la diferencia entre dos estadios coincide con la diferencia entre dos atlas.</p>
+        </div>
+        <div class="panel"><h3 style="margin-bottom:.6rem">Qué puede alterar una medida</h3>
+          <p style="font-size:.93rem">Resolución y espaciado de vóxel · desenfoque · ruido y moteado · contraste · modalidad · segmentación · región de interés elegida · variabilidad entre observadores · escala de análisis · calidad de la referencia · condiciones de adquisición.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="answerTitle">
+      <p class="eyebrow">3 · La respuesta de GEOVIDA</p>
+      <h2 id="answerTitle">Doce capacidades, cada una con su estado real</h2>
+      <p class="muted" style="max-width:80ch">El objetivo no es resolver los trastornos congénitos. Es construir herramientas y procedimientos de investigación que, tras validaciones adicionales, puedan servir a otras líneas biomédicas.</p>
+      <div class="capgrid">
+          <div><a href="#datos">Organizar datos e imágenes con su procedencia y licencia</a><span class="cls op">Hecho</span></div>
+          <div><a href="#motor-3d">Describir estructuras con geometría (área, volumen, superficie)</a><span class="cls ex">Experimental</span></div>
+          <div><a href="#topologia">Analizar la topología (números de Betti, característica de Euler)</a><span class="cls op">Operativo</span></div>
+          <div><a href="#morpho-trace">Cuantificar forma con morfometría y landmarks</a><span class="cls ex">Experimental</span></div>
+          <div><a href="#e-p3">Comparar estructuras entre especímenes</a><span class="cls ex">Experimental</span></div>
+          <div><a href="#motor-4d">Explorar transformaciones en el tiempo</a><span class="cls ex">Experimental</span></div>
+          <div><a href="#motor-5d">Incorporar la escala de medición como variable</a><span class="cls ex">Experimental</span></div>
+          <div><a href="#morpho-trace">Separar fuentes de incertidumbre técnica y biológica</a><span class="cls inv">En investigación</span></div>
+          <div><a href="#semaforo">Evaluar la fiabilidad de cada medida (motor X)</a><span class="cls ex">Experimental</span></div>
+          <div><a href="#evidencia">Documentar resultados y limitaciones, incluidos los negativos</a><span class="cls op">Hecho</span></div>
+          <div><a href="#metodos">Facilitar la reproducibilidad (preregistros, huellas, pruebas)</a><span class="cls op">Hecho</span></div>
+          <div><a href="#laboratorio">Poner herramientas al alcance de más personas, en el navegador</a><span class="cls ex">Experimental</span></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="innovTitle">
+      <p class="eyebrow">4 · Qué es nuevo y qué no</p>
+      <h2 id="innovTitle">Lo que GEOVIDA integra, adapta y propone</h2>
+      <p class="muted" style="max-width:80ch">Comparación con lo publicado según la revisión del proyecto (<a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/geovida/v0.1-desde-cero/docs/estado_del_arte/MATRIZ_CAPACIDADES.md" target="_blank" rel="noopener">matriz de capacidades</a> y <a href="https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/geovida/v0.1-desde-cero/docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md" target="_blank" rel="noopener">comparación de herramientas</a>). «No encontrado en los referentes revisados» no significa que no exista: no se ha hecho una revisión sistemática que permita decir que GEOVIDA es el primero en nada.</p>
+      <div class="scroll"><table>
+        <tr><th>Capacidad</th><th>Fuera del proyecto</th><th>En GEOVIDA</th><th>Aporte</th></tr>
+            <tr><td>Lectura de volúmenes con orientación y unidades</td><td>Resuelto (nibabel, ITK)</td><td>Implementado; además registra como incidencia las cabeceras incoherentes (CAL-H, CAL-C)</td><td><b>Integra y adapta</b></td></tr>
+            <tr><td>Métricas de validación de segmentación</td><td>Resuelto como guía (Metrics Reloaded)</td><td>Dice, HD95, ASSD y Bland–Altman con convenciones escritas (AGREE)</td><td><b>Integra</b></td></tr>
+            <tr><td>Efecto de la resolución sobre la morfometría</td><td>Estudiado en hueso adulto por micro-TC</td><td>Estudiado en fantomas (H1, H3) y en máscaras manuales de ratón (H34)</td><td><b>Traslada a estructuras embrionarias</b></td></tr>
+            <tr><td>Homología persistente y topología</td><td>Herramientas maduras (GUDHI, ripser)</td><td>Margen topológico propio, contrastado con GUDHI</td><td><b>Adapta</b></td></tr>
+            <tr><td>Trayectorias 4D</td><td>Resuelto para miembro y corazón por pseudo-tiempo</td><td>Error de estadificación simulado (H2) y medido con tiempo real en Tribolium (H36)</td><td><b>Mide un error que suele suponerse</b></td></tr>
+            <tr><td>Incertidumbre por medida, con abstención</td><td>No encontrado en los referentes revisados</td><td>Certificado verde/amarillo/rojo con guardia de dominio, probado en ratón y en ecografía fetal pública (H11–H31)</td><td><b>Contribución candidata</b></td></tr>
+            <tr><td>Separar variación técnica y biológica en embriones</td><td>No encontrado en los referentes revisados</td><td>P3 (H-P3a apoyada) y la línea MORPHO-TRACE</td><td><b>Contribución candidata</b></td></tr>
+      </table></div>
+    </section>
+
+    <section class="section" aria-labelledby="futTitle">
+      <p class="eyebrow">5 · Posibilidades futuras</p>
+      <h2 id="futTitle">Lo que haría falta antes de cualquier uso clínico</h2>
+      <p style="max-width:78ch">Una institución responsable, aprobación ética, datos con consentimiento, un uso previsto definido, validación clínica independiente y la revisión regulatoria aplicable. Hasta entonces, todo lo que muestra este portal es investigación. Ver la <a href="#hoja-de-ruta">hoja de ruta</a>.</p>
+    </section>
+  </div>
+</section>
+
+<!-- ============================== FICHA DE ESTUDIO ============================== -->
+<section class="view" data-view="estudio" hidden aria-label="Ficha de estudio">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#evidencia">Estudios</a><span>/</span><span id="fCrumb"></span></nav>
+    <div id="fBody"></div>
   </div>
 </section>
 
@@ -1206,12 +1399,32 @@ $("#themeBtn").addEventListener("click", () => {
 $("#menuBtn").addEventListener("click", e => { const n = $("#nav"); n.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", n.classList.contains("open")); });
 
 /* ---------- router ---------- */
-const VIEWS = $$("[data-view]").map(v => v.dataset.view);
+const VIEWS = $$("[data-view]").map(v => v.dataset.view).filter(v => v !== "estudio");
+const REG = D.registry, REG_BY_SLUG = Object.fromEntries(REG.estudios.map(r => [r.slug, r]));
+const MOTOR_NAME = {"2d": "Motor 2D", "3d": "Motor 3D", "4d": "Motor 4D", "5d": "Motor 5D", cert: "Motor X · Fiabilidad", mt: "MORPHO-TRACE"};
+const stBadge = k => `<span class="st-badge st-${esc(k)}" title="${esc(REG.estados[k][1])}">${esc(REG.estados[k][0])}</span>`;
+function renderStudy(r) {
+  $("#fCrumb").textContent = r.id;
+  const eng = D.engines[r.motor] ? `<a href="#${D.engines[r.motor].route}">${esc(MOTOR_NAME[r.motor])}</a>` : esc(MOTOR_NAME[r.motor] || r.motor);
+  const feat = (D.featured || []).find(f => f.sid && f.sid.split(/[·,]/).map(x => x.trim()).includes(r.id));
+  $("#fBody").innerHTML = `<div class="pagehead ficha-head"><p class="eyebrow">${esc(REG.grupos[r.grupo])}${r.alias ? " · también " + esc(r.alias.join(", ")) : ""}</p>
+    <h1><span class="mono" style="color:var(--signal)">${esc(r.id)}</span> · ${esc(r.nombre)}</h1>
+    <div class="statusline">${stBadge(r.estado)}</div><p class="muted" style="max-width:78ch">${esc(REG.estados[r.estado][1])}</p></div>
+    <div class="two"><div class="prose"><h2>Resultado</h2><p>${esc(r.resumen)}</p>
+      ${r.veredictos.length ? `<h3>Veredictos</h3><ul>${r.veredictos.map(v => `<li>${esc(v)}</li>`).join("")}</ul>` : ""}
+      <h3>Limitaciones</h3><p>${esc(r.limite)}</p>
+      <p><a class="btn primary" href="${esc(r.docUrl)}" target="_blank" rel="noopener">Documento de resultados</a></p></div>
+    <div class="panel"><dl class="kv"><dt>Especie</dt><dd>${esc(r.especie)}</dd><dt>Modalidad</dt><dd>${esc(r.modalidad)}</dd>${r.datos ? `<dt>Datos</dt><dd>${esc(r.datos)}</dd>` : ""}${r.n ? `<dt>Muestra</dt><dd>${esc(r.n)}</dd>` : ""}<dt>Motor</dt><dd>${eng}</dd><dt>Evidencia</dt><dd>${r.evidencia.map(x => esc(REG.evidencia[x])).join("; ")}</dd></dl>
+      ${feat ? `<p style="margin-top:1rem"><a href="#featured" data-feat>Ver la figura de este estudio en la portada</a></p>` : ""}</div></div>
+    ${r.card.length ? `<section class="section"><h2>Trazabilidad: preregistro, código y pruebas</h2>${r.card.map(c => `<div class="panel" style="margin-bottom:.8rem"><p class="eyebrow">Fila «${esc(c.id)}» de la matriz</p><dl class="kv">${["Preregistro", "Código", "Pruebas", "Estado en la matriz"].map(k => `<dt>${k}</dt><dd>${c[k]}</dd>`).join("")}</dl></div>`).join("")}</section>` : `<section class="section"><p class="muted">Este estudio no tiene fila en la matriz de trazabilidad; su documento de resultados es la fuente.</p></section>`}
+    <p style="margin-top:2rem"><a href="#evidencia">← Todos los estudios</a></p>`;
+}
 const inits = {};
 function route() {
   let h = location.hash.slice(1);
   let anchor = null;
-  if (!VIEWS.includes(h)) { anchor = h; h = window.GEO_PAGE || "inicio"; }
+  if (h.startsWith("e-") && REG_BY_SLUG[h]) { renderStudy(REG_BY_SLUG[h]); h = "estudio"; }
+  else if (!VIEWS.includes(h)) { anchor = h; h = window.GEO_PAGE || "inicio"; }
   $$("[data-view]").forEach(v => v.hidden = v.dataset.view !== h);
   $$(".nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h) || a.removeAttribute("aria-current"));
   $$(".nav a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -1220,7 +1433,7 @@ function route() {
   if (inits[h] && !inits[h].done) { inits[h](); inits[h].done = true; if (inits[h].real) inits[h].real(); }
   if (anchor && document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView();
   else window.scrollTo(0, 0);
-  document.title = h === "inicio" ? "GEOVIDA" : "GEOVIDA · " + ($(`[data-view="${h}"]`).getAttribute("aria-label"));
+  document.title = h === "inicio" ? "GEOVIDA" : "GEOVIDA · " + (h === "estudio" ? $("#fCrumb").textContent : $(`[data-view="${h}"]`).getAttribute("aria-label"));
 }
 addEventListener("hashchange", route);
 $$("[data-scroll]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (!$('[data-view="inicio"]').hidden) document.getElementById(a.dataset.scroll).scrollIntoView({behavior: RM ? "auto" : "smooth"}); else location.hash = "inicio"; }));
@@ -1369,6 +1582,30 @@ function growthSvg() {
     <div><span class="k">FASE ${p.k}</span><h3 style="margin:.3rem 0 0">${esc(p.name)}</h3><p class="when">${esc(p.when)}</p><ul>${p.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("");
 })();
 
+/* ---------- modelos 3D de referencia (NIH 3D, CC BY 4.0) ---------- */
+setTimeout(() => { const c = $("#devPrev"); if (!c || !D.embryos) { if (c) c.closest("section").hidden = true; return; } const g = decodeMesh(D.embryos.models.find(m => m.stage === 16)); MeshViewer(c, g.v, g.f, {}); }, 0);
+function decodeMesh(m) {
+  const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+  const q = new Uint16Array(b(m.v)), f = m.f32 ? new Uint32Array(b(m.f)) : new Uint16Array(b(m.f)), v = new Float32Array(q.length);
+  const sc = Math.max(...[0, 1, 2].map(k => m.hi[k] - m.lo[k]));
+  for (let i = 0; i < q.length; i++) { const k = i % 3; v[i] = (m.lo[k] + q[i] / 65535 * (m.hi[k] - m.lo[k])) / sc; }
+  return {v, f};
+}
+function embryoViewers(S, PH) {
+  const E = D.embryos; if (!E) { $("#emb3dSec").hidden = true; return; }
+  const cache = {}, mesh = st => cache[st] || (cache[st] = decodeMesh(E.models.find(m => m.stage == st)));
+  const opt = E.models.map(m => `<option value="${m.stage}">Estadio ${m.stage}</option>`).join("");
+  const cap = st => { const s = S.find(x => x.n == st), m = E.models.find(x => x.stage == st), p = PH.find(q => q.stages.includes(+st));
+    return `<b>Estadio ${st}</b>${p ? " · " + esc(p.name) : ""}. ${s ? `Unos ${esc(s.age)} días tras la fecundación (tabla de Carnegie del atlas); longitud de la tabla ${esc(s.len)} mm. ${esc(s.features)}` : ""} <a href="${esc(m.url)}" target="_blank" rel="noopener">Ficha NIH 3D ${esc(m.entry)}</a>.`; };
+  const V = [["#embA", "#embCanA", "#embCapA", 12], ["#embB", "#embCanB", "#embCapB", 23]].map(([sel, can, capEl, st0]) => {
+    $(sel).innerHTML = opt; $(sel).value = st0; const g = mesh(st0); const vw = MeshViewer($(can), g.v, g.f, {});
+    $(capEl).innerHTML = cap(st0);
+    $(sel).addEventListener("change", () => { const g2 = mesh($(sel).value); vw.set(g2.v, g2.f); $(capEl).innerHTML = cap($(sel).value); });
+    return vw; });
+  $$("[data-emb]").forEach(b => { let on = false; b.addEventListener("click", () => { const vw = V[+b.dataset.emb]; if (b.hasAttribute("data-w")) { on = !on; b.setAttribute("aria-pressed", on); vw.wire(on); } else vw.view(b.dataset.v); }); });
+  $("#embCredit").innerHTML = `Fuente: NIH 3D (3d.nih.gov), «Carnegie Human Embryo Stage 12, 14, 16, 18, 20, 23», entradas 3DPX-016950 a 016955, <a href="${esc(E.licenciaUrl)}" target="_blank" rel="noopener">CC BY 4.0</a>. Segmentaciones de embriones de la Carnegie Collection of Embryology (Human Developmental Anatomy Center, National Museum of Health and Medicine). Mallas simplificadas por GEOVIDA a unas 9000 caras para el navegador; la forma se conserva, el detalle fino no. Cada visor ajusta el tamaño para llenar el cuadro, así que el tamaño en pantalla no compara longitudes.`;
+}
+
 /* ---------- atlas ---------- */
 inits.atlas = function () {
   const S = D.atlas.stages, PH = D.atlas.phases;
@@ -1381,6 +1618,7 @@ inits.atlas = function () {
     const la = mid(a.len), lb = mid(b.len), da = mid(b.age) - mid(a.age);
     $("#cmpDelta").innerHTML = a.n === b.n ? "Elija dos estadios distintos." : `Del estadio ${a.n} al ${b.n} pasan unos <b>${fmt(da, 0)} días</b> y la longitud aproximada pasa de <b>${fmt(la, 1)}</b> a <b>${fmt(lb, 1)} mm</b> (×${fmt(lb / la, 1)}, con los puntos medios de los intervalos de la tabla). Los rasgos de cada tarjeta indican qué estructuras aparecen o se reorganizan. Datos tabulados, no medidas de GEOVIDA.`; }
   $("#cmpA").addEventListener("change", cmp); $("#cmpB").addEventListener("change", cmp); cmp();
+  embryoViewers(S, PH);
   $("#phaseLegend").innerHTML = PH.map(p => `<span><i style="background:${p.color}"></i>${esc(p.name)}</span>`).join("") + `<span><i style="background:var(--mineral)"></i>Periodo fetal</span>`;
   const tl = $("#timeline");
   const color = n => (PH.find(p => p.stages.includes(n)) || {}).color || "var(--line)";
@@ -1575,11 +1813,20 @@ inits.fronteras = function () {
 
 /* ---------- evidencia ---------- */
 inits.evidencia = function () {
-  let st = "all"; const S = D.studies;
-  const run = () => { const q = norm($("#evq").value); const list = S.filter(s => (st === "all" || s.kind === st) && (!q || norm(s.text).includes(q)));
-    $("#evn").textContent = list.length + " de " + S.length;
-    $("#evRows").innerHTML = list.map(s => `<article class="study"><div class="id">${esc(s.id)}</div><div class="q"><p>${s.q}</p><p class="st">${s.estado}</p><details class="ficha"><summary>Ficha del estudio</summary><dl class="kv">${Object.entries(s.card).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl></details></div><div><span class="state ${s.kind}">${s.kind === "done" ? "Cerrado" : "Abierto"}</span></div></article>`).join(""); };
-  $("#evq").addEventListener("input", run); $$("[data-evs]").forEach(b => b.addEventListener("click", () => { st = b.dataset.evs; $$("[data-evs]").forEach(x => x.setAttribute("aria-pressed", x === b)); run(); })); run();
+  const E = REG.estudios; let st = null;
+  const opts = (el, all, entries) => { el.innerHTML = `<option value="">${all}</option>` + entries.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join(""); };
+  opts($("#regG"), "Todos los grupos", Object.entries(REG.grupos));
+  opts($("#regE"), "Toda la evidencia", Object.entries(REG.evidencia).filter(([k]) => E.some(r => r.evidencia.includes(k))));
+  opts($("#regM"), "Todos los motores", Object.entries(MOTOR_NAME));
+  const counts = Object.keys(REG.estados).map(k => [k, E.filter(r => r.estado === k).length]).filter(x => x[1]), mx = Math.max(...counts.map(x => x[1]));
+  $("#regBars").innerHTML = counts.map(([k, n]) => `<button type="button" data-st="${k}" aria-pressed="false" title="${esc(REG.estados[k][1])}"><span class="lab">${esc(REG.estados[k][0])}</span><span class="track"><i style="width:${(100 * n / mx).toFixed(1)}%"></i></span><span class="num">${n}</span></button>`).join("");
+  $("#regBars").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st = st === b.dataset.st ? null : b.dataset.st; $$("#regBars button").forEach(x => x.setAttribute("aria-pressed", x.dataset.st === st)); run(); });
+  const run = () => { const q = norm($("#regQ").value), g = $("#regG").value, ev = $("#regE").value, m = $("#regM").value;
+    const list = E.filter(r => (!st || r.estado === st) && (!g || r.grupo === g) && (!ev || r.evidencia.includes(ev)) && (!m || r.motor === m) && (!q || norm([r.id, r.nombre, r.resumen, r.especie, r.modalidad, (r.alias || []).join(" ")].join(" ")).includes(q)));
+    $("#regN").textContent = list.length + " de " + E.length;
+    $("#regRows").innerHTML = list.map(r => `<a class="regrow" href="#${r.slug}"><span class="id">${esc(r.id)}</span><div><h3>${esc(r.nombre)}</h3><p>${esc(r.resumen)}</p><p class="meta">${esc(r.especie)} · ${esc(r.modalidad)}</p><div class="evtags">${r.evidencia.map(x => `<span>${esc(REG.evidencia[x])}</span>`).join("")}</div></div><div>${stBadge(r.estado)}</div></a>`).join("") || `<p class="muted">Ningún estudio con estos filtros.</p>`; };
+  ["#regQ", "#regG", "#regE", "#regM"].forEach(s => $(s).addEventListener("input", run)); run();
+  $("#regExcl").textContent = "Sin ficha propia: " + Object.entries(REG.excluidos).map(([k, v]) => k + " (" + v + ")").join("; ");
 };
 
 /* ---------- datos ---------- */

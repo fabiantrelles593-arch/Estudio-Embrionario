@@ -13,7 +13,7 @@ pv = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pv)
 
 VIEWS = ["inicio", "acerca", "atlas", "motores", "motor-2d", "motor-3d", "motor-4d", "motor-5d", "laboratorio", "morpho-trace",
-         "topologia", "semaforo", "fronteras", "evidencia", "datos", "biblioteca", "geovida-ai", "metodos", "hoja-de-ruta", "legal"]
+         "topologia", "semaforo", "fronteras", "evidencia", "impacto", "estudio", "datos", "biblioteca", "geovida-ai", "metodos", "hoja-de-ruta", "legal"]
 
 
 @pytest.fixture(scope="module")

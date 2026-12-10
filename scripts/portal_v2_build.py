@@ -77,6 +77,30 @@ def studies_payload(studies: list[dict]) -> list[dict]:
     return out
 
 
+def embryo_payload() -> dict | None:
+    """Mallas simplificadas de NIH 3D (CC BY 4.0) generadas por scripts/build_embryo_models.py."""
+    p = ROOT / "portal" / "models" / "carnegie_nih3d.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def slug(sid: str) -> str:
+    return "e-" + re.sub(r"[^a-z0-9]+", "-", sid.lower()).strip("-")
+
+
+def registry_payload(studies: list[dict]) -> dict:
+    """Registro curado de estudios (portal/estudios.json, redactado a mano desde la matriz y los resultados).
+    Se le añade la ficha de la matriz (preregistro, código, pruebas) de cada fila que cubre."""
+    reg = json.loads((ROOT / "portal" / "estudios.json").read_text(encoding="utf-8"))
+    by_id = {s["id"]: s for s in studies}
+    for r in reg["estudios"]:
+        r["slug"] = slug(r["id"])
+        r["docUrl"] = GH + r["doc"]
+        r["card"] = [{"id": t, "Preregistro": linkify(by_id[t]["preregistro"]), "Código": linkify(by_id[t]["codigo"]),
+                      "Pruebas": linkify(by_id[t]["pruebas"]), "Estado en la matriz": linkify(by_id[t]["estado"])}
+                     for t in r.get("traz", []) if t in by_id]
+    return reg
+
+
 def study_doc(studies: list[dict], sid: str) -> str | None:
     for s in studies:
         if s["id"] == sid:
@@ -454,8 +478,8 @@ def index_docs(extended: bool = True) -> list[str]:
 
 
 PAGES = [
-    ("inicio", "Inicio", "Qué es Geometría de la Vida, la estructura 3D procedural, el diagrama del proceso en seis etapas, las cifras de la OMS sobre trastornos congénitos y la escalera de alcance."),
-    ("acerca", "Acerca del fundador y del proyecto", "Benjamín Fabián Ugarte Trelles, fundador y responsable. Historia, líneas de trabajo, autoría y uso de asistentes de IA, contacto por incidencias de GitHub."),
+    ("inicio", "Inicio", "Qué es Geometría de la Vida, la reconstrucción 3D real de embriones de ratón, el ecosistema 2D, 3D, 4D, 5D y motor X, las investigaciones destacadas y la fiabilidad."),
+    ("acerca", "Acerca y equipo", "Benjamín F. Ugarte Trelles, fundador e impulsor; colaboradores del proyecto Fran Eduardo Guanacuni y Darío Alata Quispe. Origen, hitos, autoría y uso de asistentes de IA, contacto."),
     ("atlas", "Atlas del desarrollo", "Estadios de Carnegie del 1 al 23, edades tras la fecundación y edad gestacional, longitudes, fases: cigoto, segmentación, mórula, blastocisto, implantación, gástrula, gastrulación, neurulación, organogénesis, periodo fetal. Ratón Theiler, pez cebra Kimmel."),
     ("motores", "Motores computacionales", "Los motores 2D, 3D, 4D y 5D, topología, certificado y MORPHO-TRACE con su escalera de estado."),
     ("motor-2d", "Motor 2D y demostración 2D", "Laboratorio 2D: imagen sintética, máscara, contorno, área, perímetro, circularidad, solidez, excentricidad, momentos de Hu, umbral de segmentación y ruido."),
@@ -466,7 +490,8 @@ PAGES = [
     ("topologia", "Laboratorio de topología", "Rejilla editable: componentes, agujeros, números de Betti β0 β1, característica de Euler χ, conectividad 8 y 4, persistencia, margen topológico."),
     ("semaforo", "Certificado de fiabilidad y semáforo", "Colores verde, amarillo (amarilla) y rojo: verde es una medida estable, con forma esperada y dentro del dominio; amarillo y rojo son abstención. No indican si el feto es normal. s_flip, s_fit, guardia de dominio, regla de H27."),
     ("fronteras", "Fronteras de investigación", "Nueve líneas: línea D, ratón, MORPHO-TRACE, ONTO-MAP, topología, resolución, biometría temprana, trayectorias 4D, eje de escala; resultados negativos incluidos."),
-    ("evidencia", "Evidencia experimental", "Matriz de trazabilidad: cada estudio con su preregistro, código, pruebas y estado; filtros por cerrado y abierto."),
+    ("evidencia", "Centro de investigaciones", "Los 60 estudios con su estado (apoyado, no apoyado, contrario, no evaluable, no concluyente, en curso, archivado), tipo de evidencia, especie y motor; filtros y una ficha por estudio."),
+    ("impacto", "Ciencia e impacto", "Trastornos congénitos según la OMS (240 000 muertes neonatales al año, 94 % de los graves en países de ingresos bajos y medianos), la necesidad de medir con error conocido, las capacidades de GEOVIDA y qué es nuevo."),
     ("datos", "Recursos de datos", "Catálogo de conjuntos: Qiu 2021, MusMorph, HC18, MEMOS, Multicentre Fetal Biometry, ACOUSLIC-AI; licencia, acceso, uso, especie, embriones de ratón, ecografía fetal."),
     ("biblioteca", "Publicaciones y documentación", "Referencias externas con DOI y documentos del proyecto (preregistros, resultados, decisiones)."),
     ("geovida-ai", "GeoVida AI", "Geo-Help y Geo-Research: búsqueda documental en el navegador, sin modelo de lenguaje."),
@@ -631,7 +656,7 @@ def build_data() -> dict:
         "built": dt.date.today().isoformat(),
         "engines": eng, "featured": featured_payload(studies), "capability": CAPABILITY, "flow": FLOW, "facts": FACTS, "atlas": atlas_payload(), "cert": CERT,
         "factors": FACTORS, "mtText": mt_text(studies), "lines": lines(studies),
-        "studies": studies_payload(studies), "catalog": catalog["conjuntos"], "refs": refs_payload(),
+        "studies": studies_payload(studies), "registry": registry_payload(studies), "embryos": embryo_payload(), "catalog": catalog["conjuntos"], "refs": refs_payload(),
         "passages": passages(catalog, studies), "abstainC": ABSTAIN_C,
         "legal": md_block((ROOT / "docs" / "portal" / "LEGAL_BORRADORES.md").read_text(encoding="utf-8")),
         "methods": md_block((ROOT / "docs" / "METODOS.md").read_text(encoding="utf-8")),

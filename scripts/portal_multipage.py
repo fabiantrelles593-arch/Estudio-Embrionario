@@ -82,7 +82,7 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
         ld = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "GEOVIDA (Geometría de la Vida)",
               "codeRepository": REPO, "programmingLanguage": "Python", "softwareVersion": "1.0.0",
               "license": "https://opensource.org/licenses/MIT",
-              "author": {"@type": "Person", "name": "Benjamín Fabián Ugarte Trelles"},
+              "author": {"@type": "Person", "name": "Benjamín F. Ugarte Trelles"},
               "description": "Plataforma de investigación en morfometría, topología y modelado del desarrollo "
                              "embrionario y fetal. Uso en investigación y educación; no es un dispositivo médico."}
         head.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")

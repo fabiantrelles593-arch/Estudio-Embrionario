@@ -15,7 +15,7 @@
 ## 1. Términos y condiciones
 
 1. **Identidad y alcance.** El portal GEOVIDA presenta el proyecto de investigación Geometría de la Vida, dirigido por
-   Benjamín Fabián Ugarte Trelles (fundador y responsable del proyecto). Su contenido es informativo, educativo y de
+   Benjamín F. Ugarte Trelles (fundador y responsable del proyecto). Su contenido es informativo, educativo y de
    investigación metodológica.
 2. **Uso permitido.** Consultar, citar con atribución y enlazar el contenido. Usar los laboratorios interactivos, que
    trabajan con datos sintéticos dentro del navegador.
@@ -63,7 +63,7 @@
 
 ## 4. Propiedad intelectual y derechos de autor
 
-1. **Autor y responsable** del proyecto: Benjamín Fabián Ugarte Trelles.
+1. **Autor y responsable** del proyecto: Benjamín F. Ugarte Trelles.
 2. **Código fuente:** licencia MIT en la rama de desarrollo `geovida/v0.1-desde-cero` (ADR-004). Antes de publicar una
    versión, se comprueba que el archivo `LICENSE` de esa versión es el que se declara.
 3. **Documentación y textos del portal:** [PV] el autor debe decidir la licencia (por ejemplo, CC BY 4.0).
