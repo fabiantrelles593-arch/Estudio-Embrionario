@@ -1,0 +1,34 @@
+{
+ "g1": {
+  "rel_err": [
+   0.0119,
+   0.0161,
+   0.0113
+  ],
+  "passed": true
+ },
+ "g0_r": {
+  "training_set.zip": {
+   "md5": "00eb8198b9a505b2b3a6dfc740382497",
+   "passed": true
+  },
+  "training_set_pixel_size_and_HC.csv": {
+   "md5": "c0761518fece2bd2d2ad4218f2cd9777",
+   "passed": true
+  }
+ },
+ "g0_r_passed": true,
+ "n_csv": 999,
+ "reference_failed": [],
+ "g0_ref": {
+  "frac_within": 1.0,
+  "median": 4.443859592350131e-05,
+  "passed": true
+ },
+ "g0_n": {
+  "n": 999,
+  "n_groups": 806,
+  "passed": true
+ },
+ "evaluable": true
+}

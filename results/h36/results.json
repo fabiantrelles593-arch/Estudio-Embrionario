@@ -1,0 +1,28 @@
+{
+ "evaluable": true,
+ "n_embryos": 15,
+ "point": {
+  "per_event": {
+   "II": {
+    "n": 14,
+    "sd_h": 2.1588687513867733
+   },
+   "III": {
+    "n": 15,
+    "sd_h": 2.8313718700775894
+   }
+  },
+  "n_diffs": 14,
+  "sigma_pool_h": 2.5299876961171983,
+  "dbar_h": 12.464285714285714,
+  "sigma_s": 0.20297895556241133
+ },
+ "ci95": {
+  "n_boot": 2000,
+  "undefined": 0,
+  "undefined_ok": true,
+  "lo": 0.12837951145968513,
+  "hi": 0.2634119766739479
+ },
+ "verdict": "dentro del rango de H2"
+}

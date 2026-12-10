@@ -1,0 +1,138 @@
+"""Exportación multipágina del portal v2 para un alojamiento estático (docs/portal/PUBLICACION_PUBLICA.md, entrega D).
+
+Genera, desde la misma plantilla y los mismos datos que scripts/portal_v2_build.py:
+
+- una carpeta por vista con su index.html (la portada en la raíz), con título, descripción, Open Graph y, si se da
+  --base-url, enlace canónico propios; la vista de cada página viene visible en el HTML;
+- assets/geodata.js con los datos compartidos, para no repetir 2,5 MB en cada página;
+- robots.txt y, con --base-url, sitemap.xml;
+- los enlaces de navegación «#vista» convertidos en URL limpias; un enlace «#vista» generado por JavaScript lleva a
+  la URL limpia de esa vista.
+
+No publica nada: escribe una carpeta local. Sin --base-url no hay canónicos ni sitemap, porque necesitan el dominio
+definitivo, que todavía no existe (decisión del autor). No hay og:image: el proyecto no tiene una imagen propia
+para eso y no se usa ninguna de terceros.
+
+Uso: python scripts/portal_multipage.py [--out portal/site_multi] [--base-url https://DOMINIO/]
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import importlib.util
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+_spec = importlib.util.spec_from_file_location("portal_v2_build", ROOT / "scripts" / "portal_v2_build.py")
+pv = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(pv)
+
+REPO = "https://github.com/fabiantrelles593-arch/Estudio-Embrionario"
+EXTRA_DESC = {"laboratorio": "Laboratorio científico de GEOVIDA: laboratorios interactivos con datos sintéticos "
+                             "rotulados y ejecuciones reales precalculadas del motor."}
+VIEW_RE = re.compile(r'<section class="view" data-view="([a-z0-9-]+)"( hidden)? aria-label="([^"]+)">')
+
+
+def views(tpl: str) -> list[tuple[str, str]]:
+    return [(v, label) for v, _, label in VIEW_RE.findall(tpl)]
+
+
+def descriptions() -> dict[str, str]:
+    d = {r: f"{t}. {desc}" for r, t, desc in pv.PAGES}
+    d.update(EXTRA_DESC)
+    return d
+
+
+def href_for(view: str, depth: int) -> str:
+    up = "../" * depth
+    if view == "inicio":
+        return up or "./"
+    return f"{up}{view}/"
+
+
+def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], base_url: str | None) -> str:
+    depth = 0 if view == "inicio" else 1
+    up = "../" * depth
+    s = tpl
+    # datos compartidos en lugar del bloque incrustado
+    s = s.replace(f'<script id="geodata" type="application/json">{pv.PLACEHOLDER}</script>',
+                  f'<script id="geodata" type="application/json">null</script>\n<script src="{up}assets/geodata.js"></script>')
+    # la vista de esta página, visible sin JavaScript
+    s = s.replace('<section class="view" data-view="inicio" aria-label="Inicio">',
+                  '<section class="view" data-view="inicio" hidden aria-label="Inicio">')
+    s = s.replace(f'<section class="view" data-view="{view}" hidden aria-label=', f'<section class="view" data-view="{view}" aria-label=')
+    # enlaces de navegación a URL limpias
+    for v in all_views:
+        s = s.replace(f'href="#{v}"', f'href="{href_for(v, depth)}"')
+    title = "GEOVIDA" if view == "inicio" else f"GEOVIDA · {label}"
+    head = [f"<title>{html.escape(title)}</title>",
+            f'<meta name="description" content="{html.escape(desc[:300])}">',
+            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="GEOVIDA">',
+            f'<meta property="og:title" content="{html.escape(title)}">',
+            f'<meta property="og:description" content="{html.escape(desc[:300])}">']
+    if base_url:
+        url = base_url + ("" if view == "inicio" else f"{view}/")
+        head += [f'<link rel="canonical" href="{html.escape(url)}">', f'<meta property="og:url" content="{html.escape(url)}">']
+    if view == "inicio":
+        ld = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "GEOVIDA (Geometría de la Vida)",
+              "codeRepository": REPO, "programmingLanguage": "Python", "softwareVersion": "1.0.0",
+              "license": "https://opensource.org/licenses/MIT",
+              "author": {"@type": "Person", "name": "Benjamín Fabián Ugarte Trelles"},
+              "description": "Plataforma de investigación en morfometría, topología y modelado del desarrollo "
+                             "embrionario y fetal. Uso en investigación y educación; no es un dispositivo médico."}
+        head.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")
+    route = (f'<script>window.GEO_PAGE = {json.dumps(view)}; window.GEO_BASE = {json.dumps(up or "./")};'
+             f' addEventListener("hashchange", () => {{ const h = location.hash.slice(1);'
+             f' if ({json.dumps(all_views)}.includes(h) && h !== GEO_PAGE) location.replace(GEO_BASE + (h === "inicio" ? "" : h + "/")); }});</script>')
+    s = re.sub(r"<title>GEOVIDA</title>\n", "\n".join(head) + "\n" + route + "\n", s, count=1)
+    s = re.sub(r'<meta name="description" content="Geometría de la Vida: portal[^"]*">\n', "", s, count=1)
+    s = re.sub(r'<meta name="claude:search" content="[^"]*">\n', "", s, count=1)   # solo para el artefacto de claude.ai
+    return s
+
+
+def export(out: Path, base_url: str | None = None) -> dict:
+    if base_url and not base_url.endswith("/"):
+        base_url += "/"
+    tpl = pv.TEMPLATE.read_text(encoding="utf-8")
+    data = pv.build_data()
+    vs = views(tpl)
+    names = [v for v, _ in vs]
+    desc = descriptions()
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "assets").mkdir(parents=True)
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    (out / "assets" / "geodata.js").write_text("window.GEODATA = " + payload + ";\n", encoding="utf-8", newline="\n")
+    for v, label in vs:
+        target = out / "index.html" if v == "inicio" else out / v / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page_for(tpl, v, label, desc.get(v, label), names, base_url), encoding="utf-8", newline="\n")
+    robots = "User-agent: *\nAllow: /\n" + (f"Sitemap: {base_url}sitemap.xml\n" if base_url else "")
+    (out / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
+    if base_url:
+        urls = "".join(f"  <url><loc>{html.escape(base_url + ('' if v == 'inicio' else v + '/'))}</loc><lastmod>{data['built']}</lastmod></url>\n"
+                       for v in names)
+        (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n",
+                                         encoding="utf-8", newline="\n")
+    return {"pages": len(names), "views": names, "bytes_data": len(payload.encode("utf-8"))}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--out", default=str(ROOT / "portal" / "site_multi"))
+    ap.add_argument("--base-url", default=None, help="URL definitiva del sitio, p. ej. https://DOMINIO/ (sin ella no hay canónicos ni sitemap)")
+    a = ap.parse_args(argv)
+    r = export(Path(a.out), a.base_url)
+    print(f"{a.out}: {r['pages']} páginas; datos compartidos {r['bytes_data']} bytes;",
+          "con canónicos y sitemap" if a.base_url else "sin canónicos ni sitemap (falta --base-url)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

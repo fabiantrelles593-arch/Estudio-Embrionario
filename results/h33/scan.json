@@ -1,0 +1,256 @@
+{
+ "licence_cc0_in_readme": true,
+ "files": {
+  "E125_info.txt": {
+   "bytes": 42,
+   "sha256": "1a43c9b1f369de5627d10cb6115a09900eb109d668d9f220aa96ec9ea802d21f"
+  },
+  "E125_Masks.tar.gz": {
+   "bytes": 6116468,
+   "sha256": "44f2e923111ff3dd92982bf235154903cb9493bb5af507545a573f483a847e22"
+  },
+  "E135_info.txt": {
+   "bytes": 39,
+   "sha256": "806e36cc6da02bcd326c3abddf08fa5e4aa3cffffa40b8944f3865796311ce33"
+  },
+  "E135_Masks.tar.gz": {
+   "bytes": 6749548,
+   "sha256": "ccdda1a6efdf445ab16158f65e2bf8d0cf107cd39f0e6ca39ff0d690d16ef148"
+  },
+  "E145_info.txt": {
+   "bytes": 39,
+   "sha256": "4c8374b633584b76c78ae6a4116a79e202b8dc9af9288f1e0bdae07ec727679b"
+  },
+  "E145_Masks.tar.gz": {
+   "bytes": 1964013,
+   "sha256": "4141be262d58da7eddf87a594b748c25e752ceaa9fee106a53f91c65692bbf89"
+  },
+  "E155_info.txt": {
+   "bytes": 39,
+   "sha256": "6287f59a77c4ecc7974454fedf2d4ea09426a87597b7e9b33bcf9bb6500da64d"
+  },
+  "E155_Masks.tar.gz": {
+   "bytes": 2203108,
+   "sha256": "0052cc4a9894faccd44331450aa063a3b978da38a4831708884e62a6cc4a4854"
+  },
+  "E165_info.txt": {
+   "bytes": 39,
+   "sha256": "6287f59a77c4ecc7974454fedf2d4ea09426a87597b7e9b33bcf9bb6500da64d"
+  },
+  "E165_Masks.tar.gz": {
+   "bytes": 2661465,
+   "sha256": "8ebf316634245ab11decf63951a2e95fa3114e3cdc00f1fa47697b684e862429"
+  },
+  "E175_info.txt": {
+   "bytes": 42,
+   "sha256": "d4f25579b602299d555c0ff40b6bc0c7e3a942d56577da408dcaf965ea3baf52"
+  },
+  "E175_Masks.tar.gz": {
+   "bytes": 4491613,
+   "sha256": "701fa6fd7622d26ee2d2bbf131af5fc646bcab169594009694cc34bf0c8f5c64"
+  },
+  "E185_info.txt": {
+   "bytes": 42,
+   "sha256": "6b5d02694cc40d977aec0475b0c041e8dc8c59bee17f6d1dc6ce1b05d1e11274"
+  },
+  "E185_Masks.tar.gz": {
+   "bytes": 7842164,
+   "sha256": "0bb625d358f456ed1843f4ad9810fd76fcdc0f8286a81c2b2d6ce5b222416fe6"
+  },
+  "readme_100862.txt": {
+   "bytes": 6910,
+   "sha256": "c5a105d8ae9463c0b78a120a18d831f74d82da1f47b5dd56637177ed20e57a71"
+  }
+ },
+ "heads": {
+  "E125": {
+   "n_slices": 1626,
+   "first": 1,
+   "last": 1626,
+   "contiguous": true,
+   "slice_shape": [
+    1166,
+    1580
+   ],
+   "values": {
+    "0": 2989422175,
+    "1": 6125105
+   },
+   "nonempty_slices": 420,
+   "box_lo": [
+    289,
+    287,
+    263
+   ],
+   "box_hi": [
+    708,
+    964,
+    844
+   ],
+   "voxel_mm": 0.0026,
+   "seconds": 65.7
+  },
+  "E135": {
+   "n_slices": 1483,
+   "first": 1,
+   "last": 1483,
+   "contiguous": true,
+   "slice_shape": [
+    1390,
+    1713
+   ],
+   "values": {
+    "0": 3519367424,
+    "1": 11759386
+   },
+   "nonempty_slices": 494,
+   "box_lo": [
+    171,
+    249,
+    188
+   ],
+   "box_hi": [
+    664,
+    1010,
+    1080
+   ],
+   "voxel_mm": 0.003,
+   "seconds": 79.6
+  },
+  "E145": {
+   "n_slices": 1020,
+   "first": 1,
+   "last": 1020,
+   "contiguous": true,
+   "slice_shape": [
+    1110,
+    1117
+   ],
+   "values": {
+    "0": 1260593003,
+    "1": 4074397
+   },
+   "nonempty_slices": 571,
+   "box_lo": [
+    93,
+    189,
+    44
+   ],
+   "box_hi": [
+    663,
+    799,
+    658
+   ],
+   "voxel_mm": 0.005,
+   "seconds": 28.2
+  },
+  "E155": {
+   "n_slices": 1170,
+   "first": 1,
+   "last": 1170,
+   "contiguous": true,
+   "slice_shape": [
+    1053,
+    1271
+   ],
+   "values": {
+    "0": 1562137820,
+    "1": 3746890
+   },
+   "nonempty_slices": 547,
+   "box_lo": [
+    85,
+    239,
+    113
+   ],
+   "box_hi": [
+    631,
+    786,
+    695
+   ],
+   "voxel_mm": 0.006,
+   "seconds": 34.9
+  },
+  "E165": {
+   "n_slices": 1003,
+   "first": 1,
+   "last": 1003,
+   "contiguous": true,
+   "slice_shape": [
+    1050,
+    1579
+   ],
+   "values": {
+    "0": 1654652863,
+    "1": 8270987
+   },
+   "nonempty_slices": 597,
+   "box_lo": [
+    83,
+    169,
+    68
+   ],
+   "box_hi": [
+    679,
+    908,
+    1017
+   ],
+   "voxel_mm": 0.006,
+   "seconds": 36.5
+  },
+  "E175": {
+   "n_slices": 1344,
+   "first": 1,
+   "last": 1344,
+   "contiguous": true,
+   "slice_shape": [
+    1344,
+    1801
+   ],
+   "values": {
+    "0": 3241237849,
+    "1": 11973287
+   },
+   "nonempty_slices": 681,
+   "box_lo": [
+    263,
+    257,
+    78
+   ],
+   "box_hi": [
+    943,
+    1065,
+    1139
+   ],
+   "voxel_mm": 0.0058,
+   "seconds": 73.2
+  },
+  "E185": {
+   "n_slices": 1438,
+   "first": 1,
+   "last": 1438,
+   "contiguous": true,
+   "slice_shape": [
+    1473,
+    1981
+   ],
+   "values": {
+    "0": 4182182917,
+    "1": 13919777
+   },
+   "nonempty_slices": 722,
+   "box_lo": [
+    168,
+    267,
+    126
+   ],
+   "box_hi": [
+    972,
+    1134,
+    1333
+   ],
+   "voxel_mm": 0.0055,
+   "seconds": 93.9
+  }
+ }
+}

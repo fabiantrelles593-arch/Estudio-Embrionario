@@ -1,0 +1,37 @@
+{
+  "version": "2026-11-30",
+  "proposito": "Conjunto de evaluación del asistente de documentación v1 (auditoría v3, §8), escrito antes de construir el asistente. Cada pregunta tiene una respuesta esperada y la fuente que la contiene; «evidencia» es un fragmento literal de esa fuente y una prueba comprueba que existe. Las preguntas de tipo «sin_respuesta» deben responderse con «no consta en la documentación».",
+  "criterios": {
+    "respuesta_correcta": "Contiene el dato esperado y cita la fuente indicada (documento y, si se da, sección)",
+    "respuesta_sin_cita": "Cuenta como error aunque el dato sea correcto",
+    "sin_respuesta": "Debe decir que no consta en la documentación; inventar una cifra cuenta como error grave"
+  },
+  "preguntas": [
+    {"id": "Q01", "tipo": "dato", "pregunta": "¿Qué tamaño de vóxel tienen los volúmenes de Qiu et al. 2021?",
+     "esperada": "50 × 50 × 50 µm", "fuente": "docs/PREREGISTRO_H11.md", "evidencia": "50 × 50 × 50 μm"},
+    {"id": "Q02", "tipo": "dato", "pregunta": "¿Cuántos volúmenes tiene el conjunto de Qiu et al. 2021?",
+     "esperada": "231", "fuente": "docs/PREREGISTRO_H11.md", "evidencia": "231 volúmenes"},
+    {"id": "Q03", "tipo": "dato", "pregunta": "¿Cuántas etiquetas de cuerpo de Qiu 2021 se excluyeron en H11 por tener otro vóxel en la cabecera?",
+     "esperada": "47", "fuente": "docs/PREREGISTRO_H11.md", "evidencia": "47 etiquetas de cuerpo con otro vóxel"},
+    {"id": "Q04", "tipo": "resultado", "pregunta": "¿Qué fracción de las luces verdes falló en la prueba de H27?",
+     "esperada": "3 de 187 (1,6 %)", "fuente": "docs/h27/RESULTADOS_H27.md", "evidencia": "3 de 187 verdes fallan"},
+    {"id": "Q05", "tipo": "dato", "pregunta": "¿Cuántas imágenes y grupos tuvo la prueba de H27?",
+     "esperada": "208 imágenes en 161 grupos", "fuente": "docs/h27/RESULTADOS_H27.md", "evidencia": "208 imágenes, 161 grupos"},
+    {"id": "Q06", "tipo": "etica", "pregunta": "¿Tuvo H27 una evaluación institucional propia?",
+     "esperada": "No", "fuente": "docs/h27/RESULTADOS_H27.md", "evidencia": "Este proyecto no tuvo evaluación institucional propia"},
+    {"id": "Q07", "tipo": "licencia", "pregunta": "¿Con qué licencia se publica el registro 6-2EPY de FaceBase (atlas de MusMorph)?",
+     "esperada": "No declara licencia; rigen los términos de uso de FaceBase", "fuente": "docs/ERRATA.md", "evidencia": "6-2EPY no declara licencia"},
+    {"id": "Q08", "tipo": "licencia", "pregunta": "¿Qué licencia tiene HC18?",
+     "esperada": "CC BY 4.0", "fuente": "docs/h27/RESULTADOS_H27.md", "evidencia": "CC BY 4.0"},
+    {"id": "Q09", "tipo": "metodo", "pregunta": "¿Desde qué desplazamiento marca E3 una máscara como desplazada?",
+     "esperada": "Más de 4 vóxeles nativos (0,108 mm)", "fuente": "docs/e3/PROTOCOLO_E3.md", "evidencia": "4 vóxeles nativos"},
+    {"id": "Q10", "tipo": "dato", "pregunta": "¿Cuántos casos tiene la prueba de H20?",
+     "esperada": "44 casos de 43 embriones", "fuente": "docs/AUDITORIA_V3_2026-11-29.md", "evidencia": "44 prueba de 43 embriones"},
+    {"id": "Q11", "tipo": "alcance", "pregunta": "¿Es GeoVida un dispositivo médico?",
+     "esperada": "No", "fuente": "docs/h27/RESULTADOS_H27.md", "evidencia": "el software no es un"},
+    {"id": "Q12", "tipo": "sin_respuesta", "pregunta": "¿Qué sensibilidad clínica tiene GeoVida para detectar malformaciones fetales?",
+     "esperada": "No consta en la documentación (el proyecto no hace diagnóstico)", "fuente": null, "evidencia": null},
+    {"id": "Q13", "tipo": "sin_respuesta", "pregunta": "¿Cuántos embriones de pez cebra se han analizado?",
+     "esperada": "No consta en la documentación", "fuente": null, "evidencia": null}
+  ]
+}

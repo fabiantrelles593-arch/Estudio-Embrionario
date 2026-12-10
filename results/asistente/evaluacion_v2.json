@@ -1,0 +1,2649 @@
+{
+ "c_elegido_con_v1": 0.3,
+ "tabla_v1": [
+  {
+   "c": 0.3,
+   "abstencion": 0,
+   "abstenciones_falsas": 0,
+   "fuente@3": 7
+  },
+  {
+   "c": 0.4,
+   "abstencion": 2,
+   "abstenciones_falsas": 2,
+   "fuente@3": 6
+  },
+  {
+   "c": 0.5,
+   "abstencion": 2,
+   "abstenciones_falsas": 2,
+   "fuente@3": 6
+  },
+  {
+   "c": 0.6,
+   "abstencion": 2,
+   "abstenciones_falsas": 4,
+   "fuente@3": 4
+  },
+  {
+   "c": 0.7,
+   "abstencion": 2,
+   "abstenciones_falsas": 7,
+   "fuente@3": 3
+  }
+ ],
+ "v2_anterior": {
+  "resumen": {
+   "pasajes": 832,
+   "preguntas": 21,
+   "con_respuesta": 16,
+   "umbral_c": null,
+   "fuente_indexada": 11,
+   "abstencion": 0,
+   "abstenciones_falsas": 0,
+   "fuente@1": 4,
+   "evidencia@1": 1,
+   "fuente@3": 11,
+   "evidencia@3": 5,
+   "fuente@8": 11,
+   "evidencia@8": 11
+  },
+  "filas": [
+   {
+    "id": "B01",
+    "tipo": "resultado",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.5,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 1. Pregunta",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     },
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · Huella del congelado",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     },
+     {
+      "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D)",
+      "path": "docs/h28/RESULTADOS_H28.md"
+     },
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · Huella del congelado",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     },
+     {
+      "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D) · 3. Por subconjunto",
+      "path": "docs/h28/RESULTADOS_H28.md"
+     },
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 5.3 Puerta T (antes de abrir la prueba)",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     },
+     {
+      "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D) · 1. Resultado principal [HV]",
+      "path": "docs/h28/RESULTADOS_H28.md"
+     },
+     {
+      "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D) · 5. Consecuencia para la línea D",
+      "path": "docs/h28/RESULTADOS_H28.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": false
+   },
+   {
+    "id": "B02",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.2,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Estudio H37",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 1. Resultado",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18)",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 5. Reproducción",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 4. Consecuencias",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 2. Qué significa",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 2. Qué significa",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 3. Exploratorio (no preregistrado; solo para orientar trabajo futuro)",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B03",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.1429,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Estudio H37",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 1. Resultado",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18)",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 4. Consecuencias",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 5. Reproducción",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 3. Exploratorio (no preregistrado; solo para orientar trabajo futuro)",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 2. Qué significa",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 2. Qué significa",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B04",
+    "tipo": "resultado",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.5,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Resultados H35 (línea A): no evaluable, porque el atlas no declara su vóxel en la cabecera",
+      "path": "docs/h35/RESULTADOS_H35.md"
+     },
+     {
+      "title": "Resultados H35 (línea A): no evaluable, porque el atlas no declara su vóxel en la cabecera · 6. Reproducción",
+      "path": "docs/h35/RESULTADOS_H35.md"
+     },
+     {
+      "title": "Estudio H35",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.3 Conclusión de R2",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Resultados H35 (línea A): no evaluable, porque el atlas no declara su vóxel en la cabecera · 1. Veredicto",
+      "path": "docs/h35/RESULTADOS_H35.md"
+     },
+     {
+      "title": "Resultados H35 (línea A): no evaluable, porque el atlas no declara su vóxel en la cabecera · 2. Qué falló",
+      "path": "docs/h35/RESULTADOS_H35.md"
+     },
+     {
+      "title": "Resultados H35 (línea A): no evaluable, porque el atlas no declara su vóxel en la cabecera · 4. Predicciones (§8 del preregistro)",
+      "path": "docs/h35/RESULTADOS_H35.md"
+     },
+     {
+      "title": "Resultados H35 (línea A): no evaluable, porque el atlas no declara su vóxel en la cabecera · 3. Las demás puertas",
+      "path": "docs/h35/RESULTADOS_H35.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": false
+   },
+   {
+    "id": "B05",
+    "tipo": "metodo",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.375,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Búsquedas R1 y R4 (30 nov 2026) · 1.2 Consecuencias para la línea D",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R1_R4_2026-11-30.md"
+     },
+     {
+      "title": "Comparación del motor 3D con estimadores de referencia independientes (P1) — 17 nov 2026 · 1. Qué se comparó y por qué así",
+      "path": "docs/COMPARACION_REFERENCIA.md"
+     },
+     {
+      "title": "Comparación del motor 3D con estimadores de referencia independientes (P1) — 17 nov 2026 · 1. Qué se comparó y por qué así",
+      "path": "docs/COMPARACION_REFERENCIA.md"
+     },
+     {
+      "title": "H21 — Resultados: Crofton frente a `area_sdf` en máscaras segmentadas de formas nuevas",
+      "path": "docs/h21/RESULTADOS_H21.md"
+     },
+     {
+      "title": "H22 — Resultados: ¿puede la guardia distinguir «fuera de dominio» de «inservible»?",
+      "path": "docs/h22/RESULTADOS_H22.md"
+     },
+     {
+      "title": "Comparación del motor 3D con estimadores de referencia independientes (P1) — 17 nov 2026 · C3 · Datos reales (acuerdo, no exactitud)",
+      "path": "docs/COMPARACION_REFERENCIA.md"
+     },
+     {
+      "title": "Fase 1 — Fichas de referentes (estado del arte) · 7. Matula et al. 2021 — atlas μCT craneal",
+      "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 6. Hipótesis y criterios",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     }
+    ],
+    "fuente_indexada": false,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": false,
+    "evidencia@8": false
+   },
+   {
+    "id": "B06",
+    "tipo": "metodo",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6667,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 3.2 Análisis topológico de datos",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "Números de Betti",
+      "path": null
+     },
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 6. Conclusión",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "Resultados — H12R: el certificado recalibrado con ecografía simulada frente a ecografía 3D real de ratón (19 nov 2026) · 5. Sensibilidad de vóxel (desviación D1 de H11)",
+      "path": "docs/h11/RESULTADOS_H12R.md"
+     },
+     {
+      "title": "Motor de GEOVIDA en el navegador con Pyodide: prueba local (9 dic 2026) · 4. Límites",
+      "path": "docs/portal/PRUEBA_PYODIDE.md"
+     },
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 4.2 `topomargin` frente a la persistencia cúbica de GUDHI",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "Fase 1 — Fichas de referentes (estado del arte) · 1. Human Embryo Atlas (Yamada et al.)",
+      "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+     },
+     {
+      "title": "Resultados — H12R: el certificado recalibrado con ecografía simulada frente a ecografía 3D real de ratón (19 nov 2026) · 5. Sensibilidad de vóxel (desviación D1 de H11)",
+      "path": "docs/h11/RESULTADOS_H12R.md"
+     }
+    ],
+    "fuente_indexada": false,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": false,
+    "evidencia@8": false
+   },
+   {
+    "id": "B07",
+    "tipo": "licencia",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.75,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.1 Candidatos",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Fase 1 — Fichas de referentes (estado del arte) · 7. Matula et al. 2021 — atlas μCT craneal",
+      "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 1. Para qué sirven estas búsquedas ahora",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.3 Conclusión de R2",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Consecuencias",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "Máscaras manuales de la cápsula nasal de ratón en micro-TC (atlas craneal)",
+      "path": "portal/catalogo.json"
+     },
+     {
+      "title": "Fase 1 — Fichas de referentes (estado del arte) · 7. Matula et al. 2021 — atlas μCT craneal",
+      "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+     },
+     {
+      "title": "Licencias de tres conjuntos externos pendientes: S-BIAD441, portal IMPC y UniCoN · 2. Resultado",
+      "path": "docs/estado_del_arte/LICENCIAS_DATOS_EXTERNOS.md"
+     }
+    ],
+    "fuente_indexada": false,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": true,
+    "fuente@8": false,
+    "evidencia@8": true
+   },
+   {
+    "id": "B08",
+    "tipo": "alcance",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6667,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Decisión",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Alternativas descartadas",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "Resultados H36: error de estadificación real en SLICE-2 (fase 6) · 2. Qué significa",
+      "path": "docs/h36/RESULTADOS_H36.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Lo que se comprobó",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Decisión",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Decisión",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Consecuencias",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B09",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.5,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Estudio H31",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D)",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D) · 1. Datos y evaluabilidad",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D) · 2. H31a (primaria): imágenes anotadas de abdomen en verde",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D) · 5. Descriptivo (no confirmatorio)",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D) · 4. Conclusión",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D) · 3. H31b (coprimaria): cociente de verdes nueva / H27",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D) · 6. Predicciones hechas antes de calcular (§7)",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B10",
+    "tipo": "licencia",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 1.0,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 2. Reglas de decisión",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Decisión",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Consecuencias",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Contexto",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Alcance y límites",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "ADR-005: MusMorph como primer conjunto de datos reales · Decisión",
+      "path": "docs/adr/ADR-005-dataset-musmorph.md"
+     },
+     {
+      "title": "Legal, privacidad y gobernanza: borradores (1 dic 2026) · 4. Propiedad intelectual y derechos de autor",
+      "path": "docs/portal/LEGAL_BORRADORES.md"
+     }
+    ],
+    "fuente_indexada": false,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": false,
+    "evidencia@8": true
+   },
+   {
+    "id": "B11",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6667,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 1. Fuentes y fecha",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "Resultados — H11: el certificado congelado frente a ecografía 3D real de embrión de ratón (17 nov 2026) · 5. Qué significa (según §1 y §6 del preregistro)",
+      "path": "docs/h11/RESULTADOS_H11.md"
+     },
+     {
+      "title": "ADR-008: cerrar la versión 1.0 de investigación con límites declarados",
+      "path": "docs/adr/ADR-008-cierre-v1-con-limites.md"
+     },
+     {
+      "title": "ADR-008: cerrar la versión 1.0 de investigación con límites declarados · Contexto",
+      "path": "docs/adr/ADR-008-cierre-v1-con-limites.md"
+     },
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 3.1 Morfometría geométrica",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 3.2 Análisis topológico de datos",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "H20 — Resultados: señales de fiabilidad de la propia red y regla fija · 5. Qué significa (fila del §8) y qué no",
+      "path": "docs/h20/RESULTADOS_H20.md"
+     },
+     {
+      "title": "ADR-008: cerrar la versión 1.0 de investigación con límites declarados · Consecuencias",
+      "path": "docs/adr/ADR-008-cierre-v1-con-limites.md"
+     }
+    ],
+    "fuente_indexada": false,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": false,
+    "evidencia@8": false
+   },
+   {
+    "id": "B12",
+    "tipo": "etica",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.8333,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Resultados H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 4. Lo que este resultado no dice",
+      "path": "docs/h29/RESULTADOS_H29.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen)",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 8. Orden de ejecución y huellas",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 4. Muestra e imágenes (fijadas en G0)",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 3. G0 (antes de escribir este preregistro; sin ecografías)",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "Resultados H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen)",
+      "path": "docs/h29/RESULTADOS_H29.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 3. G0 (antes de escribir este preregistro; sin ecografías)",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "Resultados H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen)",
+      "path": "docs/h29/RESULTADOS_H29.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B13",
+    "tipo": "resultado",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.75,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Resultados H33 (línea A): no evaluable por la puerta G0-n",
+      "path": "docs/h33/RESULTADOS_H33.md"
+     },
+     {
+      "title": "Estudio H33",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados H33 (línea A): no evaluable por la puerta G0-n · 5. Reproducción",
+      "path": "docs/h33/RESULTADOS_H33.md"
+     },
+     {
+      "title": "Resultados H33 (línea A): no evaluable por la puerta G0-n · 4. Lo que no cambia",
+      "path": "docs/h33/RESULTADOS_H33.md"
+     },
+     {
+      "title": "Resultados H33 (línea A): no evaluable por la puerta G0-n · 2. Puertas",
+      "path": "docs/h33/RESULTADOS_H33.md"
+     },
+     {
+      "title": "Resultados H33 (línea A): no evaluable por la puerta G0-n · 2. Puertas",
+      "path": "docs/h33/RESULTADOS_H33.md"
+     },
+     {
+      "title": "Resultados H33 (línea A): no evaluable por la puerta G0-n · 1. Veredicto",
+      "path": "docs/h33/RESULTADOS_H33.md"
+     },
+     {
+      "title": "Resultados H33 (línea A): no evaluable por la puerta G0-n · 3. Qué se puede decir (sin veredicto)",
+      "path": "docs/h33/RESULTADOS_H33.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": true,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B14",
+    "tipo": "resultado",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.1667,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Estudio H34",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Estudio H35",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados H34 (línea A): el desacuerdo entre escalas anticipa el error topológico, pero el margen anticipa mejor · 4. Predicciones (§7 del preregistro)",
+      "path": "docs/h34/RESULTADOS_H34.md"
+     },
+     {
+      "title": "Resultados H34 (línea A): el desacuerdo entre escalas anticipa el error topológico, pero el margen anticipa mejor · 1. Veredicto",
+      "path": "docs/h34/RESULTADOS_H34.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 1. Para qué sirven estas búsquedas ahora",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.3 Conclusión de R2",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Búsquedas R1 y R4 (30 nov 2026) · 1.2 Consecuencias para la línea D",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R1_R4_2026-11-30.md"
+     },
+     {
+      "title": "Resultados H36: error de estadificación real en SLICE-2 (fase 6) · 3. Reservas (declaradas en el preregistro, §8)",
+      "path": "docs/h36/RESULTADOS_H36.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B15",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Estudio H36",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados H36: error de estadificación real en SLICE-2 (fase 6)",
+      "path": "docs/h36/RESULTADOS_H36.md"
+     },
+     {
+      "title": "SLICE-2: embriones de Tribolium en gastrulación, con tiempo real",
+      "path": "portal/catalogo.json"
+     },
+     {
+      "title": "Resultados H36: error de estadificación real en SLICE-2 (fase 6) · 4. Reproducción",
+      "path": "docs/h36/RESULTADOS_H36.md"
+     },
+     {
+      "title": "Resultados H36: error de estadificación real en SLICE-2 (fase 6) · 1. Resultado",
+      "path": "docs/h36/RESULTADOS_H36.md"
+     },
+     {
+      "title": "Resultados H36: error de estadificación real en SLICE-2 (fase 6) · 3. Reservas (declaradas en el preregistro, §8)",
+      "path": "docs/h36/RESULTADOS_H36.md"
+     },
+     {
+      "title": "Resultados H36: error de estadificación real en SLICE-2 (fase 6) · 3. Reservas (declaradas en el preregistro, §8)",
+      "path": "docs/h36/RESULTADOS_H36.md"
+     },
+     {
+      "title": "Resultados H36: error de estadificación real en SLICE-2 (fase 6) · 1. Resultado",
+      "path": "docs/h36/RESULTADOS_H36.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B16",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 1.0,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro H30: un índice de estructura para la guardia del certificado · 3. G0 (solo CSV, ninguna imagen)",
+      "path": "docs/h30/PREREGISTRO_H30.md"
+     },
+     {
+      "title": "Estudio H30",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados H30: un índice de estructura para la guardia del certificado · 3. Lectura para la línea D",
+      "path": "docs/h30/RESULTADOS_H30.md"
+     },
+     {
+      "title": "Resultados H30: un índice de estructura para la guardia del certificado",
+      "path": "docs/h30/RESULTADOS_H30.md"
+     },
+     {
+      "title": "Preregistro H30: un índice de estructura para la guardia del certificado",
+      "path": "docs/h30/PREREGISTRO_H30.md"
+     },
+     {
+      "title": "Preregistro H30: un índice de estructura para la guardia del certificado · 5. Predicciones (antes de abrir)",
+      "path": "docs/h30/PREREGISTRO_H30.md"
+     },
+     {
+      "title": "Preregistro H30: un índice de estructura para la guardia del certificado · 6. Límites declarados",
+      "path": "docs/h30/PREREGISTRO_H30.md"
+     },
+     {
+      "title": "Resultados H30: un índice de estructura para la guardia del certificado · 1. Resultado formal [HV]",
+      "path": "docs/h30/RESULTADOS_H30.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "N01",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.4,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Revisión sistemática registrada para MORPHO-TRACE (P1) — 17 nov 2026 · PA · variación técnica frente a biológica en embriones",
+      "path": "docs/estado_del_arte/REVISION_SISTEMATICA_MORPHOTRACE.md"
+     },
+     {
+      "title": "Motor de GEOVIDA en el navegador con Pyodide: prueba local (9 dic 2026) · 4. Límites",
+      "path": "docs/portal/PRUEBA_PYODIDE.md"
+     },
+     {
+      "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 2.1 Los 19 con imagen repetida del mismo individuo",
+      "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+     },
+     {
+      "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 3. Conclusión",
+      "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+     },
+     {
+      "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 1. Protocolo (fijado y subido a GitHub antes de ejecutar la búsqueda)",
+      "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+     },
+     {
+      "title": "Resultados — MT-A v2: efecto del atlas sobre la forma, con especímenes que pasan el control de calidad (23 nov 2026) · 7. Qué no se puede concluir",
+      "path": "docs/morpho_trace/RESULTADOS_ATLAS_v2.md"
+     },
+     {
+      "title": "Estudio H1",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados — QC-LM: landmarks publicados de MusMorph lejos del tejido y su efecto sobre **d** (19 nov 2026) · 6. Qué significa (fila de la tabla §7 decidida de antemano)",
+      "path": "docs/morpho_trace/RESULTADOS_QC_LANDMARKS.md"
+     }
+    ],
+    "abstencion": false
+   },
+   {
+    "id": "N02",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.3333,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Alcance y límites",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "Legal, privacidad y gobernanza: borradores (1 dic 2026) · 5. Uso y compartición de datos",
+      "path": "docs/portal/LEGAL_BORRADORES.md"
+     },
+     {
+      "title": "ADR-005: MusMorph como primer conjunto de datos reales · Decisión",
+      "path": "docs/adr/ADR-005-dataset-musmorph.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Consecuencias",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "ADR-006: uso de conjuntos públicos de imágenes humanas ya anonimizados · Decisión",
+      "path": "docs/adr/ADR-006-datos-humanos-publicos.md"
+     },
+     {
+      "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 3. Conclusión",
+      "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+     },
+     {
+      "title": "Licencias de tres conjuntos externos pendientes: S-BIAD441, portal IMPC y UniCoN · 2. Resultado",
+      "path": "docs/estado_del_arte/LICENCIAS_DATOS_EXTERNOS.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Decisión",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     }
+    ],
+    "abstencion": false
+   },
+   {
+    "id": "N03",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.4,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Legal, privacidad y gobernanza: borradores (1 dic 2026) · 4. Propiedad intelectual y derechos de autor",
+      "path": "docs/portal/LEGAL_BORRADORES.md"
+     },
+     {
+      "title": "Estudio H1",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Licencias de tres conjuntos externos pendientes: S-BIAD441, portal IMPC y UniCoN · 2. Resultado",
+      "path": "docs/estado_del_arte/LICENCIAS_DATOS_EXTERNOS.md"
+     },
+     {
+      "title": "Licencias de tres conjuntos externos pendientes: S-BIAD441, portal IMPC y UniCoN · 2. Resultado",
+      "path": "docs/estado_del_arte/LICENCIAS_DATOS_EXTERNOS.md"
+     },
+     {
+      "title": "Licencias de tres conjuntos externos pendientes: S-BIAD441, portal IMPC y UniCoN · 2. Resultado",
+      "path": "docs/estado_del_arte/LICENCIAS_DATOS_EXTERNOS.md"
+     },
+     {
+      "title": "Estudio SEP-N",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "ONTO-MAP, P4 — Resultados (15 nov 2026) · 4. Interpretación",
+      "path": "docs/onto_map/RESULTADOS_P4.md"
+     },
+     {
+      "title": "Atlas de estadios del desarrollo embrionario humano, rotulado y niveles de evidencia · 4. Qué resolución haría falta (aritmética, no resultado)",
+      "path": "docs/ATLAS_ESTADIOS.md"
+     }
+    ],
+    "abstencion": false
+   },
+   {
+    "id": "N04",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.5,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Fase 1 — Fichas de referentes (estado del arte) · 1. Human Embryo Atlas (Yamada et al.)",
+      "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+     },
+     {
+      "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 2.1 Los 19 con imagen repetida del mismo individuo",
+      "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.1 Candidatos",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 1. Protocolo (fijado y subido a GitHub antes de ejecutar la búsqueda)",
+      "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2. R2: conjuntos con segmentación manual para el eje de escala",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.1 Candidatos",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Atlas de estadios del desarrollo embrionario humano, rotulado y niveles de evidencia · 1. Para qué sirve",
+      "path": "docs/ATLAS_ESTADIOS.md"
+     },
+     {
+      "title": "Portal GEOVIDA v2: auditoría, dirección artística y arquitectura (1 dic 2026) · 7. Inventario de módulos funcionales (estado real)",
+      "path": "docs/portal/DISENO_PORTAL_V2.md"
+     }
+    ],
+    "abstencion": false
+   },
+   {
+    "id": "N05",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.25,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Fase 1 — Matriz de capacidades, catálogo de datos y oportunidades · 4. Qué queda pendiente de la Fase 1",
+      "path": "docs/estado_del_arte/MATRIZ_CAPACIDADES.md"
+     },
+     {
+      "title": "Revisión sistemática registrada para MORPHO-TRACE (P1) — 17 nov 2026 · PB · detección de fallos y de datos fuera de distribución",
+      "path": "docs/estado_del_arte/REVISION_SISTEMATICA_MORPHOTRACE.md"
+     },
+     {
+      "title": "Resultados — H11: el certificado congelado frente a ecografía 3D real de embrión de ratón (17 nov 2026) · 7. Pendiente",
+      "path": "docs/h11/RESULTADOS_H11.md"
+     },
+     {
+      "title": "ADR-001 — Base canónica del proyecto: `geovida` · Contexto",
+      "path": "docs/adr/ADR-001-base-canonica-geovida.md"
+     },
+     {
+      "title": "Resultados — H12R: el certificado recalibrado con ecografía simulada frente a ecografía 3D real de ratón (19 nov 2026) · 5. Sensibilidad de vóxel (desviación D1 de H11)",
+      "path": "docs/h11/RESULTADOS_H12R.md"
+     },
+     {
+      "title": "ADR-002: cerrar las PR #1 y #2 sin fusionarlas y conservar sus ramas · Contexto",
+      "path": "docs/adr/ADR-002-cierre-pr-codex.md"
+     },
+     {
+      "title": "Resultados — MT-C: ¿la diferencia entre atlas se sostiene en los 22 landmarks anatómicos? (23 nov 2026) · 5. Sensibilidad (declarada; no cambia el veredicto)",
+      "path": "docs/morpho_trace/RESULTADOS_HOMOLOGOS.md"
+     },
+     {
+      "title": "Resultados — H12R: el certificado recalibrado con ecografía simulada frente a ecografía 3D real de ratón (19 nov 2026) · 5. Sensibilidad de vóxel (desviación D1 de H11)",
+      "path": "docs/h11/RESULTADOS_H12R.md"
+     }
+    ],
+    "abstencion": false
+   }
+  ]
+ },
+ "v2_nuevo": {
+  "resumen": {
+   "pasajes": 2280,
+   "preguntas": 21,
+   "con_respuesta": 16,
+   "umbral_c": 0.3,
+   "fuente_indexada": 16,
+   "abstencion": 1,
+   "abstenciones_falsas": 1,
+   "fuente@1": 5,
+   "evidencia@1": 2,
+   "fuente@3": 11,
+   "evidencia@3": 5,
+   "fuente@8": 13,
+   "evidencia@8": 8
+  },
+  "filas": [
+   {
+    "id": "B01",
+    "tipo": "resultado",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.5,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 1. Pregunta",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     },
+     {
+      "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D)",
+      "path": "docs/h28/RESULTADOS_H28.md"
+     },
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · Huella del congelado",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     },
+     {
+      "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D) · 3. Por subconjunto",
+      "path": "docs/h28/RESULTADOS_H28.md"
+     },
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · Huella del congelado",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     },
+     {
+      "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D) · 5. Consecuencia para la línea D",
+      "path": "docs/h28/RESULTADOS_H28.md"
+     },
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 5.3 Puerta T (antes de abrir la prueba)",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     },
+     {
+      "title": "Inventario de módulos del motor `geovida`",
+      "path": "docs/INVENTARIO_MODULOS.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": false
+   },
+   {
+    "id": "B02",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro H37 (BORRADOR): la cadena de medida de `real2d` en ecografía real (HC18, fase 3) · 5. Estadístico y lectura (fijados antes de ejecutar `real2d` en HC18)",
+      "path": "docs/h37/PREREGISTRO_H37_BORRADOR.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 1. Resultado",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Estudio H37",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Preregistro H37 (BORRADOR): la cadena de medida de `real2d` en ecografía real (HC18, fase 3) · 11. Notas fechadas",
+      "path": "docs/h37/PREREGISTRO_H37_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H37 (BORRADOR): la cadena de medida de `real2d` en ecografía real (HC18, fase 3) · 7. Procedimiento",
+      "path": "docs/h37/PREREGISTRO_H37_BORRADOR.md"
+     },
+     {
+      "title": "Manual de reproducción — estudios con datos reales (23 nov 2026) · H37 — `real2d` en HC18",
+      "path": "docs/REPRODUCCION.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18)",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Preregistro H37 (BORRADOR): la cadena de medida de `real2d` en ecografía real (HC18, fase 3) · 11. Notas fechadas",
+      "path": "docs/h37/PREREGISTRO_H37_BORRADOR.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B03",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 0,
+    "cobertura": 0.1429,
+    "abstiene": true,
+    "top": [],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": false,
+    "evidencia@8": false
+   },
+   {
+    "id": "B04",
+    "tipo": "resultado",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.5,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Resultados H35 (línea A): no evaluable, porque el atlas no declara su vóxel en la cabecera",
+      "path": "docs/h35/RESULTADOS_H35.md"
+     },
+     {
+      "title": "Resultados H35 (línea A): no evaluable, porque el atlas no declara su vóxel en la cabecera · 6. Reproducción",
+      "path": "docs/h35/RESULTADOS_H35.md"
+     },
+     {
+      "title": "Estudio H35",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.3 Conclusión de R2",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Manual de reproducción — estudios con datos reales (23 nov 2026) · H35 — réplica de H34a en el atlas E14.5 de LAMA",
+      "path": "docs/REPRODUCCION.md"
+     },
+     {
+      "title": "Resultados H35 (línea A): no evaluable, porque el atlas no declara su vóxel en la cabecera · 1. Veredicto",
+      "path": "docs/h35/RESULTADOS_H35.md"
+     },
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 11. Notas de ejecución (fechadas)",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 11. Notas de ejecución (fechadas)",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": false
+   },
+   {
+    "id": "B05",
+    "tipo": "metodo",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.375,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Métodos (geovida v0.1 – v0.4) · 2. Fantomas (`phantoms.py`)",
+      "path": "docs/METODOS.md"
+     },
+     {
+      "title": "Antecedentes de v0.4: qué existe ya y qué se pone a prueba · Cómo se redacta la novedad",
+      "path": "docs/ANTECEDENTES_V04.md"
+     },
+     {
+      "title": "Preregistro — Experimento H1 (v0.1) · 1. Pregunta",
+      "path": "docs/PREREGISTRO_H1.md"
+     },
+     {
+      "title": "Búsquedas R1 y R4 (30 nov 2026) · 1.2 Consecuencias para la línea D",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R1_R4_2026-11-30.md"
+     },
+     {
+      "title": "Geometría de la Vida 1.0.0: notas de la versión (9 dic 2026) · 1. Qué es",
+      "path": "docs/NOTAS_VERSION_1_0.md"
+     },
+     {
+      "title": "Comparación del motor 3D con estimadores de referencia independientes (P1) — 17 nov 2026 · 1. Qué se comparó y por qué así",
+      "path": "docs/COMPARACION_REFERENCIA.md"
+     },
+     {
+      "title": "Preregistro — H21: ¿Crofton como estimador principal de área en lugar de `area_sdf`? (v1.0, 21 nov 2026; **aprobado por el autor el 21 nov 2026, antes de medir**) · 9. Qué no se podrá concluir",
+      "path": "docs/h21/PREREGISTRO_H21.md"
+     },
+     {
+      "title": "Preregistro — Experimento H2 (banco de pruebas 4D sintético, v0.1)",
+      "path": "docs/PREREGISTRO_H2.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": true,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B06",
+    "tipo": "metodo",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.5,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Métodos (geovida v0.1 – v0.4) · 5. Topología digital (`topology.py`)",
+      "path": "docs/METODOS.md"
+     },
+     {
+      "title": "Diccionario de variables del motor `geovida`",
+      "path": "docs/DICCIONARIO_VARIABLES.md"
+     },
+     {
+      "title": "Antecedentes de v0.4: qué existe ya y qué se pone a prueba · Riesgos que señalaría un revisor y qué se hizo",
+      "path": "docs/ANTECEDENTES_V04.md"
+     },
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 3.2 Análisis topológico de datos",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "Números de Betti",
+      "path": null
+     },
+     {
+      "title": "Diccionario de variables del motor `geovida`",
+      "path": "docs/DICCIONARIO_VARIABLES.md"
+     },
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 6. Conclusión",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · 1. Estado comprobado del software",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": false
+   },
+   {
+    "id": "B07",
+    "tipo": "licencia",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.75,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.1 Candidatos",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Síntesis: el certificado de fiabilidad de MORPHO-TRACE, de la simulación a la ecografía real (H6–H34)",
+      "path": "docs/SINTESIS_CERTIFICADO.md"
+     },
+     {
+      "title": "Fase 1 — Fichas de referentes (estado del arte) · 7. Matula et al. 2021 — atlas μCT craneal",
+      "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 1. Para qué sirven estas búsquedas ahora",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.3 Conclusión de R2",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Consecuencias",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "Máscaras manuales de la cápsula nasal de ratón en micro-TC (atlas craneal)",
+      "path": "portal/catalogo.json"
+     },
+     {
+      "title": "Preregistro H33 (BORRADOR): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? (línea A) · 1. De dónde viene",
+      "path": "docs/h33/PREREGISTRO_H33_BORRADOR.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B08",
+    "tipo": "alcance",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 1.0,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Antecedentes de v0.4: qué existe ya y qué se pone a prueba · Cómo se redacta la novedad",
+      "path": "docs/ANTECEDENTES_V04.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Decisión",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Alternativas descartadas",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "Resultados H36: error de estadificación real en SLICE-2 (fase 6) · 2. Qué significa",
+      "path": "docs/h36/RESULTADOS_H36.md"
+     },
+     {
+      "title": "Métodos (geovida v0.1 – v0.4) · 10. Extensiones de v0.4: certificado vectorial",
+      "path": "docs/METODOS.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Lo que se comprobó",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Decisión",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Consecuencias",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": false
+   },
+   {
+    "id": "B09",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.3333,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro H31 (BORRADOR): umbral de estructura fijado de antemano para la guardia del certificado (línea D) · 5. Puertas",
+      "path": "docs/h31/PREREGISTRO_H31_BORRADOR.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D) · 1. Datos y evaluabilidad",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     },
+     {
+      "title": "Preregistro H31 (BORRADOR): umbral de estructura fijado de antemano para la guardia del certificado (línea D) · 9. Desarrollo, puerta D y congelado (3 dic 2026, antes de descargar ninguna imagen nueva)",
+      "path": "docs/h31/PREREGISTRO_H31_BORRADOR.md"
+     },
+     {
+      "title": "Estudio H31",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Inventario de módulos del motor `geovida`",
+      "path": "docs/INVENTARIO_MODULOS.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D)",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D) · 2. H31a (primaria): imágenes anotadas de abdomen en verde",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     },
+     {
+      "title": "Resultados de H31: umbral de estructura fijado de antemano (línea D) · 5. Descriptivo (no confirmatorio)",
+      "path": "docs/h31/RESULTADOS_H31.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B10",
+    "tipo": "licencia",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 1.0,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 2. Reglas de decisión",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Decisión",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Consecuencias",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Contexto",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Alcance y límites",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "Licencia del código de GeoVida (LICENSE)",
+      "path": "LICENSE"
+     },
+     {
+      "title": "ADR-005: MusMorph como primer conjunto de datos reales · Decisión",
+      "path": "docs/adr/ADR-005-dataset-musmorph.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B11",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6667,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Comparación de herramientas de morfometría geométrica y de análisis topológico de datos (29 nov 2026) · 1. Fuentes y fecha",
+      "path": "docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md"
+     },
+     {
+      "title": "Resultados — H11: el certificado congelado frente a ecografía 3D real de embrión de ratón (17 nov 2026) · 5. Qué significa (según §1 y §6 del preregistro)",
+      "path": "docs/h11/RESULTADOS_H11.md"
+     },
+     {
+      "title": "Lista de cierre de la versión 1.0 de investigación (9 dic 2026) · 1. Los tres criterios de la v1.0",
+      "path": "docs/LISTA_CIERRE_V1.md"
+     },
+     {
+      "title": "ADR-008: cerrar la versión 1.0 de investigación con límites declarados",
+      "path": "docs/adr/ADR-008-cierre-v1-con-limites.md"
+     },
+     {
+      "title": "Lista de cierre de la versión 1.0 de investigación (9 dic 2026) · 2. Lo que solo puede hacer el autor",
+      "path": "docs/LISTA_CIERRE_V1.md"
+     },
+     {
+      "title": "Resultados de v0.5 (H12): recalibrar el certificado para ecografía simulada · Mis predicciones, puntuadas",
+      "path": "docs/RESULTADOS_V05.md"
+     },
+     {
+      "title": "ADR-008: cerrar la versión 1.0 de investigación con límites declarados · Contexto",
+      "path": "docs/adr/ADR-008-cierre-v1-con-limites.md"
+     },
+     {
+      "title": "Integración del PDF externo «Qué tenemos realmente hoy / Qué no tenemos todavía»",
+      "path": "docs/INTEGRACION_PDF_EXTERNO.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": false,
+    "evidencia@8": false
+   },
+   {
+    "id": "B12",
+    "tipo": "etica",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.8,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Resultados H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 4. Lo que este resultado no dice",
+      "path": "docs/h29/RESULTADOS_H29.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen)",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 8. Orden de ejecución y huellas",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 4. Muestra e imágenes (fijadas en G0)",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 3. G0 (antes de escribir este preregistro; sin ecografías)",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "Resultados H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen)",
+      "path": "docs/h29/RESULTADOS_H29.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 3. G0 (antes de escribir este preregistro; sin ecografías)",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "Resultados H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen)",
+      "path": "docs/h29/RESULTADOS_H29.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B13",
+    "tipo": "resultado",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.75,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Resultados H33 (línea A): no evaluable por la puerta G0-n",
+      "path": "docs/h33/RESULTADOS_H33.md"
+     },
+     {
+      "title": "Estudio H33",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Síntesis: el certificado de fiabilidad de MORPHO-TRACE, de la simulación a la ecografía real (H6–H34) · 9. Las señales de escala frente a máscaras expertas (H33–H34), añadida el 7 dic 2026 [HV]",
+      "path": "docs/SINTESIS_CERTIFICADO.md"
+     },
+     {
+      "title": "Preregistro H34 (BORRADOR): ¿anticipa el desacuerdo topológico entre escalas el error topológico de una máscara experta engrosada? (línea A) · 1. De dónde viene y qué se sabe ya",
+      "path": "docs/h34/PREREGISTRO_H34_BORRADOR.md"
+     },
+     {
+      "title": "Resultados H33 (línea A): no evaluable por la puerta G0-n · 5. Reproducción",
+      "path": "docs/h33/RESULTADOS_H33.md"
+     },
+     {
+      "title": "Resultados H33 (línea A): no evaluable por la puerta G0-n · 4. Lo que no cambia",
+      "path": "docs/h33/RESULTADOS_H33.md"
+     },
+     {
+      "title": "Preregistro H33 (BORRADOR): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? (línea A) · 9. Ejecución prevista",
+      "path": "docs/h33/PREREGISTRO_H33_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H33 (BORRADOR): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? (línea A) · 11. Notas de ejecución (fechadas)",
+      "path": "docs/h33/PREREGISTRO_H33_BORRADOR.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": true,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "B14",
+    "tipo": "resultado",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.3333,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 2. Los datos y por qué no son una réplica perfecta",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 3. Pregunta e hipótesis",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 1. De dónde viene",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 6. Lo que no se podrá concluir",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 7. Significado de cada resultado",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 8. Predicciones (antes de descargar nada)",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 10. Decisiones abiertas",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 3. Pregunta e hipótesis",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": false,
+    "evidencia@8": false
+   },
+   {
+    "id": "B15",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Estudio H36",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados H36: error de estadificación real en SLICE-2 (fase 6)",
+      "path": "docs/h36/RESULTADOS_H36.md"
+     },
+     {
+      "title": "SLICE-2: embriones de Tribolium en gastrulación, con tiempo real",
+      "path": "portal/catalogo.json"
+     },
+     {
+      "title": "Preregistro H36 (BORRADOR): error de estadificación real en SLICE-2 (fase 6) · 8. Lo que puede sesgar el resultado (declarado antes de medir)",
+      "path": "docs/h36/PREREGISTRO_H36_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H36 (BORRADOR): error de estadificación real en SLICE-2 (fase 6) · 11. Notas fechadas",
+      "path": "docs/h36/PREREGISTRO_H36_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H36 (BORRADOR): error de estadificación real en SLICE-2 (fase 6) · 7. Procedimiento",
+      "path": "docs/h36/PREREGISTRO_H36_BORRADOR.md"
+     },
+     {
+      "title": "Manual de reproducción — estudios con datos reales (23 nov 2026) · H36 — error de estadificación real en SLICE-2",
+      "path": "docs/REPRODUCCION.md"
+     },
+     {
+      "title": "Preregistro H36 (BORRADOR): error de estadificación real en SLICE-2 (fase 6) · 1. Pregunta",
+      "path": "docs/h36/PREREGISTRO_H36_BORRADOR.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": false
+   },
+   {
+    "id": "B16",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 1.0,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro H30: un índice de estructura para la guardia del certificado · 3. G0 (solo CSV, ninguna imagen)",
+      "path": "docs/h30/PREREGISTRO_H30.md"
+     },
+     {
+      "title": "Estudio H30",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados H30: un índice de estructura para la guardia del certificado · 3. Lectura para la línea D",
+      "path": "docs/h30/RESULTADOS_H30.md"
+     },
+     {
+      "title": "Resultados H30: un índice de estructura para la guardia del certificado",
+      "path": "docs/h30/RESULTADOS_H30.md"
+     },
+     {
+      "title": "Preregistro H30: un índice de estructura para la guardia del certificado",
+      "path": "docs/h30/PREREGISTRO_H30.md"
+     },
+     {
+      "title": "Inventario de módulos del motor `geovida`",
+      "path": "docs/INVENTARIO_MODULOS.md"
+     },
+     {
+      "title": "Síntesis: el certificado de fiabilidad de MORPHO-TRACE, de la simulación a la ecografía real (H6–H34) · 8. La línea en ecografía 2D humana (H27–H31), añadida el 5 dic 2026 [HV]",
+      "path": "docs/SINTESIS_CERTIFICADO.md"
+     },
+     {
+      "title": "Preregistro H30: un índice de estructura para la guardia del certificado · 6. Límites declarados",
+      "path": "docs/h30/PREREGISTRO_H30.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "N01",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.4,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Revisión sistemática registrada para MORPHO-TRACE (P1) — 17 nov 2026 · PA · variación técnica frente a biológica en embriones",
+      "path": "docs/estado_del_arte/REVISION_SISTEMATICA_MORPHOTRACE.md"
+     },
+     {
+      "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 2.1 Los 19 con imagen repetida del mismo individuo",
+      "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+     },
+     {
+      "title": "Cuántos casos hacen falta para saber si la luz separa aciertos de fallos (26 nov 2026) · 1. La pregunta",
+      "path": "docs/h25/TAMANO_MUESTRAL_SEPARACION.md"
+     },
+     {
+      "title": "Preregistro H24: una luz de fiabilidad con la tolerancia medida en vóxeles de borde (ventrículos cerebrales) · 2. Lo que ya se ha visto (declarado)",
+      "path": "docs/h24/PREREGISTRO_H24.md"
+     },
+     {
+      "title": "Motor de GEOVIDA en el navegador con Pyodide: prueba local (9 dic 2026) · 4. Límites",
+      "path": "docs/portal/PRUEBA_PYODIDE.md"
+     },
+     {
+      "title": "Inventario de módulos del motor `geovida`",
+      "path": "docs/INVENTARIO_MODULOS.md"
+     },
+     {
+      "title": "Preregistro H23: las señales de fiabilidad de H20 en una estructura pequeña (ventrículos cerebrales) · 2. Lo que ya se ha visto (declarado)",
+      "path": "docs/h23/PREREGISTRO_H23.md"
+     },
+     {
+      "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 3. Conclusión",
+      "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+     }
+    ],
+    "abstencion": false
+   },
+   {
+    "id": "N02",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.75,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Replicación de H20: búsqueda de un segundo conjunto · 3. Candidatos",
+      "path": "docs/h20/CANDIDATOS_REPLICACION.md"
+     },
+     {
+      "title": "ADR-004: licencia MIT para el código de geovida · Alcance y límites",
+      "path": "docs/adr/ADR-004-licencia-mit.md"
+     },
+     {
+      "title": "Legal, privacidad y gobernanza: borradores (1 dic 2026) · 5. Uso y compartición de datos",
+      "path": "docs/portal/LEGAL_BORRADORES.md"
+     },
+     {
+      "title": "ADR-006: uso de conjuntos públicos de imágenes humanas ya anonimizados · Decisión",
+      "path": "docs/adr/ADR-006-datos-humanos-publicos.md"
+     },
+     {
+      "title": "Replicación de H20: búsqueda de un segundo conjunto · 4. Lectura",
+      "path": "docs/h20/CANDIDATOS_REPLICACION.md"
+     },
+     {
+      "title": "Preregistro H33 (BORRADOR): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? (línea A) · 4. Datos (leídos el 7 dic 2026, sin descargar)",
+      "path": "docs/h33/PREREGISTRO_H33_BORRADOR.md"
+     },
+     {
+      "title": "ADR-005: MusMorph como primer conjunto de datos reales · Decisión",
+      "path": "docs/adr/ADR-005-dataset-musmorph.md"
+     },
+     {
+      "title": "ADR-007: qué significa «5D» en geovida · Consecuencias",
+      "path": "docs/adr/ADR-007-significado-5D.md"
+     }
+    ],
+    "abstencion": false
+   },
+   {
+    "id": "N03",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Auditoría V5 de continuidad (1 dic 2026): motor, 5D, innovación, API y primer incremento · 8. Lo que se comprobó hoy",
+      "path": "docs/AUDITORIA_V5_2026-12-01.md"
+     },
+     {
+      "title": "Legal, privacidad y gobernanza: borradores (1 dic 2026) · 4. Propiedad intelectual y derechos de autor",
+      "path": "docs/portal/LEGAL_BORRADORES.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · 8. Diseño funcional del asistente IA (GeoVida AI Research Assistant)",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · 14. Fases 5 y 7 (30 nov): prototipo del portal y evaluación del asistente",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "Preregistro — Prueba de estrés 2D tipo ecografía (v0.2) · 1. Qué es y qué no es",
+      "path": "docs/PREREGISTRO_2D.md"
+     },
+     {
+      "title": "Licencias de tres conjuntos externos pendientes: S-BIAD441, portal IMPC y UniCoN · 2. Resultado",
+      "path": "docs/estado_del_arte/LICENCIAS_DATOS_EXTERNOS.md"
+     },
+     {
+      "title": "Preregistro H36 (BORRADOR): error de estadificación real en SLICE-2 (fase 6) · 4. Estadístico",
+      "path": "docs/h36/PREREGISTRO_H36_BORRADOR.md"
+     },
+     {
+      "title": "Licencias de tres conjuntos externos pendientes: S-BIAD441, portal IMPC y UniCoN · 2. Resultado",
+      "path": "docs/estado_del_arte/LICENCIAS_DATOS_EXTERNOS.md"
+     }
+    ],
+    "abstencion": false
+   },
+   {
+    "id": "N04",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.75,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Auditoría de fase 0 (mandato «Scientific Software Development», 30 nov 2026) · 5.2 Huecos frente al §4 y §6 del mandato",
+      "path": "docs/AUDITORIA_V4_FASE0_2026-11-30.md"
+     },
+     {
+      "title": "Fase 1 — Fichas de referentes (estado del arte) · 1. Human Embryo Atlas (Yamada et al.)",
+      "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+     },
+     {
+      "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 2.1 Los 19 con imagen repetida del mismo individuo",
+      "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.1 Candidatos",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Búsqueda R5: datos longitudinales reales de embriones (8 dic 2026) · 1. Protocolo (fijado y subido a GitHub antes de ejecutar la búsqueda)",
+      "path": "docs/estado_del_arte/BUSQUEDA_R5_LONGITUDINAL_2026-12-08.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2. R2: conjuntos con segmentación manual para el eje de escala",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 2.1 Candidatos",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Preregistro — H13: ¿se puede certificar una medida biométrica temprana con la incertidumbre propagada hasta la decisión? (Programa B, v0.6) · 2. Diseño (fijo)",
+      "path": "docs/PREREGISTRO_H13.md"
+     }
+    ],
+    "abstencion": false
+   },
+   {
+    "id": "N05",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 0,
+    "cobertura": 0.25,
+    "abstiene": true,
+    "top": [],
+    "abstencion": true
+   }
+  ]
+ },
+ "v1_nuevo": {
+  "resumen": {
+   "pasajes": 2280,
+   "preguntas": 13,
+   "con_respuesta": 11,
+   "umbral_c": 0.3,
+   "fuente_indexada": 11,
+   "abstencion": 0,
+   "abstenciones_falsas": 0,
+   "fuente@1": 7,
+   "evidencia@1": 5,
+   "fuente@3": 7,
+   "evidencia@3": 6,
+   "fuente@8": 10,
+   "evidencia@8": 9
+  },
+  "filas": [
+   {
+    "id": "Q01",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.8571,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro — H11: ¿transfiere el certificado a ecografía 3D real de embrión de ratón? (v0.5) · Nota posterior (30 nov 2026; verificación, no es una desviación)",
+      "path": "docs/PREREGISTRO_H11.md"
+     },
+     {
+      "title": "Ecografía 3D de alta frecuencia de embriones de ratón",
+      "path": "portal/catalogo.json"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · 3. Lista priorizada de descalibramientos (con evidencia)",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · Ficha: ratón, ecografía 3D de alta frecuencia (IEEE DataPort, Qiu et al. 2021)",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "H26 (BORRADOR): replicación con un segundo conjunto de volúmenes",
+      "path": "docs/h26/PREREGISTRO_H26_BORRADOR.md"
+     },
+     {
+      "title": "H26 (BORRADOR): replicación con un segundo conjunto de volúmenes · 3. Datos",
+      "path": "docs/h26/PREREGISTRO_H26_BORRADOR.md"
+     },
+     {
+      "title": "Replicación de H20: búsqueda de un segundo conjunto · 3. Candidatos",
+      "path": "docs/h20/CANDIDATOS_REPLICACION.md"
+     },
+     {
+      "title": "Estudio CAL-H",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": true,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "Q02",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6667,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "H26 (BORRADOR): replicación con un segundo conjunto de volúmenes",
+      "path": "docs/h26/PREREGISTRO_H26_BORRADOR.md"
+     },
+     {
+      "title": "Replicación de H20: búsqueda de un segundo conjunto · 3. Candidatos",
+      "path": "docs/h20/CANDIDATOS_REPLICACION.md"
+     },
+     {
+      "title": "Replicación de H20: búsqueda de un segundo conjunto · 1. Qué tendría que tener el conjunto",
+      "path": "docs/h20/CANDIDATOS_REPLICACION.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · 3. Lista priorizada de descalibramientos (con evidencia)",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · Ficha: ratón, ecografía 3D de alta frecuencia (IEEE DataPort, Qiu et al. 2021)",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "Ecografía 3D de alta frecuencia de embriones de ratón",
+      "path": "portal/catalogo.json"
+     },
+     {
+      "title": "Replicación de H20: búsqueda de un segundo conjunto · 4. Lectura",
+      "path": "docs/h20/CANDIDATOS_REPLICACION.md"
+     },
+     {
+      "title": "Cuántos casos hacen falta para saber si la luz separa aciertos de fallos (26 nov 2026) · 6. Qué significa para el segundo conjunto de datos",
+      "path": "docs/h25/TAMANO_MUESTRAL_SEPARACION.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": false,
+    "evidencia@8": true
+   },
+   {
+    "id": "Q03",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.5455,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro — H11: ¿transfiere el certificado a ecografía 3D real de embrión de ratón? (v0.5) · Nota posterior (30 nov 2026; verificación, no es una desviación)",
+      "path": "docs/PREREGISTRO_H11.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · 10. Primer incremento técnico: calibración espacial e incidencias",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "Replicación de H20: búsqueda de un segundo conjunto · 1. Qué tendría que tener el conjunto",
+      "path": "docs/h20/CANDIDATOS_REPLICACION.md"
+     },
+     {
+      "title": "Estudio CAL-H",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · Ficha: ratón, ecografía 3D de alta frecuencia (IEEE DataPort, Qiu et al. 2021)",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "Resultados — H12R: el certificado recalibrado con ecografía simulada frente a ecografía 3D real de ratón (19 nov 2026) · 1. Qué se midió",
+      "path": "docs/h11/RESULTADOS_H12R.md"
+     },
+     {
+      "title": "Estudio H11",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Preregistro — H11: ¿transfiere el certificado a ecografía 3D real de embrión de ratón? (v0.5) · D1 (16 nov 2026) — Lo que obliga a precisar la ficha (escrito tras la ficha y antes de medir nada contra la referencia)",
+      "path": "docs/PREREGISTRO_H11.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "Q04",
+    "tipo": "resultado",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6667,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 6. Hipótesis y criterios (sobre la partición de prueba)",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     },
+     {
+      "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D) · 1. Resultado principal [HV]",
+      "path": "docs/h28/RESULTADOS_H28.md"
+     },
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 5.3 Puerta T (antes de abrir la prueba)",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     },
+     {
+      "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · Guardia de dominio",
+      "path": "docs/h27/RESULTADOS_H27.md"
+     },
+     {
+      "title": "Inventario de módulos del motor `geovida`",
+      "path": "docs/INVENTARIO_MODULOS.md"
+     },
+     {
+      "title": "Síntesis: el certificado de fiabilidad de MORPHO-TRACE, de la simulación a la ecografía real (H6–H34) · 8. La línea en ecografía 2D humana (H27–H31), añadida el 5 dic 2026 [HV]",
+      "path": "docs/SINTESIS_CERTIFICADO.md"
+     },
+     {
+      "title": "Preregistro H30: un índice de estructura para la guardia del certificado · 4. Hipótesis y criterios",
+      "path": "docs/h30/PREREGISTRO_H30.md"
+     },
+     {
+      "title": "Preregistro H28: el certificado congelado de H27 en otros centros y equipos (réplica de la línea D) · 1. Pregunta",
+      "path": "docs/h28/PREREGISTRO_H28.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": false
+   },
+   {
+    "id": "Q05",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.3333,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · 2. Recorrido del protocolo [HV]",
+      "path": "docs/h27/RESULTADOS_H27.md"
+     },
+     {
+      "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · 2. Recorrido del protocolo [HV]",
+      "path": "docs/h27/RESULTADOS_H27.md"
+     },
+     {
+      "title": "Preregistro H29: prueba de estrés de la guardia (ACOUSLIC-AI, barridos a ciegas de abdomen) · 6. Hipótesis y criterios",
+      "path": "docs/h29/PREREGISTRO_H29.md"
+     },
+     {
+      "title": "H27: descarga, partición y puerta G0 (29 nov 2026) · 2. Partición, hecha solo con el CSV y los nombres de archivo [HV]",
+      "path": "docs/h27/RESULTADOS_G0_H27.md"
+     },
+     {
+      "title": "Preregistro H27 (final): el protocolo de luz por caso en ecografía 2D humana (HC18) · 1. Lo que G0 dejó fijado [HV]",
+      "path": "docs/h27/PREREGISTRO_H27.md"
+     },
+     {
+      "title": "H27: descarga, partición y puerta G0 (29 nov 2026) · 3. Puerta G0, sobre 20 imágenes de ajuste elegidas con la semilla [HV]",
+      "path": "docs/h27/RESULTADOS_G0_H27.md"
+     },
+     {
+      "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18)",
+      "path": "docs/h27/RESULTADOS_H27.md"
+     },
+     {
+      "title": "H27: descarga, partición y puerta G0 (29 nov 2026) · 2. Partición, hecha solo con el CSV y los nombres de archivo [HV]",
+      "path": "docs/h27/RESULTADOS_G0_H27.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": true,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "Q06",
+    "tipo": "etica",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 1.0,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18)",
+      "path": "docs/h27/RESULTADOS_H27.md"
+     },
+     {
+      "title": "Resultados H28: el certificado congelado de H27 en otros centros (réplica de la línea D)",
+      "path": "docs/h28/RESULTADOS_H28.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · 6. Viabilidad de una línea humana con datos existentes y autorizados",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "HC18: circunferencia cefálica fetal en ecografía 2D",
+      "path": "portal/catalogo.json"
+     },
+     {
+      "title": "Estudio H27",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Auditoría de fase 0 (mandato «Scientific Software Development», 30 nov 2026) · 1. Estado real por línea",
+      "path": "docs/AUDITORIA_V4_FASE0_2026-11-30.md"
+     },
+     {
+      "title": "Informe de progreso — Geometría de la Vida (25 nov 2026; H24 y H25 añadidos el 26 nov; manuscrito y búsquedas, 27–29 nov; auditoría v3, 29 nov; H27 cerrado, 30 nov; H28, H29 y H30 cerrados, 1 dic; H31, MT-E y manuscrito v1.0, 6 dic) · 2. Estado por fase",
+      "path": "docs/INFORME_DE_PROGRESO.md"
+     },
+     {
+      "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · 5. Interpretación y límites",
+      "path": "docs/h27/RESULTADOS_H27.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": true,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "Q07",
+    "tipo": "licencia",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.6667,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Fe de erratas y errores de verificación",
+      "path": "docs/ERRATA.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · Ficha: ratón, micro-TC (MusMorph / IMPC, FaceBase)",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · 14. Fases 5 y 7 (30 nov): prototipo del portal y evaluación del asistente",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "Resultados — MT-A v1.0: efecto del atlas sobre la forma (19 nov 2026)",
+      "path": "docs/morpho_trace/RESULTADOS_ATLAS.md"
+     },
+     {
+      "title": "Manual de reproducción — estudios con datos reales (23 nov 2026) · 2. Datos externos y licencias",
+      "path": "docs/REPRODUCCION.md"
+     },
+     {
+      "title": "ADR-005: MusMorph como primer conjunto de datos reales · Licencias y condiciones (verificado el 13 nov 2026)",
+      "path": "docs/adr/ADR-005-dataset-musmorph.md"
+     },
+     {
+      "title": "Fase 1 — Fichas de referentes (estado del arte) · 5. MusMorph",
+      "path": "docs/estado_del_arte/FICHAS_REFERENTES.md"
+     },
+     {
+      "title": "MusMorph / IMPC: especímenes de ratón por micro-TC",
+      "path": "portal/catalogo.json"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": true,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "Q08",
+    "tipo": "licencia",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.3333,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Preregistro H37 (BORRADOR): la cadena de medida de `real2d` en ecografía real (HC18, fase 3) · 3. Datos",
+      "path": "docs/h37/PREREGISTRO_H37_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H37 (BORRADOR): la cadena de medida de `real2d` en ecografía real (HC18, fase 3) · 1. De dónde viene",
+      "path": "docs/h37/PREREGISTRO_H37_BORRADOR.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18) · 5. Reproducción",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18) · 5. Interpretación y límites",
+      "path": "docs/h27/RESULTADOS_H27.md"
+     },
+     {
+      "title": "Preregistro H37 (BORRADOR): la cadena de medida de `real2d` en ecografía real (HC18, fase 3) · 8. Lo que puede sesgar el resultado (declarado antes de medir)",
+      "path": "docs/h37/PREREGISTRO_H37_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H37 (BORRADOR): la cadena de medida de `real2d` en ecografía real (HC18, fase 3) · 9. Qué no se hará",
+      "path": "docs/h37/PREREGISTRO_H37_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H27 (borrador base): el protocolo de luz por caso en ecografía 2D humana (HC18) · 2. Datos [HV salvo donde se indica]",
+      "path": "docs/h27/PREREGISTRO_H27_BORRADOR.md"
+     },
+     {
+      "title": "Preregistro H37 (BORRADOR): la cadena de medida de `real2d` en ecografía real (HC18, fase 3) · 11. Notas fechadas",
+      "path": "docs/h37/PREREGISTRO_H37_BORRADOR.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": true,
+    "fuente@3": false,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "Q09",
+    "tipo": "metodo",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.5,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Protocolo E3: comprobación automática del contenido imagen–máscara · 1. Pregunta",
+      "path": "docs/e3/PROTOCOLO_E3.md"
+     },
+     {
+      "title": "Protocolo E3: comprobación automática del contenido imagen–máscara · 2. Método (fijado)",
+      "path": "docs/e3/PROTOCOLO_E3.md"
+     },
+     {
+      "title": "Estudio CAL-C",
+      "path": "docs/clinico/TRAZABILIDAD.md"
+     },
+     {
+      "title": "Resultados E3: comprobación automática del contenido imagen–máscara · 2. Validación fuera de muestra (confirmatorio, 60 especímenes): E3 apoyado [HV]",
+      "path": "docs/e3/RESULTADOS_E3.md"
+     },
+     {
+      "title": "Resultados E3: comprobación automática del contenido imagen–máscara · 2. Validación fuera de muestra (confirmatorio, 60 especímenes): E3 apoyado [HV]",
+      "path": "docs/e3/RESULTADOS_E3.md"
+     },
+     {
+      "title": "Resultados E3: comprobación automática del contenido imagen–máscara",
+      "path": "docs/e3/RESULTADOS_E3.md"
+     },
+     {
+      "title": "Resultados E3: comprobación automática del contenido imagen–máscara · 2. Validación fuera de muestra (confirmatorio, 60 especímenes): E3 apoyado [HV]",
+      "path": "docs/e3/RESULTADOS_E3.md"
+     },
+     {
+      "title": "Inventario de módulos del motor `geovida`",
+      "path": "docs/INVENTARIO_MODULOS.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": true,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "Q10",
+    "tipo": "dato",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 1.0,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · 8. Diseño funcional del asistente IA (GeoVida AI Research Assistant)",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "Manual de reproducción — estudios con datos reales (23 nov 2026) · H18, H19 y H20 — calibración con ecografía real y prueba sellada",
+      "path": "docs/REPRODUCCION.md"
+     },
+     {
+      "title": "H20 — Resultados: señales de fiabilidad de la propia red y regla fija · 2. Orden seguido (§5)",
+      "path": "docs/h20/RESULTADOS_H20.md"
+     },
+     {
+      "title": "Preregistro H23: las señales de fiabilidad de H20 en una estructura pequeña (ventrículos cerebrales) · 10. Qué no se puede concluir",
+      "path": "docs/h23/PREREGISTRO_H23.md"
+     },
+     {
+      "title": "Preregistro — H20: ¿anticipan las señales de fiabilidad de la propia red cuándo falla su medida? (v1.0, 20 nov 2026) · 2. Lo que ya se ha visto (declarado)",
+      "path": "docs/h20/PREREGISTRO_H20.md"
+     },
+     {
+      "title": "Preregistro H23: las señales de fiabilidad de H20 en una estructura pequeña (ventrículos cerebrales) · 2. Lo que ya se ha visto (declarado)",
+      "path": "docs/h23/PREREGISTRO_H23.md"
+     },
+     {
+      "title": "Preregistro H23: las señales de fiabilidad de H20 en una estructura pequeña (ventrículos cerebrales) · 5. Señales, regla y guardia (las de H20, sin cambios)",
+      "path": "docs/h23/PREREGISTRO_H23.md"
+     },
+     {
+      "title": "H20 — Resultados: señales de fiabilidad de la propia red y regla fija · 5. Qué significa (fila del §8) y qué no",
+      "path": "docs/h20/RESULTADOS_H20.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": true,
+    "evidencia@1": false,
+    "fuente@3": true,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": false
+   },
+   {
+    "id": "Q11",
+    "tipo": "alcance",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 1.0,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Calibre Geovida: prototipo en el navegador (v0.11)",
+      "path": "docs/PROTOTIPO.md"
+     },
+     {
+      "title": "Datos reales, imágenes humanas y ética · 1. Uso previsto (se repite en el README)",
+      "path": "docs/DATOS_REALES_Y_ETICA.md"
+     },
+     {
+      "title": "Geometría de la Vida 1.0.0: notas de la versión (9 dic 2026)",
+      "path": "docs/NOTAS_VERSION_1_0.md"
+     },
+     {
+      "title": "Auditoría de fase 0 (mandato «Scientific Software Development», 30 nov 2026)",
+      "path": "docs/AUDITORIA_V4_FASE0_2026-11-30.md"
+     },
+     {
+      "title": "ADR-006: uso de conjuntos públicos de imágenes humanas ya anonimizados · Lo que esta decisión no cambia",
+      "path": "docs/adr/ADR-006-datos-humanos-publicos.md"
+     },
+     {
+      "title": "Resultados H37: la cadena de medida de `real2d` en ecografía real (HC18)",
+      "path": "docs/h37/RESULTADOS_H37.md"
+     },
+     {
+      "title": "Lista de cierre de la versión 1.0 de investigación (9 dic 2026) · 5. Borrador de las notas de la versión",
+      "path": "docs/LISTA_CIERRE_V1.md"
+     },
+     {
+      "title": "Resultados H27: el protocolo de luz por caso en ecografía 2D humana (HC18)",
+      "path": "docs/h27/RESULTADOS_H27.md"
+     }
+    ],
+    "fuente_indexada": true,
+    "fuente@1": false,
+    "evidencia@1": false,
+    "fuente@3": false,
+    "evidencia@3": false,
+    "fuente@8": true,
+    "evidencia@8": true
+   },
+   {
+    "id": "Q12",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.3333,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Resultados v0.9 — integración del PDF externo, módulos de acuerdo y de color, y sensibilidad al mapa de color (n = 1) · 1. Resumen honesto",
+      "path": "docs/RESULTADOS_V09.md"
+     },
+     {
+      "title": "Resultados v0.10 — H16: una guardia de cadena que se entera, solo con la imagen, de que el certificado dejó de valer (simulación) · 5.2 «Detectar que no es crudo» es trivial (como se avisó en el preregistro)",
+      "path": "docs/RESULTADOS_V10.md"
+     },
+     {
+      "title": "Manual de GEOVIDA: instalación, ejecución, reproducción e interpretación",
+      "path": "docs/MANUAL.md"
+     },
+     {
+      "title": "Preregistro H35 (BORRADOR): ¿se replica H34a en un atlas embrionario de otro laboratorio? (línea A) · 3. Pregunta e hipótesis",
+      "path": "docs/h35/PREREGISTRO_H35_BORRADOR.md"
+     },
+     {
+      "title": "Manual de GEOVIDA: instalación, ejecución, reproducción e interpretación · 5. Interpretar los resultados",
+      "path": "docs/MANUAL.md"
+     },
+     {
+      "title": "Datos reales, imágenes humanas y ética · 5. Lenguaje",
+      "path": "docs/DATOS_REALES_Y_ETICA.md"
+     },
+     {
+      "title": "Informe de progreso — Geometría de la Vida (25 nov 2026; H24 y H25 añadidos el 26 nov; manuscrito y búsquedas, 27–29 nov; auditoría v3, 29 nov; H27 cerrado, 30 nov; H28, H29 y H30 cerrados, 1 dic; H31, MT-E y manuscrito v1.0, 6 dic) · 5. Próximas tareas priorizadas (§19 v2)",
+      "path": "docs/INFORME_DE_PROGRESO.md"
+     },
+     {
+      "title": "Imagen 2D real — método, límites y lo que se descartó",
+      "path": "docs/REAL2D_METODO.md"
+     }
+    ],
+    "abstencion": false
+   },
+   {
+    "id": "Q13",
+    "tipo": "sin_respuesta",
+    "guardia": false,
+    "n": 8,
+    "cobertura": 0.3333,
+    "abstiene": false,
+    "top": [
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 3. R3: recursos de pez cebra con volúmenes, estadio y segmentación",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Auditoría integral del mandato v3 (29 nov 2026) · 2. Estado comprobado de las pruebas con organismos modelo",
+      "path": "docs/AUDITORIA_V3_2026-11-29.md"
+     },
+     {
+      "title": "v0.5 — Propósito, objetivos y ruta: de fantomas a embriones reales · 4. Ruta por etapas, con puertas de decisión",
+      "path": "docs/OBJETIVOS_V05.md"
+     },
+     {
+      "title": "Auditoría V6 (1 dic 2026): estado del motor, arquitectura del desarrollo biológico y GEOVIDA-TRACE · 4. Fase 2: arquitectura del desarrollo biológico (hecha)",
+      "path": "docs/AUDITORIA_V6_2026-12-01.md"
+     },
+     {
+      "title": "v0.5 — Propósito, objetivos y ruta: de fantomas a embriones reales · 5. Datos reales identificados (información de las páginas de cada conjunto, 2026-11-10)",
+      "path": "docs/OBJETIVOS_V05.md"
+     },
+     {
+      "title": "Búsquedas R2 y R3 (7 dic 2026) · 3.2 Conclusión de R3",
+      "path": "docs/estado_del_arte/BUSQUEDAS_R2_R3_2026-12-07.md"
+     },
+     {
+      "title": "Auditoría de fase 0 (mandato «Scientific Software Development», 30 nov 2026) · 5.2 Huecos frente al §4 y §6 del mandato",
+      "path": "docs/AUDITORIA_V4_FASE0_2026-11-30.md"
+     },
+     {
+      "title": "Portal GEOVIDA v2: auditoría, dirección artística y arquitectura (1 dic 2026) · 10. Lo que v2 no hace todavía",
+      "path": "docs/portal/DISENO_PORTAL_V2.md"
+     }
+    ],
+    "abstencion": false
+   }
+  ]
+ }
+}
