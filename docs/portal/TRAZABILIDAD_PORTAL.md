@@ -15,7 +15,7 @@ Exploratorio, Evaluado con datos biológicos, Contrastado con referencia indepen
 | Motor 2D · panel E (morfometría) | `geovida.demo_runs.morphometry_2d` | `tests/test_demo_runs.py` | `docs/AUDITORIA_V5_2026-12-01.md` | Validado con datos sintéticos |
 | Motor 2D · panel F (certificado, 8 campos) | `geovida.demo_runs.certificate_report` | `tests/test_demo_runs.py` | `docs/AUDITORIA_V5_2026-12-01.md` | Implementado y probado |
 | Motor 2D · laboratorio sintético | `geovida.twod.measure_mask_2d` | `tests/test_twod.py` | `docs/RESULTADOS_V02.md` | Validado con datos sintéticos |
-| Motor 3D · malla, cortes y medidas | `geovida.demo_runs.run_3d_volume` | `tests/test_demo_runs.py` | `docs/AUDITORIA_V5_2026-12-01.md` | Exploratorio |
+| Motor 3D · malla, cortes y medidas | `geovida.demo_runs.run_3d_volume`, `geovida.demo_runs.slice_stack` | `tests/test_demo_runs.py` | `docs/AUDITORIA_V5_2026-12-01.md` | Exploratorio |
 | Motor 3D · comprobación de cabeceras | `geovida.realdata.load_pair` | `tests/test_calibcheck_incidents.py` | `docs/AUDITORIA_V3_2026-11-29.md` | Implementado y probado |
 | Motor 3D · volumen y superficie | `geovida.measure.measure_mask` | `tests/test_measure.py` | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
 | Motor 3D · números de Betti | `geovida.topology.betti_numbers` | `tests/test_topology.py` | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |

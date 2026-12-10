@@ -213,6 +213,22 @@ def central_slices(vol: np.ndarray, mask: np.ndarray) -> dict:
             "sagital": (vol[c[0], :, :], mask[c[0], :, :])}
 
 
+SLICE_AXES = (("axial", 2), ("coronal", 1), ("sagital", 0))
+
+
+def slice_stack(vol: np.ndarray, mask: np.ndarray, n: int = 15) -> dict:
+    """Cortes para recorrer el volumen: por eje, ``n`` posiciones repartidas entre el primer y el último índice con
+    máscara, más la del centroide (la misma de ``central_slices``). Índices de la matriz; sin interpolar."""
+    idx = np.argwhere(mask)
+    lo, hi = idx.min(axis=0), idx.max(axis=0)
+    c = [int(round(v)) for v in idx.mean(axis=0)]
+    out = {"centro_ijk": c, "forma": list(vol.shape)}
+    for name, ax in SLICE_AXES:
+        ks = sorted({int(round(x)) for x in np.linspace(lo[ax], hi[ax], n)} | {c[ax]})
+        out[name] = [(k, np.take(vol, k, axis=ax), np.take(mask, k, axis=ax)) for k in ks]
+    return out
+
+
 def surface_mesh(mask: np.ndarray, spacing, max_faces: int = 6000, smooth_vox: float = 0.0):
     """Malla de la superficie por marching cubes, con paso creciente hasta no superar ``max_faces`` caras.
 

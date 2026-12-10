@@ -20,7 +20,7 @@
 |---|---|---|---|
 | Portada con GEOVIDA, lema y dos accesos | **Hecho el 9 dic** [HV] | `portal/v2/template.html`, vista `inicio` | Secuencia cinematográfica completa (§5, fase B) |
 | Qué es, problema, alcance | Existe | vista `inicio` (`#que-es`, `#alcance`), `acerca` | — |
-| Motores 2D, 3D, 4D y 5D | Existe, con ejecuciones reales precalculadas y laboratorios sintéticos rotulados | vistas `motor-2d` … `motor-5d`, `geovida.demo_runs` | Cortes axiales, coronales y sagitales interactivos en 3D |
+| Motores 2D, 3D, 4D y 5D | Existe, con ejecuciones reales precalculadas y laboratorios sintéticos rotulados. **Cortes 3D navegables hechos el 9 dic** [HV] | vistas `motor-2d` … `motor-5d`, `geovida.demo_runs` (`slice_stack`) | — |
 | Distinción longitudinal / pseudotiempo | Existe en 4D | vista `motor-4d` | Añadir H36 (SLICE-2) como única serie con tiempo real |
 | 5D = escala de medición (ADR-007) | Existe | vista `motor-5d` | — |
 | Atlas del desarrollo (23 estadios de Carnegie) | Existe | vista `atlas`, `geovida.atlas` | Fichas por especie (ratón, *Tribolium*) |
@@ -104,7 +104,7 @@ servidor, y esa afirmación se puede comprobar en el navegador. C solo si B no b
 | Entrega | Contenido | Necesita decisión |
 |---|---|---|
 | **A (hecha el 9 dic)** | Portada con lema, vista de hoja de ruta, catálogo con 10 conjuntos, este documento | — |
-| **B (hecha el 9 dic)** | Fichas por estudio desde la matriz, vista de métodos desde `docs/METODOS.md`, estado de publicaciones, H36 en 4D. Cortes 3D: pendiente | — |
+| **B (hecha el 9 dic)** | Fichas por estudio desde la matriz, vista de métodos desde `docs/METODOS.md`, estado de publicaciones, H36 en 4D. Cortes 3D navegables (axial, coronal y sagital, hasta 16 posiciones por eje, sin interpolar) | — |
 | **C (hecha el 9 dic)** | Evaluación de la capa 1: fuente en los 8 primeros pasajes en 5 de 11 preguntas (6 fuentes sin indexar), abstención 0 de 2 (`docs/asistente/RESULTADOS_EVALUACION_V1.md`) | — |
 | **D (hecha el 9 dic)** | Exportación multipágina con SEO (`scripts/portal_multipage.py`); canónicos y sitemap a la espera del dominio | Publicarla, sí |
 | **E (hecha el 9 dic)** | Pyodide en local: 108 de 108 números iguales a CPython; 47 MiB y 33 s en la primera carga; sin la red de H27 (`PRUEBA_PYODIDE.md`) | Publicarlo, sí |

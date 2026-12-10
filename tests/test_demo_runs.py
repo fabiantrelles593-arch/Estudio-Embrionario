@@ -116,3 +116,21 @@ def test_central_slices_and_mesh_on_a_ball():
     assert len(f) <= 800 and step >= 1
     r = np.linalg.norm(v - 20, axis=1)
     assert abs(np.median(r) - 12) < 1.5
+
+
+def test_slice_stack_covers_the_mask_and_includes_the_centroid_slice():
+    n = 40
+    z, y, x = np.mgrid[:n, :n, :n]
+    ball = (x - 22) ** 2 + (y - 18) ** 2 + (z - 20) ** 2 <= 9 ** 2
+    vol = np.random.default_rng(0).random(ball.shape)
+    st = demo_runs.slice_stack(vol, ball, n=7)
+    sl = demo_runs.central_slices(vol, ball)
+    assert st["centro_ijk"] == sl["centro_ijk"] and st["forma"] == [n, n, n]
+    for name, ax in demo_runs.SLICE_AXES:
+        ks = [k for k, _, _ in st[name]]
+        assert ks == sorted(set(ks)) and len(ks) <= 8
+        assert ks[0] == np.argwhere(ball)[:, ax].min() and ks[-1] == np.argwhere(ball)[:, ax].max()
+        assert all(m.any() for _, _, m in st[name])
+        k0 = sl["centro_ijk"][ax]
+        _, im0, m0 = next(e for e in st[name] if e[0] == k0)
+        assert np.array_equal(im0, sl[name][0]) and np.array_equal(m0, sl[name][1])

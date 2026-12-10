@@ -107,11 +107,17 @@ def main() -> int:
     print(rec3["id"], rec3["status"], rec3["elapsed_s"], "s", rec3["errors"][:1])
     if rec3["status"] == "ok":
         sl = demo_runs.central_slices(a3["image"], a3["mask"])
+        st = demo_runs.slice_stack(a3["image"], a3["mask"])
         planes = {}
-        for name in ("axial", "coronal", "sagital"):
+        for name, ax in demo_runs.SLICE_AXES:
             im, m = sl[name]
             src, s = png(im.T, 360)
-            planes[name] = {"img": src, "mask": contours(m.T, s, 1)}
+            stack = []
+            for k, im_k, m_k in st[name]:
+                src_k, s_k = png(im_k.T, 360)
+                stack.append({"k": k, "img": src_k, "mask": contours(m_k.T, s_k, 1)})
+            planes[name] = {"img": src, "mask": contours(m.T, s, 1), "k0": sl["centro_ijk"][ax],
+                            "n": int(a3["image"].shape[ax]), "stack": stack}
         v, f = a3["verts"], a3["faces"]
         assets[rec3["id"]] = {"planes": planes, "centro_ijk": sl["centro_ijk"],
                               "verts": [round(float(x), 3) for x in v.ravel()], "faces": f.ravel().astype(int).tolist()}

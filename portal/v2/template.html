@@ -577,11 +577,11 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
         <div class="controls"><div class="readout" id="r3real"></div><p class="note" id="n3real"></p></div>
       </div>
       <div class="slices">
-        <figure class="pn"><figcaption>Axial</figcaption><canvas id="slAx" width="360" height="300"></canvas></figure>
-        <figure class="pn"><figcaption>Coronal</figcaption><canvas id="slCo" width="360" height="300"></canvas></figure>
-        <figure class="pn"><figcaption>Sagital</figcaption><canvas id="slSa" width="360" height="300"></canvas></figure>
+        <figure class="pn"><figcaption>Axial · <span id="slAxV" class="mono"></span></figcaption><canvas id="slAx" width="360" height="300"></canvas><input type="range" id="slAxR" min="0" max="0" value="0" aria-label="Posición del corte axial" style="width:100%"></figure>
+        <figure class="pn"><figcaption>Coronal · <span id="slCoV" class="mono"></span></figcaption><canvas id="slCo" width="360" height="300"></canvas><input type="range" id="slCoR" min="0" max="0" value="0" aria-label="Posición del corte coronal" style="width:100%"></figure>
+        <figure class="pn"><figcaption>Sagital · <span id="slSaV" class="mono"></span></figcaption><canvas id="slSa" width="360" height="300"></canvas><input type="range" id="slSaR" min="0" max="0" value="0" aria-label="Posición del corte sagital" style="width:100%"></figure>
       </div>
-      <p class="muted" style="font-size:.86rem">Cortes por el centroide de la máscara, con su contorno superpuesto. Ejes de la matriz del archivo (i, j, k); la orientación anatómica no está declarada en la cabecera.</p>
+      <p class="muted" style="font-size:.86rem">Cortes reales del volumen, con el contorno de la máscara publicada. Cada deslizador recorre hasta 16 posiciones entre el primer y el último corte con máscara; empieza en el centroide. No se interpola. Ejes de la matriz del archivo (i, j, k); la orientación anatómica no está declarada en la cabecera.</p>
       <details class="rec"><summary>Registro de ejecución (JSON)</summary><pre id="r3rec"></pre></details>
       <p class="credit" id="r3credit"></p>
     </section>
@@ -1472,7 +1472,15 @@ inits["motor-3d"].real = async function () {
   $("#r3real").innerHTML = [["Volumen", fmt(res.volumen_mm3, 2) + " mm³"], ["Superficie (marching cubes)", fmt(res.superficie_mc_mm2, 1) + " mm²"], ["Superficie (SDF)", fmt(res.superficie_sdf_mm2, 1) + " mm²"], ["Extensión i · j · k", res.extension_mm.map(v => fmt(v, 1)).join(" · ") + " mm"], ["Vóxel", res.voxel_mm.map(v => fmt(v * 1000, 0)).join(" × ") + " µm"], ["Matriz", res.forma_vox.join(" × ")], ["β₀ β₁ β₂ (26/6)", res.betti_26_6.join(" · ")], ["χ (26/6)", res.chi_26]].map(o => `<div><b>${o[1]}</b><span>${o[0]}</span></div>`).join("");
   $("#n3real").innerHTML = `Aviso de cabecera registrado: <i>${esc((res.avisos_cabecera[0] || "ninguno").replace(/^Issue\(.*message='([^']+)'.*$/, "$1"))}</i>. Unidades tomadas del artículo (${esc(r.params.unidades_declaradas)}). Los ${res.betti_26_6[1]} túneles de la máscara (β₁) pueden ser huecos reales o defectos de la segmentación manual; el número no se interpreta anatómicamente.`;
   const P = [["slAx", "axial"], ["slCo", "coronal"], ["slSa", "sagital"]];
-  for (const [id, k] of P) { const pl = a.planes[k], im = await loadImg(pl.img), cv = $("#" + id); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d"); c.drawImage(im, 0, 0); polys(c, pl.mask, [1, 1, 0, 0], css("--signal")); }
+  for (const [id, k] of P) {
+    const pl = a.planes[k], cv = $("#" + id), S = pl.stack || [{k: pl.k0, img: pl.img, mask: pl.mask}];
+    const rng = $("#" + id + "R"), out = $("#" + id + "V");
+    async function draw(i) { const e = S[i], im = await loadImg(e.img); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d"); c.drawImage(im, 0, 0); polys(c, e.mask, [1, 1, 0, 0], css("--signal"));
+      out.textContent = `corte ${e.k + 1} de ${pl.n || "?"}${e.k === pl.k0 ? " · centroide" : ""}${e.mask.length ? "" : " · sin máscara"}`; }
+    const i0 = Math.max(0, S.findIndex(e => e.k === pl.k0));
+    rng.max = S.length - 1; rng.value = i0; rng.disabled = S.length < 2;
+    rng.addEventListener("input", () => draw(+rng.value)); await draw(i0);
+  }
   $("#r3rec").textContent = recJSON(r); $("#r3credit").innerHTML = credit(r);
 };
 
