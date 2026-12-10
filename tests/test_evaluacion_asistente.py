@@ -26,3 +26,16 @@ def test_every_answer_is_grounded_in_its_source():
 
 def test_includes_questions_without_answer():
     assert sum(q["tipo"] == "sin_respuesta" for q in EVAL["preguntas"]) >= 2
+
+
+EVAL2 = json.loads((ROOT / "docs" / "asistente" / "EVALUACION_V2.json").read_text(encoding="utf-8"))
+
+
+def test_v2_is_grounded_and_disjoint_from_v1():
+    for q in EVAL2["preguntas"]:
+        if q["tipo"] == "sin_respuesta":
+            assert q["fuente"] is None and q["evidencia"] is None
+            continue
+        assert q["evidencia"] in (ROOT / q["fuente"]).read_text(encoding="utf-8"), q["id"]
+    assert not {q["pregunta"] for q in EVAL2["preguntas"]} & {q["pregunta"] for q in EVAL["preguntas"]}
+    assert sum(q["tipo"] == "sin_respuesta" for q in EVAL2["preguntas"]) == 5
