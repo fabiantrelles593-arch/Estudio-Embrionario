@@ -43,11 +43,15 @@ def test_page_loads_nothing_but_google_fonts(page):
 
 def test_no_storage_tracking_upload_or_network_calls(page):
     for banned in ("localStorage", "sessionStorage", "document.cookie", "indexedDB", "XMLHttpRequest",
-                   "sendBeacon", 'type="file"', "FileReader", "WebSocket"):
+                   "sendBeacon", "FileReader", "WebSocket", 'method="post"', "FormData"):
         assert banned not in page, banned
-    # fetch solo hacia la API local del propio origen (rutas relativas «api/…»), nunca a otro servidor
+    # V11: los archivos se eligen solo en el laboratorio y se procesan en el navegador (Pyodide); ningún fetch los envía
+    assert page.count('type="file"') == 2 and "wbFileIn" in page and "wbVerifyFile" in page
     calls = re.findall(r"fetch\(\s*([^,)]+)", page)
-    assert calls and all(re.match(r'["`]api/', c.strip()) for c in calls), calls
+    # fetch solo a la API local del propio origen («api/…») o al código del motor publicado en el mismo sitio (m.base)
+    assert calls and all(re.match(r'["`]api/|m\.base \+', c.strip()) for c in calls), calls
+    # solo la API local del propio origen (geovida_api en 127.0.0.1) recibe peticiones con cuerpo
+    assert not re.search(r'fetch\((?!"api/)[^)]*\{[^}]*(method|body)\s*:', page)
 
 
 PROJECT_EMAIL = "exilyungeovida" + "@" + "gmail.com"   # correo del proyecto, aprobado para uso público (9 dic 2026)

@@ -1,0 +1,141 @@
+# Plataforma web, mandato V11.0: el motor real en el navegador (10 dic 2026)
+
+> Continúa `PLATAFORMA_V10_INFORME.md`, en la rama `geovida/web-v10`. No se tocaron `main`, la etiqueta `v1.0.0`, la
+> PR #3, los preregistros ni los resultados.
+>
+> Etiquetas: **[HV]** hecho y verificado (pruebas o navegador) · **[DA]** depende de una decisión del autor ·
+> **[PV]** pendiente de verificar.
+
+## 1. Requisito principal de V11 y cómo se cumple
+
+V11 §1 pide que el software de GEOVIDA se ejecute desde la web, sin copias de los algoritmos en JavaScript ni
+resultados estáticos que aparenten procesamiento.
+
+El autor decidió el 9 dic **no tener servidor por ahora**. Por eso la ruta elegida es **Pyodide**: Python compilado
+a WebAssembly que corre en el navegador del visitante.
+
+| Pieza | Qué es | Archivo |
+|---|---|---|
+| Despachador del motor | Valida la entrada, llama a funciones existentes de `geovida` y empaqueta su salida para dibujarla. No contiene matemáticas propias. Cada ejecución devuelve el registro de `demo_runs.run`, más la solicitud original y el entorno | `src/geovida/weblab.py` |
+| Publicación del código | El sitio copia a `/engine/geovida/` los 20 módulos que usa el laboratorio, más la calibración congelada `frozen/h9_frozen.json`, con un manifiesto | `scripts/portal_v2_build.py` (`export_engine`) |
+| Interfaz | Laboratorio → operación → parámetros o archivo → ejecutar → imágenes, malla 3D, medidas, certificado, registro, informe, verificación | `portal/v2/template.html` (sección «Motor real en su navegador» del Research Lab) |
+| Prueba de paridad | Once casos fijos ejecutados en el navegador y comparados con el resultado de CPython guardado al construir el sitio | `weblab.parity_run` / `parity_check`; `engine/paridad.json` |
+
+**Huella del código en el manifiesto.** Cada archivo lleva su huella de blob de git, la misma que da
+`git hash-object`. El navegador la recalcula al cargar los archivos y muestra cuántos coinciden.
+
+**Si el navegador no deja cargar Pyodide en un worker.** El motor corre en un worker en segundo plano. Si el
+navegador no permite cargar scripts de otro dominio dentro de un worker, el laboratorio pasa a ejecutar el motor en
+la página. Es lo que ocurre en el navegador integrado de la aplicación donde se probó.
+
+## 2. Operaciones del laboratorio [HV]
+
+| Laboratorio | Operación | Código que se ejecuta | Entrada |
+|---|---|---|---|
+| 2D | `2d.fantoma` | `twod.make_phantom2d`, `render2d`, `segment2d`, `measure_mask_2d`, `relative_errors_2d` | Fantoma con verdad exacta |
+| 2D | `2d.mascara` | `demo_runs.morphometry_2d` (con `twod.measure_mask_2d`) | PNG o JPEG del usuario y su escala en mm/px, obligatoria |
+| 3D | `3d.fantoma` | `phantoms.make_phantom`, `imaging.render`, `segment.segment`, `measure.measure_mask`, `relative_errors` | 16 formas con verdad analítica, 6 perfiles de imagen |
+| 3D | `3d.mascara` | `numpy.load` o `formats.load`, `measure.measure_mask` | `.npy` con vóxel declarado, `.nrrd`, `.mha` |
+| 4D | `4d.serie` | `series.validate`, `series.growth_rates` | CSV (especimen, tiempo, valor). Ejemplo: volúmenes que el motor midió sobre Qiu 2021 |
+| 4D | `4d.estadificacion` | `traj4d.evaluate_cell` (banco de H2) | Simulación etiquetada |
+| 5D | `5d.escala` | `demo_runs.run_scale` (`scaleaxis.block_mean`, `measure`) | Fantoma o volumen del usuario |
+| Fiabilidad | `cert.fantoma` | `certificate.certify` (calibración H9/H10) | Fantoma; la verdad queda en el registro, pero el certificado no la usa |
+| Fiabilidad | `cert.volumen` | `certificate.certify` | Volumen de intensidades del usuario |
+
+**Lo que muestra cada resultado:**
+- imagen generada o subida, referencia, segmentación superpuesta y diferencias píxel a píxel (2D);
+- malla por marching cubes de la máscara del motor y tres cortes por el centroide (3D);
+- medida frente a la verdad analítica;
+- luces de volumen y topología con su probabilidad, dominio y observables (certificado);
+- tabla de los tres niveles (5D) y gráficos SVG (4D).
+
+**Exportación:** el registro en JSON, los resultados en CSV y un informe en Markdown. El informe incluye la huella
+SHA-256 de la entrada, la huella de git de cada módulo, los parámetros, el entorno y el alcance.
+
+**Verificación de un registro o certificado:**
+- el identificador `GV-CERT-…` es el SHA-256 del resultado en forma canónica;
+- `weblab.verify` comprueba que el identificador corresponde al resultado y repite la solicitud original con el
+  motor para ver si sale lo mismo;
+- las entradas subidas solo se repiten si se vuelve a dar el mismo archivo, cuya huella se comprueba.
+
+**Entradas que el motor rechaza y no adivina:**
+- una máscara 2D sin escala;
+- un `.npy` sin vóxel;
+- un NRRD o MHA sin unidades si no se declaran;
+- un formato no admitido;
+- más de 160³ vóxeles;
+- una serie que no es lo que declara (por ejemplo, «longitudinal» sin especímenes repetidos).
+
+## 3. Verificación
+
+**Pruebas automáticas** (`tests/test_weblab.py`, 11 pruebas; pasan en local). Comprueban que:
+- todas las operaciones corren;
+- la paridad detecta un cambio del 1 %;
+- las huellas de git del registro son las del repositorio;
+- se rechazan las entradas sin escala;
+- se rechaza una serie mal declarada;
+- un certificado auténtico se verifica y uno alterado no;
+- un archivo subido solo se repite con el mismo archivo;
+- la lista de módulos del navegador cubre todas las importaciones;
+- los archivos publicados son idénticos a los del repositorio;
+- la interfaz ofrece exactamente las operaciones del motor;
+- el registro de algoritmos está al día.
+
+Se actualizó `tests/test_portal_v2.py`. Ahora admite dos selectores de archivo, solo en el laboratorio, y sigue
+prohibiendo que la página guarde datos en el navegador o envíe nada a otro servidor.
+
+**En el navegador** (servidor local del sitio multipágina; navegador integrado de la aplicación en Windows):
+
+| Comprobación | Resultado |
+|---|---|
+| Carga del motor | 22 s la primera vez; 22 de 22 archivos coinciden con su huella de git |
+| Entorno | Pyodide 314.0.8, Python 3.14.2, numpy 2.4.6, scipy 1.18.0 |
+| Prueba de paridad | **11 de 11 casos iguales, 297 números**, frente a CPython 3.13 en Windows (tolerancia relativa 10⁻⁶) |
+| Toro (`3d.fantoma`) | β = (1, 1, 0), error de volumen 3,12 %. Igual en los dos entornos |
+| Máscara 2D subida (elipse de 100 × 60 px a 0,1 mm/px) | Ejes 20,00 y 12,00 mm, área 188,6 mm² (la verdad es π·10·6 = 188,5) |
+| La misma máscara sin escala | Rechazada: «falta la escala en mm por píxel (el motor no la inventa)» |
+| Certificado de una bola a t/h = 12 | Volumen y topología en verde, dentro del dominio |
+| Verificar ese certificado | Identificador y resultado coinciden |
+| Verificar el mismo registro con el volumen cambiado | Detectado |
+| Ancho de 375 px | Sin desplazamiento horizontal |
+
+**Fallos encontrados y corregidos durante la prueba:**
+- PNG y Pillow: Pillow codifica el mismo PNG con bytes distintos según su versión. La paridad compara ahora la huella
+  de los píxeles.
+- JSON en JavaScript: escribe `1.0` como `1`, lo que rompía la verificación. El identificador se calcula ahora sobre
+  una forma canónica.
+- Archivos subidos: la verificación no repetía las entradas de archivo. Ahora se guarda la extensión, no el nombre.
+
+## 4. Registro de algoritmos (V11 §3) [HV]
+
+`scripts/algoritmos_registro.py` genera `docs/software/REGISTRO_ALGORITMOS.json` y su `.md` leyendo el código con
+`ast`; no se redacta a mano. Resultado:
+- 97 módulos y 808 funciones o clases públicas;
+- 20 módulos en el navegador;
+- 40 elementos que el laboratorio web llama directamente;
+- 63 pipelines de investigación;
+- ningún módulo sin una prueba que lo importe.
+
+Una prueba falla si el registro no corresponde al código actual.
+
+## 5. Lo que V11 pide y sigue pendiente
+
+| Pedido | Estado | Motivo |
+|---|---|---|
+| API con FastAPI, cola de trabajos y ejecución en servidor | Planificado [DA] | Sin servidor por decisión del autor. La API local `geovida_api` ya existe para uso en un equipo |
+| Segmentación con red neuronal (H27) y lectura de NIfTI y MINC en la web | No disponible en el navegador | PyTorch y nibabel no están en Pyodide. Siguen en la versión local |
+| Pipelines históricos (H1–H37) desde la web | No se exponen | Su configuración está congelada y varios usan datos que no se redistribuyen. Se reproducen en local con sus scripts |
+| GEOVIDA AI con modelo de lenguaje | Planificado [DA] | Requiere clave y servidor. Hoy, búsqueda documental con citas |
+| Modelo 3D propio del cigoto al periodo fetal (glTF) | No hecho | Hay seis embriones reales de NIH 3D (Carnegie 12–23). Para los estadios 1–11 y el periodo fetal no se encontraron modelos con licencia abierta. Un modelo procedimental debería rotularse como conceptual |
+| Galerías por estudio con imagen, máscara y superposición | Parcial | Hay figuras en las fichas y en los motores. Faltan galerías por caso |
+| Mostrar en la web el registro de algoritmos | Pendiente | El archivo existe; falta la página |
+| Comprobar el worker en Chrome, Firefox y Safari y en teléfono | [PV] | Solo se probó en el navegador integrado, donde corre en la página |
+
+## 6. Discrepancia con el mandato
+
+V11 §22 escribe el segundo nombre del fundador completo. El 9 dic el autor eligió «Benjamín F. Ugarte Trelles» para la web,
+y se mantiene así.
+
+## 7. Publicación
+
+Esta entrega está en la rama `geovida/web-v10`. Volver a desplegar en Netlify requiere permiso explícito.

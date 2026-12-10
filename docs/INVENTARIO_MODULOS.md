@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**96 módulos.** Implementado y probado: 59 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**97 módulos.** Implementado y probado: 60 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -84,7 +84,7 @@
 | `print_measure` | FI-1 (docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md): medir sobre la foto de una impresión de ecografía. | ver docstring | ver docstring | `test_fi1_script.py`, `test_fi1s.py`, `test_print_measure.py` | — | Implementado y probado |
 | `printchain` | Cadena pantalla → impresión → foto → JPEG (H15). Solo simulación. | ver docstring | ver docstring | `test_printchain.py` | — | Implementado y probado |
 | `profile` | Perfil morfo-topológico del espécimen (GEOVIDA-TRACE, propuesta D; Mandato V6.0 §6.5). | controles de máscara y de escala por estructura | perfil con fiabilidad por medida | `test_profile.py` | `docs/trace/RESULTADOS_PERFILES_QIU.md` | Exploratorio |
-| `provenance` | Procedencia de una corrida: commit y si el CÓDIGO tenía cambios sin commitear. | ver docstring | ver docstring | `test_code_fingerprint.py`, `test_provenance.py` | — | Implementado y probado |
+| `provenance` | Procedencia de una corrida: commit y si el CÓDIGO tenía cambios sin commitear. | ver docstring | ver docstring | `test_code_fingerprint.py`, `test_provenance.py`, `test_weblab.py` | — | Implementado y probado |
 | `real2d` | Rama de imagen 2D real: medir una longitud sobre una ecografía fotografiada o exportada. | una ecografía 2D con escala | CRL (n = 1) | `test_real2d.py` | `docs/RESULTADOS_V08.md` | Exploratorio |
 | `realdata` | Lector y comparador para imágenes reales (v0.5). | ver docstring | ver docstring | `test_calibcheck_incidents.py`, `test_formats.py`, `test_minc.py` (+1) | — | Implementado y probado |
 | `reference` | Estimadores de referencia independientes para verificar el motor 3D (tarea P1 del informe de progreso). | máscara | estimadores de referencia | `test_compare_sitk.py`, `test_h21.py`, `test_reference.py` | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
@@ -102,3 +102,4 @@
 | `twod` | Módulo 2D (v0.2): fantomas planos con verdad exacta, imagen tipo ecografía | imagen 2D + píxel | máscara, área, perímetro, HC, Betti | `test_certsweep.py`, `test_h7.py`, `test_real2d.py` (+1) | `docs/RESULTADOS_V02.md` | Validado con datos sintéticos |
 | `variables` | Diccionario de variables del motor (fase 2 de la hoja de ruta, auditoría v4 §9): definición, unidades, supuestos, | ver docstring | ver docstring | `test_variables.py` | — | Implementado y probado |
 | `vent_signals` | Señales de fiabilidad candidatas para la medida de volumen de los ventrículos | filas de H25 (ventrículos) | 8 señales, AURC con IC por embrión, suelo de discretización | `test_vent_signals.py` | `docs/trace/RESULTADOS_SENALES_VENTRICULOS.md` | Evaluado con datos biológicos |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | ver docstring | ver docstring | `test_weblab.py` | — | Implementado y probado |

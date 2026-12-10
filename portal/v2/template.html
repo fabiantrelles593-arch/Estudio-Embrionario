@@ -377,6 +377,46 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
 .emb3d canvas{width:100%; aspect-ratio:1/1; max-width:min(100%,34rem); margin-inline:auto; background:radial-gradient(circle at 50% 40%, var(--raise), var(--deep)); border-radius:4px; touch-action:none; cursor:grab; display:block}
 .emb3d .ctl{display:flex; flex-wrap:wrap; gap:.4rem; align-items:center}
 .emb3d .ctl select{padding:.4rem; background:var(--raise); color:var(--paper); border:1px solid var(--line); border-radius:4px; font:inherit}
+
+/* ---------- laboratorio con el motor real (Pyodide) ---------- */
+.wb-boot{display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; margin:1rem 0}
+.wb-boot progress{width:min(22rem,100%); accent-color:var(--signal)}
+.wb{display:grid; grid-template-columns:minmax(0,20rem) minmax(0,1fr); gap:1.2rem; align-items:start}
+@media (max-width:900px){.wb{grid-template-columns:minmax(0,1fr)}}
+.wb-side{border:1px solid var(--line); border-radius:var(--r); background:var(--panel); padding:1rem; display:grid; gap:.75rem; min-width:0}
+.wb-side label{display:grid; gap:.25rem; font:500 .78rem var(--f-mono); color:var(--mineral)}
+.wb-side select,.wb-side input[type=number],.wb-side input[type=text],.wb-side textarea{font:400 .95rem var(--f-text); color:var(--paper); background:var(--raise); border:1px solid var(--line); border-radius:4px; padding:.45rem .5rem; width:100%; min-width:0}
+.wb-side textarea{font:400 .8rem var(--f-mono); min-height:8rem}
+.wb-side .chk{display:flex; gap:.5rem; align-items:flex-start; font:400 .85rem var(--f-text); color:var(--paper)}
+.wb-side .opdesc{font-size:.88rem; color:var(--mineral); margin:0}
+.wb-main{display:grid; gap:1rem; min-width:0}
+.wb-jobs{display:flex; flex-wrap:wrap; gap:.4rem}
+.wb-jobs button{font:500 .74rem var(--f-mono); padding:.35rem .55rem; border-radius:4px; border:1px solid var(--line); background:var(--raise); color:var(--paper); cursor:pointer}
+.wb-jobs button[aria-current="true"]{border-color:var(--signal); box-shadow:0 0 0 1px var(--signal)}
+.wb-jobs .st-ok{color:var(--ok)} .wb-jobs .st-ab{color:var(--warn)} .wb-jobs .st-er{color:var(--bad)} .wb-jobs .st-run{color:var(--lumen)}
+.wb-panel{border:1px solid var(--line); border-radius:var(--r); background:var(--panel); padding:1rem; min-width:0}
+.wb-figs{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.8rem}
+.wb-figs figure{margin:0; display:grid; gap:.35rem; min-width:0}
+.wb-figs canvas{width:100%; image-rendering:pixelated; background:var(--deep); border-radius:4px; display:block}
+.wb-figs figcaption{font:400 .78rem var(--f-mono); color:var(--mineral)}
+.wb-mesh{display:grid; grid-template-columns:minmax(0,1fr); gap:1rem}
+.wb-mesh canvas.mv{margin-inline:auto}
+.wb-mesh .wb-figs{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+.wb-mesh canvas.mv{width:100%; aspect-ratio:1/1; max-width:26rem; background:radial-gradient(circle at 50% 40%, var(--raise), var(--deep)); border-radius:4px; touch-action:none; cursor:grab; display:block}
+.wb-kv{width:100%; border-collapse:collapse; font-size:.88rem}
+.wb-kv th,.wb-kv td{border-bottom:1px solid var(--line); padding:.35rem .4rem; text-align:left; vertical-align:top}
+.wb-kv th{font:500 .76rem var(--f-mono); color:var(--mineral); width:45%}
+.wb-kv td{font-family:var(--f-mono); font-size:.82rem; overflow-wrap:anywhere}
+.wb-lights{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.8rem}
+.wb-light{border:1px solid var(--line); border-radius:var(--r); padding:.8rem; display:grid; gap:.3rem}
+.wb-light b{font:600 1.05rem var(--f-display)}
+.wb-dot{display:inline-block; width:.8rem; height:.8rem; border-radius:50%; margin-right:.4rem; vertical-align:-.05rem; border:1px solid var(--line)}
+.wb-dot.verde{background:var(--ok)} .wb-dot.amarillo{background:var(--warn)} .wb-dot.rojo{background:var(--bad)}
+.wb-export{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.wb-err{border-left:3px solid var(--bad); padding:.5rem .8rem; background:var(--raise)}
+.wb-svg{width:100%; height:auto; display:block}
+.wb-svg text{font:400 11px var(--f-mono); fill:var(--mineral)}
+.wb-scroll{overflow-x:auto}
 .closing{padding-block:5rem 4rem; text-align:center; display:grid; gap:1.2rem; justify-items:center; border-top:1px solid var(--line)}
 .closing .brand-hero{font:800 clamp(2.8rem,9vw,6rem)/.95 var(--f-display); letter-spacing:.06em; margin:0}
 .closing .brand-hero span{color:var(--signal)}
@@ -752,6 +792,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <h1>Medir una forma plana a partir de su máscara.</h1>
       <div class="statusline" data-status="2d"></div>
     </div>
+    <p class="wb-export" style="margin:.2rem 0 1.4rem"><a class="btn primary" href="#laboratorio" data-wb-lab="2d">Ejecutar el motor 2D en el laboratorio</a><span class="muted" style="font-size:.9rem">El código real de GEOVIDA en su navegador: fantoma con verdad exacta o su propia máscara.</span></p>
     <section class="real" id="real2d" aria-labelledby="real2dTitle">
       <div class="realhead">
         <div><p class="eyebrow">Ejecución real del motor · HC18, ecografía fetal 2D de cabeza</p>
@@ -818,6 +859,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <h1>Volúmenes, vóxeles y la topología de lo que se segmenta.</h1>
       <div class="statusline" data-status="3d"></div>
     </div>
+    <p class="wb-export" style="margin:.2rem 0 1.4rem"><a class="btn primary" href="#laboratorio" data-wb-lab="3d">Ejecutar el motor 3D en el laboratorio</a><span class="muted" style="font-size:.9rem">El código real de GEOVIDA en su navegador: fantomas 3D o su volumen .npy, .nrrd o .mha.</span></p>
     <section class="real" id="real3d" aria-labelledby="real3dTitle">
       <div class="realhead"><div><p class="eyebrow">Ejecución real del motor · Qiu et al. 2021, ecografía 3D de embrión de ratón</p>
       <h2 id="real3dTitle">Volumen original, segmentación publicada, malla y medida.</h2></div></div>
@@ -873,6 +915,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <h1>El tiempo del desarrollo, y los tres tipos de dato que se confunden con él.</h1>
       <div class="statusline" data-status="4d"></div>
     </div>
+    <p class="wb-export" style="margin:.2rem 0 1.4rem"><a class="btn primary" href="#laboratorio" data-wb-lab="4d">Ejecutar el motor 4D en el laboratorio</a><span class="muted" style="font-size:.9rem">El código real de GEOVIDA en su navegador: validación de series y banco de estadificación de H2.</span></p>
     <section class="real" id="real4d" aria-labelledby="real4dTitle">
       <div class="realhead"><div><p class="eyebrow">Ejecución real del motor · Qiu et al. 2021 · embriones de ratón por estadio</p>
       <h2 id="real4dTitle">Un embrión distinto en cada estadio: comparación transversal, no seguimiento.</h2></div></div>
@@ -925,6 +968,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <p class="lede">Según ADR-007 (aceptado el 30 nov 2026), <i>s</i> es el factor de engrosamiento del píxel o vóxel nativo, k ∈ {1, 2, 4}. Medir la misma imagen más gruesa dice si la medida nativa ha convergido. No es una propiedad de la ecografía comercial.</p>
       <div class="statusline" data-status="5d"></div>
     </div>
+    <p class="wb-export" style="margin:.2rem 0 1.4rem"><a class="btn primary" href="#laboratorio" data-wb-lab="5d">Ejecutar el eje de escala en el laboratorio</a><span class="muted" style="font-size:.9rem">El código real de GEOVIDA en su navegador: la misma máscara a k = 1, 2 y 4.</span></p>
     <section class="real" id="real5d" aria-labelledby="real5dTitle">
       <div class="realhead"><div><p class="eyebrow">Ejecución real del motor · eje de escala sobre la máscara del embrión de ratón</p>
       <h2 id="real5dTitle">¿Qué medidas han convergido con el vóxel de 50 µm?</h2></div></div>
@@ -961,6 +1005,56 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <h1>Ocho pasos, de la muestra al informe, con el motor real.</h1>
       <p class="lede" id="labMode"></p>
     </div>
+    <section class="section" id="wb" aria-labelledby="wbTitle" style="border-top:0; padding-top:0">
+      <p class="eyebrow">Motor real en su navegador · Python compilado a WebAssembly (Pyodide)</p>
+      <h2 id="wbTitle">Ejecute el código de GEOVIDA: elija un laboratorio, una operación y los datos.</h2>
+      <div class="two">
+        <div class="prose">
+          <p>Este laboratorio carga en su navegador los módulos de <code>src/geovida</code> <b>sin cambios</b> y los ejecuta con Python. No hay una versión en JavaScript de las matemáticas: cada resultado sale de las mismas funciones que usan los estudios, con un registro que lleva la huella SHA-256 de la entrada y la huella de git de cada módulo.</p>
+          <p>Sus archivos <b>no salen de su dispositivo</b>: no hay servidor que los reciba. Aun así, no cargue imágenes de pacientes ni datos identificables. Investigación y educación; no es un dispositivo médico.</p>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">Lo que hace falta saber</h3>
+          <ul class="muted" style="margin:0; padding-left:1.1rem; font-size:.92rem">
+            <li>La primera carga descarga unos 47 MiB (Pyodide y numpy, scipy, scikit-image, pandas y Pillow) desde jsdelivr; después queda en la caché.</li>
+            <li>Paridad comprobada: 108 de 108 números iguales a CPython (<a href="#metodos">prueba Pyodide</a>).</li>
+            <li>No corre aquí la segmentación con red neuronal de H27 (PyTorch no existe en Pyodide) ni la lectura de NIfTI y MINC: están en la versión local.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="wb-boot"><button class="btn primary" id="wbBoot" type="button">Cargar el motor GEOVIDA</button>
+        <progress id="wbProg" max="100" value="0" hidden></progress><span class="mono muted" id="wbBootMsg" aria-live="polite"></span></div>
+      <div class="wb" id="wbArea" hidden>
+        <form class="wb-side" id="wbForm" autocomplete="off">
+          <label>Laboratorio<select id="wbLab"></select></label>
+          <label>Operación<select id="wbOp"></select></label>
+          <p class="opdesc" id="wbOpDesc"></p>
+          <div id="wbFields" style="display:grid; gap:.7rem"></div>
+          <button class="btn primary" id="wbRun" type="submit">Ejecutar con el motor</button>
+          <p class="opdesc" id="wbOpCode"></p>
+        </form>
+        <div class="wb-main">
+          <div class="wb-panel"><h3 style="margin:0 0 .5rem">Ejecuciones de esta sesión</h3><div class="wb-jobs" id="wbJobs"><span class="muted">Todavía ninguna.</span></div></div>
+          <div class="wb-panel" id="wbOut" aria-live="polite"><p class="muted" style="margin:0">El resultado aparecerá aquí: imágenes, segmentación, malla 3D, medidas, certificado y registro.</p></div>
+          <div class="wb-panel">
+            <h3 style="margin:0 0 .5rem">Prueba de paridad: este navegador frente a CPython</h3>
+            <p class="muted" style="margin:0 0 .6rem; font-size:.9rem">Ejecuta aquí once casos fijos (todas las operaciones del laboratorio) y compara cada número con el resultado que el mismo código dio en CPython al construir el sitio (tolerancia relativa 10⁻⁶).</p>
+            <p style="margin:0"><button class="btn" type="button" id="wbParity">Ejecutar la prueba de paridad</button></p>
+            <div id="wbParityOut" style="margin-top:.6rem"></div>
+          </div>
+          <div class="wb-panel">
+            <h3 style="margin:0 0 .5rem">Verificar un registro o certificado</h3>
+            <p class="muted" style="margin:0 0 .6rem; font-size:.9rem">Pegue el JSON de un registro exportado. El motor comprueba que el identificador del certificado corresponde a su resultado y repite la misma solicitud para ver si da lo mismo (con archivos subidos hace falta el mismo archivo).</p>
+            <textarea id="wbVerifyIn" rows="4" style="width:100%; font:400 .78rem var(--f-mono); background:var(--raise); color:var(--paper); border:1px solid var(--line); border-radius:4px; padding:.5rem" aria-label="JSON del registro"></textarea>
+            <p class="wb-export" style="margin:.5rem 0 0"><input type="file" id="wbVerifyFile" aria-label="Archivo de entrada original (opcional)"><button class="btn" type="button" id="wbVerify">Verificar</button></p>
+            <div id="wbVerifyOut" style="margin-top:.6rem"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 style="margin:2rem 0 .3rem">Ejecuciones registradas sobre datos reales de investigación</h2>
+    <p class="muted" style="max-width:80ch">Estas otras ejecuciones usan imágenes publicadas (HC18, Qiu 2021) que el portal no redistribuye completas y la red de H27; se ejecutaron con el motor en local y aquí se muestran sus registros.</p>
     <ol class="labsteps">
       <li><h3>1 · Conjunto y muestra</h3><div id="ls1"></div></li>
       <li><h3>2 · Entrada</h3><div id="ls2"></div></li>
@@ -1030,6 +1124,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <p class="lede">Verde significa que la medida es estable, tiene la forma esperada y cae dentro del dominio de calibración. No significa normal, sano ni viable. Amarillo y rojo significan que el sistema se abstiene en distinto grado.</p>
       <div class="statusline" data-status="cert"></div>
     </div>
+    <p class="wb-export" style="margin:.2rem 0 1.4rem"><a class="btn primary" href="#laboratorio" data-wb-lab="cert">Emitir un certificado en el Reliability Lab</a><span class="muted" style="font-size:.9rem">El código real de GEOVIDA en su navegador: certificado real con su identificador y verificación.</span></p>
     <div class="lab">
       <div class="controls">
         <div class="row"><label for="sflip">s_flip, variación de la medida entre 4 volteos: <span id="sflipv"></span></label><input type="range" id="sflip" min="0" max="150" value="12"></div>
@@ -2093,9 +2188,332 @@ inits["motor-4d"].real = function () {
   });
 })();
 
+
+/* ---------- laboratorio con el motor real: Pyodide en un worker ---------- */
+const WB_PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+async function wbHandle(m, post, loadScript) {
+  /* El mismo código corre en un worker o, si el navegador no deja cargar scripts en workers, en la página. */
+  const g = globalThis;
+  async function sha1hex(bytes) { const h = await crypto.subtle.digest("SHA-1", bytes); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join(""); }
+  try {
+    if (m.type === "init") {
+      post({type: "stage", pct: 5, msg: "Descargando Pyodide…"});
+      await loadScript(m.pyodide + "pyodide.js");
+      g.__gvpy = await g.loadPyodide({indexURL: m.pyodide});
+      const py = g.__gvpy;
+      const man = await (await fetch(m.base + "manifest.json", {cache: "no-cache"})).json();
+      post({type: "stage", pct: 30, msg: "Descargando numpy, scipy, scikit-image, pandas y Pillow…"});
+      await py.loadPackage(man.paquetes_pyodide);
+      post({type: "stage", pct: 80, msg: "Copiando el código de GEOVIDA…"});
+      let ok = 0; const files = Object.keys(man.archivos);
+      for (const rel of files) {
+        const buf = new Uint8Array(await (await fetch(m.base + "geovida/" + rel, {cache: "no-cache"})).arrayBuffer());
+        const head = new TextEncoder().encode("blob " + buf.length + "\0"), all = new Uint8Array(head.length + buf.length); all.set(head); all.set(buf, head.length);
+        if (await sha1hex(all) === man.archivos[rel].git_blob_sha) ok++;
+        const path = "/repo/src/geovida/" + rel; py.FS.mkdirTree(path.slice(0, path.lastIndexOf("/"))); py.FS.writeFile(path, buf);
+      }
+      post({type: "stage", pct: 92, msg: "Importando geovida.weblab…"});
+      const env = py.runPython("import sys, json\nsys.path.insert(0, '/repo/src')\nfrom geovida import weblab\njson.dumps(weblab.environment())");
+      post({type: "ready", env: JSON.parse(env), files: files.length, ok, version: man.version, ops: man.operaciones, pyodide: py.version});
+    } else if (m.type === "parity") {
+      const py = g.__gvpy, t0 = performance.now();
+      const ref = await (await fetch(m.base + "paridad.json", {cache: "no-cache"})).text();
+      py.globals.set("_ref", ref);
+      const out = py.runPython("import json\nfrom geovida import weblab\njson.dumps(weblab.parity_check(_ref), ensure_ascii=False)");
+      post({type: "parity", json: out, ms: performance.now() - t0});
+    } else if (m.type === "run" || m.type === "verify") {
+      const py = g.__gvpy, t0 = performance.now();
+      py.globals.set("_op", m.op || ""); py.globals.set("_params", JSON.stringify(m.params || {})); py.globals.set("_fn", m.filename || "");
+      py.globals.set("_has", !!m.data); py.globals.set("_data", m.data ? new Uint8Array(m.data) : new Uint8Array(0));
+      py.globals.set("_rec", m.record || "");
+      const code = m.type === "run"
+        ? "import json\nfrom geovida import weblab\njson.dumps(weblab.execute(_op, _params, bytes(_data.to_py()) if _has else None, _fn or None), ensure_ascii=False, allow_nan=False)"
+        : "import json\nfrom geovida import weblab\njson.dumps(weblab.verify(_rec, bytes(_data.to_py()) if _has else None), ensure_ascii=False)";
+      const out = py.runPython(code);
+      post({type: m.type === "run" ? "result" : "verified", id: m.id, json: out, ms: performance.now() - t0});
+    }
+  } catch (err) { post({type: m.type === "init" ? "initerror" : "error", id: m.id, msg: String(err && err.message || err)}); }
+}
+const WB_WORKER = wbHandle.toString() + "\nonmessage = e => wbHandle(e.data, m => postMessage(m), async u => importScripts(u));";
+const wbLoadScript = src => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error("no se pudo cargar " + src)); document.head.append(s); });
+
+const PH3 = ["ball", "ellipsoid", "shell", "torus", "tube", "shell_tight", "torus_tight", "capsule", "cylinder", "oblate", "dumbbell", "cup", "prolate", "hemisphere", "cone", "horseshoe"];
+const PH3_ES = {ball: "bola", ellipsoid: "elipsoide", shell: "esfera hueca", torus: "toro", tube: "tubo", shell_tight: "esfera hueca estrecha", torus_tight: "toro estrecho", capsule: "cápsula", cylinder: "cilindro", oblate: "esferoide achatado", dumbbell: "pesa (dos bolas y un cuello)", cup: "copa abierta", prolate: "esferoide alargado", hemisphere: "semiesfera", cone: "cono", horseshoe: "herradura"};
+const F_PH3 = [
+  {k: "forma", l: "Fantoma (verdad analítica)", t: "sel", o: PH3.map(x => [x, PH3_ES[x]]), d: "torus"},
+  {k: "t", l: "Grosor mínimo t (unidades del fantoma)", t: "num", d: 1, min: .1, step: .1},
+  {k: "t_sobre_h", l: "Resolución t/h (vóxeles por grosor)", t: "num", d: 6, min: 1, max: 16, step: .5},
+  {k: "perfil", l: "Perfil de imagen", t: "sel", o: [["ideal", "ideal (sin desenfoque ni ruido)"], ["realistic", "realista (PSF 1, SNR 10)"], ["mild_blur", "algo más desenfocado (fuera de calibración)"], ["mild_noise", "algo más ruidoso (fuera de calibración)"], ["blurry", "desenfocado (fuera de calibración)"], ["noisy", "ruidoso (fuera de calibración)"]], d: "realistic"},
+  {k: "segmentador", l: "Segmentador preregistrado", t: "sel", o: [["global", "umbral global 0,5"], ["otsu", "Otsu"], ["smoothed_otsu", "Otsu suavizado"]], d: "otsu"},
+  {k: "semilla", l: "Semilla (rotación, desplazamiento, ruido)", t: "num", d: 1, min: 0, step: 1}];
+const F_VOX = [{k: "vox_x", l: "Vóxel x (mm), si el archivo no lo declara", t: "num", step: "any"}, {k: "vox_y", l: "Vóxel y (mm)", t: "num", step: "any"}, {k: "vox_z", l: "Vóxel z (mm)", t: "num", step: "any"},
+  {k: "unidades_mm_declaradas", l: "La fuente declara el vóxel en mm (NRRD/MHA sin unidades en la cabecera)", t: "chk"}];
+const F_CERT = [{k: "perfil_declarado", l: "Perfil declarado para el certificado", t: "sel", o: [["realistic", "realista"], ["ideal", "ideal"]], d: "realistic"}];
+const WB_OPS = [
+  {op: "2d.fantoma", lab: "2d", l: "Fantoma 2D: imagen tipo ecografía, segmentación y medida", fn: "twod.render2d · segment2d · measure_mask_2d · relative_errors_2d",
+   d: "Genera una forma plana con área, perímetro y topología exactas, la convierte en imagen con moteado de ecografía, la segmenta y compara la medida con la verdad.",
+   f: [{k: "forma", l: "Forma", t: "sel", o: [["disk", "disco"], ["ellipse", "elipse (índice cefálico 0,8)"], ["annulus", "anillo"]], d: "ellipse"},
+       {k: "t", l: "Grosor mínimo t", t: "num", d: 1, min: .1, step: .1}, {k: "t_sobre_h", l: "Resolución t/h (píxeles por grosor)", t: "num", d: 20, min: 2, max: 60, step: 1},
+       {k: "perfil", l: "Perfil", t: "sel", o: [["ideal", "ideal"], ["us_compound", "ecografía compuesta (4 looks)"], ["us_raw", "ecografía cruda (1 look)"]], d: "us_compound"},
+       {k: "segmentador", l: "Segmentador (H5)", t: "sel", o: [["global", "umbral global"], ["otsu", "Otsu"], ["smoothed_otsu", "Otsu suavizado σ=1"], ["smoothed_otsu_s2", "Otsu suavizado σ=2"]], d: "smoothed_otsu"},
+       {k: "semilla", l: "Semilla", t: "num", d: 1, min: 0, step: 1}]},
+  {op: "2d.mascara", lab: "2d", l: "Su máscara 2D: morfometría", fn: "demo_runs.morphometry_2d (twod.measure_mask_2d, Crofton)",
+   d: "Suba una máscara binaria (PNG o JPEG; blanco = estructura). Se mide el componente mayor: área, perímetro de Crofton, circularidad, ejes, Hu y Betti. La escala la declara usted: el motor no la inventa.",
+   file: ".png,.jpg,.jpeg", f: [{k: "pixel_mm", l: "Escala (mm por píxel), obligatoria", t: "num", step: "any"}, {k: "umbral", l: "Umbral de gris (0–255)", t: "num", d: 127, min: 0, max: 254, step: 1}, {k: "invertir", l: "La estructura es oscura sobre fondo claro", t: "chk"}]},
+  {op: "3d.fantoma", lab: "3d", l: "Fantoma 3D: volumen, superficie y topología frente a la verdad", fn: "phantoms · imaging.render · segment · measure.measure_mask",
+   d: "Renderiza un sólido de verdad conocida con rotación, desenfoque y ruido; lo segmenta y mide volumen, superficie (marching cubes y SDF) y números de Betti con dos adyacencias.", f: F_PH3},
+  {op: "3d.mascara", lab: "3d", l: "Su máscara 3D: medida y malla", fn: "formats / numpy · measure.measure_mask",
+   d: "Suba un volumen de etiquetas .npy, .nrrd o .mha (hasta 160³ vóxeles). Se mide todo lo > 0 o una etiqueta. Sin vóxel declarado, el motor se niega.", file: ".npy,.nrrd,.mha",
+   f: [...F_VOX, {k: "etiqueta", l: "Etiqueta (vacío = todo lo > 0)", t: "num", step: 1}]},
+  {op: "4d.serie", lab: "4d", l: "Serie temporal: validación del tipo y tasa de crecimiento", fn: "series.validate · series.growth_rates",
+   d: "Pegue o suba una tabla (especimen, tiempo, valor). El motor comprueba que el tipo declarado cuadra con los datos (un espécimen por tiempo no es seguimiento) y calcula la pendiente de ln(valor).", file: ".csv",
+   f: [{k: "csv", l: "Tabla CSV", t: "area"}, {k: "tipo", l: "Tipo de serie declarado", t: "sel", o: [["transversal", "transversal (especímenes distintos)"], ["longitudinal", "longitudinal (mismo espécimen)"], ["pseudotiempo", "pseudotiempo"], ["simulacion", "simulación"]], d: "transversal"},
+       {k: "base_temporal", l: "Base temporal", t: "sel", o: [["dias_post_coito", "días post coito"], ["edad_embrionaria_dias", "edad embrionaria (días)"], ["horas_post_fecundacion", "horas post fecundación"], ["etapa_ordinal", "etapa ordinal"], ["tiempo_simulado", "tiempo simulado"]], d: "dias_post_coito"},
+       {k: "organismo", l: "Organismo", t: "text", d: "Mus musculus"}, {k: "modalidad", l: "Modalidad", t: "text", d: "Ecografía 3D de alta frecuencia"}, {k: "fuente", l: "Fuente de los valores", t: "text", d: ""}]},
+  {op: "4d.estadificacion", lab: "4d", l: "Banco de H2: error de estadificación en pseudo-tiempo", fn: "traj4d.evaluate_cell",
+   d: "Simula cohortes en las que cada espécimen se mide una vez y su etapa tiene un error σ_s. Mide cuánto sesga eso la trayectoria media y si el intervalo bootstrap la cubre. Es una simulación, no datos observados.",
+   f: [{k: "rasgo", l: "Trayectoria verdadera", t: "sel", o: [["growth", "crecimiento exponencial"], ["saturating", "saturación"], ["switch", "cambio brusco"]], d: "switch"},
+       {k: "estimador", l: "Estimador", t: "sel", o: [["stage_mean", "media por etapa"], ["spline", "spline"], ["spline_corrected", "spline corregido por σ_s"]], d: "stage_mean"},
+       {k: "n", l: "Especímenes por etapa", t: "num", d: 10, min: 2, max: 60, step: 1}, {k: "sigma_s", l: "Error de estadificación σ_s (intervalos)", t: "num", d: .5, min: 0, max: 2, step: .05},
+       {k: "repeticiones", l: "Repeticiones (≤ 400)", t: "num", d: 200, min: 10, max: 400, step: 10}, {k: "semilla", l: "Semilla", t: "num", d: 0, min: 0, step: 1}]},
+  {op: "5d.escala", lab: "5d", l: "Eje de escala: la misma máscara medida a k = 1, 2 y 4", fn: "demo_runs.run_scale (scaleaxis.block_mean, measure)",
+   d: "Engrosa la máscara (promedio de bloques ×2, ×4) y la vuelve a medir. Una deriva pequeña es necesaria, pero no suficiente, para fiarse de la medida nativa. Sin archivo, usa un fantoma.", file: ".npy,.nrrd,.mha", fileOptional: true, f: [...F_PH3, ...F_VOX]},
+  {op: "cert.fantoma", lab: "cert", l: "Certificado de fiabilidad sobre un fantoma", fn: "certificate.certify (calibración congelada H9/H10)",
+   d: "El certificado no conoce la verdad: da una luz para el volumen y otra para la topología, comprueba si la imagen cae dentro del dominio de calibración y dice dónde es más frágil la topología. La verdad del fantoma queda en el registro para compararla.", f: [...F_PH3, ...F_CERT]},
+  {op: "cert.volumen", lab: "cert", l: "Certificado sobre su volumen de intensidades", fn: "certificate.certify",
+   d: "Suba una imagen 3D de intensidades (.npy, .nrrd, .mha; objeto claro sobre fondo oscuro). Calibrado con imágenes sintéticas: fuera de su dominio no da luz verde.", file: ".npy,.nrrd,.mha", f: [...F_VOX, F_PH3[4], ...F_CERT]},
+];
+const WB_LABS = [["2d", "GEOVIDA 2D Lab · morfometría plana"], ["3d", "GEOVIDA 3D Lab · volumen y topología"], ["4d", "GEOVIDA 4D Lab · series temporales"], ["5d", "GEOVIDA 5D Lab · eje de escala"], ["cert", "Reliability Lab · certificado de fiabilidad"]];
+const WB = {worker: null, ready: false, seq: 0, jobs: [], pending: {}, current: null};
+
+function wbField(f) {
+  const id = "wbf_" + f.k;
+  if (f.t === "sel") return `<label for="${id}">${esc(f.l)}<select id="${id}" name="${f.k}">${f.o.map(([v, t]) => `<option value="${esc(v)}"${v === f.d ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+  if (f.t === "chk") return `<label class="chk"><input type="checkbox" id="${id}" name="${f.k}"> <span>${esc(f.l)}</span></label>`;
+  if (f.t === "area") return `<label for="${id}">${esc(f.l)}<textarea id="${id}" name="${f.k}" spellcheck="false"></textarea></label>`;
+  const attrs = [f.min != null ? `min="${f.min}"` : "", f.max != null ? `max="${f.max}"` : "", f.step != null ? `step="${f.step}"` : ""].join(" ");
+  return `<label for="${id}">${esc(f.l)}<input type="${f.t === "num" ? "number" : "text"}" id="${id}" name="${f.k}" value="${f.d != null ? esc(String(f.d)) : ""}" ${attrs}></label>`;
+}
+function wbSeries4dExample() {
+  const S = (typeof runsOf === "function") ? runsOf("motor4d.serie_transversal")[0] : null;
+  if (S && S.status === "ok" && S.result.puntos) return {csv: "especimen,tiempo,valor\n" + S.result.puntos.map(p => `${p.especimen},${p.dias},${p.volumen_mm3}`).join("\n"),
+    fuente: "Volúmenes medidos por el motor sobre Qiu et al. 2021 (CC BY 4.0), registro " + S.id};
+  return {csv: "especimen,tiempo,valor\n", fuente: ""};
+}
+function wbShowOp() {
+  const o = WB_OPS.find(x => x.op === $("#wbOp").value);
+  $("#wbOpDesc").textContent = o.d; $("#wbOpCode").innerHTML = "Código que se ejecuta: <code>geovida." + esc(o.fn) + "</code>";
+  $("#wbFields").innerHTML = (o.file ? `<label for="wbFileIn">Archivo ${o.fileOptional ? "(opcional)" : ""} · ${esc(o.file)}<input type="file" id="wbFileIn" accept="${esc(o.file)}"></label>` : "") + o.f.map(wbField).join("");
+  if (o.op === "4d.serie") { const ex = wbSeries4dExample(); $("#wbf_csv").value = ex.csv; $("#wbf_fuente").value = ex.fuente; }
+}
+function wbShowLab() { const lab = $("#wbLab").value; $("#wbOp").innerHTML = WB_OPS.filter(o => o.lab === lab).map(o => `<option value="${o.op}">${esc(o.l)}</option>`).join(""); wbShowOp(); }
+
+function wbBoot() {
+  if (WB.worker) return;
+  $("#wbBoot").disabled = true; $("#wbProg").hidden = false;
+  const initMsg = {type: "init", pyodide: WB_PYODIDE, base: new URL("/engine/", location.href).href};
+  const onmsg = e => {
+    const m = e.data;
+    if (m.type === "initerror") {
+      if (WB.mode === "worker") {  // p. ej. navegadores que no dejan cargar scripts de otro dominio en un worker
+        try { WB.worker.terminate(); } catch (err) { /* nada */ }
+        WB.mode = "pagina"; WB.worker = {postMessage: msg => setTimeout(() => wbHandle(msg, x => onmsg({data: x}), wbLoadScript), 30)};
+        $("#wbBootMsg").textContent = "Este navegador no permite el motor en segundo plano; se carga en la página (puede pausarla unos segundos al calcular)…";
+        WB.worker.postMessage(initMsg); return;
+      }
+      $("#wbBootMsg").textContent = "Error: " + m.msg; $("#wbBoot").disabled = false; WB.worker = null; return;
+    }
+    if (m.type === "stage") { $("#wbProg").value = m.pct; $("#wbBootMsg").textContent = m.msg; }
+    else if (m.type === "ready") {
+      WB.ready = true; $("#wbProg").value = 100; $("#wbProg").hidden = true; $("#wbBoot").hidden = true; $("#wbArea").hidden = false;
+      $("#wbBootMsg").innerHTML = `Motor listo (${WB.mode === "worker" ? "en segundo plano" : "en la página"}): geovida ${esc(m.version)} en Pyodide ${esc(m.pyodide)} (Python ${esc(m.env.python)}, numpy ${esc(m.env.numpy)}, scipy ${esc(m.env.scipy)}). ${m.ok} de ${m.files} archivos de código coinciden con la huella de git del manifiesto (<a href="/engine/manifest.json" target="_blank" rel="noopener">manifiesto</a>).`;
+      window.__wb = {ready: true, env: m.env, ok: m.ok, files: m.files, mode: WB.mode};
+    } else if (m.type === "result") wbDone(m.id, JSON.parse(m.json), m.ms);
+    else if (m.type === "verified") wbVerified(JSON.parse(m.json));
+    else if (m.type === "parity") wbParity(JSON.parse(m.json), m.ms);
+    else if (m.type === "error") { if (m.id && WB.pending[m.id]) wbDone(m.id, {record: {status: "error", errors: [m.msg]}, view: {}}, 0); else $("#wbVerifyOut").innerHTML = `<div class="wb-err">${esc(m.msg)}</div>`; }
+  };
+  WB.mode = "worker"; WB.worker = new Worker(URL.createObjectURL(new Blob([WB_WORKER], {type: "text/javascript"})));
+  WB.worker.onmessage = onmsg; WB.worker.postMessage(initMsg);
+}
+
+async function wbSubmit(ev) {
+  ev.preventDefault(); if (!WB.ready) return;
+  const o = WB_OPS.find(x => x.op === $("#wbOp").value), params = {};
+  for (const f of o.f) { const el = $("#wbf_" + f.k); if (!el) continue; if (f.t === "chk") params[f.k] = el.checked; else if (el.value !== "") params[f.k] = f.t === "num" ? Number(el.value) : el.value; }
+  const fi = $("#wbFileIn"), file = fi && fi.files[0];
+  if (o.file && !o.fileOptional && !file && o.op !== "4d.serie") { wbRender({record: {status: "entrada_rechazada", errors: ["Falta el archivo."]}, view: {}}); return; }
+  const data = file ? await file.arrayBuffer() : null;
+  const id = "J" + (++WB.seq), job = {id, op: o.op, label: o.l, status: "en curso", t: new Date()};
+  WB.jobs.unshift(job); WB.pending[id] = job; wbJobs();
+  $("#wbOut").innerHTML = `<p class="mono">Ejecutando ${esc(o.op)} con el motor… (${esc(id)})</p>`;
+  WB.worker.postMessage({type: "run", id, op: o.op, params, data, filename: file ? file.name : ""}, data ? [data] : []);
+}
+function wbDone(id, res, ms) {
+  const job = WB.pending[id]; delete WB.pending[id]; if (!job) return;
+  job.res = res; job.ms = ms; job.status = res.record.status; wbJobs(); WB.current = job; wbRender(res, job);
+  window.__wbLast = res.record;
+}
+function wbJobs() {
+  const cls = s => s === "ok" ? "st-ok" : s === "abstiene" || s === "rechazada" ? "st-ab" : s === "en curso" ? "st-run" : "st-er";
+  $("#wbJobs").innerHTML = WB.jobs.map(j => `<button type="button" data-job="${j.id}" aria-current="${WB.current === j}"><span class="${cls(j.status)}">●</span> ${esc(j.id)} · ${esc(j.op)} · ${esc(j.status)}</button>`).join("") || `<span class="muted">Todavía ninguna.</span>`;
+  $$("#wbJobs [data-job]").forEach(b => b.addEventListener("click", () => { const j = WB.jobs.find(x => x.id === b.dataset.job); if (j && j.res) { WB.current = j; wbJobs(); wbRender(j.res, j); } }));
+}
+
+function wbCanvas(img, overlay, color) {
+  const c = document.createElement("canvas"); c.width = img.w; c.height = img.h; const ctx = c.getContext("2d"), id = ctx.createImageData(img.w, img.h);
+  const a = Uint8Array.from(atob(img.b64), ch => ch.charCodeAt(0)), o = overlay ? Uint8Array.from(atob(overlay.b64), ch => ch.charCodeAt(0)) : null;
+  for (let i = 0; i < a.length; i++) { let r = a[i], g = a[i], b = a[i];
+    if (o && o[i] > 127) { r = Math.round(r * .45 + color[0] * .55); g = Math.round(g * .45 + color[1] * .55); b = Math.round(b * .45 + color[2] * .55); }
+    id.data.set([r, g, b, 255], i * 4); }
+  ctx.putImageData(id, 0, 0); return c;
+}
+function wbDiff(ref, seg) {  // solo para dibujar: acierto, píxel de más y píxel de menos
+  const c = document.createElement("canvas"); c.width = ref.w; c.height = ref.h; const ctx = c.getContext("2d"), id = ctx.createImageData(ref.w, ref.h);
+  const A = Uint8Array.from(atob(ref.b64), ch => ch.charCodeAt(0)), B = Uint8Array.from(atob(seg.b64), ch => ch.charCodeAt(0));
+  for (let i = 0; i < A.length; i++) { const a = A[i] > 127, b = B[i] > 127; id.data.set(a && b ? [90, 110, 130, 255] : b ? [255, 112, 112, 255] : a ? [98, 174, 252, 255] : [12, 20, 38, 255], i * 4); }
+  ctx.putImageData(id, 0, 0); return c;
+}
+function wbFig(canvas, cap) { const f = document.createElement("figure"); f.append(canvas); const fc = document.createElement("figcaption"); fc.textContent = cap; f.append(fc); return f; }
+const WB_LABEL = {area: "Área", perim_crofton: "Perímetro (Crofton)", hc_ellipse: "Circunferencia de la elipse ajustada", b0: "β₀ (8-conexo)", b1: "β₁ (8-conexo)", b0_4: "β₀ (4-conexo)", b1_4: "β₁ (4-conexo)",
+  volume: "Volumen", area_mc: "Superficie, marching cubes", area_sdf: "Superficie, SDF", area_faces: "Superficie, caras (ingenua)", b0_26: "β₀ (26/6)", b1_26: "β₁ (26/6)", b2_26: "β₂ (26/6)", chi_26: "χ (26/6)", b0_6: "β₀ (6/26)", b1_6: "β₁ (6/26)", b2_6: "β₂ (6/26)", chi_6: "χ (6/26)",
+  area_mm2: "Área (mm²)", perimetro_mm: "Perímetro (mm)", circularidad: "Circularidad", solidez: "Solidez", excentricidad: "Excentricidad", eje_mayor_mm: "Eje mayor (mm)", eje_menor_mm: "Eje menor (mm)", relacion_aspecto: "Relación de aspecto", orientacion_grados: "Orientación (°)", hc_elipse_mm: "Circunferencia de la elipse (mm)"};
+function wbVal(v) { if (v == null) return "—"; if (typeof v === "number") return Number.isInteger(v) ? String(v) : (Math.abs(v) >= 1e4 || Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(4) : String(+v.toPrecision(6))); if (Array.isArray(v)) return v.map(wbVal).join(" · "); if (typeof v === "object") return Object.entries(v).map(([k, x]) => k + ": " + wbVal(x)).join("; "); return String(v); }
+function wbTable(obj, caption, keys) {
+  const rows = (keys || Object.keys(obj)).filter(k => obj[k] !== undefined && typeof obj[k] !== "object" || Array.isArray(obj[k]) && obj[k].every(x => typeof x !== "object"));
+  return `<div class="wb-scroll"><table class="wb-kv">${caption ? `<caption style="text-align:left; font:600 .95rem var(--f-display); padding:.3rem 0">${esc(caption)}</caption>` : ""}${rows.map(k => `<tr><th>${esc(WB_LABEL[k] || k)}</th><td>${esc(wbVal(obj[k]))}</td></tr>`).join("")}</table></div>`;
+}
+function wbCompare(meas, truth, errs) {
+  const pairs = [["Volumen", meas.volume, truth.volumen, errs.err_volume], ["Superficie (marching cubes)", meas.area_mc, truth.superficie, errs.err_area_mc], ["Superficie (SDF)", meas.area_sdf, truth.superficie, errs.err_area_sdf], ["Superficie (caras, ingenua)", meas.area_faces, truth.superficie, errs.err_area_faces],
+    ["Betti (26/6)", [meas.b0_26, meas.b1_26, meas.b2_26], truth.betti, errs.topology_ok ? "correcta" : "incorrecta"]];
+  return `<div class="wb-scroll"><table class="wb-kv"><caption style="text-align:left; font:600 .95rem var(--f-display); padding:.3rem 0">Medida del motor frente a la verdad analítica</caption><tr><th>Magnitud</th><td><b>Motor · Verdad · Error relativo</b></td></tr>${pairs.map(p => `<tr><th>${p[0]}</th><td>${esc(wbVal(p[1]))} · ${esc(wbVal(p[2]))} · ${typeof p[3] === "number" ? (p[3] * 100).toFixed(2) + " %" : esc(String(p[3]))}</td></tr>`).join("")}</table></div>`;
+}
+function wbSvgLine(xs, ys, opts = {}) {
+  const W = 520, H = 220, L = 46, B = 28, minx = Math.min(...xs), maxx = Math.max(...xs), lo = Math.min(...ys, opts.zero ? 0 : Infinity), hi = Math.max(...ys, opts.zero ? 0 : -Infinity);
+  const X = x => L + (x - minx) / ((maxx - minx) || 1) * (W - L - 12), Y = y => H - B - (y - lo) / ((hi - lo) || 1) * (H - B - 12);
+  const pts = xs.map((x, i) => `${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join(" ");
+  return `<svg class="wb-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || "")}"><line x1="${L}" y1="${H - B}" x2="${W - 8}" y2="${H - B}" stroke="currentColor" stroke-opacity=".25"/><line x1="${L}" y1="8" x2="${L}" y2="${H - B}" stroke="currentColor" stroke-opacity=".25"/>
+    ${opts.zero ? `<line x1="${L}" y1="${Y(0)}" x2="${W - 8}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>` : ""}
+    ${opts.lines === false ? "" : `<polyline points="${pts}" fill="none" stroke="var(--signal)" stroke-width="2"/>`}${xs.map((x, i) => `<circle cx="${X(x)}" cy="${Y(ys[i])}" r="4" fill="var(--signal)"><title>${esc(wbVal(x))} → ${esc(wbVal(ys[i]))}</title></circle>`).join("")}
+    <text x="${L}" y="${H - 8}">${esc(wbVal(minx))}</text><text x="${W - 12}" y="${H - 8}" text-anchor="end">${esc(wbVal(maxx))}</text><text x="${L - 6}" y="16" text-anchor="end">${esc(wbVal(hi))}</text><text x="${L - 6}" y="${H - B}" text-anchor="end">${esc(wbVal(lo))}</text>
+    <text x="${(W + L) / 2}" y="${H - 8}" text-anchor="middle">${esc(opts.xl || "")}</text><text x="12" y="${H / 2}" transform="rotate(-90 12 ${H / 2})" text-anchor="middle">${esc(opts.yl || "")}</text></svg>`;
+}
+
+function wbRender(res, job) {
+  const R = res.record, V = res.view || {}, out = $("#wbOut"); out.innerHTML = "";
+  const st = R.status, stTxt = {ok: "Completada", abstiene: "Completada: el certificado no da luz verde (abstención)", rechazada: "La serie no es lo que declara: el motor la rechaza", entrada_rechazada: "Entrada rechazada", error: "Error en la ejecución"}[st] || st;
+  const head = document.createElement("div");
+  head.innerHTML = `<p class="eyebrow" style="margin:0">${esc(R.module || "")}${job ? " · " + esc(job.id) : ""}</p><h3 style="margin:.2rem 0 .5rem">${esc(stTxt)}</h3>` +
+    (R.errors && R.errors.length ? `<div class="wb-err">${R.errors.map(e => `<p style="margin:.2rem 0">${esc(String(e).split("\n")[0])}</p>`).join("")}</div>` : "") +
+    (R.result && R.result.motivo ? `<div class="wb-err"><p style="margin:0">${esc(R.result.motivo)}</p></div>` : "");
+  out.append(head);
+  if (!R.result) return;
+  const r = R.result, op = (R.solicitud || {}).op || "";
+  const sec = html => { const d = document.createElement("div"); d.style.marginTop = "1rem"; d.innerHTML = html; out.append(d); return d; };
+  if (op === "2d.fantoma" && V.imagen) {
+    const figs = sec(`<div class="wb-figs"></div><p class="muted" style="font-size:.84rem">Diferencias dibujadas píxel a píxel: gris = coincide, rojo = la segmentación incluye un píxel que la referencia no tiene, azul = le falta. La referencia es la cobertura exacta del fantoma ≥ 0,5. Píxel = ${esc(wbVal(r.pixel))} unidades.</p>`).querySelector(".wb-figs");
+    figs.append(wbFig(wbCanvas(V.imagen), "A · Imagen generada (moteado de ecografía)"), wbFig(wbCanvas(V.referencia), "B · Referencia: forma exacta"), wbFig(wbCanvas(V.imagen, V.mascara, [51, 227, 200]), "C · Segmentación del motor sobre la imagen"), wbFig(wbDiff(V.referencia, V.mascara), "D · Diferencias"));
+    const tr = r.verdad, m = r.medidas, e = r.errores_relativos;
+    sec(`<div class="wb-scroll"><table class="wb-kv"><caption style="text-align:left; font:600 .95rem var(--f-display); padding:.3rem 0">Medida del motor frente a la verdad exacta</caption><tr><th>Magnitud</th><td><b>Motor · Verdad · Error relativo</b></td></tr>
+      <tr><th>Área</th><td>${wbVal(m.area)} · ${wbVal(tr.area)} · ${wbVal(e.err_area != null ? e.err_area * 100 : null)} %</td></tr>
+      <tr><th>Perímetro (Crofton)</th><td>${wbVal(m.perim_crofton)} · ${wbVal(tr.perimeter)} · ${wbVal(e.err_perim_crofton != null ? e.err_perim_crofton * 100 : null)} %</td></tr>
+      <tr><th>Circunferencia por elipse (frente al contorno exterior)</th><td>${wbVal(m.hc_ellipse)} · ${wbVal(tr.outer_perimeter)} · ${wbVal(e.err_hc != null ? e.err_hc * 100 : null)} %</td></tr>
+      <tr><th>β₀ · β₁ (8-conexo)</th><td>${m.b0} · ${m.b1} frente a ${wbVal(tr.betti)}</td></tr></table></div>${wbTable(e, "Errores relativos (todos)")}`);
+  }
+  if (op === "2d.mascara" && V.imagen) {
+    const figs = sec(`<div class="wb-figs"></div>`).querySelector(".wb-figs");
+    figs.append(wbFig(wbCanvas(V.imagen), "Imagen subida"), wbFig(wbCanvas(V.imagen, V.mascara, [51, 227, 200]), "Máscara usada (umbral)"));
+    sec(wbTable(r, "Morfometría del componente mayor", ["area_mm2", "perimetro_mm", "perimetro_estimador", "circularidad", "solidez", "excentricidad", "eje_mayor_mm", "eje_menor_mm", "relacion_aspecto", "orientacion_grados", "hc_elipse_mm", "b0", "b1", "hu", "centroide_px"]));
+  }
+  if (V.malla || V.cortes) {
+    const box = sec(`<div class="wb-mesh"><div><canvas class="mv" tabindex="0" aria-label="Malla 3D de la segmentación producida por el motor. Arrastre para girarla."></canvas><p class="wb-export" style="margin:.4rem 0 0"><button class="chip" type="button" data-v="front">Frente</button><button class="chip" type="button" data-v="side">Lado</button><button class="chip" type="button" data-v="top">Arriba</button><button class="chip" type="button" data-w>Malla</button></p><p class="muted" style="font-size:.8rem">${V.malla ? `Marching cubes sobre la máscara del motor: ${V.malla.caras} caras, paso ${V.malla.paso}; ${esc(V.malla.uso)}.` : ""}</p></div><div class="wb-figs"></div></div>`);
+    if (V.malla) { const mv = MeshViewer(box.querySelector("canvas.mv"), V.malla.verts, V.malla.faces); box.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => mv.view(b.dataset.v))); let on = false; box.querySelector("[data-w]").addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); mv.wire(on); }); }
+    if (V.cortes) { const figs = box.querySelector(".wb-figs"); for (const k of ["axial", "coronal", "sagital"]) if (V.cortes[k]) figs.append(wbFig(wbCanvas(V.cortes[k].imagen, V.cortes[k].mascara, [51, 227, 200]), `Corte ${k} por el centroide · segmentación en verde`)); }
+  }
+  if ((op === "3d.fantoma") && r.medidas) { sec(wbCompare(r.medidas, r.verdad, r.errores_relativos) + wbTable(r.medidas, "Todas las medidas del motor")); }
+  if (op === "3d.mascara" && r.medidas) sec(wbTable({...r.medidas, n_voxeles: r.n_voxeles}, "Medidas del motor (unidades del vóxel declarado: mm, mm², mm³)"));
+  if (op.startsWith("cert.") && r.volume) {
+    const L = (t, o) => `<div class="wb-light"><span class="mono muted">${t}</span><b><span class="wb-dot ${esc(o.light)}"></span>${esc(o.light)}</b><span>Probabilidad de que la medida sea fiable: ${wbVal(o.p)}</span><span>Dentro del dominio de calibración: ${o.in_domain ? "sí" : "no"}</span>${o.reason ? `<span class="muted">${esc(o.reason)}</span>` : ""}</div>`;
+    sec(`<p class="mono" style="margin:0 0 .5rem">Identificador del certificado: <b>${esc(R.certificado_id || "")}</b></p><div class="wb-lights">${L("Volumen (semáforo de H6, profundidad media)", r.volume)}${L("Topología (semáforo de H9, margen de persistencia)", r.topology)}</div>
+      <p style="margin:.6rem 0 0">Volumen medido: <b>${wbVal(r.volume.value)}</b> · Betti medidos: <b>${wbVal(r.topology.betti)}</b>${R.input && R.input.verdad_conocida_no_usada ? ` · Verdad del fantoma (el certificado no la usa): volumen ${wbVal(R.input.verdad_conocida_no_usada.volumen)}, Betti ${wbVal(R.input.verdad_conocida_no_usada.betti)}` : ""}</p>
+      <p class="muted" style="font-size:.86rem">Umbrales: verde si p ≥ ${wbVal(r.thresholds.green)}, rojo si p < ${wbVal(r.thresholds.red)}. Punto topológico más frágil: ${esc(wbVal(r.topology.critical_sites))}. ${esc(r.alcance || "")}</p>
+      ${wbTable(r.observables, "Observables que usa el certificado")}<ul class="muted" style="font-size:.84rem">${(r.limits || []).map(l => `<li>${esc(l)}</li>`).join("")}</ul>`);
+  }
+  if (op === "5d.escala" && r.niveles) {
+    sec(`<div class="wb-scroll"><table class="wb-kv"><caption style="text-align:left; font:600 .95rem var(--f-display); padding:.3rem 0">La misma máscara a tres escalas</caption><tr><th>k</th><td><b>vóxel · volumen · superficie · Betti · deriva de volumen · deriva de superficie · Betti igual al nativo</b></td></tr>${r.niveles.map(n => `<tr><th>${n.k}</th><td>${wbVal(n.voxel_mm)} · ${wbVal(n.volumen_mm3)} · ${wbVal(n.superficie_mc_mm2)} · ${wbVal(n.betti_26_6)} · ${wbVal(n.deriva_volumen)} · ${wbVal(n.deriva_superficie)} · ${n.betti_igual_nativo ? "sí" : "no"}</td></tr>`).join("")}</table></div><p class="muted" style="font-size:.84rem">Deriva = |ln(medida a escala k / medida nativa)|. Una deriva pequeña es necesaria pero no suficiente: engrosar no puede revelar un error que ya estaba en la imagen nativa (ADR-007, H34; H35 no fue evaluable).</p>`);
+  }
+  if (op === "4d.serie" && r.puntos) {
+    const xs = r.puntos.map(p => p.t), ys = r.puntos.map(p => Math.log(p.valor));
+    sec(`<p><b>${esc(r.etiqueta || "")}</b> · ${esc(r.organismo || "")} · ${r.especimenes} especímenes, ${r.observaciones} observaciones.</p>${wbSvgLine(xs, ys, {lines: false, xl: r.base_temporal, yl: "ln(valor)", label: "ln del valor frente al tiempo"})}
+      ${wbTable(r, "Resultado de series.growth_rates", ["tipo", "estructura_observada", "base_temporal", "tendencia_cohorte", "tasa_mediana", "aviso"])}`);
+  }
+  if (op === "4d.estadificacion" && r.sesgo_relativo_por_etapa) {
+    const st = r.sesgo_relativo_por_etapa.map((_, i) => i);
+    sec(`<p>Simulación de <code>traj4d</code>: no son datos observados.</p>${wbSvgLine(st, r.sesgo_relativo_por_etapa.map(v => v * 100), {zero: true, xl: "etapa", yl: "sesgo relativo (%)", label: "Sesgo relativo por etapa"})}
+      ${wbTable({irmse: r.irmse, max_abs_sesgo: r.max_abs_sesgo, cobertura_media: r.cobertura_media, cobertura_por_etapa: r.cobertura_por_etapa}, "Resumen")}<p class="muted" style="font-size:.84rem">En H2 (preregistrado) el estimador corregido redujo el sesgo cuando σ_s se conocía; con datos reales de <i>Tribolium</i> (H36) se midió σ_s = 0,20 (insecto, no mamífero). Ver la ficha de H36.</p>`);
+  }
+  // registro e informe
+  const reg = sec(`<details><summary style="cursor:pointer; font:600 .95rem var(--f-display)">Registro completo y procedencia</summary>
+    ${wbTable({id: R.id, certificado: R.certificado_id, modulo: R.module, estado: R.status, inicio: R.started, segundos: R.elapsed_s, huella_entrada: (R.input || {}).sha256, entorno: R.entorno}, "")}
+    ${wbTable(R.version || {}, "Huella de git de cada módulo usado")}${wbTable(R.params || {}, "Parámetros")}</details>
+    <p class="wb-export" style="margin-top:.8rem"><button class="btn" type="button" data-x="json">Descargar registro (JSON)</button><button class="btn" type="button" data-x="csv">Resultados (CSV)</button><button class="btn" type="button" data-x="md">Informe (Markdown)</button><button class="btn" type="button" data-x="verify">Verificar este registro</button></p>
+    <p class="muted" style="font-size:.82rem">${esc(R.alcance || "")}</p>`);
+  reg.querySelectorAll("[data-x]").forEach(b => b.addEventListener("click", () => wbExport(R, b.dataset.x)));
+}
+function wbFlat(o, pre = "", out = []) { if (o && typeof o === "object" && !Array.isArray(o)) { for (const [k, v] of Object.entries(o)) wbFlat(v, pre ? pre + "." + k : k, out); } else out.push([pre, Array.isArray(o) ? JSON.stringify(o) : o]); return out; }
+function wbDownload(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function wbExport(R, kind) {
+  const base = (R.id || "registro").replace(/[^a-z0-9._-]/gi, "_");
+  if (kind === "json") wbDownload(base + ".json", JSON.stringify(R, null, 1), "application/json");
+  if (kind === "csv") wbDownload(base + ".csv", "campo,valor\n" + wbFlat(R.result).map(([k, v]) => `"${k}","${String(v).replace(/"/g, '""')}"`).join("\n"), "text/csv");
+  if (kind === "md") {
+    const md = [`# Informe de ejecución GEOVIDA`, ``, `- Identificador: ${R.id}`, R.certificado_id ? `- Certificado: ${R.certificado_id}` : "", `- Operación: ${R.module} (${(R.solicitud || {}).op})`, `- Estado: ${R.status}`, `- Inicio (UTC): ${R.started} · duración ${R.elapsed_s} s`,
+      `- Entorno: ${wbVal(R.entorno)}`, `- Huella SHA-256 de la entrada: ${(R.input || {}).sha256 || (R.input || {}).tabla_sha256 || "—"}`, ``, `## Entrada`, ...wbFlat(R.input).map(([k, v]) => `- ${k}: ${v}`), ``, `## Parámetros`, ...wbFlat(R.params).map(([k, v]) => `- ${k}: ${v}`), ``,
+      `## Código (huella de blob de git)`, ...Object.entries(R.version || {}).map(([k, v]) => `- ${k}: ${v}`), ``, `## Resultado`, ...wbFlat(R.result).map(([k, v]) => `- ${k}: ${v}`), ``, R.errors && R.errors.length ? `## Errores\n\n${R.errors.join("\n")}\n` : "", `## Alcance`, ``, R.alcance || "", ``, `Generado por geovida.weblab en el navegador (Pyodide). Verificable: pegue el JSON del registro en «Verificar un registro» del laboratorio.`].filter(x => x !== "").join("\n");
+    wbDownload(base + ".md", md + "\n", "text/markdown");
+  }
+  if (kind === "verify") { $("#wbVerifyIn").value = JSON.stringify(R); $("#wbVerifyIn").scrollIntoView({block: "center"}); wbVerifyRun(); }
+}
+async function wbVerifyRun() {
+  if (!WB.ready) return; const txt = $("#wbVerifyIn").value.trim(); if (!txt) return;
+  try { JSON.parse(txt); } catch (e) { $("#wbVerifyOut").innerHTML = `<div class="wb-err">El texto no es JSON válido.</div>`; return; }
+  const f = $("#wbVerifyFile").files[0], data = f ? await f.arrayBuffer() : null;
+  $("#wbVerifyOut").innerHTML = `<p class="mono">Repitiendo la ejecución con el motor…</p>`;
+  WB.worker.postMessage({type: "verify", id: "V" + (++WB.seq), record: txt, data}, data ? [data] : []);
+}
+function wbVerified(v) {
+  const yes = b => b === true ? "sí" : b === false ? "<b style='color:var(--bad)'>no</b>" : "—";
+  $("#wbVerifyOut").innerHTML = `<table class="wb-kv"><tr><th>Registro</th><td>${esc(v.id || "")}</td></tr>${"certificado_id_coincide" in v ? `<tr><th>El identificador del certificado corresponde a su resultado</th><td>${yes(v.certificado_id_coincide)}</td></tr>` : ""}
+    ${v.repeticion ? `<tr><th>Repetición</th><td>${esc(v.repeticion)}</td></tr>` : `<tr><th>Misma huella de entrada</th><td>${yes(v.huella_entrada_coincide)}</td></tr><tr><th>Mismo código (huellas de git)</th><td>${yes(v.version_codigo_coincide)}</td></tr><tr><th>Resultado idéntico al repetir</th><td>${yes(v.resultado_identico)}</td></tr>${v.diferencias && v.diferencias.length ? `<tr><th>Diferencias</th><td>${esc(v.diferencias.join("; "))}</td></tr>` : ""}`}</table>`;
+  window.__wbVerify = v;
+}
+function wbParity(r, ms) {
+  const nums = r.casos.reduce((a, c) => a + c.numeros, 0);
+  $("#wbParityOut").innerHTML = `<p><b>${r.casos_iguales} de ${r.casos_total} casos iguales</b> (${nums} números comparados, ${(ms / 1000).toFixed(1)} s). Aquí: Python ${esc(r.entorno_aqui.python)}, numpy ${esc(r.entorno_aqui.numpy)}, scipy ${esc(r.entorno_aqui.scipy)} (${esc(r.entorno_aqui.plataforma)}). Referencia: Python ${esc(r.entorno_referencia.python)}, numpy ${esc(r.entorno_referencia.numpy)}, scipy ${esc(r.entorno_referencia.scipy)} (${esc(r.entorno_referencia.plataforma)}).</p>
+    <div class="wb-scroll"><table class="wb-kv">${r.casos.map(c => `<tr><th>${c.caso + 1} · ${esc(c.op)}</th><td>${c.iguales ? "iguales" : "<b style='color:var(--bad)'>distintos</b>: " + esc(c.diferencias.join("; "))} · ${c.numeros} números</td></tr>`).join("")}</table></div>`;
+  window.__wbParity = r;
+}
+inits.laboratorio_wb = function () {
+  if (!$("#wbBoot") || $("#wbBoot").dataset.on) return; $("#wbBoot").dataset.on = 1;
+  $("#wbLab").innerHTML = WB_LABS.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("");
+  const pre = new URLSearchParams(location.search).get("lab") || WB.preset; WB.preset = null;
+  if (pre && WB_LABS.some(l => l[0] === pre)) $("#wbLab").value = pre;
+  wbShowLab(); $("#wbLab").addEventListener("change", wbShowLab); $("#wbOp").addEventListener("change", wbShowOp);
+  $("#wbBoot").addEventListener("click", wbBoot); $("#wbForm").addEventListener("submit", wbSubmit); $("#wbVerify").addEventListener("click", wbVerifyRun);
+  $("#wbParity").addEventListener("click", () => { if (!WB.ready) return; $("#wbParityOut").innerHTML = `<p class="mono">Ejecutando los casos de paridad con el motor…</p>`; WB.worker.postMessage({type: "parity", base: new URL("/engine/", location.href).href}); });
+  if (pre) $("#wb").scrollIntoView();
+};
+document.addEventListener("click", e => {  // preselecciona el laboratorio sin guardar nada en el navegador
+  const a = e.target.closest("[data-wb-lab]"); if (!a) return;
+  const href = a.getAttribute("href");
+  if (href.startsWith("#")) { WB.preset = a.dataset.wbLab; if (inits.laboratorio.done) { $("#wbLab").value = WB.preset; wbShowLab(); WB.preset = null; } }
+  else a.setAttribute("href", href.split("?")[0] + "?lab=" + encodeURIComponent(a.dataset.wbLab));
+});
+
 inits.laboratorio = async function () {
+  inits.laboratorio_wb();
   let live = false, demos = [];
-  try { const r = await fetch("api/health", {cache: "no-store"}); live = r.ok && (await r.json()).estado === "ok"; } catch (e) { live = false; }
+  try { if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) throw 0; const r = await fetch("api/health", {cache: "no-store"}); live = r.ok && (await r.json()).estado === "ok"; } catch (e) { live = false; }
   if (live) { try { demos = (await (await fetch("api/demos", {cache: "no-store"})).json()).muestras; } catch (e) { live = false; } }
   if (!live && DEMO) {
     for (const r of runsOf("motor2d.hc18")) demos.push({demo_id: "hc18:" + r.input.archivo.replace(".png", ""), dataset: "HC18", licencia: r.input.licencia, tipo: "Ecografía fetal 2D (cabeza)", operaciones: ["motor2d"], _rec: {motor2d: r}});
@@ -2104,7 +2522,7 @@ inits.laboratorio = async function () {
     for (const r of runsOf("motor3d.qiu2021").filter(r => r.input.uso === "serie 4D")) demos.push({demo_id: "qiu:" + r.input.archivo.replace(".nii", ""), dataset: "Qiu 2021", licencia: r.input.licencia, estadio: r.input.etapa_codigo, tipo: "Ecografía 3D de embrión de ratón", operaciones: ["motor3d"], _rec: {motor3d: r}});
   }
   $("#labMode").innerHTML = live ? `<b>Modo en directo.</b> Esta página la sirve la API local <code>geovida_api</code>: el botón ejecuta el motor en este equipo y devuelve un registro nuevo.`
-    : `<b>Modo sin servidor.</b> Esta copia del portal no tiene un motor detrás (un artefacto no puede ejecutar Python). El botón muestra el registro de una ejecución real ya hecha con el mismo código, con su fecha. Para ejecutar en directo: <code>python -m geovida_api.app</code> y abrir <code>http://127.0.0.1:8792/#laboratorio</code>.`;
+    : `El motor de GEOVIDA se ejecuta <b>en su navegador</b> (sección siguiente): fantomas con verdad conocida, sus propias máscaras y volúmenes, series temporales, eje de escala y certificado. Más abajo, el recorrido en ocho pasos muestra ejecuciones ya registradas sobre imágenes publicadas que el portal no redistribuye completas; para repetirlas en directo: <code>python -m geovida_api.app</code> y abrir <code>http://127.0.0.1:8792/#laboratorio</code>.`;
   if (!demos.length) { $("#ls1").innerHTML = `<p class="warnbox">No hay muestras disponibles en esta copia.</p>`; return; }
   const OPS = {motor2d: "Medida 2D y certificado (red de H27, guardia, morfometría)", motor3d: "Volumen, superficie y topología 3D (tras comprobar cabeceras)", motor5d: "Eje de escala 5D: volumen, superficie y Betti a ×1, ×2, ×4"};
   $("#ls1").innerHTML = `<select id="labDemo" aria-label="Muestra">${demos.map((d, i) => `<option value="${i}">${esc(d.dataset)} · ${esc(d.demo_id.split(":").pop())}${d.estadio ? " · " + esc(d.estadio) : ""}</option>`).join("")}</select>`;

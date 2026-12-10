@@ -1,0 +1,612 @@
+"""Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable.
+
+Mandato V11 §5: el portal ejecuta el código de ``geovida``, no una copia en JavaScript. Este módulo **no calcula
+nada propio**: valida la entrada, llama a funciones existentes del paquete y empaqueta su salida para dibujarla. Cada
+operación devuelve el registro de ``demo_runs.run`` (identificador, huella SHA-256 de la entrada, huella de git de
+cada módulo usado, parámetros, resultado, estado, errores, tiempo) y una vista con lo necesario para dibujar.
+
+Se ejecuta igual en CPython y en Pyodide; ``tests/test_weblab.py`` comprueba la salida y la paridad de la huella.
+
+Entradas admitidas (comprobadas, no supuestas):
+
+* fantomas sintéticos con verdad analítica (``phantoms``, ``twod``) renderizados con ``imaging``/``twod``;
+* máscaras 2D en PNG o JPEG (``Pillow``), con la escala en mm/píxel declarada por quien la sube;
+* volúmenes 3D ``.npy`` (con el vóxel declarado), ``.nrrd`` y ``.mha`` (``formats``; si la cabecera no declara
+  unidades, hay que declararlas);
+* tablas CSV de series temporales (``series``).
+
+Límites: no se aceptan imágenes clínicas identificables (el archivo no sale del navegador, pero el portal pide no
+cargar datos de pacientes); la red de H27 (PyTorch) no está en Pyodide; nada de esto es diagnóstico.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+from . import demo_runs
+
+# Módulos que el navegador necesita (cierre de importaciones de este archivo; tests/test_weblab.py lo comprueba).
+BROWSER_MODULES = ("__init__", "analysis", "budget", "certificate", "certsweep", "demo_runs", "domain", "experiment",
+                   "formats", "imaging", "measure", "phantoms", "provenance", "scaleaxis", "segment", "series", "topology",
+                   "topomargin", "traj4d", "twod", "weblab")
+BROWSER_DATA = ("frozen/h9_frozen.json",)
+PYODIDE_VERSION = "314.0.8"     # la versión probada en docs/portal/PRUEBA_PYODIDE.md
+PYODIDE_PACKAGES = ("numpy", "scipy", "scikit-image", "pandas", "pillow")
+
+MAX_VOXELS = 160 ** 3          # límite de memoria y tiempo en un navegador
+MAX_PIXELS = 2048 * 2048
+SYNTHETIC = "Fantoma sintético con verdad analítica, generado en esta ejecución (no es un dato biológico)"
+NOT_CLINICAL = "Investigación y educación. No es un dispositivo médico ni una medida diagnóstica."
+
+
+class InputError(ValueError):
+    """La entrada no cumple lo que la operación necesita; el mensaje dice qué falta."""
+
+
+# --- utilidades de entrada y vista ---------------------------------------------------------------------------
+
+def _sha(data) -> str:
+    if isinstance(data, np.ndarray):
+        data = np.ascontiguousarray(data).tobytes()
+    return hashlib.sha256(data).hexdigest()
+
+
+def _pos(params: dict, key: str, label: str) -> float:
+    try:
+        v = float(params.get(key))
+    except (TypeError, ValueError):
+        raise InputError(f"falta {label}") from None
+    if not (math.isfinite(v) and v > 0):
+        raise InputError(f"{label} debe ser un número positivo")
+    return v
+
+
+def _u8(img: np.ndarray, lo=None, hi=None) -> dict:
+    """Imagen 2D a uint8 (para dibujar), en base64, con su forma."""
+    import base64
+    a = np.asarray(img, dtype=np.float64)
+    lo = float(np.nanmin(a)) if lo is None else lo
+    hi = float(np.nanmax(a)) if hi is None else hi
+    q = np.clip((a - lo) / (hi - lo) * 255 if hi > lo else a * 0, 0, 255).astype(np.uint8)
+    return {"h": int(q.shape[0]), "w": int(q.shape[1]), "b64": base64.b64encode(q.tobytes()).decode()}
+
+
+def _mesh(mask: np.ndarray, spacing, max_faces: int = 7000) -> dict:
+    v, f, step = demo_runs.surface_mesh(mask, spacing, max_faces=max_faces)
+    return {"verts": [round(float(x), 5) for x in np.asarray(v).ravel()], "faces": [int(x) for x in np.asarray(f).ravel()],
+            "caras": int(len(f)), "paso": int(step), "uso": "solo para verla; las medidas usan la máscara"}
+
+
+def _mid_slices(vol: np.ndarray, mask: np.ndarray) -> dict:
+    c = [int(round(x)) for x in np.argwhere(mask).mean(axis=0)] if mask.any() else [s // 2 for s in mask.shape]
+    lo, hi = float(np.min(vol)), float(np.max(vol))
+    out = {}
+    for name, ax in (("axial", 2), ("coronal", 1), ("sagital", 0)):
+        out[name] = {"imagen": _u8(np.take(vol, c[ax], axis=ax), lo, hi), "mascara": _u8(np.take(mask, c[ax], axis=ax), 0, 1)}
+    out["centro_ijk"] = c
+    return out
+
+
+def _truth3d(truth) -> dict:
+    return {"volumen": truth.volume, "superficie": truth.surface_area, "betti": list(truth.betti), "chi": truth.chi,
+            "t_solido": truth.t_solid, "t_vacio": None if math.isinf(truth.t_void) else truth.t_void}
+
+
+def _phantom_volume(p: dict):
+    from .imaging import IMAGING_PROFILES, SHIFTED_PROFILES, ImagingSpec, render
+    from .phantoms import EXTRA_NAMES, H21_NAMES, NEW_NAMES, PHANTOM_NAMES, make_phantom
+
+    name = p.get("forma", "ball")
+    if name not in PHANTOM_NAMES + EXTRA_NAMES + NEW_NAMES + H21_NAMES:
+        raise InputError(f"forma desconocida: {name!r}")
+    t = _pos(p, "t", "el grosor t")
+    t_over_h = _pos(p, "t_sobre_h", "la resolución t/h")
+    if t_over_h > 16:
+        raise InputError("t/h > 16 genera un volumen demasiado grande para el navegador")
+    profile = p.get("perfil", "realistic")
+    profiles = {**IMAGING_PROFILES, **SHIFTED_PROFILES}
+    if profile not in profiles:
+        raise InputError(f"perfil desconocido: {profile!r}; opciones: {sorted(profiles)}")
+    seed = int(p.get("semilla", 1))
+    ph = make_phantom(name, t)
+    spec = ImagingSpec(h_xy=t / t_over_h, **profiles[profile])
+    r = render(ph, spec, np.random.default_rng(seed))
+    if r.image.size > MAX_VOXELS:
+        raise InputError(f"el volumen tendría {r.image.size} vóxeles; el máximo en el navegador es {MAX_VOXELS}")
+    desc = {"origen": SYNTHETIC, "forma": name, "t": t, "t_sobre_h": t_over_h, "perfil": profile, "semilla": seed,
+            "renderizado": "geovida.imaging.render (rotación y desplazamiento aleatorios, PSF y ruido del perfil)"}
+    return ph, r, desc
+
+
+def _load_volume(data: bytes, filename: str, p: dict):
+    """Volumen subido: ``.npy`` con vóxel declarado, o ``.nrrd`` / ``.mha`` leídos por ``formats``."""
+    from . import formats
+
+    ext = Path(filename or "").suffix.lower()
+    if len(data) > 64 * 2 ** 20:
+        raise InputError("archivo de más de 64 MiB")
+    if ext == ".npy":
+        try:
+            vol = np.load(io.BytesIO(data), allow_pickle=False)
+        except Exception as e:  # noqa: BLE001
+            raise InputError(f"no es un .npy válido: {e}") from None
+        spacing = [_pos(p, k, f"el vóxel {k[-1]} en mm") for k in ("vox_x", "vox_y", "vox_z")]
+        units = "declaradas por quien sube el archivo (mm)"
+    elif ext in (".nrrd", ".mha"):
+        import os
+        import tempfile
+        d = tempfile.mkdtemp()
+        path = os.path.join(d, "entrada" + ext)
+        with open(path, "wb") as f:
+            f.write(data)
+        try:
+            vol, spacing, meta = formats.load(path)
+        except Exception as e:  # noqa: BLE001
+            raise InputError(f"no se pudo leer el archivo: {e}") from None
+        if not meta.get("unit_known"):
+            if not p.get("unidades_mm_declaradas"):
+                raise InputError("la cabecera no declara unidades: confirme que el vóxel está en mm según la fuente")
+            units = "la cabecera no las declara; quien sube el archivo declara mm"
+        else:
+            units = "declaradas en la cabecera"
+        spacing = list(spacing)
+    else:
+        raise InputError("formato no admitido aquí: use .npy, .nrrd o .mha (NIfTI y MINC solo en la versión local)")
+    vol = np.asarray(vol)
+    if vol.ndim != 3:
+        raise InputError(f"se espera un volumen 3D; tiene {vol.ndim} dimensiones")
+    if vol.size > MAX_VOXELS:
+        raise InputError(f"{vol.size} vóxeles; el máximo en el navegador es {MAX_VOXELS}")
+    if not np.isfinite(vol.astype(np.float64)).all():
+        raise InputError("el volumen tiene valores no finitos")
+    return vol, [float(s) for s in spacing], {"archivo": "subido por el usuario (no se guarda el nombre)",
+                                              "sha256": _sha(data), "formato": ext, "forma": list(vol.shape),
+                                              "unidades": units}
+
+
+def _png_mask(data: bytes, p: dict):
+    from PIL import Image
+
+    if len(data) > 16 * 2 ** 20:
+        raise InputError("imagen de más de 16 MiB")
+    try:
+        img = np.asarray(Image.open(io.BytesIO(data)).convert("L"))
+    except Exception as e:  # noqa: BLE001
+        raise InputError(f"no es una imagen PNG o JPEG legible: {e}") from None
+    if img.size > MAX_PIXELS:
+        raise InputError("imagen de más de 2048 × 2048 píxeles")
+    thr = float(p.get("umbral", 127))
+    mask = img > thr
+    if p.get("invertir"):
+        mask = ~mask
+    if not mask.any():
+        raise InputError("la máscara está vacía con ese umbral")
+    return img, mask, thr
+
+
+# --- operaciones ---------------------------------------------------------------------------------------------
+
+def op_2d_phantom(p: dict, data=None, filename=None):
+    """Fantoma 2D con verdad exacta → imagen tipo ecografía → segmentador preregistrado → medidas y errores."""
+    from .twod import PHANTOMS_2D, PROFILES_2D, SEGMENTERS_2D, make_phantom2d, measure_mask_2d, relative_errors_2d, \
+        render2d, segment2d, spec2d_for
+
+    name, profile, seg = p.get("forma", "ellipse"), p.get("perfil", "us_compound"), p.get("segmentador", "smoothed_otsu")
+    if name not in PHANTOMS_2D or profile not in PROFILES_2D or seg not in SEGMENTERS_2D:
+        raise InputError("forma, perfil o segmentador fuera de las opciones de geovida.twod")
+    t, t_over_h, seed = _pos(p, "t", "el grosor t"), _pos(p, "t_sobre_h", "la resolución t/h"), int(p.get("semilla", 1))
+    if t_over_h > 60:
+        raise InputError("t/h > 60 genera una imagen demasiado grande")
+    ph = make_phantom2d(name, t)
+    r = render2d(ph, spec2d_for(t_over_h, profile, t), np.random.default_rng(seed))
+    inputs = {"origen": SYNTHETIC, "forma": name, "t": t, "t_sobre_h": t_over_h, "perfil": profile, "semilla": seed,
+              "sha256": _sha(r.image)}
+    params = {"segmentador": seg, "medidas": "twod.measure_mask_2d", "errores": "twod.relative_errors_2d"}
+    view = {}
+
+    def go():
+        mask = segment2d(seg, r.image, r.spacing)
+        meas = measure_mask_2d(mask, r.spacing)
+        err = relative_errors_2d(meas, ph.truth)
+        tr = ph.truth
+        view.update(imagen=_u8(r.image), mascara=_u8(mask, 0, 1), referencia=_u8(r.coverage >= 0.5, 0, 1))
+        return {"pixel": r.spacing, "forma_px": list(r.image.shape), "medidas": meas, "errores_relativos": err,
+                "verdad": {k: getattr(tr, k) for k in tr.__dataclass_fields__}}, {}
+
+    rec, _ = demo_runs.run("weblab.2d.fantoma", inputs, params, ("twod", "weblab", "demo_runs"), go)
+    return rec, view
+
+
+def op_2d_mask(p: dict, data: bytes, filename=None):
+    """Máscara 2D subida → morfometría (``demo_runs.morphometry_2d``) con la escala declarada."""
+    if not data:
+        raise InputError("falta la imagen de la máscara")
+    pixel_mm = _pos(p, "pixel_mm", "la escala en mm por píxel (el motor no la inventa)")
+    img, mask, thr = _png_mask(data, p)
+    inputs = {"archivo": "subido por el usuario (no se guarda el nombre)", "sha256": _sha(data), "pixel_mm": pixel_mm,
+              "sha256_pixeles": _sha(img), "forma_px": list(img.shape)}
+    params = {"umbral": thr, "invertir": bool(p.get("invertir")), "medidas": "demo_runs.morphometry_2d (componente mayor)"}
+    view = {"imagen": _u8(img, 0, 255), "mascara": _u8(mask, 0, 1)}
+    rec, _ = demo_runs.run("weblab.2d.mascara", inputs, params, ("demo_runs", "twod", "weblab"),
+                           lambda: (demo_runs.morphometry_2d(mask, pixel_mm), {}))
+    return rec, view
+
+
+def op_3d_phantom(p: dict, data=None, filename=None):
+    """Fantoma 3D → imagen → segmentador → ``measure.measure_mask`` y errores frente a la verdad."""
+    from .measure import measure_mask, relative_errors
+    from .segment import SEGMENTERS, segment
+
+    seg = p.get("segmentador", "otsu")
+    if seg not in SEGMENTERS:
+        raise InputError(f"segmentador desconocido: {seg!r}")
+    ph, r, desc = _phantom_volume(p)
+    inputs = {**desc, "sha256": _sha(r.image), "forma_vox": list(r.image.shape), "voxel": list(r.spacing)}
+    params = {"segmentador": seg, "medidas": "measure.measure_mask (volumen, marching cubes, SDF, Betti 26/6 y 6/26)"}
+    view = {}
+
+    def go():
+        mask = segment(seg, r.image, r.spacing)
+        meas = measure_mask(mask, r.spacing)
+        res = {"medidas": meas, "verdad": _truth3d(ph.truth), "errores_relativos": relative_errors(meas, ph.truth)}
+        if mask.any():
+            view.update(malla=_mesh(mask, r.spacing), cortes=_mid_slices(r.image, mask))
+        return res, {}
+
+    rec, _ = demo_runs.run("weblab.3d.fantoma", inputs, params, ("phantoms", "imaging", "segment", "measure", "topology",
+                                                                 "weblab", "demo_runs"), go)
+    return rec, view
+
+
+def op_3d_mask(p: dict, data: bytes, filename: str):
+    """Máscara 3D subida (``> 0`` o una etiqueta) → ``measure.measure_mask``."""
+    from .measure import measure_mask
+
+    if not data:
+        raise InputError("falta el archivo del volumen")
+    vol, spacing, desc = _load_volume(data, filename, p)
+    label = p.get("etiqueta")
+    label = None if label in (None, "") else int(label)
+    mask = (vol == label) if label is not None else (vol > 0)
+    if not mask.any():
+        raise InputError("la máscara está vacía")
+    params = {"etiqueta": label if label is not None else "> 0", "voxel_mm": spacing,
+              "medidas": "measure.measure_mask (volumen, marching cubes, SDF, Betti 26/6 y 6/26)"}
+    view = {}
+
+    def go():
+        meas = measure_mask(mask, spacing)
+        view.update(malla=_mesh(mask, spacing), cortes=_mid_slices(mask.astype(np.float32), mask))
+        return {"medidas": meas, "n_voxeles": int(mask.sum())}, {}
+
+    rec, _ = demo_runs.run("weblab.3d.mascara", desc, params, ("formats", "measure", "topology", "weblab", "demo_runs"), go)
+    return rec, view
+
+
+def _certify(image, spacing, p, inputs, module):
+    from . import certificate
+
+    seg, prof = p.get("segmentador", "otsu"), p.get("perfil_declarado", "realistic")
+    params = {"segmentador": seg, "perfil_declarado": prof, "calibracion": "geovida/frozen/h9_frozen.json (H9/H10)",
+              "procedimiento": "certificate.certify"}
+    view = {}
+
+    def go():
+        c = certificate.certify(image, spacing, seg, prof)
+        light = {c["volume"]["light"], c["topology"]["light"]}
+        from .segment import segment
+        mask = segment(seg, np.asarray(image, dtype=np.float32), spacing)
+        if mask.any():
+            view.update(cortes=_mid_slices(image, mask), malla=_mesh(mask, spacing))
+        c["alcance"] = NOT_CLINICAL + " La luz habla de la medida, no del objeto medido. Calibrado con imágenes sintéticas."
+        status = "ok" if light == {"verde"} else "abstiene"
+        return {**c, "_status": status}, {}
+
+    rec, _ = demo_runs.run(module, inputs, params, ("certificate", "budget", "domain", "certsweep", "analysis",
+                                                    "segment", "measure", "topology", "topomargin", "weblab",
+                                                    "demo_runs"), go)
+    rec["certificado_id"] = certificate_id(rec["result"])
+    return rec, view
+
+
+def op_cert_phantom(p: dict, data=None, filename=None):
+    """Certificado de fiabilidad (volumen, topología, dominio) sobre un fantoma renderizado."""
+    ph, r, desc = _phantom_volume(p)
+    inputs = {**desc, "sha256": _sha(r.image), "forma_vox": list(r.image.shape), "voxel": list(r.spacing),
+              "verdad_conocida_no_usada": _truth3d(ph.truth)}
+    return _certify(r.image, r.spacing, p, inputs, "weblab.cert.fantoma")
+
+
+def op_cert_volume(p: dict, data: bytes, filename: str):
+    """Certificado sobre un volumen de intensidades subido (el certificado no conoce la verdad)."""
+    if not data:
+        raise InputError("falta el archivo del volumen")
+    vol, spacing, desc = _load_volume(data, filename, p)
+    return _certify(vol.astype(np.float32), spacing, p, desc, "weblab.cert.volumen")
+
+
+def op_5d_scale(p: dict, data=None, filename=None):
+    """Eje de escala (ADR-007): la máscara medida a k = 1, 2, 4 con ``demo_runs.run_scale``."""
+    from .segment import segment
+
+    if data:
+        vol, spacing, desc = _load_volume(data, filename, p)
+        mask = vol > 0
+    else:
+        ph, r, desc = _phantom_volume(p)
+        desc = {**desc, "sha256": _sha(r.image), "verdad": _truth3d(ph.truth)}
+        mask, spacing = segment(p.get("segmentador", "otsu"), r.image, r.spacing), list(r.spacing)
+    if not mask.any():
+        raise InputError("la máscara está vacía")
+    rec, _ = demo_runs.run_scale(mask, spacing, desc)
+    rec["module"] = "weblab.5d.escala (demo_runs.run_scale)"
+    return rec, {"malla": _mesh(mask, spacing)}
+
+
+SERIES_COLUMNS = ("especimen", "tiempo", "valor")
+ESTIMATORS_4D = ("stage_mean", "spline", "spline_corrected")  # traj4d.estimator_matrix
+
+
+def op_4d_series(p: dict, data=None, filename=None):
+    """Serie temporal en CSV → ``series.validate`` y ``series.growth_rates`` (se niega si el tipo no cuadra)."""
+    from .series import KINDS, TIME_BASES, Observation, SeriesError, TemporalSeries, growth_rates
+
+    text = data.decode("utf-8-sig") if isinstance(data, (bytes, bytearray)) else (p.get("csv") or "")
+    if not text.strip():
+        raise InputError("falta la tabla CSV (columnas especimen, tiempo, valor)")
+    kind, basis = p.get("tipo", "transversal"), p.get("base_temporal", "dias_post_coito")
+    organism, modality = p.get("organismo", ""), p.get("modalidad", "")
+    if kind not in KINDS or basis not in TIME_BASES:
+        raise InputError("tipo de serie o base temporal fuera de las opciones de geovida.series")
+    if not organism or not modality:
+        raise InputError("declare el organismo y la modalidad")
+    rows = list(csv.DictReader(io.StringIO(text)))
+    if not rows or any(c not in rows[0] for c in SERIES_COLUMNS):
+        raise InputError("la tabla debe tener las columnas especimen, tiempo, valor")
+    if len(rows) > 5000:
+        raise InputError("más de 5000 filas")
+    source = "simulación declarada por quien sube la tabla" if kind == "simulacion" else p.get("fuente", "tabla subida")
+    try:
+        obs = [Observation(r["especimen"].strip(), float(r["tiempo"]), basis, organism, modality,
+                           {"volume": float(r["valor"])}, source=source) for r in rows]
+    except (ValueError, SeriesError) as e:
+        raise InputError(str(e)) from None
+    inputs = {"tabla_sha256": _sha(text.encode()), "filas": len(rows), "organismo": organism, "modalidad": modality,
+              "fuente": source}
+    params = {"tipo_declarado": kind, "base_temporal": basis, "medida": "valor (positivo)",
+              "procedimiento": "series.validate + series.growth_rates (pendiente de ln valor frente al tiempo)"}
+    series = TemporalSeries(kind, obs, p.get("descripcion", ""))
+
+    def go():
+        try:
+            g = growth_rates(series)
+        except SeriesError as e:
+            return {"_status": "rechazada", "motivo": str(e)}, {}
+        return {**g, "puntos": [{"especimen": o.specimen_id, "t": o.t, "valor": o.measures["volume"]} for o in obs]}, {}
+
+    rec, _ = demo_runs.run("weblab.4d.serie", inputs, params, ("series", "weblab", "demo_runs"), go)
+    return rec, {}
+
+
+def op_4d_staging(p: dict, data=None, filename=None):
+    """Banco 4D de H2 (pseudo-tiempo): cuánto sesga el error de estadificación la trayectoria media."""
+    from .traj4d import FEATURES, K_STAGES, evaluate_cell
+
+    feat, est = p.get("rasgo", "growth"), p.get("estimador", "stage_mean")
+    if feat not in FEATURES:
+        raise InputError(f"rasgo desconocido: {feat!r}")
+    if est not in ESTIMATORS_4D:
+        raise InputError(f"estimador desconocido: {est!r}; opciones: {ESTIMATORS_4D}")
+    n = int(p.get("n", 10))
+    sigma = float(p.get("sigma_s", 0.5))
+    reps = min(int(p.get("repeticiones", 200)), 400)
+    if not (2 <= n <= 60 and 0 <= sigma <= 2):
+        raise InputError("n entre 2 y 60 y σ_s entre 0 y 2")
+    inputs = {"origen": "Simulación de geovida.traj4d (pseudo-tiempo sintético; no son datos observados)",
+              "rasgo": feat, "etapas": K_STAGES, "n_por_etapa": n, "sigma_s": sigma}
+    params = {"estimador": est, "repeticiones": reps, "bootstrap": 100, "cv_medida": 0.08, "semilla": int(p.get("semilla", 0))}
+
+    def go():
+        r = evaluate_cell(feat, n, sigma, 0.0, est, n_reps=reps, n_boot=100, seed=params["semilla"])
+        stages = np.arange(K_STAGES, dtype=float)
+        return {"sesgo_relativo_por_etapa": r["rel_bias"].tolist(), "cobertura_por_etapa": r["coverage"].tolist(),
+                "irmse": r["irmse"], "max_abs_sesgo": r["max_abs_bias"], "cobertura_media": r["mean_coverage"],
+                "verdad_por_etapa": FEATURES[feat](stages).tolist()}, {}
+
+    rec, _ = demo_runs.run("weblab.4d.estadificacion", inputs, params, ("traj4d", "weblab", "demo_runs"), go)
+    return rec, {}
+
+
+OPS = {
+    "2d.fantoma": op_2d_phantom, "2d.mascara": op_2d_mask,
+    "3d.fantoma": op_3d_phantom, "3d.mascara": op_3d_mask,
+    "cert.fantoma": op_cert_phantom, "cert.volumen": op_cert_volume,
+    "4d.serie": op_4d_series, "4d.estadificacion": op_4d_staging,
+    "5d.escala": op_5d_scale,
+}
+
+
+def execute(op: str, params: dict | str | None = None, data: bytes | None = None, filename: str | None = None) -> dict:
+    """Punto de entrada del navegador. Nunca lanza: un error de entrada o de cálculo vuelve en el registro."""
+    params = json.loads(params) if isinstance(params, str) else dict(params or {})
+    if op not in OPS:
+        return {"record": {"status": "error", "errors": [f"operación desconocida: {op!r}"]}, "view": {}}
+    try:
+        rec, view = OPS[op](params, data, filename)
+    except InputError as e:
+        return {"record": {"module": f"weblab.{op}", "status": "entrada_rechazada", "errors": [str(e)]}, "view": {}}
+    rec.setdefault("alcance", NOT_CLINICAL)
+    rec["solicitud"] = {"op": op, "params": params, "archivo_sha256": _sha(data) if data else None,
+                        "archivo_extension": Path(filename).suffix.lower() if data and filename else None}
+    rec["entorno"] = environment()
+    return {"record": _jsonsafe(rec), "view": view}
+
+
+def _jsonsafe(x):
+    """JSON estricto: numpy a Python y los no finitos a ``None`` (sin redondear nada)."""
+    if isinstance(x, (np.floating, np.integer, np.bool_)):
+        x = x.item()
+    if isinstance(x, float) and not math.isfinite(x):
+        return None
+    if isinstance(x, dict):
+        return {str(k): _jsonsafe(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_jsonsafe(v) for v in x]
+    return x
+
+
+def _canon(x):
+    """Forma canónica para la huella: un real entero se escribe como entero (JSON en JavaScript no distingue 1.0 de 1)."""
+    if isinstance(x, float) and math.isfinite(x) and x.is_integer():
+        return int(x)
+    if isinstance(x, dict):
+        return {str(k): _canon(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_canon(v) for v in x]
+    return x
+
+
+def certificate_id(result: dict) -> str:
+    """Identificador del certificado: SHA-256 del resultado en forma canónica (claves ordenadas)."""
+    return "GV-CERT-" + hashlib.sha256(json.dumps(_canon(_jsonsafe(result)), sort_keys=True, ensure_ascii=False)
+                                       .encode()).hexdigest()[:20]
+
+
+def verify(record: dict | str, data: bytes | None = None) -> dict:
+    """Comprueba un registro: (1) que el identificador del certificado corresponde a su resultado y (2) que repetir
+    la misma solicitud con el motor da el mismo resultado. Las entradas subidas solo se repiten si se vuelve a dar el
+    mismo archivo (se comprueba su huella)."""
+    rec = json.loads(record) if isinstance(record, str) else record
+    out = {"id": rec.get("id"), "modulo": rec.get("module")}
+    if rec.get("certificado_id"):
+        out["certificado_id_coincide"] = certificate_id(rec.get("result") or {}) == rec["certificado_id"]
+    req = rec.get("solicitud") or {}
+    if req.get("archivo_sha256") and (data is None or _sha(data) != req["archivo_sha256"]):
+        out["repeticion"] = "no repetida: hace falta el mismo archivo de entrada (su huella SHA-256 no coincide o falta)"
+        return out
+    if not req.get("op"):
+        out["repeticion"] = "no repetida: el registro no trae la solicitud original"
+        return out
+    ext = req.get("archivo_extension")
+    again = execute(req["op"], req.get("params"), data, ("entrada" + ext) if data and ext else None)["record"]
+    out["huella_entrada_coincide"] = again.get("input", {}).get("sha256") == (rec.get("input") or {}).get("sha256")
+    diffs = _diff(rec.get("result"), again.get("result"))
+    out["resultado_identico"] = not diffs
+    out["diferencias"] = diffs[:20]
+    out["version_codigo_coincide"] = again.get("version") == rec.get("version")
+    return out
+
+
+def _diff(a, b, path="", rel=1e-9) -> list[str]:
+    if isinstance(a, dict) and isinstance(b, dict):
+        return [d for k in sorted(set(a) | set(b)) for d in _diff(a.get(k), b.get(k), f"{path}/{k}", rel)]
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return [d for i, (x, y) in enumerate(zip(a, b)) for d in _diff(x, y, f"{path}[{i}]", rel)]
+    if isinstance(a, float) and isinstance(b, (int, float)) or isinstance(b, float) and isinstance(a, (int, float)):
+        return [] if math.isclose(a, b, rel_tol=rel, abs_tol=1e-12) else [f"{path}: {a} frente a {b}"]
+    return [] if a == b else [f"{path}: {a!r} frente a {b!r}"]
+
+
+def environment() -> dict:
+    import platform
+    import sys
+
+    import scipy
+    import skimage
+    return {"python": sys.version.split()[0], "numpy": np.__version__, "scipy": scipy.__version__,
+            "scikit-image": skimage.__version__, "plataforma": sys.platform, "implementacion": platform.python_implementation()}
+
+
+# --- paridad navegador ↔ CPython ------------------------------------------------------------------------------
+
+def _case_bytes(kind: str) -> tuple[bytes, str]:
+    """Entradas sintéticas en forma de archivo, generadas igual en los dos entornos."""
+    if kind == "png_elipse":
+        from PIL import Image
+        y, x = np.mgrid[:240, :240]
+        m = (((x - 120) / 80.0) ** 2 + ((y - 120) / 52.0) ** 2 <= 1.0).astype(np.uint8) * 255
+        buf = io.BytesIO()
+        Image.fromarray(m).save(buf, "PNG")
+        return buf.getvalue(), "elipse.png"
+    if kind == "npy_esfera_hueca":
+        z, y, x = np.mgrid[:48, :48, :48] - 23.5
+        d = x ** 2 + y ** 2 + z ** 2
+        buf = io.BytesIO()
+        np.save(buf, ((d <= 18.0 ** 2) & (d > 10.0 ** 2)).astype(np.uint8))
+        return buf.getvalue(), "esfera_hueca.npy"
+    if kind == "npy_bola_intensidad":
+        from scipy import ndimage as ndi
+        z, y, x = np.mgrid[:40, :40, :40] - 19.5
+        img = ndi.gaussian_filter((x ** 2 + y ** 2 + z ** 2 <= 11.0 ** 2).astype(np.float64), 1.0)
+        img = img + 0.08 * np.random.default_rng(7).standard_normal(img.shape)
+        buf = io.BytesIO()
+        np.save(buf, img.astype(np.float32))
+        return buf.getvalue(), "bola_intensidad.npy"
+    raise ValueError(kind)
+
+
+PARITY_CASES = (
+    ("2d.fantoma", {"forma": "ellipse", "t": 1, "t_sobre_h": 20, "perfil": "us_compound", "segmentador": "smoothed_otsu", "semilla": 1}, None),
+    ("2d.mascara", {"pixel_mm": 0.1}, "png_elipse"),
+    ("3d.fantoma", {"forma": "torus", "t": 1, "t_sobre_h": 6, "perfil": "realistic", "segmentador": "otsu", "semilla": 1}, None),
+    ("3d.fantoma", {"forma": "shell", "t": 1, "t_sobre_h": 5, "perfil": "ideal", "segmentador": "global", "semilla": 2}, None),
+    ("3d.mascara", {"vox_x": 0.05, "vox_y": 0.05, "vox_z": 0.05}, "npy_esfera_hueca"),
+    ("cert.fantoma", {"forma": "ball", "t": 1, "t_sobre_h": 8, "perfil": "realistic", "segmentador": "otsu",
+                      "perfil_declarado": "realistic", "semilla": 1}, None),
+    ("cert.fantoma", {"forma": "torus", "t": 1, "t_sobre_h": 6, "perfil": "noisy", "segmentador": "smoothed_otsu",
+                      "perfil_declarado": "realistic", "semilla": 4}, None),
+    ("cert.volumen", {"vox_x": 0.1, "vox_y": 0.1, "vox_z": 0.1, "segmentador": "otsu", "perfil_declarado": "realistic"},
+     "npy_bola_intensidad"),
+    ("5d.escala", {"forma": "ball", "t": 1, "t_sobre_h": 8, "perfil": "ideal", "segmentador": "otsu", "semilla": 1}, None),
+    ("4d.serie", {"csv": "especimen,tiempo,valor\nE1,10.5,0.82\nE2,11.5,1.9\nE3,12.5,4.4\nE4,13.5,8.7\n", "tipo": "transversal",
+                  "base_temporal": "dias_post_coito", "organismo": "Mus musculus", "modalidad": "tabla de prueba"}, None),
+    ("4d.estadificacion", {"rasgo": "switch", "estimador": "spline_corrected", "n": 8, "sigma_s": 0.6, "repeticiones": 60, "semilla": 3}, None),
+)
+
+
+def parity_run() -> dict:
+    """Ejecuta los casos de paridad y devuelve, por caso, la huella de la entrada, el estado y el resultado."""
+    out = {"entorno": environment(), "casos": []}
+    for i, (op, params, kind) in enumerate(PARITY_CASES):
+        data, fn = _case_bytes(kind) if kind else (None, None)
+        rec = execute(op, params, data, fn)["record"]
+        inp = rec.get("input") or {}
+        # Un PNG codificado con otra versión de Pillow cambia de bytes sin cambiar de píxeles: se compara el contenido.
+        out["casos"].append({"caso": i, "op": op, "estado": rec.get("status"), "sha256": inp.get("sha256_pixeles") or inp.get("sha256"),
+                             "resultado": rec.get("result")})
+    return out
+
+
+def parity_check(reference: dict | str, rel: float = 1e-6) -> dict:
+    """Repite los casos aquí y los compara con ``reference`` (la salida de ``parity_run`` en CPython)."""
+    ref = json.loads(reference) if isinstance(reference, str) else reference
+    here = parity_run()
+    rows, n_diff = [], 0
+    for a, b in zip(here["casos"], ref["casos"]):
+        d = _diff(a["resultado"], b["resultado"], rel=rel)
+        if a["estado"] != b["estado"]:
+            d.append(f"estado: {a['estado']} frente a {b['estado']}")
+        if a["sha256"] != b["sha256"]:
+            d.append("huella de la entrada distinta")
+        n_diff += bool(d)
+        rows.append({"caso": a["caso"], "op": a["op"], "iguales": not d, "diferencias": d[:5], "numeros": _count_numbers(a["resultado"])})
+    return {"entorno_aqui": here["entorno"], "entorno_referencia": ref["entorno"], "casos": rows,
+            "casos_iguales": len(rows) - n_diff, "casos_total": len(rows), "tolerancia_relativa": rel}
+
+
+def _count_numbers(x) -> int:
+    if isinstance(x, bool):
+        return 0
+    if isinstance(x, (int, float)):
+        return 1
+    if isinstance(x, dict):
+        return sum(_count_numbers(v) for v in x.values())
+    if isinstance(x, list):
+        return sum(_count_numbers(v) for v in x)
+    return 0

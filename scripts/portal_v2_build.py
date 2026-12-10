@@ -77,6 +77,38 @@ def studies_payload(studies: list[dict]) -> list[dict]:
     return out
 
 
+def export_engine(out_dir: Path) -> dict:
+    """Copia el código real de geovida que usa el laboratorio web a ``out_dir/engine/`` con un manifiesto.
+
+    El manifiesto lleva la huella de blob de git de cada archivo: la misma que ``git hash-object`` da en el
+    repositorio, así que cualquiera puede comprobar que el navegador ejecuta el código publicado sin cambios."""
+    from geovida import weblab
+    from geovida.provenance import git_blob_sha
+
+    src = ROOT / "src" / "geovida"
+    dest = out_dir / "engine" / "geovida"
+    files = [f"{m}.py" for m in weblab.BROWSER_MODULES] + list(weblab.BROWSER_DATA)
+    manifest = {"paquete": "geovida", "version": weblab_version(), "pyodide": weblab.PYODIDE_VERSION,
+                "paquetes_pyodide": list(weblab.PYODIDE_PACKAGES), "operaciones": sorted(weblab.OPS),
+                "rama": "geovida/v0.1-desde-cero", "archivos": {}}
+    for rel in files:
+        data = (src / rel).read_bytes()
+        (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+        (dest / rel).write_bytes(data)
+        manifest["archivos"][rel] = {"git_blob_sha": git_blob_sha(data), "bytes": len(data)}
+    par = weblab.parity_run()   # referencia de CPython para la prueba de paridad del laboratorio
+    (out_dir / "engine" / "paridad.json").write_text(json.dumps(par, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    manifest["paridad"] = {"casos": len(par["casos"]), "entorno": par["entorno"]}
+    (out_dir / "engine" / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n",
+                                                       encoding="utf-8", newline="\n")
+    return manifest
+
+
+def weblab_version() -> str:
+    import geovida
+    return geovida.__version__
+
+
 def embryo_payload() -> dict | None:
     """Mallas simplificadas de NIH 3D (CC BY 4.0) generadas por scripts/build_embryo_models.py."""
     p = ROOT / "portal" / "models" / "carnegie_nih3d.json"
@@ -687,6 +719,7 @@ def main(argv=None) -> int:
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
+    export_engine(out.parent)
     print(out, len(page.encode("utf-8")), "bytes;", len(data["passages"]), "pasajes;", len(data["refs"]), "referencias")
     return 0
 
