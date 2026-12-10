@@ -79,45 +79,78 @@ class Index:
         return [self.P[i] for _, i in res[:k]]
 
 
-def load_passages() -> list[dict]:
+def load_passages(extended: bool = True) -> list[dict]:
+    """Pasajes del portal; ``extended=False`` reproduce el índice anterior al 9 dic (PLAN_MEJORA_V2.md)."""
     sys.path.insert(0, str(ROOT / "scripts"))
     spec = importlib.util.spec_from_file_location("portal_v2_build", ROOT / "scripts" / "portal_v2_build.py")
     pv = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pv)
-    return pv.passages(pv.pb.load_catalog(), pv.pb.load_studies())
+    return pv.passages(pv.pb.load_catalog(), pv.pb.load_studies(), extended=extended)
 
 
 def squash(s: str) -> str:
     return re.sub(r"\s+", " ", norm(s).replace("μ", "µ")).strip()
 
 
-def evaluate(passages: list[dict] | None = None) -> dict:
-    passages = passages if passages is not None else load_passages()
+def coverage(idx: "Index", q: str, p: dict) -> float:
+    """Igual que coverage() del portal: fracción de palabras de contenido (df ≤ 10 % de los pasajes) en el pasaje."""
+    n = len(idx.P)
+    content = [w for w in dict.fromkeys(tok(q)) if idx.df.get(w, 0) / n <= 0.1]
+    if not content:
+        return 0.0
+    words = set(tok(p["title"] + " " + p["title"] + " " + p["text"]))
+    return sum(w in words for w in content) / len(content)
+
+
+def evaluate(passages: list[dict] | None = None, eval_path: Path = EVAL, c: float | None = None,
+             extended: bool = True) -> dict:
+    """``c``: umbral de abstención (None = sin abstención, como la capa 1 hasta el 9 dic)."""
+    passages = passages if passages is not None else load_passages(extended)
     idx = Index(passages)
     indexed = {p.get("path") for p in passages}
     rows = []
-    for q in json.loads(EVAL.read_text(encoding="utf-8"))["preguntas"]:
+    for q in json.loads(Path(eval_path).read_text(encoding="utf-8"))["preguntas"]:
         guarded = bool(GUARD.search(norm(q["pregunta"])))
         hits = [] if guarded else idx.search(q["pregunta"])
-        row = {"id": q["id"], "tipo": q["tipo"], "guardia": guarded, "n": len(hits),
-               "top": [{"title": h["title"], "path": h.get("path")} for h in hits]}
+        cov = coverage(idx, q["pregunta"], hits[0]) if hits else 0.0
+        abstains = guarded or not hits or (c is not None and cov < c)
+        shown = [] if abstains else hits
+        row = {"id": q["id"], "tipo": q["tipo"], "guardia": guarded, "n": len(shown), "cobertura": round(cov, 4),
+               "abstiene": abstains, "top": [{"title": h["title"], "path": h.get("path")} for h in shown]}
         if q["tipo"] == "sin_respuesta":
-            row["abstencion"] = guarded or not hits
+            row["abstencion"] = abstains
         else:
             ev = squash(q["evidencia"])
             row["fuente_indexada"] = q["fuente"] in indexed
             for k in KS:
-                row[f"fuente@{k}"] = any(h.get("path") == q["fuente"] for h in hits[:k])
-                row[f"evidencia@{k}"] = any(ev in squash(h["text"]) for h in hits[:k])
+                row[f"fuente@{k}"] = any(h.get("path") == q["fuente"] for h in shown[:k])
+                row[f"evidencia@{k}"] = any(ev in squash(h["text"]) for h in shown[:k])
         rows.append(row)
     ans = [r for r in rows if r["tipo"] != "sin_respuesta"]
-    summary = {"pasajes": len(passages), "preguntas": len(rows), "con_respuesta": len(ans),
+    summary = {"pasajes": len(passages), "preguntas": len(rows), "con_respuesta": len(ans), "umbral_c": c,
                "fuente_indexada": sum(r["fuente_indexada"] for r in ans),
-               "abstencion": sum(r["abstencion"] for r in rows if r["tipo"] == "sin_respuesta")}
+               "abstencion": sum(r["abstencion"] for r in rows if r["tipo"] == "sin_respuesta"),
+               "abstenciones_falsas": sum(r["abstiene"] for r in ans)}
     for k in KS:
         summary[f"fuente@{k}"] = sum(r[f"fuente@{k}"] for r in ans)
         summary[f"evidencia@{k}"] = sum(r[f"evidencia@{k}"] for r in ans)
     return {"resumen": summary, "filas": rows}
+
+
+C_GRID = (0.3, 0.4, 0.5, 0.6, 0.7)
+
+
+def choose_c(passages: list[dict] | None = None) -> tuple[float, list[dict]]:
+    """Regla de PLAN_MEJORA_V2.md §2.2, solo con EVALUACION_V1: más abstenciones correctas sin ninguna falsa; empate,
+    el menor c; si ninguno evita las falsas, 0,3."""
+    passages = passages if passages is not None else load_passages(True)
+    table = [{"c": c, **{k: evaluate(passages, EVAL, c)["resumen"][k] for k in ("abstencion", "abstenciones_falsas", "fuente@3")}}
+             for c in C_GRID]
+    ok = [t for t in table if t["abstenciones_falsas"] == 0]
+    if not ok:
+        return 0.3, table
+    best = max(t["abstencion"] for t in ok)
+    return min(t["c"] for t in ok if t["abstencion"] == best), table
 
 
 def main() -> None:

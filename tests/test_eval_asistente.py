@@ -54,3 +54,35 @@ def test_committed_result_has_the_documented_summary():
     assert f"| fuente@k (11 preguntas) | {res['fuente@1']} | {res['fuente@3']} | {res['fuente@8']} |" in doc
     assert f"| evidencia@k (11 preguntas) | {res['evidencia@1']} | {res['evidencia@3']} | {res['evidencia@8']} |" in doc
     assert f"Fuente indexada: {res['fuente_indexada']} de 11" in doc and f"Abstención: {res['abstencion']} de 2" in doc
+
+
+def test_coverage_matches_the_portal_rule():
+    assert "/ N <= 0.1" in TEMPLATE and "coverage(qt, hits[0]) < D.abstainC" in TEMPLATE
+    P = [{"title": "A", "text": "licencia del motor", "type": "Doc", "path": "a"}] + \
+        [{"title": f"R{i}", "text": "relleno comun", "type": "Doc", "path": None} for i in range(20)]
+    idx = ea.Index(P)
+    assert ea.coverage(idx, "¿licencia del motor?", P[0]) == 1.0
+    assert ea.coverage(idx, "¿licencia de pollo?", P[0]) == 0.5
+
+
+def test_threshold_in_the_portal_is_the_one_the_rule_chose_on_v1():
+    res = json.loads((ROOT / "results" / "asistente" / "evaluacion_v2.json").read_text(encoding="utf-8"))
+    assert ea_build_c() == res["c_elegido_con_v1"] == 0.3
+
+
+def ea_build_c():
+    spec = importlib.util.spec_from_file_location("pv2", ROOT / "scripts" / "portal_v2_build.py")
+    pv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pv)
+    return pv.ABSTAIN_C
+
+
+def test_v2_result_document_matches_the_committed_numbers():
+    res = json.loads((ROOT / "results" / "asistente" / "evaluacion_v2.json").read_text(encoding="utf-8"))
+    doc = (ROOT / "docs" / "asistente" / "RESULTADOS_EVALUACION_V2.md").read_text(encoding="utf-8")
+    old, new = res["v2_anterior"]["resumen"], res["v2_nuevo"]["resumen"]
+    assert f"| Pasajes indexados | {old['pasajes']} | {new['pasajes']} |" in doc
+    assert f"| **fuente@3 (de 16)** | {old['fuente@3']} | {new['fuente@3']} |" in doc
+    assert f"| **Abstenciones correctas (de 5)** | {old['abstencion']} | {new['abstencion']} |" in doc
+    assert f"| **Abstenciones falsas (de 16)** | {old['abstenciones_falsas']} | **{new['abstenciones_falsas']}** |" in doc
+    assert f"| evidencia@8 | {old['evidencia@8']} | **{new['evidencia@8']}** |" in doc

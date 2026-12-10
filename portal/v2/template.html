@@ -1342,6 +1342,14 @@ function search(q, filter) {
   IDX.docs.forEach((d, i) => { if (filter && !filter(IDX.P[i])) return; let s = 0; for (const w of qt) { const f = d.tf.get(w); if (!f) continue; const idf = Math.log(1 + (N - IDX.df.get(w) + .5) / (IDX.df.get(w) + .5)); const boost = /^[a-z]{1,4}\d+[a-z]?$/.test(w) ? 4 : 1; s += boost * idf * f * 2.2 / (f + 1.2 * (.25 + .75 * d.len / IDX.avg)); } if (s > 0) res.push([s, i]); });
   return res.sort((a, b) => b[0] - a[0]).slice(0, 8).map(r => IDX.P[r[1]]);
 }
+/* Abstención (docs/asistente/PLAN_MEJORA_V2.md §2.2): palabras de contenido = las que están en ≤ 10 % de los pasajes;
+   cobertura = fracción de ellas presente en el primer pasaje. Sin palabras de contenido, cobertura 0. */
+function coverage(qt, p) {
+  const N = IDX.P.length, content = [...new Set(qt)].filter(w => (IDX.df.get(w) || 0) / N <= 0.1);
+  if (!content.length) return 0;
+  const words = new Set(tok(p.title + " " + p.title + " " + p.text));
+  return content.filter(w => words.has(w)).length / content.length;
+}
 const GUARD = /(mi beb|mi hij|mi embaraz|estoy embarazada|diagnost|es normal|es grave|salud de(l| mi) feto|interpreta(r)? (mi|esta) (imagen|ecograf)|mi ecograf|riesgo de mi|deberia preocup|tratamiento)/;
 inits["geovida-ai"] = function () {
   let mode = "help";
@@ -1353,6 +1361,7 @@ inits["geovida-ai"] = function () {
     if (GUARD.test(norm(q))) { out.innerHTML = `<div class="warnbox"><b>Esto no lo puede hacer el portal.</b> GeoVida es una herramienta de investigación y no evalúa la salud de ningún embrión o feto, no interpreta imágenes clínicas ni da diagnósticos. Para cualquier duda sobre un embarazo, consulte a un profesional sanitario.</div>`; return; }
     const filt = mode === "help" ? p => p.type === "Página del portal" || p.type === "Glosario" : p => p.type !== "Página del portal";
     const hits = search(q, filt), qt = tok(q);
+    if (D.abstainC != null && (!hits.length || coverage(qt, hits[0]) < D.abstainC)) { out.innerHTML = `<p class="warnbox"><b>No consta en la documentación indexada.</b> Ningún pasaje contiene lo bastante de su pregunta como para mostrarlo como fuente. Pruebe otras palabras, o el otro modo del asistente.</p>`; return; }
     out.innerHTML = hits.length ? `<p class="muted mono" style="font-size:.78rem">${hits.length} pasajes. Búsqueda léxica; no es una respuesta generada.</p>` + hits.map(h => `<div class="hit"><span class="tag ${h.cls}">${esc(h.type)}</span><b>${esc(h.title)}</b><p>${mark(h.text.slice(0, 420), qt)}${h.text.length > 420 ? "…" : ""}</p><p class="src">${h.route ? `<a href="#${esc(h.route)}">Ir a la sección</a> · ` : ""}${h.path ? ghLink(h.path) : ""}</p></div>`).join("")
       : `<p class="warnbox"><b>Información no disponible en los documentos indexados.</b> Pruebe otras palabras, o el otro modo del asistente.</p>`;
   }

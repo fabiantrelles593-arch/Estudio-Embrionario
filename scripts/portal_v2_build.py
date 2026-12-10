@@ -434,11 +434,19 @@ def chunk_doc(rel: str, max_len: int = 700) -> list[dict]:
     return out
 
 
-def index_docs() -> list[str]:
+# Ampliación del 9 dic 2026 (docs/asistente/PLAN_MEJORA_V2.md §2.1): documentos de primer nivel, todos los de los
+# estudios H y de E3. No entran data/, results/ ni las presentaciones HTML.
+EXTENDED_PATTERNS = ["docs/*.md", "docs/h*/*.md", "docs/e3/*.md"]
+ABSTAIN_C = 0.3   # elegido con EVALUACION_V1 por la regla de PLAN_MEJORA_V2.md §2.2, antes de medir con V2 (9 dic)
+
+
+def index_docs(extended: bool = True) -> list[str]:
     pats = ["docs/h*/RESULTADOS*.md", "docs/h*/PREREGISTRO_H2[7-9].md", "docs/h*/PREREGISTRO_H30.md",
             "docs/e3/RESULTADOS*.md", "docs/p3/RESULTADOS_P3.md", "docs/morpho_trace/RESULTADOS*.md",
             "docs/onto_map/RESULTADOS*.md", "docs/adr/ADR-*.md", "docs/estado_del_arte/*.md",
             "docs/ATLAS_ESTADIOS.md", "docs/portal/*.md", "docs/COMPARACION_REFERENCIA.md"]
+    if extended:
+        pats = pats + EXTENDED_PATTERNS
     files = set()
     for p in pats:
         files |= {f.relative_to(ROOT).as_posix() for f in ROOT.glob(p)}
@@ -483,7 +491,7 @@ GLOSSARY = [
 ]
 
 
-def passages(catalog: dict, studies: list[dict]) -> list[dict]:
+def passages(catalog: dict, studies: list[dict], extended: bool = True) -> list[dict]:
     out = [{"title": t, "text": d, "type": "Página del portal", "cls": "doc", "route": r} for r, t, d in PAGES]
     out += [{"title": t, "text": d, "type": "Glosario", "cls": "synth", "route": r} for t, r, d in GLOSSARY]
     for c in catalog["conjuntos"]:
@@ -493,8 +501,11 @@ def passages(catalog: dict, studies: list[dict]) -> list[dict]:
     for s in studies:
         out.append({"title": f"Estudio {s['id']}", "type": "Matriz de estudios", "cls": "doc", "route": "evidencia",
                     "path": "docs/clinico/TRAZABILIDAD.md", "text": plain(s["pregunta"] + " " + s["estado"])[:900]})
-    for rel in index_docs():
+    for rel in index_docs(extended):
         out += chunk_doc(rel)
+    if extended:
+        out.append({"title": "Licencia del código de GeoVida (LICENSE)", "type": "Documentación", "cls": "doc",
+                    "path": "LICENSE", "text": plain((ROOT / "LICENSE").read_text(encoding="utf-8"))[:700]})
     return out
 
 
@@ -572,7 +583,7 @@ def build_data() -> dict:
         "engines": eng, "flow": FLOW, "facts": FACTS, "atlas": atlas_payload(), "cert": CERT,
         "factors": FACTORS, "mtText": mt_text(studies), "lines": lines(studies),
         "studies": studies_payload(studies), "catalog": catalog["conjuntos"], "refs": refs_payload(),
-        "passages": passages(catalog, studies),
+        "passages": passages(catalog, studies), "abstainC": ABSTAIN_C,
         "legal": md_block((ROOT / "docs" / "portal" / "LEGAL_BORRADORES.md").read_text(encoding="utf-8")),
         "methods": md_block((ROOT / "docs" / "METODOS.md").read_text(encoding="utf-8")),
         "demo": demo_payload(),
