@@ -1,4 +1,7 @@
-"""Recorrido de extremo a extremo del sitio público en un navegador de verdad (Chromium con Playwright).
+"""Recorrido de extremo a extremo del sitio público en un navegador de verdad (Playwright).
+
+El motor de navegador se elige con ``GEOVIDA_E2E_BROWSER``: ``chromium`` (por defecto), ``firefox`` o ``webkit``
+(el motor de Safari). La integración continua ejecuta los tres.
 
 El sitio se construye con scripts/portal_multipage.py y se sirve con scripts/serve_headers.py, que aplica `_headers`
 como Netlify: todas las páginas se prueban con su política de contenido (CSP) activa.
@@ -10,7 +13,7 @@ como Netlify: todas las páginas se prueban con su política de contenido (CSP) 
 - Con ``GEOVIDA_E2E_PYODIDE=1`` (trabajo «navegador» de la integración continua), el laboratorio descarga Pyodide,
   carga el motor y pasa la prueba de paridad con CPython. Necesita red (unos 47 MiB de cdn.jsdelivr.net).
 
-Se omite si no hay Playwright o Chromium, salvo con ``GEOVIDA_REQUIRE_BROWSER=1``: entonces falla.
+Se omite si no hay Playwright o el navegador elegido, salvo con ``GEOVIDA_REQUIRE_BROWSER=1``: entonces falla.
 No sustituye una revisión visual ni una prueba con usuarios."""
 import importlib.util
 import os
@@ -22,6 +25,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRE = os.environ.get("GEOVIDA_REQUIRE_BROWSER") == "1"
 PYODIDE = os.environ.get("GEOVIDA_E2E_PYODIDE") == "1"
+ENGINE = os.environ.get("GEOVIDA_E2E_BROWSER", "chromium")
+assert ENGINE in ("chromium", "firefox", "webkit"), ENGINE
 if REQUIRE:
     import playwright.sync_api as sync_api
 else:
@@ -56,11 +61,11 @@ def site(tmp_path_factory):
 def browser():
     with sync_api.sync_playwright() as p:
         try:
-            b = p.chromium.launch()
+            b = getattr(p, ENGINE).launch()
         except Exception as e:                              # pragma: no cover
             if REQUIRE:
-                pytest.fail(f"no hay Chromium y GEOVIDA_REQUIRE_BROWSER=1: {e}")
-            pytest.skip(f"no hay Chromium: {e}")
+                pytest.fail(f"no hay {ENGINE} y GEOVIDA_REQUIRE_BROWSER=1: {e}")
+            pytest.skip(f"no hay {ENGINE}: {e}")
         yield b
         b.close()
 

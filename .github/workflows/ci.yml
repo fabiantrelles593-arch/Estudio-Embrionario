@@ -56,3 +56,38 @@ jobs:
           GEOVIDA_REQUIRE_BROWSER: "1"   # sin Chromium, falla en vez de omitirse
           GEOVIDA_E2E_PYODIDE: "1"       # el laboratorio descarga Pyodide (red) y pasa la paridad con la CSP activa
         run: pytest tests/test_prototype_ui.py tests/test_portal_e2e.py
+
+  # El mismo recorrido de extremo a extremo en los otros dos motores: Firefox (Gecko) y WebKit (el motor de Safari).
+  # Cada motor es un trabajo aparte, para que el fallo de uno no oculte el resultado del otro.
+  otros-navegadores:
+    name: navegador (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - name: Instalar Playwright y ${{ matrix.engine }} (red)
+        run: |
+          pip install "playwright>=1.40"
+          for i in 1 2 3; do
+            python -m playwright install --with-deps ${{ matrix.engine }} && exit 0
+            echo "intento $i fallido; reintento en $((i * 20)) s"
+            sleep $((i * 20))
+          done
+          exit 1
+      - name: Pruebas de extremo a extremo
+        env:
+          GEOVIDA_REQUIRE_BROWSER: "1"
+          GEOVIDA_E2E_PYODIDE: "1"
+          GEOVIDA_E2E_BROWSER: ${{ matrix.engine }}
+        run: pytest tests/test_portal_e2e.py
