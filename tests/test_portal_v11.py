@@ -75,7 +75,13 @@ def test_early_models_are_regenerated_from_the_script_and_labelled_conceptual():
     spec.loader.exec_module(bm)
     built = json.loads(json.dumps(bm.build(), ensure_ascii=False))
     stored = json.loads((ROOT / "portal" / "models" / "early_conceptual.json").read_text(encoding="utf-8"))
-    assert built == stored, "regenere con: python scripts/build_early_models.py"
+    # caras, colores y textos idénticos; vértices iguales salvo el último decimal del redondeo a 4 cifras, que puede
+    # cambiar entre plataformas por una diferencia de un bit en la normalización (numpy/BLAS distintos)
+    for mb, ms in zip(built["models"], stored["models"], strict=True):
+        assert {k: v for k, v in mb.items() if k != "v"} == {k: v for k, v in ms.items() if k != "v"}, mb["id"]
+        import numpy as np
+        assert len(mb["v"]) == len(ms["v"]) and np.max(np.abs(np.array(mb["v"]) - np.array(ms["v"]))) <= 2e-4, mb["id"]
+    assert {k: v for k, v in built.items() if k != "models"} == {k: v for k, v in stored.items() if k != "models"}
     assert stored["tipo"] == "Modelo conceptual procedimental" and {m["stage"] for m in stored["models"]} == {1, 2, 3}
     for m in stored["models"]:
         assert len(m["c"]) * 3 == len(m["f"]) and max(m["f"]) < len(m["v"]) // 3
