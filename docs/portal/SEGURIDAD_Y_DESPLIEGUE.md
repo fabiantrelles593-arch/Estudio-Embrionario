@@ -57,7 +57,7 @@ Construcción y publicación:
 ### 2.3 Datos de los visitantes [HV]
 
 - Los archivos que el visitante carga en el laboratorio se procesan en su navegador y no se envían a ningún servidor.
-- El sitio no guarda nada en el navegador. El laboratorio no usa localStorage; el preajuste de laboratorio viaja
+- El sitio no guarda nada en el navegador. El laboratorio no usa el almacenamiento local del navegador; el preajuste de laboratorio viaja
   en la dirección (`?lab=`).
 - No hay analítica, cookies propias, formularios ni cuentas.
 - No hay claves de API en el código del sitio ni en el repositorio.
