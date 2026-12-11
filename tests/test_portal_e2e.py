@@ -200,7 +200,9 @@ def test_the_study_page_without_a_study_lists_every_study(site, browser):
     n = page.locator(".study-index li").count()
     assert n == len(__import__("json").loads((ROOT / "portal" / "estudios.json").read_text(encoding="utf-8"))["estudios"])
     page.locator(".study-index a").first.click()
-    assert page.locator("#fBody h1").count() == 1 and page.locator(".study-index").count() == 0
+    page.wait_for_selector(".study-index", state="detached", timeout=10000)   # la ficha se dibuja en «hashchange», que llega después del clic
+    assert page.locator("#fBody h1").count() == 1
+    assert page.locator("#fBody h1").inner_text().startswith("H1 ")
     assert not errors, errors
     ctx.close()
 
