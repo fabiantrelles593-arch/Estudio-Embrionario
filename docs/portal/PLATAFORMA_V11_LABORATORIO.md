@@ -252,6 +252,21 @@ Comprobación:
 De paso se corrigió un desbordamiento horizontal: las órdenes largas del manual de reproducción ensanchaban la
 página. Ahora se desplazan dentro de su bloque.
 
+## 5 quinquies. Quinta entrega (10 dic 2026): seguridad y despliegue [HV]
+
+Detalle en `docs/portal/SEGURIDAD_Y_DESPLIEGUE.md`. La construcción escribe `_headers` con cabeceras de seguridad y
+una política de contenido (CSP) por página. Cada política admite los scripts en línea de su página por su huella
+SHA-256, sin `'unsafe-inline'` ni `'unsafe-eval'`.
+
+`scripts/serve_headers.py` sirve el sitio en local aplicando `_headers` como Netlify. Con la CSP activa:
+- las 24 páginas no dan violaciones de la política, salvo una sonda interna de Pyodide que la propia biblioteca
+  captura;
+- el motor carga en segundo plano (worker), con 22 de 22 archivos iguales a su huella;
+- la prueba de paridad da 11 de 11 casos iguales;
+- un script inyectado y la incrustación en un marco quedan bloqueados.
+
+Dos pruebas nuevas en `tests/test_portal_multipage.py`.
+
 ## 6. Discrepancia con el mandato
 
 V11 §22 escribe el segundo nombre del fundador completo. El 9 dic el autor eligió «Benjamín F. Ugarte Trelles» para la web,

@@ -6,6 +6,8 @@ Genera, desde la misma plantilla y los mismos datos que scripts/portal_v2_build.
   --base-url, enlace canónico propios; la vista de cada página viene visible en el HTML;
 - assets/geodata.js con los datos compartidos, para no repetir 2,5 MB en cada página;
 - robots.txt y, con --base-url, sitemap.xml;
+- _headers (formato de Netlify) con cabeceras de seguridad y una política de contenido (CSP) por página que solo
+  admite los scripts en línea de esa página por su huella SHA-256 (ver docs/portal/SEGURIDAD_Y_DESPLIEGUE.md);
 - los enlaces de navegación «#vista» convertidos en URL limpias; un enlace «#vista» generado por JavaScript lleva a
   la URL limpia de esa vista.
 
@@ -18,6 +20,8 @@ Uso: python scripts/portal_multipage.py [--out portal/site_multi] [--base-url ht
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import html
 import importlib.util
 import json
@@ -33,6 +37,39 @@ pv = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pv)
 
 REPO = "https://github.com/fabiantrelles593-arch/Estudio-Embrionario"
+
+# Cabeceras de seguridad (docs/portal/SEGURIDAD_Y_DESPLIEGUE.md). Los únicos orígenes externos son las tipografías y
+# Pyodide, que el laboratorio carga en un worker creado desde un blob:. 'wasm-unsafe-eval' permite compilar el
+# WebAssembly de Pyodide; no autoriza eval() de JavaScript.
+CSP = ("default-src 'self'; script-src 'self' {hashes} https://cdn.jsdelivr.net 'wasm-unsafe-eval'; "
+       "worker-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob:; "
+       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; "
+       "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
+GLOBAL_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+}
+_INLINE = re.compile(r"<script(?![^>]*\b(?:src|type)\s*=)[^>]*>(.*?)</script>", re.S)
+
+
+def inline_hashes(page_html: str) -> list[str]:
+    """Huellas CSP ('sha256-…') de los scripts en línea ejecutables de una página (no los de datos JSON)."""
+    return [f"'sha256-{base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()}'"
+            for m in _INLINE.finditer(page_html)]
+
+
+def headers_file(out: Path) -> str:
+    """Contenido de _headers: cabeceras comunes en /* y una CSP propia en cada página (nunca dos CSP a la vez)."""
+    lines = ["/*"] + [f"  {k}: {v}" for k, v in GLOBAL_HEADERS.items()] + [""]
+    for page in sorted(out.rglob("index.html")):
+        rel = page.parent.relative_to(out).as_posix()
+        csp = CSP.format(hashes=" ".join(sorted(set(inline_hashes(page.read_text(encoding="utf-8"))))))
+        for path in (["/", "/index.html"] if rel == "." else [f"/{rel}/", f"/{rel}/index.html"]):
+            lines += [path, f"  Content-Security-Policy: {csp}", ""]
+    return "\n".join(lines)
 EXTRA_DESC = {"laboratorio": "Laboratorio científico de GEOVIDA: laboratorios interactivos con datos sintéticos "
                              "rotulados y ejecuciones reales precalculadas del motor."}
 VIEW_RE = re.compile(r'<section class="view" data-view="([a-z0-9-]+)"( hidden)? aria-label="([^"]+)">')
@@ -122,6 +159,7 @@ def export(out: Path, base_url: str | None = None) -> dict:
         (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n",
                                          encoding="utf-8", newline="\n")
+    (out / "_headers").write_text(headers_file(out), encoding="utf-8", newline="\n")
     # registro de activos: ningún enlace o imagen local roto, y figuras y código con la huella registrada
     spec = importlib.util.spec_from_file_location("activos_registro", ROOT / "scripts" / "activos_registro.py")
     ar = importlib.util.module_from_spec(spec)
