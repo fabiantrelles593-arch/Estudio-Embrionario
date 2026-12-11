@@ -128,7 +128,7 @@ def test_first_week_models_draw_and_change_step(site, browser):
     page.locator("#earlyBtns button").nth(5).click()
     assert "Blastocisto" in page.locator("#earlyInfo h3").inner_text()
     assert page.locator("#earlyBtns button").nth(5).get_attribute("aria-pressed") == "true"
-    assert "Modelo conceptual procedimental" in page.locator("#earlySec").inner_text()
+    assert "modelo conceptual procedimental" in page.locator("#earlySec").inner_text().lower()   # la etiqueta va en mayúsculas por CSS
     assert not errors, errors
     ctx.close()
 
