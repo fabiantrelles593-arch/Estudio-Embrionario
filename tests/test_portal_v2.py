@@ -13,7 +13,7 @@ pv = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pv)
 
 VIEWS = ["inicio", "acerca", "atlas", "motores", "motor-2d", "motor-3d", "motor-4d", "motor-5d", "laboratorio", "morpho-trace",
-         "topologia", "semaforo", "fronteras", "evidencia", "impacto", "estudio", "datos", "biblioteca", "geovida-ai", "metodos", "hoja-de-ruta", "legal"]
+         "topologia", "semaforo", "fronteras", "evidencia", "impacto", "estudio", "datos", "biblioteca", "geovida-ai", "algoritmos", "reproducibilidad", "metodos", "hoja-de-ruta", "legal"]
 
 
 @pytest.fixture(scope="module")
@@ -49,7 +49,7 @@ def test_no_storage_tracking_upload_or_network_calls(page):
     assert page.count('type="file"') == 2 and "wbFileIn" in page and "wbVerifyFile" in page
     calls = re.findall(r"fetch\(\s*([^,)]+)", page)
     # fetch solo a la API local del propio origen («api/…») o al código del motor publicado en el mismo sitio (m.base)
-    assert calls and all(re.match(r'["`]api/|m\.base \+', c.strip()) for c in calls), calls
+    assert calls and all(re.match(r'["`]api/|m\.base \+|ENGINE_URL \+', c.strip()) for c in calls), calls
     # solo la API local del propio origen (geovida_api en 127.0.0.1) recibe peticiones con cuerpo
     assert not re.search(r'fetch\((?!"api/)[^)]*\{[^}]*(method|body)\s*:', page)
 

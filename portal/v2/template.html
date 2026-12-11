@@ -417,6 +417,20 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
 .wb-svg{width:100%; height:auto; display:block}
 .wb-svg text{font:400 11px var(--f-mono); fill:var(--mineral)}
 .wb-scroll{overflow-x:auto}
+.gal{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:1.2rem; margin-top:1rem}
+.gal figure{margin:0; display:grid; gap:.5rem; align-content:start; border:1px solid var(--line); border-radius:12px; padding:.7rem; background:var(--panel); min-width:0}
+.gal img{width:100%; height:auto; border-radius:8px; background:#fff; display:block}
+.gal figcaption{font-size:.88rem; line-height:1.45; min-width:0; overflow-wrap:anywhere}
+.gal figcaption .mono{font-size:.74rem; color:var(--mineral)}
+.avail{display:grid; grid-template-columns:minmax(0,max-content) minmax(0,1fr); gap:.4rem 1rem; margin:0}
+.avail dt{font:500 .78rem var(--f-mono); color:var(--mineral)} .avail dd{margin:0; min-width:0; overflow-wrap:anywhere}
+@media (max-width:560px){.avail{grid-template-columns:minmax(0,1fr)} .avail dd{margin-bottom:.4rem}}
+.algtiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.8rem; margin:1rem 0}
+.algtiles div{border:1px solid var(--line); border-radius:12px; padding:.8rem; background:var(--panel)}
+.algtiles b{display:block; font:600 1.6rem var(--f-display)} .algtiles span{font-size:.85rem; color:var(--mineral)}
+.algrow details summary{cursor:pointer; font-size:.85rem}
+.algrow .els{font:400 .78rem/1.6 var(--f-mono); overflow-wrap:anywhere}
+.algrow .els b{color:var(--signal)}
 .closing{padding-block:5rem 4rem; text-align:center; display:grid; gap:1.2rem; justify-items:center; border-top:1px solid var(--line)}
 .closing .brand-hero{font:800 clamp(2.8rem,9vw,6rem)/.95 var(--f-display); letter-spacing:.06em; margin:0}
 .closing .brand-hero span{color:var(--signal)}
@@ -444,6 +458,8 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <a href="#laboratorio">Research Lab</a>
       <a href="#datos">Datos</a>
       <a href="#metodos">Métodos</a>
+      <a href="#algoritmos">Algoritmos</a>
+      <a href="#reproducibilidad">Reproducibilidad</a>
       <a href="#morpho-trace">MORPHO-TRACE</a>
       <a href="#fronteras">Líneas de investigación</a>
       <a href="#biblioteca">Publicaciones</a>
@@ -1017,7 +1033,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
           <h3 style="margin-top:0">Lo que hace falta saber</h3>
           <ul class="muted" style="margin:0; padding-left:1.1rem; font-size:.92rem">
             <li>La primera carga descarga unos 47 MiB (Pyodide y numpy, scipy, scikit-image, pandas y Pillow) desde jsdelivr; después queda en la caché.</li>
-            <li>Paridad comprobada: 108 de 108 números iguales a CPython (<a href="#metodos">prueba Pyodide</a>).</li>
+            <li>Paridad: el botón «Prueba de paridad» repite aquí los casos fijos y los compara con CPython (<a href="#reproducibilidad">reproducibilidad</a>).</li>
             <li>No corre aquí la segmentación con red neuronal de H27 (PyTorch no existe en Pyodide) ni la lectura de NIfTI y MINC: están en la versión local.</li>
           </ul>
         </div>
@@ -1385,6 +1401,48 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
 </section>
 
 <!-- ============================== LEGAL ============================== -->
+<section class="view" data-view="algoritmos" hidden aria-label="Registro de algoritmos">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Algorithm Registry</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Registro de algoritmos · generado leyendo el código</p>
+      <h1>Todo lo que el motor sabe hacer, módulo por módulo.</h1>
+      <p class="lede">Esta lista no está redactada a mano: <code>scripts/algoritmos_registro.py</code> lee cada módulo de <code>src/geovida</code> con el analizador de Python y anota su descripción, sus funciones y clases públicas, las pruebas que lo importan y si el laboratorio web lo ejecuta. Una prueba falla si la lista no corresponde al código.</p>
+    </div>
+    <div class="algtiles" id="algTiles"></div>
+    <div class="filters"><input type="search" id="algQ" placeholder="Buscar por módulo, función o descripción" aria-label="Buscar algoritmos">
+      <select id="algG" aria-label="Grupo"><option value="">Todos los grupos</option><option value="general">Uso general y herramientas</option><option value="estudio">Estudios preregistrados</option><option value="web">Laboratorio web</option></select>
+      <label class="muted" style="display:flex; gap:.4rem; align-items:center"><input type="checkbox" id="algW"> Solo lo que corre en el navegador</label>
+      <span class="muted mono" id="algN"></span></div>
+    <div class="wb-scroll" style="margin-top:1rem"><table class="wb-kv" id="algT"><thead><tr><th>Módulo</th><th>Qué hace</th><th>Navegador</th><th>Pruebas</th><th>Funciones y clases</th></tr></thead><tbody></tbody></table></div>
+    <p class="muted" style="font-size:.9rem">«Navegador: sí» significa que el módulo se publica en <code>/engine/</code> y el <a href="#laboratorio">laboratorio</a> lo ejecuta con Pyodide. En la lista de funciones, en color, las que el laboratorio llama directamente. Los demás módulos se ejecutan en la versión local (<code>pip install -e .</code>).</p>
+    <details class="panel" style="margin-top:1.5rem"><summary><b>Pipelines de investigación</b> <span class="muted" id="algPN"></span></summary><div class="wb-scroll"><table class="wb-kv" id="algP"></table></div></details>
+  </div>
+</section>
+
+<section class="view" data-view="reproducibilidad" hidden aria-label="Reproducibilidad">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Reproducibility</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Centro de reproducibilidad</p>
+      <h1>Cada número se puede rehacer y comprobar.</h1>
+      <p class="lede">Tres niveles: comprobar que el navegador ejecuta el código del repositorio sin cambios, repetir en el navegador los casos de paridad con CPython, y rehacer un estudio completo en otro equipo con el manual.</p>
+    </div>
+    <section class="section"><h2>1 · El código que ejecuta el navegador</h2>
+      <p class="prose">Cada archivo publicado en <code>/engine/</code> lleva su huella de blob de git: la misma que da <code>git hash-object</code> sobre el archivo del repositorio. El laboratorio la recalcula al cargar y no ejecuta un archivo que no coincida.</p>
+      <div id="rpMan"><p class="muted">Leyendo el manifiesto…</p></div></section>
+    <section class="section"><h2>2 · Paridad con CPython</h2>
+      <p class="prose">Al construir el sitio, CPython ejecuta casos fijos de todas las operaciones y guarda sus resultados en <code>/engine/paridad.json</code>. En el <a href="#laboratorio" data-wb-lab="cert">laboratorio</a>, «Prueba de paridad» los repite con Pyodide y compara cada número (tolerancia relativa 10⁻⁶).</p>
+      <div id="rpPar"></div></section>
+    <section class="section"><h2>3 · Verificar un registro o un certificado</h2>
+      <p class="prose">Cada ejecución del laboratorio produce un registro con la huella SHA-256 de la entrada, la huella de git de cada módulo, los parámetros y el resultado. Un certificado lleva el identificador <code>GV-CERT-…</code>, que es el SHA-256 de su resultado en forma canónica. En «Verificar» del laboratorio, el motor comprueba el identificador y repite la solicitud; una cifra cambiada se detecta.</p></section>
+    <section class="section"><h2>4 · Figuras del manuscrito y de las herramientas</h2><div class="gal" id="rpFigs"></div></section>
+    <section class="section"><h2>5 · Manual de reproducción de los estudios con datos reales</h2>
+      <p class="muted">Texto de <code>docs/REPRODUCCION.md</code>. Los estudios solo con datos sintéticos se rehacen con las órdenes del README y de cada preregistro.</p>
+      <div class="doc"><nav id="rpToc" aria-label="Secciones del manual"></nav><article class="mdx" id="rpBody"></article></div></section>
+  </div>
+</section>
+
 <section class="view" data-view="metodos" hidden aria-label="Métodos del motor">
   <div class="wrap">
     <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><span>Methods</span></nav>
@@ -1512,7 +1570,44 @@ function renderStudy(r) {
     <div class="panel"><dl class="kv"><dt>Especie</dt><dd>${esc(r.especie)}</dd><dt>Modalidad</dt><dd>${esc(r.modalidad)}</dd>${r.datos ? `<dt>Datos</dt><dd>${esc(r.datos)}</dd>` : ""}${r.n ? `<dt>Muestra</dt><dd>${esc(r.n)}</dd>` : ""}<dt>Motor</dt><dd>${eng}</dd><dt>Evidencia</dt><dd>${r.evidencia.map(x => esc(REG.evidencia[x])).join("; ")}</dd></dl>
       ${feat ? `<p style="margin-top:1rem"><a href="#featured" data-feat>Ver la figura de este estudio en la portada</a></p>` : ""}</div></div>
     ${r.card.length ? `<section class="section"><h2>Trazabilidad: preregistro, código y pruebas</h2>${r.card.map(c => `<div class="panel" style="margin-bottom:.8rem"><p class="eyebrow">Fila «${esc(c.id)}» de la matriz</p><dl class="kv">${["Preregistro", "Código", "Pruebas", "Estado en la matriz"].map(k => `<dt>${k}</dt><dd>${c[k]}</dd>`).join("")}</dl></div>`).join("")}</section>` : `<section class="section"><p class="muted">Este estudio no tiene fila en la matriz de trazabilidad; su documento de resultados es la fuente.</p></section>`}
+    ${studyEvidence(r)}
     <p style="margin-top:2rem"><a href="#evidencia">← Todos los estudios</a></p>`;
+  fillFigures($("#fGal"));
+}
+const GH_BLOB = "https://github.com/fabiantrelles593-arch/Estudio-Embrionario/blob/geovida/web-v10/";
+const LAB_OF = {"2d": "2d", "3d": "3d", "4d": "4d", "5d": "5d", "cert": "cert"};
+const FIGS = D.figures || [];
+const ENGINE_URL = new URL("/engine/", location.href).href;
+const FIG_URL = (window.GEO_BASE || "./") + "figuras/";
+function figHTML(f) {
+  const cite = f.citas.length ? f.citas.map(c => `<a href="${GH_BLOB}${esc(c.doc)}#L${c.linea}" target="_blank" rel="noopener">${esc(c.doc.replace("docs/", ""))}</a>`).join(", ") : "sin cita en el texto de resultados";
+  return `<figure><a href="${FIG_URL}${esc(f.archivo)}" target="_blank" rel="noopener" data-img="${esc(f.archivo)}" data-alt="${esc(f.titulo || f.archivo)}"></a>
+    <figcaption>${f.titulo ? `<b>${esc(f.titulo)}</b><br>` : ""}<span class="tag sim">${esc(f.tipo)}</span>
+    <br><span class="mono">Generada por <a href="${GH_BLOB}${esc(f.script)}" target="_blank" rel="noopener">${esc(f.script)}</a> · citada en ${cite} · SHA-256 ${esc(f.sha256.slice(0, 12))}… · ${f.ancho}×${f.alto} px · ${esc(f.licencia)}</span></figcaption></figure>`;
+}
+function fillFigures(root) {   // las imágenes se crean con el DOM y solo apuntan a archivos del propio sitio
+  if (!root) return;
+  $$("a[data-img]", root).forEach(a => {
+    const im = document.createElement("img"); im.loading = "lazy"; im.decoding = "async"; im.alt = a.dataset.alt;
+    im.onerror = () => { const w = document.createElement("p"); w.className = "warnbox"; w.textContent = "Figura no disponible en esta copia del sitio: " + a.dataset.img; a.parentNode.insertBefore(w, a); a.hidden = true; };
+    im.src = FIG_URL + a.dataset.img; a.appendChild(im);
+  });
+}
+function studyEvidence(r) {
+  const figs = FIGS.filter(f => f.estudios.includes(r.id));
+  const lab = LAB_OF[r.motor];
+  const sim = r.grupo === "simulacion" || r.grupo === "metodologico";
+  const orig = sim ? (lab ? "Fantoma generado por el motor: se crea al ejecutar en el laboratorio" : "Simulación: el caso se genera con el script del estudio")
+    : r.grupo === "humano" ? "No se publica: el portal no aloja imágenes humanas; cada conjunto se descarga de su fuente con su licencia"
+    : "No se publica en el portal: los datos se descargan de su fuente oficial (ver Datos y el manual de reproducción)";
+  return `<section class="section"><h2>Evidencia visual</h2>
+    <div class="two"><dl class="avail">
+      <dt>Imagen original</dt><dd>${esc(orig)}</dd>
+      <dt>Referencia, resultado y diferencias</dt><dd>${lab ? `En vivo, con el código real: <a href="#laboratorio" data-wb-lab="${lab}">ejecutar en el laboratorio</a>` : "Sin operación en el navegador para este motor; se rehace en local"}</dd>
+      <dt>Métricas y fiabilidad</dt><dd>${figs.length ? `${figs.length} figura${figs.length > 1 ? "s" : ""} del análisis, abajo` : "Sin figura publicada: las cifras están en el documento de resultados"}</dd>
+      <dt>Interpretación</dt><dd>Resultado y limitaciones de esta ficha, y el documento de resultados enlazado</dd></dl>
+      <p class="muted" style="margin:0">Las figuras son gráficas generadas por los scripts de análisis del proyecto. No son imágenes de pacientes ni de especímenes, y ninguna se hizo con IA.</p></div>
+    ${figs.length ? `<div class="gal" id="fGal">${figs.map(figHTML).join("")}</div>` : ""}</section>`;
 }
 const inits = {};
 function route() {
@@ -1986,6 +2081,41 @@ inits.metodos = function () {
   $("#metBody").innerHTML = D.methods;
   const hs = $$("h2", $("#metBody")); $("#metToc").innerHTML = hs.map((h, i) => `<button data-i="${i}">${esc(h.textContent)}</button>`).join("");
   $("#metToc").addEventListener("click", e => { const b = e.target.closest("button"); if (b) hs[+b.dataset.i].scrollIntoView({behavior: RM ? "auto" : "smooth"}); });
+};
+
+inits.algoritmos = function () {
+  const A = D.algorithms; if (!A) { $("#algTiles").innerHTML = `<p class="warnbox">Esta copia del sitio se generó sin el registro de algoritmos.</p>`; return; }
+  const R = A.resumen;
+  $("#algTiles").innerHTML = [[R.modulos, "módulos"], [R.elementos_publicos, "funciones y clases públicas"], [R.modulos_en_el_navegador, "módulos en el navegador"], [R.operaciones_web.length, "operaciones del laboratorio"], [R.pipelines, "pipelines de investigación"]].map(([n, t]) => `<div><b>${n}</b><span>${esc(t)}</span></div>`).join("");
+  const GN = {general: "Uso general", estudio: "Estudio", web: "Laboratorio web"};
+  function draw() {
+    const q = $("#algQ").value.trim().toLowerCase(), g = $("#algG").value, w = $("#algW").checked;
+    const rows = A.modulos.filter(m => (!g || m.g === g) && (!w || m.w) && (!q || (m.m + " " + m.d + " " + m.e.map(e => e[0]).join(" ")).toLowerCase().includes(q)));
+    $("#algN").textContent = rows.length + " de " + A.modulos.length;
+    $("#algT tbody").innerHTML = rows.map(m => `<tr class="algrow"><th><a href="${GH_BLOB}src/geovida/${esc(m.m)}.py" target="_blank" rel="noopener">${esc(m.m)}</a><br><span class="muted" style="font-weight:400">${esc(GN[m.g])}</span></th><td>${esc(m.d)}</td><td>${m.w ? "sí" : "no"}</td><td>${m.t}</td>
+      <td>${m.e.length ? `<details><summary>${m.e.length}</summary><div class="els">${m.e.map(e => e[1] ? `<b>${esc(e[0])}</b>` : esc(e[0])).join(", ")}</div></details>` : "—"}</td></tr>`).join("");
+  }
+  ["input", "change"].forEach(ev => [$("#algQ"), $("#algG"), $("#algW")].forEach(el => el.addEventListener(ev, draw)));
+  draw();
+  $("#algPN").textContent = "(" + A.pipelines.length + ")";
+  $("#algP").innerHTML = A.pipelines.map(p => `<tr><th><a href="${GH_BLOB}${esc(p.script)}" target="_blank" rel="noopener">${esc(p.script.replace("scripts/", ""))}</a></th><td>${esc(p.doc)}</td></tr>`).join("");
+};
+
+inits.reproducibilidad = function () {
+  $("#rpBody").innerHTML = D.reproduction || "";
+  const hs = $$("h2", $("#rpBody")); $("#rpToc").innerHTML = hs.map((h, i) => `<button data-i="${i}">${esc(h.textContent)}</button>`).join("");
+  $("#rpToc").addEventListener("click", e => { const b = e.target.closest("button"); if (b) hs[+b.dataset.i].scrollIntoView({behavior: RM ? "auto" : "smooth"}); });
+  $("#rpFigs").innerHTML = FIGS.filter(f => f.grupo !== "estudio").map(figHTML).join(""); fillFigures($("#rpFigs"));
+  fetch(ENGINE_URL + "manifest.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(m => {
+    const files = Object.entries(m.archivos);
+    $("#rpMan").innerHTML = `<dl class="avail" style="margin-bottom:1rem"><dt>Paquete</dt><dd>${esc(m.paquete)} ${esc(m.version)}</dd><dt>Pyodide</dt><dd>${esc(m.pyodide)} con ${esc(m.paquetes_pyodide.join(", "))}</dd><dt>Operaciones</dt><dd>${esc(m.operaciones.join(", "))}</dd><dt>Archivos</dt><dd>${files.length}</dd></dl>
+      <div class="wb-scroll"><table class="wb-kv"><thead><tr><th>Archivo</th><th>Bytes</th><th>Huella de blob de git</th></tr></thead><tbody>${files.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${v.bytes}</td><td class="mono" style="font-size:.78rem">${esc(v.git_blob_sha)}</td></tr>`).join("")}</tbody></table></div>
+      <p class="muted" style="font-size:.9rem">Para comprobarlo usted mismo: en una copia del repositorio, <code>git hash-object src/geovida/measure.py</code> debe dar la huella de la fila <code>measure.py</code>.</p>`;
+    return fetch(ENGINE_URL + "paridad.json", {cache: "no-cache"}).then(r => r.json());
+  }).then(p => {
+    $("#rpPar").innerHTML = `<div class="wb-scroll"><table class="wb-kv"><thead><tr><th>Operación</th><th>Estado en CPython</th><th>Huella de la entrada</th></tr></thead><tbody>${p.casos.map(c => `<tr><th>${esc(c.op)}</th><td>${esc(c.estado)}</td><td class="mono" style="font-size:.78rem">${c.sha256 ? esc(c.sha256.slice(0, 16)) + "…" : "—"}</td></tr>`).join("")}</tbody></table></div>
+      <p class="muted" style="font-size:.9rem">Referencia: ${esc(p.entorno ? `Python ${p.entorno.python}, numpy ${p.entorno.numpy}, scipy ${p.entorno.scipy}` : "CPython")}. ${p.casos.length} casos.</p>`;
+  }).catch(() => { $("#rpMan").innerHTML = `<p class="warnbox">No se pudo leer <code>/engine/manifest.json</code>. Esta copia del sitio se sirve sin el motor publicado.</p>`; });
 };
 
 inits.legal = function () {
@@ -2506,6 +2636,7 @@ inits.laboratorio_wb = function () {
 document.addEventListener("click", e => {  // preselecciona el laboratorio sin guardar nada en el navegador
   const a = e.target.closest("[data-wb-lab]"); if (!a) return;
   const href = a.getAttribute("href");
+  if (href.startsWith("#") && window.GEO_PAGE && window.GEO_PAGE !== "laboratorio") { e.preventDefault(); location.href = (window.GEO_BASE || "./") + "laboratorio/?lab=" + encodeURIComponent(a.dataset.wbLab); return; }
   if (href.startsWith("#")) { WB.preset = a.dataset.wbLab; if (inits.laboratorio.done) { $("#wbLab").value = WB.preset; wbShowLab(); WB.preset = null; } }
   else a.setAttribute("href", href.split("?")[0] + "?lab=" + encodeURIComponent(a.dataset.wbLab));
 });

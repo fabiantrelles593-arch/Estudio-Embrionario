@@ -127,9 +127,60 @@ Una prueba falla si el registro no corresponde al código actual.
 | Pipelines históricos (H1–H37) desde la web | No se exponen | Su configuración está congelada y varios usan datos que no se redistribuyen. Se reproducen en local con sus scripts |
 | GEOVIDA AI con modelo de lenguaje | Planificado [DA] | Requiere clave y servidor. Hoy, búsqueda documental con citas |
 | Modelo 3D propio del cigoto al periodo fetal (glTF) | No hecho | Hay seis embriones reales de NIH 3D (Carnegie 12–23). Para los estadios 1–11 y el periodo fetal no se encontraron modelos con licencia abierta. Un modelo procedimental debería rotularse como conceptual |
-| Galerías por estudio con imagen, máscara y superposición | Parcial | Hay figuras en las fichas y en los motores. Faltan galerías por caso |
-| Mostrar en la web el registro de algoritmos | Pendiente | El archivo existe; falta la página |
+| Galerías por estudio con imagen, máscara y superposición | Parcial (ver §5 bis) | Cada ficha tiene ahora su evidencia visual y un enlace al laboratorio. No hay galería de casos reales: las imágenes de los conjuntos no se redistribuyen |
 | Comprobar el worker en Chrome, Firefox y Safari y en teléfono | [PV] | Solo se probó en el navegador integrado, donde corre en la página |
+
+## 5 bis. Segunda entrega (10 dic 2026): galerías, registro de algoritmos y reproducibilidad [HV]
+
+**Evidencia visual en cada ficha de estudio.** Cada ficha tiene una sección «Evidencia visual» que dice qué hay para
+cada categoría que pide V11:
+- imagen original;
+- referencia, resultado y diferencias;
+- métricas y fiabilidad;
+- interpretación.
+
+Cuando algo no se publica, la ficha dice por qué. Por ejemplo: los conjuntos se descargan de su fuente; el portal no
+aloja imágenes humanas.
+
+Si el motor del estudio tiene una operación en el navegador, la ficha enlaza al laboratorio con ese laboratorio
+elegido. Allí la referencia, el resultado y las diferencias se generan en vivo con el código real.
+
+**Figuras de las fichas.** Las figuras salen de `docs/figures`:
+- 26 figuras se asignan a 12 fichas, y 4 más van al centro de reproducibilidad;
+- la copia de imprenta a 300 ppp no se usa.
+
+Cada figura lleva:
+- el script que la genera;
+- el documento y la línea donde se cita;
+- su SHA-256, su tamaño y su licencia (MIT, la del repositorio).
+
+El título de cada figura es el que su propio script escribe en ella; no se redactó ninguno. Las figuras se copian al
+sitio en `/figuras/` y la página solo carga imágenes de ese directorio.
+
+**Página «Registro de algoritmos»** (`/algoritmos/`). Es el registro generado leyendo el código: 97 módulos,
+808 funciones y clases, y 63 pipelines. Se puede buscar y filtrar por grupo o por «corre en el navegador», y cada
+módulo enlaza a su archivo en GitHub.
+
+**Página «Reproducibilidad»** (`/reproducibilidad/`). Tiene cinco partes:
+1. El manifiesto del motor publicado: 22 archivos con su huella de git, leída en vivo de `/engine/manifest.json`.
+2. Los 11 casos de paridad con el entorno CPython de referencia.
+3. Cómo se verifica un certificado.
+4. Las figuras del manuscrito y de la herramienta de trayectorias.
+5. El manual `docs/REPRODUCCION.md`.
+
+**Comprobación:**
+- `tests/test_portal_v11.py` tiene 6 pruebas y pasa. Comprueba que las huellas y los scripts de cada figura son
+  correctos, que la línea citada contiene la figura, que el título está en el script, que cada estudio existe en el
+  registro, que la copia al sitio está completa, que el registro del sitio es el generado y que la página solo carga
+  imágenes propias.
+- En el navegador (servidor local):
+  - las tres figuras de H6 cargan;
+  - la página de reproducibilidad lee 22 archivos y 11 casos;
+  - los filtros del registro dan 97, 20 y 1 resultados;
+  - el enlace desde la ficha de H1 abre el laboratorio 3D;
+  - a 375 px no hay desplazamiento horizontal.
+
+Además se corrigió en el laboratorio la cifra de paridad antigua («108 de 108»). Ahora remite a la prueba en vivo.
 
 ## 6. Discrepancia con el mandato
 

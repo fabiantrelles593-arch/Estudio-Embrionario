@@ -113,6 +113,7 @@ def export(out: Path, base_url: str | None = None) -> dict:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page_for(tpl, v, label, desc.get(v, label), names, base_url), encoding="utf-8", newline="\n")
     pv.export_engine(out)
+    pv.export_figures(out)
     robots = "User-agent: *\nAllow: /\n" + (f"Sitemap: {base_url}sitemap.xml\n" if base_url else "")
     (out / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
     if base_url:

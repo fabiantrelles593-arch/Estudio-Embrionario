@@ -1,0 +1,69 @@
+"""Portal V11, segunda entrega: galerías de evidencia, registro de algoritmos y centro de reproducibilidad.
+
+Si una figura de una ficha no existiera, cambiara sin que su huella lo dijera, se atribuyera a un script que no la
+genera o a un estudio que no está en el registro; si el registro de algoritmos del sitio no fuera el del código; o si
+la página cargara imágenes de fuera del propio sitio, estas pruebas fallarían.
+"""
+import hashlib
+import importlib.util
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("portal_v2_build", ROOT / "scripts" / "portal_v2_build.py")
+pv = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(pv)
+
+
+@pytest.fixture(scope="module")
+def figs():
+    return pv.figures_payload()
+
+
+def test_every_figure_is_a_project_file_with_its_hash_and_generating_script(figs):
+    assert len(figs) >= 25
+    for f in figs:
+        data = (ROOT / "docs" / "figures" / f["archivo"]).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == f["sha256"] and len(data) == f["bytes"]
+        assert f["script"] and f["archivo"].rsplit(".", 1)[0] in (ROOT / f["script"]).read_text(encoding="utf-8", errors="replace"), f["archivo"]
+        for c in f["citas"]:
+            assert f["archivo"] in (ROOT / c["doc"]).read_text(encoding="utf-8").splitlines()[c["linea"] - 1]
+
+
+def test_figure_titles_come_from_the_generating_script(figs):
+    for f in figs:
+        if f["titulo"]:
+            assert f["titulo"] in (ROOT / f["script"]).read_text(encoding="utf-8", errors="replace"), f["archivo"]
+
+
+def test_gallery_figures_belong_to_studies_in_the_registry(figs):
+    ids = {r["id"] for r in json.loads((ROOT / "portal" / "estudios.json").read_text(encoding="utf-8"))["estudios"]}
+    for f in figs:
+        assert set(f["estudios"]) <= ids, (f["archivo"], f["estudios"])
+        assert (f["grupo"] == "estudio") == bool(f["estudios"])
+
+
+def test_export_copies_every_registered_figure(tmp_path, figs):
+    assert pv.export_figures(tmp_path) == len(figs)
+    for f in figs:
+        assert (tmp_path / "figuras" / f["archivo"]).read_bytes() == (ROOT / "docs" / "figures" / f["archivo"]).read_bytes()
+
+
+def test_site_algorithm_registry_is_the_generated_one():
+    a = pv.algorithms_payload()
+    stored = json.loads((ROOT / "docs" / "software" / "REGISTRO_ALGORITMOS.json").read_text(encoding="utf-8"))
+    assert a["resumen"] == stored["resumen"]
+    assert sum(len(m["e"]) for m in a["modulos"]) == stored["resumen"]["elementos_publicos"]
+    assert {m["m"] for m in a["modulos"] if m["w"]} == {m["modulo"] for m in stored["modulos"] if m["en_el_navegador"]}
+
+
+def test_template_has_the_new_pages_and_loads_images_only_from_the_site():
+    tpl = (ROOT / "portal" / "v2" / "template.html").read_text(encoding="utf-8")
+    for v in ("algoritmos", "reproducibilidad"):
+        assert f'data-view="{v}"' in tpl and f'<a href="#{v}">' in tpl and f"inits.{v} = function" in tpl
+    assert 'const FIG_URL = (window.GEO_BASE || "./") + "figuras/";' in tpl
+    assert "im.src = FIG_URL + a.dataset.img" in tpl and not re.search(r"\.src\s*=\s*[\"'`]https?:", tpl)
+    assert "108 de 108" not in tpl   # cifra de paridad antigua

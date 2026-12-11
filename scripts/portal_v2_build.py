@@ -19,6 +19,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import shutil
 import re
 import sys
 from pathlib import Path
@@ -102,6 +103,77 @@ def export_engine(out_dir: Path) -> dict:
     (out_dir / "engine" / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n",
                                                        encoding="utf-8", newline="\n")
     return manifest
+
+
+FIG_DIR = ROOT / "docs" / "figures"
+
+
+def _figure_title(script: Path, name: str) -> str:
+    """Título que el propio script de análisis escribe en la figura (suptitle o set_title literal antes del savefig)."""
+    lines = script.read_text(encoding="utf-8", errors="replace").splitlines()
+    for i, ln in enumerate(lines):
+        if name in ln and ("savefig" in ln or "OUT" in ln or "png" in ln):
+            for back in range(i, max(-1, i - 40), -1):
+                if back < i and "savefig" in lines[back]:
+                    break                                  # el título de otra figura no vale
+                m = re.search(r'suptitle\(\s*"([^"{}]+)"', lines[back]) or re.search(r'set_title\(\s*"([^"{}]{12,})"', lines[back])
+                if m:
+                    return m.group(1).strip()
+    return ""
+
+
+def figures_payload() -> list[dict]:
+    """Registro de figuras de resultados (docs/figures): estudio, script que la genera, documento que la cita,
+    huella SHA-256 y tamaño. Todas son gráficas de análisis del proyecto (MIT), no imágenes de pacientes ni de
+    especímenes, y ninguna se generó con IA."""
+    import hashlib
+    from PIL import Image
+    docs = {p: p.read_text(encoding="utf-8", errors="replace").splitlines() for p in sorted((ROOT / "docs").glob("*.md"))}
+    scripts = {p: p.read_text(encoding="utf-8", errors="replace") for p in sorted((ROOT / "scripts").glob("*.py"))}
+    reg_ids = [r["id"] for r in json.loads((ROOT / "portal" / "estudios.json").read_text(encoding="utf-8"))["estudios"]]
+    out = []
+    for f in sorted(FIG_DIR.glob("*.png")):
+        name = f.stem
+        if name.endswith("_300dpi"):
+            continue                                   # copia de imprenta de otra figura
+        script = next((p for p, t in scripts.items() if name + ".png" in t or f'"{name}' in t or name in t.split("OUT")[-1][:400]), None)
+        if script is None:
+            script = next((p for p, t in scripts.items() if name in t), None)
+        m = re.match(r"h(\d+)_", name)
+        sid = [f"H{m.group(1)}"] if m else []
+        # el registro agrupa algunos estudios en una ficha («H3, H4», «H9, H10»): la figura va a esa ficha
+        sid = [next((r for r in reg_ids if x in [t.strip() for t in r.split(",")]), x) for x in sid]
+        refs = [{"doc": p.relative_to(ROOT).as_posix(), "linea": i + 1} for p, ls in docs.items() for i, ln in enumerate(ls) if name + ".png" in ln]
+        with Image.open(f) as im:
+            w, h = im.size
+        data = f.read_bytes()
+        out.append({"archivo": f.name, "estudios": sid, "grupo": "manuscrito" if name.startswith("manuscript_") else "estudio" if sid else "herramienta",
+                    "titulo": _figure_title(script, name) if script else "", "script": script.relative_to(ROOT).as_posix() if script else None,
+                    "citas": refs[:3], "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "ancho": w, "alto": h,
+                    "tipo": "Resultado agregado del análisis (gráfica)", "licencia": "MIT (repositorio GEOVIDA)"})
+    return out
+
+
+def export_figures(out_dir: Path) -> int:
+    """Copia las figuras registradas a ``out_dir/figuras/`` para las galerías de las fichas de estudio."""
+    dst = out_dir / "figuras"
+    dst.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for fig in figures_payload():
+        shutil.copyfile(FIG_DIR / fig["archivo"], dst / fig["archivo"])
+        n += 1
+    return n
+
+
+def algorithms_payload() -> dict | None:
+    """Registro de algoritmos generado por scripts/algoritmos_registro.py (inspección del código con ast)."""
+    p = ROOT / "docs" / "software" / "REGISTRO_ALGORITMOS.json"
+    if not p.exists():
+        return None
+    reg = json.loads(p.read_text(encoding="utf-8"))
+    mods = [{"m": m["modulo"], "d": m["doc"], "g": m["grupo"], "w": m["en_el_navegador"], "t": len(m["pruebas"]),
+             "e": [[i["nombre"], 1 if i["web"] else 0] for i in m["elementos"]]} for m in reg["modulos"]]
+    return {"resumen": reg["resumen"], "modulos": mods, "pipelines": reg["pipelines"]}
 
 
 def weblab_version() -> str:
@@ -527,6 +599,8 @@ PAGES = [
     ("datos", "Recursos de datos", "Catálogo de conjuntos: Qiu 2021, MusMorph, HC18, MEMOS, Multicentre Fetal Biometry, ACOUSLIC-AI; licencia, acceso, uso, especie, embriones de ratón, ecografía fetal."),
     ("biblioteca", "Publicaciones y documentación", "Referencias externas con DOI y documentos del proyecto (preregistros, resultados, decisiones)."),
     ("geovida-ai", "GeoVida AI", "Geo-Help y Geo-Research: búsqueda documental en el navegador, sin modelo de lenguaje."),
+    ("algoritmos", "Registro de algoritmos", "Los 97 módulos de geovida y sus 808 funciones y clases públicas, descubiertos al leer el código: qué hace cada uno, qué pruebas lo importan y qué se ejecuta en el navegador."),
+    ("reproducibilidad", "Reproducibilidad", "Huellas de git del código que ejecuta el navegador, prueba de paridad con CPython, verificación de certificados y manual para rehacer cada estudio en otro equipo."),
     ("metodos", "Métodos", "Documento de métodos del motor: fantomas, simulación de adquisición, segmentación, medición, topología digital, diseño experimental, banco 4D, certificado y reproducibilidad."),
     ("hoja-de-ruta", "Hoja de ruta", "Estado de la versión 1.0.0, límites declarados, camino hacia una eventual aplicación clínica y colaboración científica."),
     ("legal", "Legal, privacidad y cookies", "Borradores: términos, privacidad, cookies, propiedad intelectual, uso de datos, transparencia sobre IA, aviso médico, contribuciones, seguridad, reembolsos."),
@@ -693,6 +767,8 @@ def build_data() -> dict:
         "legal": md_block((ROOT / "docs" / "portal" / "LEGAL_BORRADORES.md").read_text(encoding="utf-8")),
         "methods": md_block((ROOT / "docs" / "METODOS.md").read_text(encoding="utf-8")),
         "demo": demo_payload(),
+        "figures": figures_payload(), "algorithms": algorithms_payload(),
+        "reproduction": md_block((ROOT / "docs" / "REPRODUCCION.md").read_text(encoding="utf-8")),
     }
     for f in FLOW:
         for c in f["code"]:
@@ -720,6 +796,7 @@ def main(argv=None) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
     export_engine(out.parent)
+    export_figures(out.parent)
     print(out, len(page.encode("utf-8")), "bytes;", len(data["passages"]), "pasajes;", len(data["refs"]), "referencias")
     return 0
 

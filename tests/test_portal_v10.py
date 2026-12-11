@@ -58,7 +58,7 @@ def test_every_github_link_in_the_page_points_to_a_file_that_exists(page):
     assert len(links) > 100
     bad = []
     for link in links:
-        for ref in ("geovida/v0.1-desde-cero", "v1.0.0"):
+        for ref in ("geovida/v0.1-desde-cero", "geovida/web-v10", "v1.0.0"):
             if link.startswith(ref):
                 path = link[len(ref):].lstrip("/").split("#")[0]
                 if path and not (ROOT / path).exists():
