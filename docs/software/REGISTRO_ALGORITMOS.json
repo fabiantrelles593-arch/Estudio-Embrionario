@@ -10144,6 +10144,7 @@
    "grupo": "web",
    "en_el_navegador": true,
    "pruebas": [
+    "test_api_v1.py",
     "test_weblab.py"
    ],
    "elementos": [
@@ -10385,6 +10386,10 @@
    "doc": "Ejecuta el motor sobre las muestras de demostración y deja registros y recursos de dibujo en ``results/demo/``."
   },
   {
+   "script": "scripts/build_early_models.py",
+   "doc": "Modelos 3D conceptuales de la primera semana del desarrollo humano (estadios de Carnegie 1 a 3)."
+  },
+  {
    "script": "scripts/build_embryo_models.py",
    "doc": "Mallas ligeras de embriones humanos de referencia para el portal (mandato web V10, §20.3)."
   },
@@ -10587,7 +10592,7 @@
   "modulos_en_el_navegador": 20,
   "elementos_llamados_por_el_laboratorio_web": 40,
   "modulos_sin_pruebas_que_los_importen": [],
-  "pipelines": 63,
+  "pipelines": 64,
   "operaciones_web": [
    "2d.fantoma",
    "2d.mascara",

@@ -8,7 +8,9 @@ Rutas:
 * ``GET  /api/demos``               muestras de demostración autorizadas presentes en esta máquina;
 * ``POST /api/runs``                ``{"demo_id": ..., "operation": ...}``: ejecuta el motor y devuelve el registro;
 * ``GET  /api/runs/<id>``           un registro de esta sesión;
-* ``GET  /api/runs/<id>/report``    informe reproducible en Markdown.
+* ``GET  /api/runs/<id>/report``    informe reproducible en Markdown;
+* ``/api/v1/...``                    trabajos asíncronos sobre las operaciones del laboratorio web (ver ``geovida_api/v1.py``);
+  esta versión sí admite un archivo, en base64 dentro del JSON, que se procesa en memoria y no se guarda.
 
 Decisiones:
 * **Sin carga de archivos.** Las entradas son identificadores de muestras con licencia que permite mostrarlas
@@ -171,16 +173,44 @@ def _json(start, status: int, obj) -> list[bytes]:
     return [body]
 
 
-STATUS = {200: "OK", 400: "Bad Request", 404: "Not Found", 405: "Method Not Allowed", 413: "Payload Too Large",
+STATUS = {200: "OK", 202: "Accepted", 409: "Conflict", 400: "Bad Request", 404: "Not Found", 405: "Method Not Allowed", 413: "Payload Too Large",
           415: "Unsupported Media Type", 422: "Unprocessable Entity", 500: "Internal Server Error"}
 
 
-def make_app(engine: Engine | None = None, site: Path = SITE):
+def make_app(engine: Engine | None = None, site: Path = SITE, jobs=None):
     engine = engine or Engine()
+    state = {"jobs": jobs}
 
     def app(environ, start):
         method, path = environ["REQUEST_METHOD"], environ.get("PATH_INFO", "/")
         try:
+            if path.startswith("/api/v1/"):
+                from geovida_api import v1
+                if state["jobs"] is None:
+                    state["jobs"] = v1.JobManager()
+
+                def read_json():
+                    if not environ.get("CONTENT_TYPE", "").startswith("application/json"):
+                        raise ApiError(415, "solo se acepta application/json (el archivo va en base64 dentro del JSON)")
+                    n = int(environ.get("CONTENT_LENGTH") or 0)
+                    if n > v1.MAX_BODY:
+                        raise ApiError(413, f"cuerpo mayor de {v1.MAX_BODY} bytes")
+                    try:
+                        obj = json.loads(environ["wsgi.input"].read(n) or b"{}")
+                    except (ValueError, UnicodeDecodeError):
+                        raise ApiError(400, "JSON no válido")
+                    if not isinstance(obj, dict):
+                        raise ApiError(400, "se esperaba un objeto JSON")
+                    return obj
+                try:
+                    status, body, kind = v1.handle(state["jobs"], method, path, read_json)
+                except v1.V1Error as e:
+                    raise ApiError(e.status, e.message)
+                if kind == "markdown":
+                    raw = body.encode("utf-8")
+                    start(f"{status} {STATUS[status]}", [("Content-Type", "text/markdown; charset=utf-8"), ("Content-Length", str(len(raw)))])
+                    return [raw]
+                return _json(start, status, body)
             if path == "/api/health" and method == "GET":
                 from geovida import __version__
                 return _json(start, 200, {"estado": "ok", "geovida": __version__, "carga_de_archivos": False})

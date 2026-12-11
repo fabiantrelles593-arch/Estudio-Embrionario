@@ -67,3 +67,17 @@ def test_template_has_the_new_pages_and_loads_images_only_from_the_site():
     assert 'const FIG_URL = (window.GEO_BASE || "./") + "figuras/";' in tpl
     assert "im.src = FIG_URL + a.dataset.img" in tpl and not re.search(r"\.src\s*=\s*[\"'`]https?:", tpl)
     assert "108 de 108" not in tpl   # cifra de paridad antigua
+
+
+def test_early_models_are_regenerated_from_the_script_and_labelled_conceptual():
+    spec = importlib.util.spec_from_file_location("build_early_models", ROOT / "scripts" / "build_early_models.py")
+    bm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bm)
+    built = json.loads(json.dumps(bm.build(), ensure_ascii=False))
+    stored = json.loads((ROOT / "portal" / "models" / "early_conceptual.json").read_text(encoding="utf-8"))
+    assert built == stored, "regenere con: python scripts/build_early_models.py"
+    assert stored["tipo"] == "Modelo conceptual procedimental" and {m["stage"] for m in stored["models"]} == {1, 2, 3}
+    for m in stored["models"]:
+        assert len(m["c"]) * 3 == len(m["f"]) and max(m["f"]) < len(m["v"]) // 3
+    tpl = (ROOT / "portal" / "v2" / "template.html").read_text(encoding="utf-8")
+    assert "Modelo conceptual procedimental" in tpl and "No es una reconstrucción de datos ni una medida" in tpl

@@ -187,6 +187,12 @@ def embryo_payload() -> dict | None:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
+def early_payload() -> dict | None:
+    """Modelos conceptuales de los estadios 1 a 3 (scripts/build_early_models.py); no son datos."""
+    p = ROOT / "portal" / "models" / "early_conceptual.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
 def slug(sid: str) -> str:
     return "e-" + re.sub(r"[^a-z0-9]+", "-", sid.lower()).strip("-")
 
@@ -762,7 +768,7 @@ def build_data() -> dict:
         "built": dt.date.today().isoformat(),
         "engines": eng, "featured": featured_payload(studies), "capability": CAPABILITY, "flow": FLOW, "facts": FACTS, "atlas": atlas_payload(), "cert": CERT,
         "factors": FACTORS, "mtText": mt_text(studies), "lines": lines(studies),
-        "studies": studies_payload(studies), "registry": registry_payload(studies), "embryos": embryo_payload(), "catalog": catalog["conjuntos"], "refs": refs_payload(),
+        "studies": studies_payload(studies), "registry": registry_payload(studies), "embryos": embryo_payload(), "early": early_payload(), "catalog": catalog["conjuntos"], "refs": refs_payload(),
         "passages": passages(catalog, studies), "abstainC": ABSTAIN_C,
         "legal": md_block((ROOT / "docs" / "portal" / "LEGAL_BORRADORES.md").read_text(encoding="utf-8")),
         "methods": md_block((ROOT / "docs" / "METODOS.md").read_text(encoding="utf-8")),

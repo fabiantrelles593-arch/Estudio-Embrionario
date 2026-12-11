@@ -122,13 +122,13 @@ Una prueba falla si el registro no corresponde al código actual.
 
 | Pedido | Estado | Motivo |
 |---|---|---|
-| API con FastAPI, cola de trabajos y ejecución en servidor | Planificado [DA] | Sin servidor por decisión del autor. La API local `geovida_api` ya existe para uso en un equipo |
+| API versionada con trabajos asíncronos | Hecho en local [HV] (ver §5 ter) | `/api/v1` sobre el motor real, en 127.0.0.1. Publicarla en un servidor sigue pendiente [DA] |
 | Segmentación con red neuronal (H27) y lectura de NIfTI y MINC en la web | No disponible en el navegador | PyTorch y nibabel no están en Pyodide. Siguen en la versión local |
 | Pipelines históricos (H1–H37) desde la web | No se exponen | Su configuración está congelada y varios usan datos que no se redistribuyen. Se reproducen en local con sus scripts |
 | GEOVIDA AI con modelo de lenguaje | Planificado [DA] | Requiere clave y servidor. Hoy, búsqueda documental con citas |
-| Modelo 3D propio del cigoto al periodo fetal (glTF) | No hecho | Hay seis embriones reales de NIH 3D (Carnegie 12–23). Para los estadios 1–11 y el periodo fetal no se encontraron modelos con licencia abierta. Un modelo procedimental debería rotularse como conceptual |
+| Modelo 3D propio del cigoto al periodo fetal | Parcial [HV] (ver §5 ter) | Estadios 1–3: modelos conceptuales propios, rotulados como tales. Estadios 12–23: NIH 3D. Estadios 4–11 y periodo fetal: sin modelo, porque una anatomía inventada no es aceptable |
 | Galerías por estudio con imagen, máscara y superposición | Parcial (ver §5 bis) | Cada ficha tiene ahora su evidencia visual y un enlace al laboratorio. No hay galería de casos reales: las imágenes de los conjuntos no se redistribuyen |
-| Comprobar el worker en Chrome, Firefox y Safari y en teléfono | [PV] | Solo se probó en el navegador integrado, donde corre en la página |
+| Comprobar el worker en Chrome, Firefox y Safari y en teléfono | Bloqueado [PV] | Solo se probó en el navegador integrado, donde corre en la página. La extensión Claude in Chrome no estaba conectada el 10 dic |
 
 ## 5 bis. Segunda entrega (10 dic 2026): galerías, registro de algoritmos y reproducibilidad [HV]
 
@@ -181,6 +181,47 @@ módulo enlaza a su archivo en GitHub.
   - a 375 px no hay desplazamiento horizontal.
 
 Además se corrigió en el laboratorio la cifra de paridad antigua («108 de 108»). Ahora remite a la prueba en vivo.
+
+## 5 ter. Tercera entrega (10 dic 2026): API v1 y primera semana en 3D [HV]
+
+**API v1** (`src/geovida_api/v1.py`, montada en `python -m geovida_api.app`). Rutas:
+- `GET /api/v1/engines`, `/labs`, `/algorithms` y `/studies`;
+- `POST /api/v1/jobs` crea un trabajo; `GET /api/v1/jobs/<id>` da su estado; `POST …/cancel` lo cancela;
+  `GET …/results` y `GET …/report` dan resultados e informe;
+- `GET /api/v1/certificates/<GV-CERT-…>` y `POST /api/v1/certificates/verify`.
+
+Cómo funciona:
+- cada trabajo corre en un hilo de trabajo y llama a `weblab.execute`, el mismo código que usa el navegador, con
+  CPython;
+- estados: en cola, ejecutando, completado, cancelado y error;
+- un cálculo ya empezado no se interrumpe, y la respuesta lo dice.
+
+Seguridad:
+- solo se aceptan las operaciones de `weblab.OPS`;
+- solo se acepta JSON, con el archivo en base64; se procesa en memoria y no se escribe en disco;
+- los identificadores son aleatorios y no hay listado de trabajos;
+- el cuerpo tiene un límite de tamaño.
+
+Comprobación:
+- `tests/test_api_v1.py` tiene 6 pruebas y pasa. Comprueba que el trabajo da el mismo resultado que el motor
+  directo, que rechaza un archivo sin escala, que rechaza operaciones ajenas, rutas raras y cuerpos que no son JSON,
+  que la verificación de certificados funciona y que se puede cancelar un trabajo en cola.
+- Sobre HTTP real (servidor local en el puerto 8792): un trabajo `5d.escala` pasó de enviado a completado en
+  0,9 s, con resultados e informe.
+
+**Primera semana en 3D** (página Desarrollo humano). Hay seis modelos:
+- cigoto con pronúcleos y cuerpos polares;
+- 2, 4 y 8 blastómeros;
+- mórula;
+- blastocisto libre con masa celular interna.
+
+Los genera `scripts/build_early_models.py` con primitivas geométricas, y la zona pelúcida y el trofoblasto llevan
+un corte para ver el interior. El rasgo, los días y el tamaño de cada paso salen de la tabla de Carnegie de
+`geovida.atlas`. La posición de las células y los grosores son esquemáticos, y la página lo dice. Se rotula
+«Modelo conceptual procedimental · No es una reconstrucción de datos ni una medida».
+
+Una prueba regenera los modelos y los compara con el archivo publicado. Se probó en el navegador: el cigoto y el
+blastocisto se ven con su interior.
 
 ## 6. Discrepancia con el mandato
 

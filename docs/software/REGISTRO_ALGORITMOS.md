@@ -5,7 +5,7 @@
 - Módulos: 97; funciones y clases públicas: 808.
 - En el navegador (Pyodide): 20 módulos; 40 elementos llamados directamente por el laboratorio web.
 - Operaciones del laboratorio web: 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen.
-- Pipelines de investigación (scripts): 63.
+- Pipelines de investigación (scripts): 64.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
 ## Algoritmos de uso general y herramientas (56)
@@ -118,7 +118,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 1 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 2 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 
@@ -140,6 +140,7 @@ En negrita, los elementos que el laboratorio web ejecuta.
 | `scripts/analyze_h8.py` | Análisis de H8 según docs/PREREGISTRO_H8.md (no cambia criterios). |
 | `scripts/analyze_h9.py` | Análisis confirmatorio de H9/H10 según docs/PREREGISTRO_H9_H10.md (no cambia criterios). |
 | `scripts/build_demo_runs.py` | Ejecuta el motor sobre las muestras de demostración y deja registros y recursos de dibujo en ``results/demo/``. |
+| `scripts/build_early_models.py` | Modelos 3D conceptuales de la primera semana del desarrollo humano (estadios de Carnegie 1 a 3). |
 | `scripts/build_embryo_models.py` | Mallas ligeras de embriones humanos de referencia para el portal (mandato web V10, §20.3). |
 | `scripts/build_musmorph_profiles.py` | Perfiles multiórgano (GEOVIDA-TRACE D) de los especímenes E15.5 de MusMorph ya descargados. |
 | `scripts/build_prototype.py` | Ensambla el prototipo del navegador (prototype/src/*) en dos archivos. |

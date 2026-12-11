@@ -739,6 +739,17 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <p class="muted" style="font-size:.86rem; max-width:80ch">Rasgos parafraseados de la tabla de estadios de Carnegie usada en el atlas (fuente al pie de cada estadio) y, para el periodo fetal, de los intervalos descriptivos de Moore, Persaud y Torchia, <i>The Developing Human</i>, capítulo del periodo fetal. Son orientativos: verifique con la fuente antes de citarlos.</p>
     </section>
 
+    <section class="section" aria-labelledby="earlyTitle" id="earlySec">
+      <p class="eyebrow">Primera semana · estadios de Carnegie 1 a 3</p>
+      <h2 id="earlyTitle">Del cigoto al blastocisto, en 3D</h2>
+      <p style="max-width:80ch">En la primera semana el embrión es un conjunto de esferas: el cigoto se divide en blastómeros dentro de la zona pelúcida, forma una mórula compacta y luego un blastocisto con una cavidad y una masa celular interna. Gire el modelo y recorra los pasos.</p>
+      <p class="statusline"><span class="tag synth">Modelo conceptual procedimental</span><span class="tag synth">No es una reconstrucción de datos ni una medida</span><span class="tag doc">Rasgos y tamaños de la tabla de Carnegie</span></p>
+      <div class="two"><figure style="margin:0"><div class="ctl" id="earlyBtns" role="group" aria-label="Paso del desarrollo"></div>
+          <canvas id="earlyCan" class="mv" tabindex="0" style="width:100%; aspect-ratio:1/1; max-width:30rem" aria-label="Modelo conceptual del paso elegido. Use las flechas para girarlo."></canvas></figure>
+        <div><div id="earlyInfo"></div><ul class="muted" id="earlyLegend" style="list-style:none; padding:0; display:grid; gap:.3rem; font-size:.9rem"></ul>
+          <p class="muted" style="font-size:.84rem" id="earlyNote"></p></div></div>
+    </section>
+
     <section class="section" aria-labelledby="emb3dTitle" id="emb3dSec">
       <p class="eyebrow">Modelos 3D de referencia · estadios de Carnegie 12 a 23</p>
       <h2 id="emb3dTitle">Embriones humanos reconstruidos de cortes histológicos</h2>
@@ -1796,6 +1807,24 @@ function embryoViewers(S, PH) {
   $("#embCredit").innerHTML = `Fuente: NIH 3D (3d.nih.gov), «Carnegie Human Embryo Stage 12, 14, 16, 18, 20, 23», entradas 3DPX-016950 a 016955, <a href="${esc(E.licenciaUrl)}" target="_blank" rel="noopener">CC BY 4.0</a>. Segmentaciones de embriones de la Carnegie Collection of Embryology (Human Developmental Anatomy Center, National Museum of Health and Medicine). Mallas simplificadas por GEOVIDA a unas 9000 caras para el navegador; la forma se conserva, el detalle fino no. Cada visor ajusta el tamaño para llenar el cuadro, así que el tamaño en pantalla no compara longitudes.`;
 }
 
+function earlyViewer() {
+  const E = D.early; if (!E || !$("#earlyCan")) { const sec = $("#earlySec"); if (sec) sec.hidden = true; return; }
+  const M = E.models, pal = E.paleta.map(p => p[1]);
+  const vw = MeshViewer($("#earlyCan"), Float32Array.from(M[0].v), Uint32Array.from(M[0].f), {colors: M[0].c, palette: pal, fixedR: 1.05});
+  $("#earlyBtns").innerHTML = M.map((m, i) => `<button class="chip" data-i="${i}" aria-pressed="${i === 0}">${esc(m.titulo.split(":")[0].split("(")[0].trim())}${m.id.endsWith("celulas") ? " " + m.celulas : ""}</button>`).join("");
+  function show(i) {
+    const m = M[i]; vw.set(Float32Array.from(m.v), Uint32Array.from(m.f), m.c);
+    $$("#earlyBtns button").forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i));
+    $("#earlyInfo").innerHTML = `<p class="eyebrow">Estadio de Carnegie ${m.stage} · ${esc(m.dias)} días tras la fecundación</p><h3 style="margin-top:0">${esc(m.titulo)}</h3>
+      <p>Rasgo de la tabla del atlas: <i>${esc(m.rasgo_atlas)}</i>.</p><p class="muted">Tamaño real: ${esc(m.tamano_mm)} mm (tabla de Carnegie).</p>`;
+    const used = [...new Set(m.c)];
+    $("#earlyLegend").innerHTML = used.map(k => `<li><span style="display:inline-block; width:.8rem; height:.8rem; border-radius:50%; background:rgb(${pal[k].join(",")}); margin-right:.5rem; vertical-align:middle"></span>${esc(E.paleta[k][0])}</li>`).join("");
+  }
+  $("#earlyBtns").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+  $("#earlyNote").innerHTML = `${esc(E.escala)} Esquemático, no medido: ${esc(E.esquematico.join(", "))}. Generado por <code>scripts/build_early_models.py</code> con primitivas geométricas. Estadios 4 a 11 (implantación, disco bilaminar, gastrulación, neurulación) y periodo fetal: sin modelo 3D con licencia abierta; se describen en la línea de tiempo. Fuente de la tabla: ${esc(E.fuente_atlas)}`;
+  show(0);
+}
+
 /* ---------- atlas ---------- */
 inits.atlas = function () {
   const S = D.atlas.stages, PH = D.atlas.phases;
@@ -1808,6 +1837,7 @@ inits.atlas = function () {
     const la = mid(a.len), lb = mid(b.len), da = mid(b.age) - mid(a.age);
     $("#cmpDelta").innerHTML = a.n === b.n ? "Elija dos estadios distintos." : `Del estadio ${a.n} al ${b.n} pasan unos <b>${fmt(da, 0)} días</b> y la longitud aproximada pasa de <b>${fmt(la, 1)}</b> a <b>${fmt(lb, 1)} mm</b> (×${fmt(lb / la, 1)}, con los puntos medios de los intervalos de la tabla). Los rasgos de cada tarjeta indican qué estructuras aparecen o se reorganizan. Datos tabulados, no medidas de GEOVIDA.`; }
   $("#cmpA").addEventListener("change", cmp); $("#cmpB").addEventListener("change", cmp); cmp();
+  earlyViewer();
   embryoViewers(S, PH);
   $("#phaseLegend").innerHTML = PH.map(p => `<span><i style="background:${p.color}"></i>${esc(p.name)}</span>`).join("") + `<span><i style="background:var(--mineral)"></i>Periodo fetal</span>`;
   const tl = $("#timeline");
@@ -2184,12 +2214,13 @@ function MeshViewer(canvas, verts, faces, opts = {}) {
     const W = canvas.width, H = canvas.height, s = Math.min(W, H) * .42 * zoom / R, c1 = Math.cos(ry), s1 = Math.sin(ry), c2 = Math.cos(rx), s2 = Math.sin(rx);
     const P = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { const x0 = verts[3 * i] - cx, y0 = verts[3 * i + 1] - cy, z0 = verts[3 * i + 2] - cz; const x = x0 * c1 + z0 * s1; let z = -x0 * s1 + z0 * c1; const y = y0 * c2 - z * s2; z = y0 * s2 + z * c2; P[3 * i] = W / 2 + x * s; P[3 * i + 1] = H / 2 - y * s; P[3 * i + 2] = z; }
-    const T = []; for (let f = 0; f < faces.length; f += 3) { const a = faces[f] * 3, b = faces[f + 1] * 3, cc = faces[f + 2] * 3; const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], vx = P[cc] - P[a], vy = P[cc + 1] - P[a + 1]; const nz = ux * vy - uy * vx; T.push([(P[a + 2] + P[b + 2] + P[cc + 2]) / 3, a, b, cc, nz]); }
+    const T = []; for (let f = 0; f < faces.length; f += 3) { const a = faces[f] * 3, b = faces[f + 1] * 3, cc = faces[f + 2] * 3; const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], vx = P[cc] - P[a], vy = P[cc + 1] - P[a + 1]; const nz = ux * vy - uy * vx; T.push([(P[a + 2] + P[b + 2] + P[cc + 2]) / 3, a, b, cc, nz, f / 3]); }
     T.sort((p, q) => q[0] - p[0]); ctx.clearRect(0, 0, W, H);
-    for (const t of T) { const [, a, b, cc] = t; const ux = verts[b] - verts[a], uy = verts[b + 1] - verts[a + 1], uz = verts[b + 2] - verts[a + 2], vx = verts[cc] - verts[a], vy = verts[cc + 1] - verts[a + 1], vz = verts[cc + 2] - verts[a + 2];
+    for (const t of T) { const [, a, b, cc, , fi] = t; const ux = verts[b] - verts[a], uy = verts[b + 1] - verts[a + 1], uz = verts[b + 2] - verts[a + 2], vx = verts[cc] - verts[a], vy = verts[cc + 1] - verts[a + 1], vz = verts[cc + 2] - verts[a + 2];
       let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const L = Math.hypot(nx, ny, nz) || 1; nx /= L; ny /= L; nz /= L;
       const tx = nx * c1 + nz * s1; let tz = -nx * s1 + nz * c1; const ty = ny * c2 - tz * s2; tz = ny * s2 + tz * c2; const lum = .25 + .75 * Math.abs(.35 * tx + .45 * ty - .82 * tz);
-      ctx.fillStyle = `rgb(${Math.round(30 + 40 * lum)},${Math.round(90 + 140 * lum)},${Math.round(120 + 120 * lum)})`; ctx.beginPath(); ctx.moveTo(P[a], P[a + 1]); ctx.lineTo(P[b], P[b + 1]); ctx.lineTo(P[cc], P[cc + 1]); ctx.closePath(); ctx.fill();
+      const pc = opts.colors && opts.palette[opts.colors[fi]];
+      ctx.fillStyle = pc ? `rgb(${Math.round(pc[0] * (.35 + .65 * lum))},${Math.round(pc[1] * (.35 + .65 * lum))},${Math.round(pc[2] * (.35 + .65 * lum))})` : `rgb(${Math.round(30 + 40 * lum)},${Math.round(90 + 140 * lum)},${Math.round(120 + 120 * lum)})`; ctx.beginPath(); ctx.moveTo(P[a], P[a + 1]); ctx.lineTo(P[b], P[b + 1]); ctx.lineTo(P[cc], P[cc + 1]); ctx.closePath(); ctx.fill();
       if (wire) { ctx.strokeStyle = "rgba(10,20,35,.55)"; ctx.lineWidth = .6; ctx.stroke(); } else { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = .5; ctx.stroke(); } }
   }
   let auto = !!opts.auto && !RM;
@@ -2201,7 +2232,7 @@ function MeshViewer(canvas, verts, faces, opts = {}) {
   canvas.addEventListener("keydown", e => { const m = {ArrowLeft: [0, -.15], ArrowRight: [0, .15], ArrowUp: [-.15, 0], ArrowDown: [.15, 0]}[e.key]; if (m) { e.preventDefault(); auto = false; rx += m[0]; ry += m[1]; draw(); } });
   addEventListener("resize", draw); draw();
   return {view(v) { [rx, ry] = {front: [0, 0], side: [0, Math.PI / 2], top: [Math.PI / 2, 0]}[v]; draw(); }, wire(on) { wire = on; draw(); }, draw,
-    set(v, f) { load(v, f); draw(); }};
+    set(v, f, colors) { if (colors) opts.colors = colors; load(v, f); draw(); }};
 }
 
 inits["motor-3d"].real = async function () {
