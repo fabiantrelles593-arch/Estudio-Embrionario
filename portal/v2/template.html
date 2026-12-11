@@ -231,7 +231,8 @@ dl.kv dd{margin:0; min-width:0; overflow-wrap:anywhere}
 .doc nav{position:sticky; top:calc(env(safe-area-inset-top,0px) + 76px); align-self:start; display:grid; gap:.25rem; font:500 .88rem var(--f-display)}
 .doc nav button{background:none; border:0; color:var(--mineral); text-align:left; cursor:pointer; padding:.35rem 0; min-height:2.4rem; font:inherit}
 .doc nav button:hover{color:var(--signal)}
-.mdx{display:grid; gap:.9rem; max-width:72ch}
+.mdx{display:grid; grid-template-columns:minmax(0,1fr); gap:.9rem; max-width:72ch; min-width:0}
+.mdx pre{overflow-x:auto; max-width:100%} .mdx code{overflow-wrap:anywhere}
 .mdx h1{font-size:var(--s3)} .mdx h2{font-size:var(--s2); margin-top:1.4rem}
 .mdx blockquote{margin:0; border-left:2px solid var(--warn); padding-left:1rem; color:var(--mineral)}
 .mdx ul,.mdx ol{padding-left:1.2rem; margin:0; display:grid; gap:.35rem}
@@ -1451,6 +1452,11 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
     <section class="section"><h2>5 · Manual de reproducción de los estudios con datos reales</h2>
       <p class="muted">Texto de <code>docs/REPRODUCCION.md</code>. Los estudios solo con datos sintéticos se rehacen con las órdenes del README y de cada preregistro.</p>
       <div class="doc"><nav id="rpToc" aria-label="Secciones del manual"></nav><article class="mdx" id="rpBody"></article></div></section>
+    <section class="section" id="rpActSec"><h2>6 · Registro de activos</h2>
+      <p class="prose">Cada imagen, modelo 3D, archivo de código y recurso externo del sitio, con lo que es, de dónde sale, su licencia y su huella SHA-256. Cada construcción comprueba que ningún enlace ni imagen local apunte a un archivo inexistente y que figuras y código coincidan con su huella (<code>scripts/activos_registro.py --check</code>). Una licencia «según el proveedor» es la que declara el proveedor en el enlace; no es una revisión jurídica.</p>
+      <p class="statusline" id="rpActSum"></p>
+      <div class="ctl" role="group" aria-label="Filtrar por clase" id="rpActF"></div>
+      <div class="wb-scroll"><table class="wb-kv"><thead><tr><th>Activo</th><th>Naturaleza</th><th>Origen</th><th>Licencia</th><th>SHA-256</th></tr></thead><tbody id="rpAct"></tbody></table></div></section>
   </div>
 </section>
 
@@ -2136,6 +2142,18 @@ inits.reproducibilidad = function () {
   const hs = $$("h2", $("#rpBody")); $("#rpToc").innerHTML = hs.map((h, i) => `<button data-i="${i}">${esc(h.textContent)}</button>`).join("");
   $("#rpToc").addEventListener("click", e => { const b = e.target.closest("button"); if (b) hs[+b.dataset.i].scrollIntoView({behavior: RM ? "auto" : "smooth"}); });
   $("#rpFigs").innerHTML = FIGS.filter(f => f.grupo !== "estudio").map(figHTML).join(""); fillFigures($("#rpFigs"));
+  const AS = (D.assets || {}).activos || [];
+  if (!AS.length) $("#rpActSec").hidden = true; else {
+    const cls = Object.entries(D.assets.resumen);
+    $("#rpActSum").innerHTML = cls.map(([k, n]) => `<span class="tag doc">${esc(k)} · ${n}</span>`).join("");
+    $("#rpActF").innerHTML = `<button class="chip" data-c="" aria-pressed="true">Todos (${AS.length})</button>` + cls.map(([k]) => `<button class="chip" data-c="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join("");
+    const link = (t, u) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+    const drawA = c => { $("#rpAct").innerHTML = AS.filter(a => !c || a.clase === c).map(a => `<tr><th>${esc(a.id.split(":").slice(1).join(":"))}<br><span class="muted" style="font-weight:400">${esc(a.clase)}</span></th><td>${esc(a.naturaleza)}</td>
+      <td>${/^(scripts|src|docs)\//.test(a.origen) ? `<a href="${GH_BLOB}${esc(a.origen)}" target="_blank" rel="noopener">${esc(a.origen)}</a>` : link(a.origen.replace(/^https:\/\/([^/]+)\/entries\/([^/]+).*$/, "$1 · $2"), a.origen)}</td><td>${a.licencia_url ? link(a.licencia, a.licencia_url) : esc(a.licencia)}</td><td class="mono" style="font-size:.8rem" title="${esc(a.sha256 || "")}">${a.sha256 ? esc(a.sha256.slice(0, 12)) + "…" : "—"}</td></tr>`).join("");
+      $$("#rpActF button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c)); };
+    $("#rpActF").addEventListener("click", e => { const b = e.target.closest("button"); if (b) drawA(b.dataset.c); });
+    drawA("");
+  }
   fetch(ENGINE_URL + "manifest.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(m => {
     const files = Object.entries(m.archivos);
     $("#rpMan").innerHTML = `<dl class="avail" style="margin-bottom:1rem"><dt>Paquete</dt><dd>${esc(m.paquete)} ${esc(m.version)}</dd><dt>Pyodide</dt><dd>${esc(m.pyodide)} con ${esc(m.paquetes_pyodide.join(", "))}</dd><dt>Operaciones</dt><dd>${esc(m.operaciones.join(", "))}</dd><dt>Archivos</dt><dd>${files.length}</dd></dl>

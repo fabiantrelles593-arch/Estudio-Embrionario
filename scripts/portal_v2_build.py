@@ -187,6 +187,12 @@ def embryo_payload() -> dict | None:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
+def assets_payload() -> dict | None:
+    """Registro de activos (scripts/activos_registro.py): naturaleza, origen, licencia y huella de cada activo."""
+    p = ROOT / "docs" / "software" / "REGISTRO_ACTIVOS.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
 def early_payload() -> dict | None:
     """Modelos conceptuales de los estadios 1 a 3 (scripts/build_early_models.py); no son datos."""
     p = ROOT / "portal" / "models" / "early_conceptual.json"
@@ -773,7 +779,7 @@ def build_data() -> dict:
         "legal": md_block((ROOT / "docs" / "portal" / "LEGAL_BORRADORES.md").read_text(encoding="utf-8")),
         "methods": md_block((ROOT / "docs" / "METODOS.md").read_text(encoding="utf-8")),
         "demo": demo_payload(),
-        "figures": figures_payload(), "algorithms": algorithms_payload(),
+        "figures": figures_payload(), "algorithms": algorithms_payload(), "assets": assets_payload(),
         "reproduction": md_block((ROOT / "docs" / "REPRODUCCION.md").read_text(encoding="utf-8")),
     }
     for f in FLOW:

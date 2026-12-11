@@ -122,7 +122,14 @@ def export(out: Path, base_url: str | None = None) -> dict:
         (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n",
                                          encoding="utf-8", newline="\n")
-    return {"pages": len(names), "views": names, "bytes_data": len(payload.encode("utf-8"))}
+    # registro de activos: ningún enlace o imagen local roto, y figuras y código con la huella registrada
+    spec = importlib.util.spec_from_file_location("activos_registro", ROOT / "scripts" / "activos_registro.py")
+    ar = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ar)
+    bad = ar.check(out)
+    if bad:
+        raise SystemExit("activos rotos en el sitio construido:\n" + "\n".join(bad))
+    return {"pages": len(names), "views": names, "bytes_data": len(payload.encode("utf-8")), "activos_ok": True}
 
 
 def main(argv=None) -> int:

@@ -87,3 +87,39 @@ def test_early_models_are_regenerated_from_the_script_and_labelled_conceptual():
         assert len(m["c"]) * 3 == len(m["f"]) and max(m["f"]) < len(m["v"]) // 3
     tpl = (ROOT / "portal" / "v2" / "template.html").read_text(encoding="utf-8")
     assert "Modelo conceptual procedimental" in tpl and "No es una reconstrucción de datos ni una medida" in tpl
+
+
+def _activos():
+    spec = importlib.util.spec_from_file_location("activos_registro", ROOT / "scripts" / "activos_registro.py")
+    ar = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ar)
+    return ar
+
+
+def test_asset_registry_is_current_and_every_asset_has_licence_and_nature():
+    ar = _activos()
+    built = json.loads(json.dumps(ar.build(), ensure_ascii=False))
+    stored = json.loads((ROOT / "docs" / "software" / "REGISTRO_ACTIVOS.json").read_text(encoding="utf-8"))
+    assert built == stored, "regenere con: python scripts/activos_registro.py"
+    clases = {a["clase"] for a in stored["activos"]}
+    assert {"Figura", "Código del motor", "Modelo 3D de terceros", "Modelo 3D conceptual"} <= clases
+    for a in stored["activos"]:
+        assert a["licencia"] and a["naturaleza"], a["id"]
+        if a["clase"] == "Modelo 3D conceptual":
+            assert "no es una reconstrucción de datos" in a["naturaleza"]
+        if a["clase"] == "Modelo 3D de terceros":
+            assert a["origen"].startswith("https://3d.nih.gov/") and "CC BY" in a["licencia"]
+
+
+def test_asset_check_finds_a_missing_image_and_a_changed_figure(tmp_path):
+    ar = _activos()
+    reg = ar.build()
+    fig = next(a for a in reg["activos"] if a["clase"] == "Figura")
+    (tmp_path / "figuras").mkdir()
+    (tmp_path / fig["ruta"]).write_bytes(b"no es la figura")
+    (tmp_path / "index.html").write_text('<img src="figuras/falta.png" alt=""><a href="/otra/">x</a>'
+                                         '<script src="https://evil.example/x.js"></script>', encoding="utf-8")
+    bad = ar.check(tmp_path, reg)
+    assert any("falta.png" in b for b in bad) and any("/otra/" in b for b in bad)
+    assert any(fig["id"] in b and "huella" in b for b in bad)
+    assert any("evil.example" in b for b in bad)

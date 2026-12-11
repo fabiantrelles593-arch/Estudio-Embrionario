@@ -223,6 +223,35 @@ un corte para ver el interior. El rasgo, los días y el tamaño de cada paso sal
 Una prueba regenera los modelos y los compara con el archivo publicado. Se probó en el navegador: el cigoto y el
 blastocisto se ven con su interior.
 
+## 5 quater. Cuarta entrega (10 dic 2026): registro de activos [HV]
+
+`scripts/activos_registro.py` escribe `docs/software/REGISTRO_ACTIVOS.json` y `.md`. Hay 66 activos:
+- 30 figuras;
+- 22 archivos del código del motor;
+- 6 modelos 3D de NIH 3D;
+- 6 modelos conceptuales;
+- Pyodide y las tipografías, como recursos externos.
+
+Cada activo tiene su naturaleza, su origen, su licencia y su huella SHA-256 (y la de git en el código). Las
+licencias de Pyodide y de las tipografías son las que declara el proveedor, con su enlace; no son una revisión
+jurídica.
+
+La construcción del sitio multipágina ejecuta `check()` y se detiene si encuentra algo roto:
+- un enlace o una imagen local que apunta a un archivo inexistente;
+- una figura o un archivo del motor cuya huella no coincide;
+- un recurso externo de un servidor no registrado;
+- un activo sin licencia o sin naturaleza.
+
+La página Reproducibilidad muestra el registro con filtros por clase.
+
+Comprobación:
+- el sitio real da «sin activos rotos»;
+- en una copia con una imagen inexistente y una figura alterada, `check()` encontró las dos;
+- dos pruebas nuevas, una de registro al día y otra de detección.
+
+De paso se corrigió un desbordamiento horizontal: las órdenes largas del manual de reproducción ensanchaban la
+página. Ahora se desplazan dentro de su bloque.
+
 ## 6. Discrepancia con el mandato
 
 V11 §22 escribe el segundo nombre del fundador completo. El 9 dic el autor eligió «Benjamín F. Ugarte Trelles» para la web,

@@ -1,0 +1,812 @@
+{
+ "version": 1,
+ "nota": "Generado por scripts/activos_registro.py. Las páginas HTML y assets/geodata.js se comprueban con check() en cada construcción.",
+ "resumen": {
+  "Figura": 30,
+  "Código del motor": 22,
+  "Modelo 3D de terceros": 6,
+  "Modelo 3D conceptual": 6,
+  "Biblioteca externa": 1,
+  "Tipografía externa": 1
+ },
+ "activos": [
+  {
+   "id": "fig:h10_domain_shift.png",
+   "clase": "Figura",
+   "ruta": "figuras/h10_domain_shift.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h9.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H9, H10"
+   ],
+   "sha256": "e1ae956743f1a0a413826c6222891995f56a0efe5466e3178104c266c400c0bb",
+   "bytes": 112931
+  },
+  {
+   "id": "fig:h12_ultrasound_certificate.png",
+   "clase": "Figura",
+   "ruta": "figuras/h12_ultrasound_certificate.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/figure_h12.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H12"
+   ],
+   "sha256": "13b4074011177d687086c1fb6b924bc88b3229401f3cadbb0ef9de417df9345f",
+   "bytes": 185794
+  },
+  {
+   "id": "fig:h13_certificate.png",
+   "clase": "Figura",
+   "ruta": "figuras/h13_certificate.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/figure_h13.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H13"
+   ],
+   "sha256": "3dbb8c484e89762862c6e092f47e07f06aa70456f38e82d50926de0a42fcd22b",
+   "bytes": 247095
+  },
+  {
+   "id": "fig:h15_chain.png",
+   "clase": "Figura",
+   "ruta": "figuras/h15_chain.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/figure_h15.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H15"
+   ],
+   "sha256": "656220607a0541d059af59755bf28bcfe330d4979b0afb25ebb0ed182fa3af4c",
+   "bytes": 141802
+  },
+  {
+   "id": "fig:h16_guard.png",
+   "clase": "Figura",
+   "ruta": "figuras/h16_guard.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/figure_h16.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H16"
+   ],
+   "sha256": "41d68e08de38472af0c5d662de700581e1b4ad51314180e5fb12c01596f7cc0d",
+   "bytes": 170595
+  },
+  {
+   "id": "fig:h1_exploratory_volume_collapse.png",
+   "clase": "Figura",
+   "ruta": "figuras/h1_exploratory_volume_collapse.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/exploratory_h1.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H1"
+   ],
+   "sha256": "606552ec1d30277f1b63051adc723362325963a19a7cce501ff0d8624a097977",
+   "bytes": 85655
+  },
+  {
+   "id": "fig:h1_segmenter_bias.png",
+   "clase": "Figura",
+   "ruta": "figuras/h1_segmenter_bias.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h1.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H1"
+   ],
+   "sha256": "85c63cc5702ad1a71475833da4ad27c95733d2f52b943fdbf4b16dac8890c7c8",
+   "bytes": 71293
+  },
+  {
+   "id": "fig:h1_topology_collapse_anisotropy.png",
+   "clase": "Figura",
+   "ruta": "figuras/h1_topology_collapse_anisotropy.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h1.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H1"
+   ],
+   "sha256": "2c7d687cd9b80440cf9ccd3ec4b1167c658afc293f1975b56322f1393cbd4d25",
+   "bytes": 61755
+  },
+  {
+   "id": "fig:h1_topology_collapse_shape.png",
+   "clase": "Figura",
+   "ruta": "figuras/h1_topology_collapse_shape.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h1.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H1"
+   ],
+   "sha256": "fb94f0b3321ef96f035356fcc178151135014b1e7479e7a9814af24787ca63fd",
+   "bytes": 70426
+  },
+  {
+   "id": "fig:h1_volume_error.png",
+   "clase": "Figura",
+   "ruta": "figuras/h1_volume_error.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h1.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H1"
+   ],
+   "sha256": "50c87eeb8e38b6c486f5d19fea7a507848b4b7e00ad2f60a2c2c08fc59bfe8dd",
+   "bytes": 88368
+  },
+  {
+   "id": "fig:h2_bias_by_stage.png",
+   "clase": "Figura",
+   "ruta": "figuras/h2_bias_by_stage.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h2.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H2"
+   ],
+   "sha256": "efd7e73e85c0053e6933c5b1996764312397ce81988449c9245fc4dcaa385685",
+   "bytes": 82727
+  },
+  {
+   "id": "fig:h2_coverage_vs_n.png",
+   "clase": "Figura",
+   "ruta": "figuras/h2_coverage_vs_n.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h2.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H2"
+   ],
+   "sha256": "4214ba77c6a42b29099067d1fe6fb6b760bf9a35ef400780fb427b6f92715493",
+   "bytes": 57218
+  },
+  {
+   "id": "fig:h2_irmse_vs_n.png",
+   "clase": "Figura",
+   "ruta": "figuras/h2_irmse_vs_n.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h2.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H2"
+   ],
+   "sha256": "4b5021c5114ced356f31346ed1a050cca7d1e139bd6ffa65a5ab79bdabdd8d96",
+   "bytes": 56213
+  },
+  {
+   "id": "fig:h3_q_frozen_model_new_shapes.png",
+   "clase": "Figura",
+   "ruta": "figuras/h3_q_frozen_model_new_shapes.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h3.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H3, H4"
+   ],
+   "sha256": "78495f80f4d43558de69662a1db3fc3934939dccd747207a98f4e051d46fdd95",
+   "bytes": 79319
+  },
+  {
+   "id": "fig:h4_area_bias_new_shapes.png",
+   "clase": "Figura",
+   "ruta": "figuras/h4_area_bias_new_shapes.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h3.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H3, H4"
+   ],
+   "sha256": "4d2617d3514faa690e56964bd79469a9d12ecc9d0fc71565c5483ef74699ae0e",
+   "bytes": 81982
+  },
+  {
+   "id": "fig:h5_annulus_topology.png",
+   "clase": "Figura",
+   "ruta": "figuras/h5_annulus_topology.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_2d.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H5"
+   ],
+   "sha256": "cb9e7dae3515a6831be2eca0015bfe7512a62ef7714971e6daa08530ce0b72f4",
+   "bytes": 52694
+  },
+  {
+   "id": "fig:h5_hc_error_by_profile.png",
+   "clase": "Figura",
+   "ruta": "figuras/h5_hc_error_by_profile.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_2d.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H5"
+   ],
+   "sha256": "d4be8f94b671495798eb5fdfc13190bb663a59b337d956ec01333def52e2cf62",
+   "bytes": 94375
+  },
+  {
+   "id": "fig:h6_false_green_by_shape.png",
+   "clase": "Figura",
+   "ruta": "figuras/h6_false_green_by_shape.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h6.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H6"
+   ],
+   "sha256": "9c18e0dfb82384e37fad8dd2b21618877c0b018e91785b291fcdd484986d636c",
+   "bytes": 76023
+  },
+  {
+   "id": "fig:h6_lights_by_resolution.png",
+   "clase": "Figura",
+   "ruta": "figuras/h6_lights_by_resolution.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h6.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H6"
+   ],
+   "sha256": "3e6c2c9a0b3953e342bb7821320382089b7af756ffb24d9bd8f67d756becccbd",
+   "bytes": 109007
+  },
+  {
+   "id": "fig:h6_reliability.png",
+   "clase": "Figura",
+   "ruta": "figuras/h6_reliability.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h6.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H6"
+   ],
+   "sha256": "78a47cab02a1388a1daabd9cd5316ff1ddbcf7df0da493849143cb61499609d3",
+   "bytes": 206872
+  },
+  {
+   "id": "fig:h7_cleaning_compound.png",
+   "clase": "Figura",
+   "ruta": "figuras/h7_cleaning_compound.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h7.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H7"
+   ],
+   "sha256": "a67975b6f7dc126c455cbc8564fb4f6695b1e2e1465560d61544b5f97882b2b8",
+   "bytes": 166492
+  },
+  {
+   "id": "fig:h7_harm_ideal.png",
+   "clase": "Figura",
+   "ruta": "figuras/h7_harm_ideal.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h7.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H7"
+   ],
+   "sha256": "e1f0120be12f4b4c02c846b9a0fac6588f725151fa802d2496aaeadf86a01442",
+   "bytes": 87952
+  },
+  {
+   "id": "fig:h8_lights_by_stage.png",
+   "clase": "Figura",
+   "ruta": "figuras/h8_lights_by_stage.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h8.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H8"
+   ],
+   "sha256": "fca78890021ad689a398377336b6e11f8ea97417537df145965f0e4b37b243d2",
+   "bytes": 177701
+  },
+  {
+   "id": "fig:h8_rate_error.png",
+   "clase": "Figura",
+   "ruta": "figuras/h8_rate_error.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h8.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H8"
+   ],
+   "sha256": "a54ee49ae82b1408c0e02b535606d29f77a8314e2cc8c6c61e15b6431f7e5938",
+   "bytes": 60454
+  },
+  {
+   "id": "fig:h9_false_green.png",
+   "clase": "Figura",
+   "ruta": "figuras/h9_false_green.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h9.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H9, H10"
+   ],
+   "sha256": "e8c659b09bba0ca004fcce3e5b795d29fb39d46d674e5df2a0232036faaa5380",
+   "bytes": 69068
+  },
+  {
+   "id": "fig:h9_silent_failures.png",
+   "clase": "Figura",
+   "ruta": "figuras/h9_silent_failures.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/analyze_h9.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": [
+    "H9, H10"
+   ],
+   "sha256": "ac86073240c4e795a9579f8eca0052a132d6b9effeb206734a6db1e65b582519",
+   "bytes": 46065
+  },
+  {
+   "id": "fig:manuscript_fig1_lights.png",
+   "clase": "Figura",
+   "ruta": "figuras/manuscript_fig1_lights.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/figure_manuscript.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "manuscrito",
+   "sha256": "a6484a34e423b592c5b5cb99b483998f37a134880ef0f4d60fbfef4e7980015e",
+   "bytes": 161747
+  },
+  {
+   "id": "fig:manuscript_fig2_signals.png",
+   "clase": "Figura",
+   "ruta": "figuras/manuscript_fig2_signals.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/figure_manuscript.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "manuscrito",
+   "sha256": "c7818fea5e776a1201c6b9965c552d1f2f9518bef565ece4de034eaab57327da",
+   "bytes": 131919
+  },
+  {
+   "id": "fig:manuscript_graphical_abstract.png",
+   "clase": "Figura",
+   "ruta": "figuras/manuscript_graphical_abstract.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/figure_manuscript.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "manuscrito",
+   "sha256": "7ad298256efb3f1c10236cf720f7243dec076a3287f46cbc7a19cdf50e9d0a17",
+   "bytes": 35828
+  },
+  {
+   "id": "fig:trajectory_example.png",
+   "clase": "Figura",
+   "ruta": "figuras/trajectory_example.png",
+   "naturaleza": "Resultado agregado del análisis (gráfica)",
+   "origen": "scripts/figure_trajectory.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "herramienta",
+   "sha256": "013e740b5afa952fab3651dc60c2b6201f5d4a686c0809a494719d3f436ddebf",
+   "bytes": 127543
+  },
+  {
+   "id": "motor:__init__.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/__init__.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/__init__.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "9f8648ad68a0cce4e29bb0106d87944d2b1c74c6638c49e3c1b8a4662be24fa9",
+   "git_blob_sha": "617d4472cf79b0c57180fdff19705389065994d8",
+   "bytes": 62
+  },
+  {
+   "id": "motor:analysis.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/analysis.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/analysis.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "e489b1d841844d6087e12a7019459f6c66eae7e4115260dc8c8ea73786c9dfe9",
+   "git_blob_sha": "291a5040df3f80a2e0a076619b5ea5ad981d758d",
+   "bytes": 10534
+  },
+  {
+   "id": "motor:budget.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/budget.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/budget.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "bd405c424f4e3bd977879b3f9a84fd78c3fc0fdb02819a70106728f778875b6c",
+   "git_blob_sha": "83ce907f98a3c87d6e11218f542879f27db23986",
+   "bytes": 4858
+  },
+  {
+   "id": "motor:certificate.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/certificate.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/certificate.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "3f90067e8ddd56c9f3478f0cdbc106cbe2455fef317c2bbb2ad189c10679f429",
+   "git_blob_sha": "ab500dd435c461291bf011f777ee9e3735ede1e1",
+   "bytes": 6023
+  },
+  {
+   "id": "motor:certsweep.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/certsweep.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/certsweep.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "4877704fb9c631709cd4ed72f7b3fc7693aa2a450c15f0db4043943c80fc4d45",
+   "git_blob_sha": "c764ab1ac235c1265720474b364dc171c5dc4c0a",
+   "bytes": 3157
+  },
+  {
+   "id": "motor:demo_runs.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/demo_runs.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/demo_runs.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "920003ff747060dfe935f33be00bbc4a99ebdcccec4b3af8d3f010df0b665546",
+   "git_blob_sha": "adc3856be085a7afcfb26aeefd2e75e4e2af29e7",
+   "bytes": 19593
+  },
+  {
+   "id": "motor:domain.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/domain.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/domain.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "a64e175cd1823a00f68ed665360004d0f8949f4d13de163f90346ab7f57d7ba4",
+   "git_blob_sha": "8ca3239d646657d65f248e04de03f7b7f1028774",
+   "bytes": 4346
+  },
+  {
+   "id": "motor:experiment.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/experiment.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/experiment.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "59dd9928311968bbb0edf02520a0815eab6c2a619ac7b63054ce5be99c85d9a1",
+   "git_blob_sha": "da61676fdeab64dd1adef295beeb240c1a4d5daa",
+   "bytes": 5693
+  },
+  {
+   "id": "motor:formats.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/formats.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/formats.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "4d4a809476ff7c29eea2ace452dfcff44411496f007b18b5338980c2e41a71b8",
+   "git_blob_sha": "856259fc6604400ff9bb459f9d2c04d82c82524b",
+   "bytes": 11224
+  },
+  {
+   "id": "motor:imaging.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/imaging.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/imaging.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "9fc59030fd6cc472c603229bed00e030a017d3a7bdb6529e876c1a14320cd5af",
+   "git_blob_sha": "2da60bf998a0ac3aace3b02d902ebc40582d939b",
+   "bytes": 8131
+  },
+  {
+   "id": "motor:measure.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/measure.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/measure.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "8fee77199a0094de7c0c54ff7e4306525dd88c86fda289de17a3173b1f502e4a",
+   "git_blob_sha": "88853a92ebcd167507da6387257b10f64ac3b414",
+   "bytes": 5250
+  },
+  {
+   "id": "motor:phantoms.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/phantoms.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/phantoms.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "00bab3764b2597c18542d13141306f2162ab3e29d6723f8c1242afd9befe7970",
+   "git_blob_sha": "b9c8b6120974b9f3a232f47b9626be059f603efb",
+   "bytes": 11296
+  },
+  {
+   "id": "motor:provenance.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/provenance.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/provenance.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "dec2212b15475621160d3879c8853b9028a4e21011090127b287da4706d970ba",
+   "git_blob_sha": "05fb314ccd1e60519725ab552a7c3ff77e05fbd8",
+   "bytes": 3867
+  },
+  {
+   "id": "motor:scaleaxis.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/scaleaxis.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/scaleaxis.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "80b62891fe371b520899ad5290c9ec3e76cd81989601f27ca20886157266b4a9",
+   "git_blob_sha": "f190b26f0a31616711947b3c91ab0128520fc2c1",
+   "bytes": 5613
+  },
+  {
+   "id": "motor:segment.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/segment.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/segment.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "aa2164ae1b3340164cdfabd27f87a5ad384b1ac7d5743ac61496a1e654b79eeb",
+   "git_blob_sha": "4b4ac396d31320daa5158733b122e67c139d81cd",
+   "bytes": 4337
+  },
+  {
+   "id": "motor:series.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/series.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/series.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "edf42ff1ef0d25b3aa063650f44780abeecde5959769b76784069632ff696984",
+   "git_blob_sha": "c232d5bb2b21b165f3ec1b1583b711f71edff4ef",
+   "bytes": 7778
+  },
+  {
+   "id": "motor:topology.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/topology.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/topology.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "558db5245280cbcee3dd0704f7b5a216e785934f8ef8d5abc0770b6cced1e1d8",
+   "git_blob_sha": "5f6f8d8eb8665df769a39468a5979b2d90e37d3e",
+   "bytes": 2244
+  },
+  {
+   "id": "motor:topomargin.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/topomargin.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/topomargin.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "cf4d827f6c0890d32a84cda11719d02f1b3b2fd3e1aadf485d4f006fb9bd9763",
+   "git_blob_sha": "4ad918a2e99fc2166ce58d61f8a031ac6e9eaedd",
+   "bytes": 8219
+  },
+  {
+   "id": "motor:traj4d.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/traj4d.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/traj4d.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "4521f46a52150f4046a757f2160320bd79f92c8775e30c762d3299d365e10f54",
+   "git_blob_sha": "a3294215823a84ebe167e4f5101eb7ba42edd6dd",
+   "bytes": 6767
+  },
+  {
+   "id": "motor:twod.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/twod.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/twod.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "9808250a57635e6a37be2fdefc654e6ed335d6b3e8ca3a2da73adaa05b6a93e5",
+   "git_blob_sha": "11c59b78a6718258c2909a2b8e0201ce284e628c",
+   "bytes": 15703
+  },
+  {
+   "id": "motor:weblab.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/weblab.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/weblab.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "4fe055c9412ea2c65ec2413848d28d6325bf7ac9c37d38ff3562954d71794498",
+   "git_blob_sha": "682fdc22e1df11ae66b59fca56801821ee9d9f13",
+   "bytes": 31326
+  },
+  {
+   "id": "motor:frozen/h9_frozen.json",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/frozen/h9_frozen.json",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/frozen/h9_frozen.json",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "7e5a7b2fe3ca3d9385971acca87ac022edf4c9883ea745e533c1ee4d18156a1c",
+   "git_blob_sha": "f7a91c3237beeb1d75e055af9550a75aab8d3be8",
+   "bytes": 10368
+  },
+  {
+   "id": "nih3d:3DPX-016955",
+   "clase": "Modelo 3D de terceros",
+   "ruta": "assets/geodata.js (malla simplificada)",
+   "naturaleza": "Segmentación de un embrión real, estadio de Carnegie 12 (Carnegie Collection), simplificada por scripts/build_embryo_models.py",
+   "origen": "https://3d.nih.gov/entries/3DPX-016955/3.01",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "usado_en": "atlas",
+   "sha256": "a9df4b8de5879b897397ef10bee211d87263ccf2c7ed26d12104731285138164",
+   "sha256_de": "archivo original descargado de NIH 3D"
+  },
+  {
+   "id": "nih3d:3DPX-016954",
+   "clase": "Modelo 3D de terceros",
+   "ruta": "assets/geodata.js (malla simplificada)",
+   "naturaleza": "Segmentación de un embrión real, estadio de Carnegie 14 (Carnegie Collection), simplificada por scripts/build_embryo_models.py",
+   "origen": "https://3d.nih.gov/entries/3DPX-016954/3.02",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "usado_en": "atlas",
+   "sha256": "6c84b36a119d16082095b5518fa0c345a1a6102ec9e6c4a573f3a4fda4028ea9",
+   "sha256_de": "archivo original descargado de NIH 3D"
+  },
+  {
+   "id": "nih3d:3DPX-016953",
+   "clase": "Modelo 3D de terceros",
+   "ruta": "assets/geodata.js (malla simplificada)",
+   "naturaleza": "Segmentación de un embrión real, estadio de Carnegie 16 (Carnegie Collection), simplificada por scripts/build_embryo_models.py",
+   "origen": "https://3d.nih.gov/entries/3DPX-016953/3.02",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "usado_en": "atlas",
+   "sha256": "88a3a5b0995cbc0041a5b425319b79c313fc9f559c43999ff565a0f5c7d8a5cf",
+   "sha256_de": "archivo original descargado de NIH 3D"
+  },
+  {
+   "id": "nih3d:3DPX-016952",
+   "clase": "Modelo 3D de terceros",
+   "ruta": "assets/geodata.js (malla simplificada)",
+   "naturaleza": "Segmentación de un embrión real, estadio de Carnegie 18 (Carnegie Collection), simplificada por scripts/build_embryo_models.py",
+   "origen": "https://3d.nih.gov/entries/3DPX-016952/3.03",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "usado_en": "atlas",
+   "sha256": "1528e64aebbce463bc3ba32fa2e68172a75a854a35ca87025b628cc317abf9f6",
+   "sha256_de": "archivo original descargado de NIH 3D"
+  },
+  {
+   "id": "nih3d:3DPX-016951",
+   "clase": "Modelo 3D de terceros",
+   "ruta": "assets/geodata.js (malla simplificada)",
+   "naturaleza": "Segmentación de un embrión real, estadio de Carnegie 20 (Carnegie Collection), simplificada por scripts/build_embryo_models.py",
+   "origen": "https://3d.nih.gov/entries/3DPX-016951/3.02",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "usado_en": "atlas",
+   "sha256": "82f8eb16cb747efb46d4c70c72838c8ac3f0a23deee12372c4eb75c46cb96b38",
+   "sha256_de": "archivo original descargado de NIH 3D"
+  },
+  {
+   "id": "nih3d:3DPX-016950",
+   "clase": "Modelo 3D de terceros",
+   "ruta": "assets/geodata.js (malla simplificada)",
+   "naturaleza": "Segmentación de un embrión real, estadio de Carnegie 23 (Carnegie Collection), simplificada por scripts/build_embryo_models.py",
+   "origen": "https://3d.nih.gov/entries/3DPX-016950/3.02",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "usado_en": "atlas",
+   "sha256": "4602d29f486658f0894ea4bf845c8636e55ceacfdf33d79b301b7dc45e8c7098",
+   "sha256_de": "archivo original descargado de NIH 3D"
+  },
+  {
+   "id": "conceptual:cigoto",
+   "clase": "Modelo 3D conceptual",
+   "ruta": "assets/geodata.js (portal/models/early_conceptual.json)",
+   "naturaleza": "Modelo conceptual procedimental, estadio de Carnegie 1; no es una reconstrucción de datos",
+   "origen": "scripts/build_early_models.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "atlas",
+   "caras": 2416
+  },
+  {
+   "id": "conceptual:2-celulas",
+   "clase": "Modelo 3D conceptual",
+   "ruta": "assets/geodata.js (portal/models/early_conceptual.json)",
+   "naturaleza": "Modelo conceptual procedimental, estadio de Carnegie 2; no es una reconstrucción de datos",
+   "origen": "scripts/build_early_models.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "atlas",
+   "caras": 1448
+  },
+  {
+   "id": "conceptual:4-celulas",
+   "clase": "Modelo 3D conceptual",
+   "ruta": "assets/geodata.js (portal/models/early_conceptual.json)",
+   "naturaleza": "Modelo conceptual procedimental, estadio de Carnegie 2; no es una reconstrucción de datos",
+   "origen": "scripts/build_early_models.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "atlas",
+   "caras": 2088
+  },
+  {
+   "id": "conceptual:8-celulas",
+   "clase": "Modelo 3D conceptual",
+   "ruta": "assets/geodata.js (portal/models/early_conceptual.json)",
+   "naturaleza": "Modelo conceptual procedimental, estadio de Carnegie 2; no es una reconstrucción de datos",
+   "origen": "scripts/build_early_models.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "atlas",
+   "caras": 3368
+  },
+  {
+   "id": "conceptual:morula",
+   "clase": "Modelo 3D conceptual",
+   "ruta": "assets/geodata.js (portal/models/early_conceptual.json)",
+   "naturaleza": "Modelo conceptual procedimental, estadio de Carnegie 2; no es una reconstrucción de datos",
+   "origen": "scripts/build_early_models.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "atlas",
+   "caras": 2088
+  },
+  {
+   "id": "conceptual:blastocisto",
+   "clase": "Modelo 3D conceptual",
+   "ruta": "assets/geodata.js (portal/models/early_conceptual.json)",
+   "naturaleza": "Modelo conceptual procedimental, estadio de Carnegie 3; no es una reconstrucción de datos",
+   "origen": "scripts/build_early_models.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "atlas",
+   "caras": 2736
+  },
+  {
+   "id": "ext:pyodide",
+   "clase": "Biblioteca externa",
+   "ruta": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/",
+   "naturaleza": "Intérprete de Python en WebAssembly que ejecuta el motor en el navegador (solo en el laboratorio)",
+   "origen": "Proyecto Pyodide",
+   "licencia": "MPL-2.0 (según el proveedor)",
+   "licencia_url": "https://github.com/pyodide/pyodide/blob/main/LICENSE",
+   "usado_en": "laboratorio"
+  },
+  {
+   "id": "ext:fuentes",
+   "clase": "Tipografía externa",
+   "ruta": "https://fonts.googleapis.com (Bricolage Grotesque, Source Serif 4, JetBrains Mono)",
+   "naturaleza": "Tipografías de la interfaz; con fuentes del sistema como respaldo",
+   "origen": "Google Fonts",
+   "licencia": "SIL Open Font License 1.1 (según el proveedor)",
+   "licencia_url": "https://fonts.google.com/attribution",
+   "usado_en": "todas las páginas"
+  }
+ ]
+}
