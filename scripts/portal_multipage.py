@@ -129,7 +129,9 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
     s = re.sub(r"<title>GEOVIDA</title>\n", "\n".join(head) + "\n" + route + "\n", s, count=1)
     s = re.sub(r'<meta name="description" content="Geometría de la Vida: portal[^"]*">\n', "", s, count=1)
     s = re.sub(r'<meta name="claude:search" content="[^"]*">\n', "", s, count=1)   # solo para el artefacto de claude.ai
-    return s
+    # La plantilla no lleva <!doctype> ni <html> porque el artefacto de claude.ai los añade al publicar. Sin ellos el
+    # navegador entra en modo de compatibilidad (quirks) y los lectores de pantalla no conocen el idioma.
+    return '<!doctype html>\n<html lang="es">\n' + s
 
 
 def export(out: Path, base_url: str | None = None) -> dict:

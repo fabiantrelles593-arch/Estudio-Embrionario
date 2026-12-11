@@ -654,8 +654,12 @@ def passages(catalog: dict, studies: list[dict], extended: bool = True) -> list[
 
 # --- Legal --------------------------------------------------------------------------------------------------
 
-def md_block(md: str) -> str:
+def md_block(md: str, shift: int = 1) -> str:
+    """Markdown sencillo a HTML. Los títulos bajan un nivel (# → h2), porque la página ya tiene su h1. Los bloques
+    de código entre ``` se copian tal cual dentro de <pre><code>: sin esto, un comentario de shell («# …») se
+    convertía en un título."""
     out, para, lst = [], [], None
+    code = None
 
     def end_para():
         if para:
@@ -671,6 +675,20 @@ def md_block(md: str) -> str:
 
     quote = []
     for line in md.splitlines() + [""]:
+        if code is not None:
+            if line.strip().startswith("```"):
+                out.append("<pre><code>" + html.escape("\n".join(code)) + "</code></pre>")
+                code = None
+            else:
+                code.append(line)
+            continue
+        if line.strip().startswith("```"):
+            end_para(); end_list()
+            if quote:
+                out.append("<blockquote><p>" + pb.md_inline(" ".join(quote)) + "</p></blockquote>")
+                quote = []
+            code = []
+            continue
         if line.startswith(">"):
             end_para(); end_list()
             quote.append(line.lstrip("> ").rstrip())
@@ -683,7 +701,7 @@ def md_block(md: str) -> str:
         m_ol = re.match(r"^\d+\. (.+)", line)
         if h:
             end_para(); end_list()
-            n = len(h.group(1))
+            n = len(h.group(1)) + shift
             out.append(f"<h{n}>{pb.md_inline(h.group(2))}</h{n}>")
         elif m_ul or m_ol:
             end_para()
@@ -776,7 +794,7 @@ def build_data() -> dict:
         "factors": FACTORS, "mtText": mt_text(studies), "lines": lines(studies),
         "studies": studies_payload(studies), "registry": registry_payload(studies), "embryos": embryo_payload(), "early": early_payload(), "catalog": catalog["conjuntos"], "refs": refs_payload(),
         "passages": passages(catalog, studies), "abstainC": ABSTAIN_C,
-        "legal": md_block((ROOT / "docs" / "portal" / "LEGAL_BORRADORES.md").read_text(encoding="utf-8")),
+        "legal": md_block((ROOT / "docs" / "portal" / "LEGAL_BORRADORES.md").read_text(encoding="utf-8"), shift=0),   # sin cabecera propia: su # es el h1
         "methods": md_block((ROOT / "docs" / "METODOS.md").read_text(encoding="utf-8")),
         "demo": demo_payload(),
         "figures": figures_payload(), "algorithms": algorithms_payload(), "assets": assets_payload(),

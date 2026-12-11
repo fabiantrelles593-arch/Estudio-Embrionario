@@ -153,6 +153,58 @@ def test_asset_registry_lists_every_asset_and_figures_load(site, browser):
     ctx.close()
 
 
+# Comprobaciones de estructura en la página ya dibujada (con el contenido que pone JavaScript). No mide el contraste:
+# eso lo hace tests/test_portal_accesibilidad.py sobre los colores de la plantilla.
+A11Y = """() => {
+  const vis = e => { const r = e.getBoundingClientRect(); return (r.width > 0 || r.height > 0) && !e.closest('[hidden]'); };
+  const name = e => (e.getAttribute('aria-label') || '').trim() || (e.textContent || '').trim()
+    || (e.getAttribute('title') || '').trim() || [...e.querySelectorAll('img[alt]')].map(i => i.alt).join('').trim();
+  const P = [];
+  if (document.compatMode !== 'CSS1Compat') P.push('modo de compatibilidad (falta <!doctype>)');
+  if (document.documentElement.lang !== 'es') P.push('sin lang="es"');
+  if (!document.title.trim() || /·\\s*$/.test(document.title)) P.push('título vacío: ' + document.title);
+  if (!document.querySelector('a.skip[href="#main"]') || !document.getElementById('main')) P.push('sin enlace de salto');
+  const h1 = [...document.querySelectorAll('h1')].filter(vis);
+  if (h1.length !== 1) P.push('h1 visibles: ' + h1.length);
+  let prev = 0;
+  [...document.querySelectorAll('main h1, main h2, main h3, main h4')].filter(h => vis(h) || h.classList.contains('sr')).forEach(h => {
+    const l = +h.tagName[1]; if (prev && l > prev + 1) P.push('salto de ' + h.tagName + ': ' + h.textContent.trim().slice(0, 40)); prev = l; });
+  document.querySelectorAll('img:not([alt])').forEach(i => P.push('imagen sin alt: ' + i.getAttribute('src')));
+  [...document.querySelectorAll('button, a[href]')].filter(vis).filter(e => !name(e)).forEach(e => P.push('control sin nombre: ' + e.outerHTML.slice(0, 80)));
+  [...document.querySelectorAll('input, select, textarea')].filter(e => e.type !== 'hidden' && vis(e))
+    .filter(e => !(e.labels && e.labels.length) && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby'))
+    .forEach(e => P.push('campo sin etiqueta: #' + e.id));
+  const ids = {}; document.querySelectorAll('[id]').forEach(e => ids[e.id] = (ids[e.id] || 0) + 1);
+  Object.entries(ids).filter(([, n]) => n > 1).forEach(([k]) => P.push('id repetido: ' + k));
+  [...document.querySelectorAll('canvas')].filter(vis)
+    .filter(c => !c.getAttribute('aria-label') && c.getAttribute('aria-hidden') !== 'true' && !(c.closest('figure') && c.closest('figure').querySelector('figcaption')))
+    .forEach(c => P.push('lienzo sin descripción en ' + c.parentElement.className));
+  return P;
+}"""
+
+
+def test_every_page_has_a_sound_accessible_structure(site, browser):
+    base, views = site
+    problems = []
+    for v in views:
+        ctx, page, _, _ = _open(browser, base + _path(v))
+        problems += [f"{v}: {p}" for p in page.evaluate(A11Y)]
+        ctx.close()
+    assert not problems, "\n".join(problems)
+
+
+def test_the_study_page_without_a_study_lists_every_study(site, browser):
+    base, _ = site
+    ctx, page, errors, _ = _open(browser, base + "estudio/")
+    assert page.locator("#fBody h1").inner_text() == "Fichas de estudio"
+    n = page.locator(".study-index li").count()
+    assert n == len(__import__("json").loads((ROOT / "portal" / "estudios.json").read_text(encoding="utf-8"))["estudios"])
+    page.locator(".study-index a").first.click()
+    assert page.locator("#fBody h1").count() == 1 and page.locator(".study-index").count() == 0
+    assert not errors, errors
+    ctx.close()
+
+
 @pytest.mark.skipif(not PYODIDE, reason="necesita red para descargar Pyodide; se activa con GEOVIDA_E2E_PYODIDE=1")
 def test_lab_loads_the_real_engine_and_passes_parity_under_the_csp(site, browser):
     base, _ = site

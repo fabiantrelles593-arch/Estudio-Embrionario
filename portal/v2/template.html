@@ -23,13 +23,13 @@
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
   --void:#f3f6fb; --deep:#e7edf6; --panel:#ffffff; --raise:#eef3fa;
   --paper:#0c1526; --mineral:#4b5a73; --line:rgba(25,45,80,.15);
-  --signal:#0b8a78; --lumen:#1f5cbc; --violet:#6747d6;
-  --ok:#14834a; --warn:#9a6300; --bad:#bf3434; --glow:rgba(11,138,120,.10); color-scheme:light}}
+  --signal:#077566; --lumen:#1f5cbc; --violet:#6747d6;
+  --ok:#10703d; --warn:#8a5800; --bad:#bf3434; --glow:rgba(7,117,102,.10); color-scheme:light}}
 :root[data-theme="light"]{
   --void:#f3f6fb; --deep:#e7edf6; --panel:#ffffff; --raise:#eef3fa;
   --paper:#0c1526; --mineral:#4b5a73; --line:rgba(25,45,80,.15);
-  --signal:#0b8a78; --lumen:#1f5cbc; --violet:#6747d6;
-  --ok:#14834a; --warn:#9a6300; --bad:#bf3434; --glow:rgba(11,138,120,.10); color-scheme:light}
+  --signal:#077566; --lumen:#1f5cbc; --violet:#6747d6;
+  --ok:#10703d; --warn:#8a5800; --bad:#bf3434; --glow:rgba(7,117,102,.10); color-scheme:light}
 :root[data-theme="dark"]{
   --void:#070b14; --deep:#0c1426; --panel:#101a2f; --raise:#16233d;
   --paper:#e9eff8; --mineral:#8d9ab1; --line:rgba(141,154,177,.20);
@@ -229,13 +229,17 @@ dl.kv dd{margin:0; min-width:0; overflow-wrap:anywhere}
 
 /* legal */
 .doc{display:grid; grid-template-columns:14rem minmax(0,1fr); gap:2rem}
-@media (max-width:860px){.doc{grid-template-columns:minmax(0,1fr)}}
 .doc nav{position:sticky; top:calc(env(safe-area-inset-top,0px) + 76px); align-self:start; display:grid; gap:.25rem; font:500 .88rem var(--f-display)}
 .doc nav button{background:none; border:0; color:var(--mineral); text-align:left; cursor:pointer; padding:.35rem 0; min-height:2.4rem; font:inherit}
 .doc nav button:hover{color:var(--signal)}
+@media (max-width:860px){.doc{grid-template-columns:minmax(0,1fr)} .doc nav{position:static}}   /* en una columna, el índice fijo tapaba el texto */
 .mdx{display:grid; grid-template-columns:minmax(0,1fr); gap:.9rem; max-width:72ch; min-width:0}
 .mdx pre{overflow-x:auto; max-width:100%} .mdx code{overflow-wrap:anywhere}
-.mdx h1{font-size:var(--s3)} .mdx h2{font-size:var(--s2); margin-top:1.4rem}
+.mdx h1{font-size:var(--s3)} .mdx h2{font-size:var(--s3)} #legalBody h2{font-size:var(--s2); margin-top:1.4rem} .mdx h3{font-size:var(--s2); margin-top:1.4rem} .mdx h4{font-size:var(--s1)}
+.study-index{list-style:none; padding:0; margin:0; display:grid; gap:.45rem} .study-index li{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.sr{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+.skip{position:absolute; left:.8rem; top:-3rem; z-index:50; background:var(--signal); color:var(--void); padding:.55rem .9rem; border-radius:var(--r); font:600 .9rem var(--f-display); text-decoration:none}
+.skip:focus{top:calc(.6rem + env(safe-area-inset-top,0px)); color:var(--void)}
 .mdx blockquote{margin:0; border-left:2px solid var(--warn); padding-left:1rem; color:var(--mineral)}
 .mdx ul,.mdx ol{padding-left:1.2rem; margin:0; display:grid; gap:.35rem}
 
@@ -445,6 +449,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
 @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important; scroll-behavior:auto!important}}
 </style>
 
+<a class="skip" href="#main">Saltar al contenido</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="GEOVIDA, inicio">
@@ -809,6 +814,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <p class="lede">El estado de cada motor sale de los resultados del repositorio. Los escalones encendidos son los que tienen evidencia; la etiqueta da su clase.</p>
       <div class="statusline" id="clsLegend"></div>
     </div>
+    <h2 class="sr">Motores y laboratorios</h2>
     <div class="labgrid" id="allEngines"></div>
   </div>
 </section>
@@ -1201,6 +1207,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <p class="eyebrow">Research Frontiers</p>
       <h1>Nueve líneas, con sus resultados negativos incluidos.</h1>
     </div>
+    <h2 class="sr">Líneas de investigación</h2>
     <div class="lines" id="lines"></div>
   </div>
 </section>
@@ -1370,6 +1377,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <p class="lede">El portal no aloja datos. Cada conjunto se descarga de su fuente oficial y conserva sus condiciones de uso. Los marcados «sin licencia declarada» solo se usan en local.</p>
     </div>
     <div class="filters"><input type="search" id="dsq" placeholder="Buscar por especie, modalidad o licencia" aria-label="Buscar conjuntos"><span class="muted mono" id="dsn"></span></div>
+    <h2 class="sr">Conjuntos de datos</h2>
     <div class="cards" id="dsCards" style="margin-top:1rem"></div>
   </div>
 </section>
@@ -1482,6 +1490,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <h1>Dónde está GEOVIDA hoy y qué haría falta para llegar a la clínica.</h1>
       <p class="lede">GEOVIDA aspira a contribuir, a largo plazo, a herramientas con utilidad biomédica. Hoy es una plataforma de investigación y educación: ningún resultado es diagnóstico y el software no es un dispositivo médico.</p>
     </div>
+    <h2 class="sr">Etapas</h2>
     <div class="roadmap">
       <article class="ds">
         <p class="eyebrow">Estado actual · 9 dic 2026</p>
@@ -1575,6 +1584,12 @@ const VIEWS = $$("[data-view]").map(v => v.dataset.view).filter(v => v !== "estu
 const REG = D.registry, REG_BY_SLUG = Object.fromEntries(REG.estudios.map(r => [r.slug, r]));
 const MOTOR_NAME = {"2d": "Motor 2D", "3d": "Motor 3D", "4d": "Motor 4D", "5d": "Motor 5D", cert: "Motor X · Fiabilidad", mt: "MORPHO-TRACE"};
 const stBadge = k => `<span class="st-badge st-${esc(k)}" title="${esc(REG.estados[k][1])}">${esc(REG.estados[k][0])}</span>`;
+function renderStudyIndex() {
+  $("#fCrumb").textContent = "Fichas de estudio";
+  $("#fBody").innerHTML = `<div class="pagehead"><p class="eyebrow">Estudios</p><h1>Fichas de estudio</h1>
+    <p class="lede">Elija un estudio para ver su pregunta, su preregistro, su resultado y su evidencia visual. La lista con filtros por estado está en <a href="#evidencia">Evidencia</a>.</p></div>
+    <h2 class="sr">Todos los estudios</h2><ul class="study-index">${REG.estudios.map(r => `<li><a href="#${esc(r.slug)}"><span class="mono">${esc(r.id)}</span> · ${esc(r.nombre)}</a> ${stBadge(r.estado)}</li>`).join("")}</ul>`;
+}
 function renderStudy(r) {
   $("#fCrumb").textContent = r.id;
   const eng = D.engines[r.motor] ? `<a href="#${D.engines[r.motor].route}">${esc(MOTOR_NAME[r.motor])}</a>` : esc(MOTOR_NAME[r.motor] || r.motor);
@@ -1634,6 +1649,7 @@ function route() {
   let anchor = null;
   if (h.startsWith("e-") && REG_BY_SLUG[h]) { renderStudy(REG_BY_SLUG[h]); h = "estudio"; }
   else if (!VIEWS.includes(h)) { anchor = h; h = window.GEO_PAGE || "inicio"; }
+  if (h === "estudio" && !$("#fBody").children.length) renderStudyIndex();   // /estudio/ sin ficha elegida: índice, no una página vacía
   $$("[data-view]").forEach(v => v.hidden = v.dataset.view !== h);
   $$(".nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h) || a.removeAttribute("aria-current"));
   $$(".nav a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -2117,7 +2133,7 @@ inits["geovida-ai"] = function () {
 /* ---------- legal ---------- */
 inits.metodos = function () {
   $("#metBody").innerHTML = D.methods;
-  const hs = $$("h2", $("#metBody")); $("#metToc").innerHTML = hs.map((h, i) => `<button data-i="${i}">${esc(h.textContent)}</button>`).join("");
+  const hs = $$("h3", $("#metBody")); $("#metToc").innerHTML = hs.map((h, i) => `<button data-i="${i}">${esc(h.textContent)}</button>`).join("");
   $("#metToc").addEventListener("click", e => { const b = e.target.closest("button"); if (b) hs[+b.dataset.i].scrollIntoView({behavior: RM ? "auto" : "smooth"}); });
 };
 
@@ -2141,7 +2157,7 @@ inits.algoritmos = function () {
 
 inits.reproducibilidad = function () {
   $("#rpBody").innerHTML = D.reproduction || "";
-  const hs = $$("h2", $("#rpBody")); $("#rpToc").innerHTML = hs.map((h, i) => `<button data-i="${i}">${esc(h.textContent)}</button>`).join("");
+  const hs = $$("h3", $("#rpBody")); $("#rpToc").innerHTML = hs.map((h, i) => `<button data-i="${i}">${esc(h.textContent)}</button>`).join("");
   $("#rpToc").addEventListener("click", e => { const b = e.target.closest("button"); if (b) hs[+b.dataset.i].scrollIntoView({behavior: RM ? "auto" : "smooth"}); });
   $("#rpFigs").innerHTML = FIGS.filter(f => f.grupo !== "estudio").map(figHTML).join(""); fillFigures($("#rpFigs"));
   const AS = (D.assets || {}).activos || [];
@@ -2364,8 +2380,8 @@ inits["motor-4d"].real = function () {
     <p style="font-size:.9rem">${f.doc ? `<a href="${esc(f.doc)}" target="_blank" rel="noopener">Documento de resultados</a> · ` : ""}<a href="#${esc(f.route)}">${esc(f.routeName)}</a></p></div></article>`).join("");
   F.forEach(async (f, i) => {
     const box = $("#fv" + i);
-    if (f.vis === "hc18") { const r = runsOf("motor2d.hc18").find(r => DEMO.assets[r.id] && DEMO.assets[r.id].img); if (!r) return; const a = DEMO.assets[r.id], im = await loadImg(a.img), cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d"); c.drawImage(im, 0, 0); polys(c, a.ref || [], [1, 1, 0, 0], css("--warn"), [6, 4]); polys(c, a.mask || [], [1, 1, 0, 0], css("--signal")); box.appendChild(cv); box.insertAdjacentHTML("beforeend", `<p class="label" style="position:absolute; left:.6rem; bottom:.4rem; margin:0; font-size:.78rem; background:var(--panel); padding:.2rem .45rem; border-radius:3px">HC18 · contorno del motor y anotación del conjunto</p>`); }
-    if (f.vis === "qiu") { const r = runsOf("motor3d.qiu2021").find(r => DEMO.assets[r.id] && DEMO.assets[r.id].planes); if (!r) return; const pl = DEMO.assets[r.id].planes.sagital, im = await loadImg(pl.img), cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d"); c.drawImage(im, 0, 0); polys(c, pl.mask, [1, 1, 0, 0], css("--signal")); box.appendChild(cv); box.insertAdjacentHTML("beforeend", `<p class="label" style="position:absolute; left:.6rem; bottom:.4rem; margin:0; font-size:.78rem; background:var(--panel); padding:.2rem .45rem; border-radius:3px">Corte sagital real con el contorno de la máscara publicada</p>`); }
+    if (f.vis === "hc18") { const r = runsOf("motor2d.hc18").find(r => DEMO.assets[r.id] && DEMO.assets[r.id].img); if (!r) return; const a = DEMO.assets[r.id], im = await loadImg(a.img), cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d"); c.drawImage(im, 0, 0); polys(c, a.ref || [], [1, 1, 0, 0], css("--warn"), [6, 4]); polys(c, a.mask || [], [1, 1, 0, 0], css("--signal")); cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Imagen de ecografía del conjunto HC18 con el contorno del motor y la anotación del conjunto"); box.appendChild(cv); box.insertAdjacentHTML("beforeend", `<p class="label" style="position:absolute; left:.6rem; bottom:.4rem; margin:0; font-size:.78rem; background:var(--panel); padding:.2rem .45rem; border-radius:3px">HC18 · contorno del motor y anotación del conjunto</p>`); }
+    if (f.vis === "qiu") { const r = runsOf("motor3d.qiu2021").find(r => DEMO.assets[r.id] && DEMO.assets[r.id].planes); if (!r) return; const pl = DEMO.assets[r.id].planes.sagital, im = await loadImg(pl.img), cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; const c = cv.getContext("2d"); c.drawImage(im, 0, 0); polys(c, pl.mask, [1, 1, 0, 0], css("--signal")); cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Corte sagital real con el contorno de la máscara publicada"); box.appendChild(cv); box.insertAdjacentHTML("beforeend", `<p class="label" style="position:absolute; left:.6rem; bottom:.4rem; margin:0; font-size:.78rem; background:var(--panel); padding:.2rem .45rem; border-radius:3px">Corte sagital real con el contorno de la máscara publicada</p>`); }
   });
 })();
 
@@ -2759,7 +2775,7 @@ function galleryItems() {
 async function renderGallery(el, filter) {
   const items = galleryItems().filter(it => !filter || it.org === filter);
   if (!items.length) { el.innerHTML = `<p class="muted">${DEMO ? "Sin muestras de este organismo." : "Esta copia se generó sin las ejecuciones locales del motor."}</p>`; return; }
-  el.innerHTML = items.map((it, i) => `<a class="gcard" href="#${it.route}"><canvas data-g="${i}" width="400" height="300"></canvas><span class="gt">${esc(it.name)}</span><dl class="kv">${it.meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></a>`).join("");
+  el.innerHTML = items.map((it, i) => `<a class="gcard" href="#${it.route}"><canvas data-g="${i}" width="400" height="300" aria-hidden="true"></canvas><span class="gt">${esc(it.name)}</span><dl class="kv">${it.meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></a>`).join("");
   for (const [i, it] of items.entries()) { const cv = el.querySelector(`[data-g="${i}"]`), im = await loadImg(it.img), c = cv.getContext("2d"); const s = Math.min(cv.width / im.width, cv.height / im.height), ox = (cv.width - im.width * s) / 2, oy = (cv.height - im.height * s) / 2;
     c.fillStyle = "#000"; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(im, ox, oy, im.width * s, im.height * s); for (const [poly, col] of it.contours) polys(c, poly, [s, s, ox, oy], col); }
 }
