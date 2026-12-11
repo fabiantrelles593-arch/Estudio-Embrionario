@@ -1,0 +1,165 @@
+"""Recorrido de extremo a extremo del sitio público en un navegador de verdad (Chromium con Playwright).
+
+El sitio se construye con scripts/portal_multipage.py y se sirve con scripts/serve_headers.py, que aplica `_headers`
+como Netlify: todas las páginas se prueban con su política de contenido (CSP) activa.
+
+- Cada página carga sin errores de JavaScript ni violaciones de la CSP, en escritorio y en un teléfono (375 px),
+  y sin desplazamiento horizontal.
+- La primera semana en 3D dibuja el modelo y cambia de paso.
+- La página Reproducibilidad muestra el registro de activos y sus figuras cargan.
+- Con ``GEOVIDA_E2E_PYODIDE=1`` (trabajo «navegador» de la integración continua), el laboratorio descarga Pyodide,
+  carga el motor y pasa la prueba de paridad con CPython. Necesita red (unos 47 MiB de cdn.jsdelivr.net).
+
+Se omite si no hay Playwright o Chromium, salvo con ``GEOVIDA_REQUIRE_BROWSER=1``: entonces falla.
+No sustituye una revisión visual ni una prueba con usuarios."""
+import importlib.util
+import os
+import threading
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+REQUIRE = os.environ.get("GEOVIDA_REQUIRE_BROWSER") == "1"
+PYODIDE = os.environ.get("GEOVIDA_E2E_PYODIDE") == "1"
+if REQUIRE:
+    import playwright.sync_api as sync_api
+else:
+    sync_api = pytest.importorskip("playwright.sync_api")
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory):
+    """Sitio construido y servido en 127.0.0.1 con sus cabeceras; devuelve (url base, nombres de las vistas)."""
+    import functools
+    import http.server
+
+    out = tmp_path_factory.mktemp("e2e")
+    info = _load("portal_multipage").export(out, None)
+    sh = _load("serve_headers")
+    sh.Handler.rules = sh.parse_headers((out / "_headers").read_text(encoding="utf-8"))
+    sh.Handler.log_message = lambda *a: None
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(sh.Handler, directory=str(out)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}/", info["views"]
+    srv.shutdown()
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_api.sync_playwright() as p:
+        try:
+            b = p.chromium.launch()
+        except Exception as e:                              # pragma: no cover
+            if REQUIRE:
+                pytest.fail(f"no hay Chromium y GEOVIDA_REQUIRE_BROWSER=1: {e}")
+            pytest.skip(f"no hay Chromium: {e}")
+        yield b
+        b.close()
+
+
+def _path(view):
+    return "" if view == "inicio" else f"{view}/"
+
+
+def _open(browser, url, width=1280, height=900, fonts=False):
+    ctx = browser.new_context(viewport={"width": width, "height": height})
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+
+    def on_console(m):
+        if m.type != "error" or "ERR_FAILED" in m.text:        # tipografías bloqueadas a propósito
+            return
+        if "/api/" in (m.location or {}).get("url", ""):         # sonda de la API local: 404 en un sitio estático
+            return
+        if "data:text/javascript," in m.text:                    # sonda interna de Pyodide (SEGURIDAD_Y_DESPLIEGUE.md)
+            return
+        errors.append(m.text)
+    page.on("console", on_console)
+    if not fonts:
+        page.route("**/fonts.*/**", lambda r: r.abort())
+    resp = page.goto(url)
+    page.wait_for_timeout(400)
+    return ctx, page, errors, resp
+
+
+@pytest.mark.parametrize("width,height", [(1280, 900), (375, 812)], ids=["escritorio", "telefono"])
+def test_every_page_loads_under_its_csp_without_errors_or_horizontal_scroll(site, browser, width, height):
+    base, views = site
+    problems = []
+    for v in views:
+        ctx, page, errors, resp = _open(browser, base + _path(v), width, height)
+        csp = resp.headers.get("content-security-policy", "")
+        if resp.status != 200 or "script-src" not in csp:
+            problems.append(f"{v}: estado {resp.status}, CSP {'sí' if csp else 'no'}")
+        over = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        if over > 1:
+            problems.append(f"{v}: desplazamiento horizontal de {over} px")
+        problems += [f"{v}: {e}" for e in errors]
+        ctx.close()
+    assert not problems, "\n".join(problems)
+
+
+def test_injected_inline_script_is_blocked_by_the_csp(site, browser):
+    base, _ = site
+    ctx, page, _, _ = _open(browser, base)
+    page.evaluate("() => { const s = document.createElement('script'); s.textContent = 'window.__inj = 1'; document.body.appendChild(s); }")
+    page.wait_for_timeout(200)
+    assert page.evaluate("window.__inj") is None
+    ctx.close()
+
+
+def test_first_week_models_draw_and_change_step(site, browser):
+    base, _ = site
+    ctx, page, errors, _ = _open(browser, base + "atlas/")
+    page.locator("#earlySec").scroll_into_view_if_needed()
+    page.wait_for_timeout(300)
+    painted = "() => { const c = document.querySelector('#earlyCan'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; }"
+    assert page.evaluate(painted) > 1000
+    assert "Cigoto" in page.locator("#earlyInfo h3").inner_text()
+    page.locator("#earlyBtns button").nth(5).click()
+    assert "Blastocisto" in page.locator("#earlyInfo h3").inner_text()
+    assert page.locator("#earlyBtns button").nth(5).get_attribute("aria-pressed") == "true"
+    assert "Modelo conceptual procedimental" in page.locator("#earlySec").inner_text()
+    assert not errors, errors
+    ctx.close()
+
+
+def test_asset_registry_lists_every_asset_and_figures_load(site, browser):
+    base, _ = site
+    reg = _load("activos_registro").build()
+    ctx, page, errors, _ = _open(browser, base + "reproducibilidad/")
+    assert page.locator("#rpAct tr").count() == len(reg["activos"])
+    page.locator("#rpActF button[data-c='Modelo 3D de terceros']").click()
+    assert page.locator("#rpAct tr").count() == reg["resumen"]["Modelo 3D de terceros"]
+    page.evaluate("() => document.querySelectorAll('#rpFigs img').forEach(i => i.loading = 'eager')")
+    page.wait_for_function("() => [...document.querySelectorAll('#rpFigs img')].every(i => i.complete)", timeout=20000)
+    figs = page.evaluate("() => [...document.querySelectorAll('#rpFigs img')].map(i => [i.getAttribute('src'), i.naturalWidth])")
+    assert figs and all(w > 0 for _, w in figs), figs
+    assert not errors, errors
+    ctx.close()
+
+
+@pytest.mark.skipif(not PYODIDE, reason="necesita red para descargar Pyodide; se activa con GEOVIDA_E2E_PYODIDE=1")
+def test_lab_loads_the_real_engine_and_passes_parity_under_the_csp(site, browser):
+    base, _ = site
+    ctx, page, errors, _ = _open(browser, base + "laboratorio/?lab=cert", fonts=True)
+    page.locator("#wbBoot").click()
+    page.wait_for_function("() => /Motor listo|Error|error/.test(document.querySelector('#wbBootMsg').textContent)",
+                           timeout=300000)
+    boot = page.locator("#wbBootMsg").inner_text()
+    assert "Motor listo" in boot and "22 de 22" in boot, boot
+    page.locator("#wbParity").click()
+    page.wait_for_function("() => /casos iguales|distint|Error/.test(document.querySelector('#wb').innerText)", timeout=300000)
+    text = page.locator("#wb").inner_text()
+    assert "11 de 11 casos iguales" in text, text[-1500:]
+    assert not errors, errors
+    ctx.close()
