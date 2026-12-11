@@ -11,7 +11,7 @@ los puntos del §29.** Quedan pendientes, con su motivo (§6):
 
 - el servidor público y el asistente con modelo de lenguaje: decisión del autor de no tener servidor;
 - los modelos 3D de los estadios 4 a 11 y del periodo fetal: no hay modelos con licencia abierta, y no se inventa anatomía;
-- las pruebas en Firefox, Safari y teléfonos físicos.
+- las pruebas en el Safari de Apple y en teléfonos físicos (Chromium, Firefox y WebKit, el motor de Safari, ya pasan en CI).
 
 Las entregas parciales están en `PLATAFORMA_V11_LABORATORIO.md` (§1–§5 quinquies). Este documento las resume y cierra.
 
@@ -36,6 +36,7 @@ Las entregas parciales están en `PLATAFORMA_V11_LABORATORIO.md` (§1–§5 quin
 | 4 | 94a95bd, 0456f32 | Registro de activos con comprobación al construir; tabla en Reproducibilidad |
 | 5 | 4772862, c7842d1, 3f06071 | CSP por página y cabeceras de seguridad; servidor local que las aplica |
 | 6 | 787d160, 7129c32 | Pruebas de extremo a extremo en Chromium en CI; corrección del diseño en teléfono |
+| 8 | 1bd1a24 | Las mismas pruebas en Firefox y WebKit en CI |
 | 7 | este informe | Recorrido de usuario en el sitio publicado, capturas y cierre |
 
 ## 3. Algoritmos integrados y pendientes
@@ -101,7 +102,7 @@ Ningún módulo queda sin pruebas que lo importen: `modulos_sin_pruebas_que_los_
 | Informes | Cumplido [HV] | Se generan y se verifican |
 | Diseño | Cumplido [HV] | Un único sistema de diseño en las 24 páginas |
 | Seguridad | Cumplido para un sitio estático [HV] | CSP por página; véase `SEGURIDAD_Y_DESPLIEGUE.md` |
-| Móvil | Cumplido en emulación [HV]; **teléfono físico [PV]** | 24 páginas sin desplazamiento lateral a 320 y 375 px |
+| Móvil | Cumplido en emulación [HV]; **teléfono físico [PV]** | 24 páginas sin desplazamiento lateral a 320 y 375 px, en Chromium, Firefox y WebKit |
 | Pruebas | Cumplido [HV] | Unitarias, de integración y de navegador (§7) |
 | Despliegue | Cumplido [HV] | Versión publicada 6b1be7c5, comprobada el 11 dic |
 
@@ -111,7 +112,8 @@ Ningún módulo queda sin pruebas que lo importen: `modulos_sin_pruebas_que_los_
 |---|---|---|
 | Suite completa en Windows, Python 3.13 (1551 pruebas recogidas; las de navegador se saltan porque Playwright no está instalado) | Sin fallos | 11 dic |
 | CI en Ubuntu, job «pytest» | Aprobado (#1574) | 11 dic |
-| CI, job «navegador» (Chromium sin interfaz): `test_prototype_ui.py` y `test_portal_e2e.py` | 12 aprobadas, 0 fallos, 0 saltadas (#1574) | 11 dic |
+| CI, job «navegador» (Chromium sin interfaz): `test_prototype_ui.py` y `test_portal_e2e.py` | 12 aprobadas, 0 fallos, 0 saltadas (#1574 y #1576) | 11 dic |
+| CI, jobs «navegador (firefox)» y «navegador (webkit)»: `test_portal_e2e.py`, con el laboratorio y la paridad | 6 aprobadas, 0 fallos, 0 saltadas en cada motor (#1576) | 11 dic |
 | Paridad en el sitio publicado (navegador integrado) | 11 de 11 casos, 297 números | 11 dic |
 | Recorrido de usuario del §25.3 en el sitio publicado | Completo (§8) | 11 dic |
 | Desplazamiento lateral, 24 páginas × 320 / 375 / 1280 px, con tipografía de respaldo ancha | Ninguno | 11 dic |
@@ -184,7 +186,7 @@ Capturas del sitio publicado, 11 dic 2026. Solo contienen fantomas y modelos con
 | API HTTP y servidor público | Decisión del autor (9 dic): sin servidor | Una decisión del autor y una revisión de seguridad del servidor |
 | Asistente con modelo de lenguaje | Requiere clave en servidor | Lo mismo |
 | Modelos 3D de los estadios 4–11 y del periodo fetal | No hay modelos con licencia abierta, y no se inventa anatomía | Modelos abiertos verificados, o datos con permiso para reconstruirlos |
-| Firefox, Safari y teléfonos físicos | Solo se probó en Chromium (CI e integrado) | Ejecutar las mismas pruebas con Playwright en Firefox y WebKit, y en un teléfono real |
+| Safari de Apple y teléfonos físicos | Chromium, Firefox y WebKit (el motor de Safari, en Linux) pasan el recorrido completo en CI desde #1576; WebKit en Linux no es el Safari de macOS o iOS | Abrir el sitio en un iPhone y en un Android reales y repetir el recorrido del §8 |
 | Segmentación neuronal y NIfTI/MINC en la web | Sin PyTorch ni nibabel en Pyodide | Versión local, o un servidor [DA] |
 | Galería de casos reales | Las imágenes de los conjuntos no se redistribuyen | Permisos de los titulares |
 
