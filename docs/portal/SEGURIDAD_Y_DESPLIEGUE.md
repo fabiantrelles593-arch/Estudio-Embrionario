@@ -100,7 +100,7 @@ funcionando, como muestra la prueba de paridad. No se admite `data:` en `script-
 inyección.
 
 **Pendiente [PV]:**
-- comprobar las cabeceras en el sitio publicado después de la próxima publicación;
+- (hecho el 11 dic 2026, publicación 6b1bd21f: cada página del sitio publicado envía su CSP y las cabeceras comunes; el motor carga en segundo plano con 22 de 22 huellas y la paridad da 11 de 11 casos iguales);
 - comprobar el laboratorio con la CSP en Chrome, Firefox y Safari reales y en un teléfono.
 
 Las pruebas de este documento se hicieron en el navegador integrado de la aplicación de escritorio, basado en
