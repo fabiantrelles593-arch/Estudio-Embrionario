@@ -5,7 +5,7 @@
 - Módulos: 97; funciones y clases públicas: 808.
 - En el navegador (Pyodide): 20 módulos; 40 elementos llamados directamente por el laboratorio web.
 - Operaciones del laboratorio web: 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen.
-- Pipelines de investigación (scripts): 64.
+- Pipelines de investigación (scripts): 65.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
 ## Algoritmos de uso general y herramientas (56)
@@ -139,6 +139,7 @@ En negrita, los elementos que el laboratorio web ejecuta.
 | `scripts/analyze_h7.py` | Análisis de H7 según docs/PREREGISTRO_H7.md (no cambia criterios). |
 | `scripts/analyze_h8.py` | Análisis de H8 según docs/PREREGISTRO_H8.md (no cambia criterios). |
 | `scripts/analyze_h9.py` | Análisis confirmatorio de H9/H10 según docs/PREREGISTRO_H9_H10.md (no cambia criterios). |
+| `scripts/build_bioimagen.py` | Catálogo de bioimágenes: derivados de visualización reproducibles de los conjuntos publicables (fase 3). |
 | `scripts/build_demo_runs.py` | Ejecuta el motor sobre las muestras de demostración y deja registros y recursos de dibujo en ``results/demo/``. |
 | `scripts/build_early_models.py` | Modelos 3D conceptuales de la primera semana del desarrollo humano (estadios de Carnegie 1 a 3). |
 | `scripts/build_embryo_models.py` | Mallas ligeras de embriones humanos de referencia para el portal (mandato web V10, §20.3). |

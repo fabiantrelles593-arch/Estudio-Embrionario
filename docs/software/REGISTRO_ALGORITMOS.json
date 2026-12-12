@@ -10382,6 +10382,10 @@
    "doc": "Análisis confirmatorio de H9/H10 según docs/PREREGISTRO_H9_H10.md (no cambia criterios)."
   },
   {
+   "script": "scripts/build_bioimagen.py",
+   "doc": "Catálogo de bioimágenes: derivados de visualización reproducibles de los conjuntos publicables (fase 3)."
+  },
+  {
    "script": "scripts/build_demo_runs.py",
    "doc": "Ejecuta el motor sobre las muestras de demostración y deja registros y recursos de dibujo en ``results/demo/``."
   },
@@ -10592,7 +10596,7 @@
   "modulos_en_el_navegador": 20,
   "elementos_llamados_por_el_laboratorio_web": 40,
   "modulos_sin_pruebas_que_los_importen": [],
-  "pipelines": 64,
+  "pipelines": 65,
   "operaciones_web": [
    "2d.fantoma",
    "2d.mascara",

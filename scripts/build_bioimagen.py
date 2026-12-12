@@ -1,0 +1,346 @@
+"""Catálogo de bioimágenes: derivados de visualización reproducibles de los conjuntos publicables (fase 3).
+
+Qué hace
+--------
+Lee volúmenes reales del disco local con los lectores del motor (``geovida.realdata``, ``geovida.minc``,
+``geovida.p3_data``, ``geovida.landmarks``) y escribe, para una selección fija de especímenes:
+
+* por cada eje del arreglo, una tira PNG de cortes en escala de grises (ventana por percentiles, registrada) y una
+  tira PNG de etiquetas (valor del píxel = número de etiqueta);
+* los landmarks, cuando existen, en coordenadas de vóxel de la imagen mostrada;
+* una ficha por espécimen con procedencia, licencia, espaciado físico y su origen, tipo de segmentación y la huella
+  SHA-256 de cada original y de cada derivado.
+
+Además lista **todos** los conjuntos del catálogo (``portal/catalogo.json``) con un estado explícito de visor y los 15
+registros de embrión de H36, que no tienen imágenes.
+
+Qué NO hace
+-----------
+* No modifica ni convierte los originales; no escribe rutas físicas en la ficha (solo el nombre del archivo).
+* No publica nada de los conjuntos restringidos (atlas FaceBase 6-2EPY, pesos de MEMOS, ``data/private``) ni
+  imágenes fetales humanas con licencia NC-SA (decisión del autor del 11 dic 2026).
+* No interpola cortes ni inventa etiquetas: el submuestreo es por paso entero y las etiquetas de MusMorph se recuperan
+  con la regla ya preregistrada de ``p3_data.recover_labels`` (D1), cuyo recuento se registra.
+* No mide nada: las medidas sobre estas imágenes corresponden a los laboratorios (fase 4).
+
+Uso::
+
+    python scripts/build_bioimagen.py --data data --out results/bioimagen
+
+Escribe ``<out>/files/...`` (no versionado: son imágenes) y ``<out>/catalogo.json``; copia la ficha, sin imágenes,
+a ``portal/bioimagen.json``, que sí se versiona y se comprueba en la CI.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from geovida import h11, h36, landmarks, minc, p3_data, realdata  # noqa: E402
+
+N_SLICES = 16                    # cortes por eje, repartidos en la caja de la segmentación
+WINDOW_PCT = (0.5, 99.5)         # ventana de intensidad (percentiles de todo el volumen)
+QIU_STAGES = ("E10", "E11", "E11.5", "E12", "E12.5", "E13", "E14")
+MUSMORPH_N = 6
+MUSMORPH_STEP = 2                # 27 µm → 54 µm en la vista; en Qiu se muestra a resolución completa
+
+QIU_LICENSE = {"licencia": "CC BY", "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
+               "doi": "10.21227/drmd-xq36"}
+MUSMORPH_LICENSE = {"licencia": "CC BY 4.0", "atribucion": "Devine et al. 2022, Sci Data 9:230 (MusMorph / IMPC)",
+                    "doi": "10.25550/3-JZA6"}
+
+# Estado de cada conjunto en el visor. Solo «publicado» lleva derivados.
+VIEWER_STATE = {
+    "qiu2021": ("publicado", "Derivados de 7 volúmenes, uno por estadio, con las segmentaciones manuales del conjunto"),
+    "musmorph_impc": ("publicado", "Derivados de 6 especímenes E15.5 con la segmentación y los landmarks del conjunto. "
+                                   "Las imágenes E18.5 no están descargadas"),
+    "musmorph_atlas": ("restringido", "Licencia no declarada en la ficha de FaceBase: no se redistribuye"),
+    "memos_pesos": ("restringido", "Licencia de los pesos no declarada: no se redistribuyen"),
+    "hc18": ("publicado_previo", "Seis casos con su contorno, ya publicados en Motor 2D; no forman parte de este visor"),
+    "mcfb": ("restringido", "CC BY-NC-SA 4.0: el autor decidió no publicar imágenes fetales de este conjunto "
+                            "(11 dic 2026) hasta una revisión adulta"),
+    "acouslic": ("restringido", "CC BY-NC-SA 4.0: el autor decidió no publicar imágenes fetales de este conjunto "
+                                "(11 dic 2026) hasta una revisión adulta"),
+    "matula2021": ("pendiente", "Descargado (máscaras manuales, CC0); los derivados aún no se generan"),
+    "lama_e145": ("pendiente", "Descargado (atlas de etiquetas, CC BY 4.0); los derivados aún no se generan"),
+    "slice2": ("solo_metadatos", "Solo se descargaron las hojas de metadatos; no hay imágenes y H36 no analizó imágenes"),
+}
+
+AXIS_NOTE = ("Ejes del arreglo tal como está guardado; no se nombran planos anatómicos porque la postura del embrión "
+             "en el escáner varía entre especímenes.")
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def git_blob(path: Path) -> str:
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def window(arr: np.ndarray, pct=WINDOW_PCT) -> tuple[float, float]:
+    lo, hi = np.percentile(arr, pct)
+    if hi <= lo:
+        hi = lo + 1.0
+    return float(lo), float(hi)
+
+
+def to_uint8(sl: np.ndarray, lo: float, hi: float) -> np.ndarray:
+    return np.clip(np.rint((sl - lo) / (hi - lo) * 255.0), 0, 255).astype(np.uint8)
+
+
+def slice_positions(labels: np.ndarray, axis: int, n: int = N_SLICES) -> list[int]:
+    """``n`` índices repartidos por igual dentro de la caja de las etiquetas en ``axis`` (sin repetir)."""
+    other = tuple(a for a in range(3) if a != axis)
+    idx = np.flatnonzero(labels.any(axis=other))
+    if idx.size == 0:
+        idx = np.arange(labels.shape[axis])
+    pos = np.unique(np.rint(np.linspace(idx[0], idx[-1], n)).astype(int))
+    return [int(p) for p in pos]
+
+
+def png_bytes(a: np.ndarray) -> bytes:
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.fromarray(a, mode="L").save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def strip(vol: np.ndarray, axis: int, positions: list[int]) -> np.ndarray:
+    """Tira vertical: los cortes de ``positions`` uno debajo de otro."""
+    return np.concatenate([np.take(vol, p, axis=axis) for p in positions], axis=0)
+
+
+def write(out: Path, rel: str, data: bytes) -> dict:
+    p = out / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(data)
+    return {"archivo": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def derivatives(out: Path, sid: str, image8: np.ndarray, labels: np.ndarray, step: int) -> list[dict]:
+    """Seis tiras por espécimen: imagen y etiquetas en cada eje. Índices de corte en vóxeles del original."""
+    rows = []
+    for axis in range(3):
+        pos = slice_positions(labels, axis)
+        h, w = np.take(image8, 0, axis=axis).shape
+        for kind, vol in (("imagen", image8), ("etiquetas", labels.astype(np.uint8))):
+            rec = write(out, f"files/{sid}/eje{axis}_{kind}.png", png_bytes(strip(vol, axis, pos)))
+            rec.update(eje=axis, tipo=kind, cortes=len(pos), alto_corte=int(h), ancho_corte=int(w),
+                       indice_original=[p * step for p in pos])
+            rows.append(rec)
+    return rows
+
+
+def qiu_specimens(data: Path, out: Path) -> list[dict]:
+    base = data / "external/ieee_qiu2021/nii/nii_train"
+    mutants = set((data / "external/ieee_qiu2021/clasificacion_meta/mutant_image_names.txt")
+                  .read_text(encoding="utf-8").split())
+    recs = []
+    for stage in QIU_STAGES:
+        folder = base / stage
+        names = sorted(p.name for p in folder.glob("*.nii") if "labels" not in p.name)
+        ok = [n for n in names if (folder / n.replace(".nii", "_BODY_labels.nii")).exists()
+              and (folder / n.replace(".nii", "_BV_labels.nii")).exists()]
+        wild = [n for n in ok if n.removesuffix(".nii") not in mutants and "_Mut" not in n]
+        name = (wild or ok)[0]
+        genotype = "mutante En1 (lista del conjunto)" if name not in wild else "no listado como mutante"
+        img_p = folder / name
+        body_p = folder / name.replace(".nii", "_BODY_labels.nii")
+        bv_p = folder / name.replace(".nii", "_BV_labels.nii")
+        arr, spacing, meta = realdata.load_volume(img_p)
+        body = realdata.load_volume(body_p)[0]
+        bv = realdata.load_volume(bv_p)[0]
+        if body.shape != arr.shape or bv.shape != arr.shape:
+            raise ValueError(f"{name}: etiquetas con otra forma que la imagen")
+        labels = np.zeros(arr.shape, np.uint8)
+        labels[body > 0.5] = 1
+        labels[bv > 0.5] = 2
+        lo, hi = window(arr)
+        sid = "qiu2021-" + name.removesuffix(".nii")
+        recs.append({
+            "id": sid, "conjunto": "qiu2021", "especie": "Mus musculus", "estadio": stage, "genotipo": genotype,
+            "estadio_nota": "Días tras el apareamiento, según la carpeta del conjunto",
+            "modalidad": "Ecografía 3D de alta frecuencia",
+            "original": [{"archivo": p.name, "bytes": p.stat().st_size, "sha256": sha256(p)}
+                         for p in (img_p, body_p, bv_p)],
+            "forma": list(arr.shape), "espaciado_mm": [0.05, 0.05, 0.05],
+            "espaciado_origen": ("Cabecera sin unidad (zooms " + ", ".join(f"{z:g}" for z in meta["zooms_raw"])
+                                 + "); unidad mm tomada del artículo: " + h11.QIU2021_UNITS),
+            "ejes": AXIS_NOTE, "paso_vista": 1, "espaciado_vista_mm": [0.05, 0.05, 0.05],
+            "ventana": {"percentiles": list(WINDOW_PCT), "min": lo, "max": hi},
+            "etiquetas": [
+                {"valor": 1, "nombre": "Cuerpo (BODY)", "origen": "manual",
+                 "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)"},
+                {"valor": 2, "nombre": "Ventrículos cerebrales (BV)", "origen": "manual",
+                 "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo"}],
+            "landmarks": None, **QIU_LICENSE,
+            "derivados": derivatives(out, sid, to_uint8(arr, lo, hi), labels, 1)})
+        print(f"  {sid}: {arr.shape}", flush=True)
+    return recs
+
+
+ALIGN_MAX_MM, ALIGN_RADIUS_MM, ALIGN_MIN = 0.23, 0.5, 0.95   # criterio G0-a′ de MT-A v1.1 (PREREGISTRO_ATLAS_v1_1)
+
+
+def landmark_alignment(arr: np.ndarray, affine: np.ndarray, pts: np.ndarray) -> dict:
+    """Criterio G0-a′ ya preregistrado: fracción de landmarks a ≤ 0,23 mm del tejido sobre el umbral de Otsu.
+
+    Los landmarks de MusMorph están en la superficie; por eso no se pide que caigan «dentro» del tejido (el
+    criterio G0-a, que se abandonó por esa razón). Solo se superponen en el visor si se cumple el criterio.
+    """
+    from skimage.filters import threshold_otsu
+    from geovida import atlas_effect
+    thr = float(threshold_otsu(arr[::4, ::4, ::4]))
+    d = atlas_effect.distance_to_tissue(lambda sl: arr[sl], arr.shape, affine, pts, thr, ALIGN_RADIUS_MM)
+    frac = float(np.mean(d <= ALIGN_MAX_MM))
+    return {"criterio": f"≥ {ALIGN_MIN:.0%} de los landmarks a ≤ {ALIGN_MAX_MM} mm del tejido (G0-a′ de MT-A v1.1)",
+            "umbral_otsu": round(thr, 6), "umbral_nota": "Otsu calculado con paso 4 en cada eje",
+            "fraccion": round(frac, 4), "mediana_mm": round(float(np.median(d)), 4), "cumple": frac >= ALIGN_MIN}
+
+
+def musmorph_specimens(data: Path, out: Path) -> list[dict]:
+    img_dir, lm_dir = data / "external/musmorph/impc_e15_5", data / "external/musmorph/landmarks_confirm"
+    names = sorted(p.stem for p in img_dir.glob("*.mnc") if not p.stem.endswith("_Segs")
+                   and (img_dir / f"{p.stem}_Segs.mnc").exists()
+                   and (lm_dir / f"{p.stem}_Head_Landmarks.tag").exists())[:MUSMORPH_N]
+    recs = []
+    s = MUSMORPH_STEP
+    for name in names:
+        img_p, seg_p, tag_p = img_dir / f"{name}.mnc", img_dir / f"{name}_Segs.mnc", lm_dir / f"{name}_Head_Landmarks.tag"
+        arr, spacing, meta = minc.load_minc(img_p)
+        lab_crop, box, _, _, info = p3_data.load_labels(seg_p)
+        labels = np.zeros(arr.shape, np.int16)
+        labels[box] = lab_crop
+        if labels.max() > 255:
+            raise ValueError(f"{name}: etiqueta > 255")
+        pts = landmarks.read_tag(tag_p)
+        affine = np.asarray(meta["affine"], float)
+        ijk = (np.linalg.inv(affine) @ np.c_[pts, np.ones(len(pts))].T).T[:, :3]
+        align = landmark_alignment(arr, affine, pts)
+        lo, hi = window(arr[::2, ::2, ::2])
+        view = to_uint8(arr[::s, ::s, ::s], lo, hi)
+        lab_v = labels[::s, ::s, ::s]
+        shape = list(arr.shape)
+        del arr
+        sid = "musmorph-" + name.replace(".", "")
+        values = sorted(int(v) for v in np.unique(lab_v) if v > 0)
+        recs.append({
+            "id": sid, "conjunto": "musmorph_impc", "especie": "Mus musculus", "estadio": "E15.5",
+            "estadio_nota": "Estadio declarado en el nombre del archivo y en los metadatos de MusMorph",
+            "modalidad": "Micro-TC con contraste",
+            "original": [{"archivo": p.name, "bytes": p.stat().st_size, "sha256": sha256(p)}
+                         for p in (img_p, seg_p, tag_p)],
+            "forma": shape,
+            "espaciado_mm": [round(x, 6) for x in spacing],
+            "espaciado_origen": "Cabecera MINC2, unidades declaradas: " + ", ".join(meta["units_declared"]),
+            "ejes_mundo": meta["world_axes"], "ejes": AXIS_NOTE,
+            "paso_vista": s, "espaciado_vista_mm": [round(x * s, 6) for x in spacing],
+            "ventana": {"percentiles": list(WINDOW_PCT), "min": lo, "max": hi,
+                        "nota": "Percentiles calculados con paso 2"},
+            "etiquetas": [{"valor": v, "nombre": f"Estructura {v} del atlas IMPC E15.5", "origen": "propagada",
+                           "nota": "Propagada desde el atlas por registro (MusMorph); no es una anotación experta "
+                                   "de este espécimen"} for v in values],
+            "recuperacion_etiquetas": {"regla": info["rule"], "voxeles_exactos": info["n_labelled_exact"],
+                                       "voxeles_mezclados": info["n_mixed"],
+                                       "fraccion_mezclados": round(info["frac_mixed"], 6),
+                                       "referencia": "docs/PREREGISTRO_P3.md, desviación D1"},
+            "landmarks": {"n": int(len(pts)), "origen": "propagados",
+                          "nota": "Puntos del atlas transferidos al espécimen por registro no lineal (MusMorph, "
+                                  "archivo .tag). No fueron colocados por un especialista en este espécimen",
+                          "alineacion": align, "superponer": align["cumple"],
+                          "vista_ijk": np.round(ijk / s, 2).tolist() if align["cumple"] else None},
+            **MUSMORPH_LICENSE,
+            "derivados": derivatives(out, sid, view, lab_v, s)})
+        print(f"  {sid}: {labels.shape}, {len(values)} etiquetas, landmarks a ≤ 0,23 mm {align['fraccion']:.0%}", flush=True)
+    return recs
+
+
+def h36_records(data: Path) -> list[dict]:
+    rows = []
+    manifest = {r.split(",")[0]: r.split(",") for r in
+                (ROOT / "data/manifests/slice2.csv").read_text(encoding="utf-8").splitlines()[1:]}
+    for k in range(2, 17):
+        ds = f"DS{k:04d}"
+        fname = h36.file_name(ds)
+        m = manifest[fname]
+        p = data / "external/slice2" / fname
+        row = h36.embryo_row(ds, h36.read_metadata(p)) if p.exists() else None
+        rows.append({"id": f"slice2-{ds}", "conjunto": "slice2", "especie": "Tribolium castaneum",
+                     "unidad": "embrión", "doi": m[5], "metadatos": {"archivo": fname, "sha256": m[2]},
+                     "sucesos_con_inicio": sorted(row["onset_tp"]) if row else None,
+                     "imagen": "no_descargada",
+                     "nota": "H36 usó solo los tiempos de inicio de sucesos de esta hoja. Las imágenes del embrión "
+                             "están en Zenodo y no se descargaron ni se analizaron"})
+    return rows
+
+
+def datasets_section() -> list[dict]:
+    cat = json.loads((ROOT / "portal/catalogo.json").read_text(encoding="utf-8"))["conjuntos"]
+    out = []
+    for c in cat:
+        state, note = VIEWER_STATE[c["id"]]
+        out.append({"id": c["id"], "nombre": c["nombre"], "especie": c["especie"], "licencia": c["licencia"],
+                    "url": c["url"], "estudios": c["estudios"], "estado_visor": state, "nota": note})
+    return out
+
+
+def build(data: Path, out: Path) -> dict:
+    out.mkdir(parents=True, exist_ok=True)
+    print("Qiu 2021…", flush=True)
+    specimens = qiu_specimens(data, out)
+    print("MusMorph IMPC…", flush=True)
+    specimens += musmorph_specimens(data, out)
+    try:
+        rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                             timeout=10).stdout.strip() or None
+    except OSError:
+        rev = None
+    return {
+        "version": 1, "generado": date.today().isoformat(),
+        "generador": {"script": "scripts/build_bioimagen.py",
+                      "blob": git_blob(Path(__file__)), "commit": rev},
+        "aviso": ("Derivados de visualización de imágenes animales publicadas. Solo investigación; sin uso clínico. "
+                  "Los cortes no se interpolan y las etiquetas no se editan."),
+        "estados": {"publicado": "Derivados disponibles en este visor",
+                    "publicado_previo": "Imágenes ya publicadas en otra página del sitio",
+                    "restringido": "Existe, pero la licencia o una decisión del autor impide publicarlo",
+                    "pendiente": "Descargado; derivados aún no generados",
+                    "solo_metadatos": "Solo hay metadatos; no hay imágenes",
+                    "no_descargada": "La imagen existe en la fuente externa y no se descargó"},
+        "conjuntos": datasets_section(), "especimenes": specimens, "registros_h36": h36_records(data)}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--data", default=str(ROOT / "data"))
+    ap.add_argument("--out", default=str(ROOT / "results/bioimagen"))
+    ap.add_argument("--manifest", default=str(ROOT / "portal/bioimagen.json"))
+    a = ap.parse_args(argv)
+    cat = build(Path(a.data), Path(a.out))
+    text = json.dumps(cat, ensure_ascii=False, indent=1) + "\n"
+    (Path(a.out) / "catalogo.json").write_text(text, encoding="utf-8")
+    Path(a.manifest).write_text(text, encoding="utf-8")
+    n = sum(len(s["derivados"]) for s in cat["especimenes"])
+    size = sum(d["bytes"] for s in cat["especimenes"] for d in s["derivados"])
+    print(f"{len(cat['especimenes'])} especímenes, {n} derivados, {size / 1e6:.1f} MB")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
