@@ -238,6 +238,65 @@ def op_2d_mask(p: dict, data: bytes, filename=None):
     return rec, view
 
 
+ORIGINS = {"manual": "segmentación manual publicada con el conjunto",
+           "propagada": "etiqueta propagada desde un atlas por registro (no es una anotación experta de este espécimen)"}
+
+
+def op_2d_slice(p: dict, data: bytes, filename=None):
+    """Una etiqueta de un corte real del visor de bioimágenes → ``twod.measure_mask_2d`` y ``morphometry_2d``.
+
+    La entrada es la tira PNG de etiquetas publicada (``scripts/build_bioimagen.py``), que se comprueba contra su
+    SHA-256. La escala viene de la ficha; si el píxel no es cuadrado se rechaza, porque las medidas 2D del motor
+    suponen píxeles isótropos. Es una medida de un corte, no un volumen ni una medida anatómica validada.
+    """
+    if not data:
+        raise InputError("falta la tira de etiquetas")
+    expected = str(p.get("sha256_tira", ""))
+    if _sha(data) != expected:
+        raise InputError("la tira no coincide con la huella SHA-256 de la ficha")
+    py, px = _pos(p, "pixel_mm_filas", "el espaciado de las filas"), _pos(p, "pixel_mm_columnas", "el de las columnas")
+    if not math.isclose(py, px, rel_tol=1e-6):
+        raise InputError("píxel no cuadrado: las medidas 2D del motor suponen el mismo espaciado en los dos ejes")
+    origin = p.get("origen_etiqueta")
+    if origin not in ORIGINS:
+        raise InputError("falta el origen de la etiqueta (manual o propagada)")
+    from PIL import Image
+
+    try:
+        strip = np.asarray(Image.open(io.BytesIO(data)))
+    except Exception as e:  # noqa: BLE001
+        raise InputError(f"no es un PNG legible: {e}") from None
+    if strip.ndim != 2 or strip.dtype != np.uint8:
+        raise InputError("la tira de etiquetas debe ser un PNG de un canal de 8 bits")
+    h, w, row0, label = int(p.get("alto", 0)), int(p.get("ancho", 0)), int(p.get("fila0", -1)), int(p.get("etiqueta", 0))
+    if w != strip.shape[1] or h <= 0 or row0 < 0 or row0 + h > strip.shape[0] or row0 % h:
+        raise InputError("el corte pedido no está dentro de la tira")
+    if not 1 <= label <= 255:
+        raise InputError("la etiqueta debe ser un entero entre 1 y 255")
+    cut = strip[row0:row0 + h]
+    mask = cut == label
+    if not mask.any():
+        raise InputError(f"la etiqueta {label} no aparece en este corte")
+    from .twod import measure_mask_2d
+
+    inputs = {"origen": ORIGINS[origin], "especimen": str(p.get("especimen", "")), "eje": int(p.get("eje", -1)),
+              "indice_original": int(p.get("indice_original", -1)), "etiqueta": label, "sha256": expected,
+              "sha256_corte": _sha(cut), "forma_px": [h, w], "pixel_mm": px}
+    params = {"medidas": "twod.measure_mask_2d (máscara completa) y demo_runs.morphometry_2d (componente mayor)",
+              "alcance": "Medida de un corte 2D de la máscara; no es un volumen ni una medida anatómica validada"}
+
+    def go():
+        full = measure_mask_2d(mask, px)
+        full["chi_8"] = full["b0"] - full["b1"]      # característica de Euler en 2D
+        full["chi_4"] = full["b0_4"] - full["b1_4"]
+        return {"n_pixeles": int(mask.sum()), "mascara_completa": full,
+                "componente_mayor": demo_runs.morphometry_2d(mask, px),
+                "topologia_depende_de_la_conectividad": (full["b0"], full["b1"]) != (full["b0_4"], full["b1_4"])}, {}
+
+    rec, _ = demo_runs.run("weblab.2d.corte", inputs, params, ("twod", "demo_runs", "weblab"), go)
+    return rec, {}
+
+
 def op_3d_phantom(p: dict, data=None, filename=None):
     """Fantoma 3D → imagen → segmentador → ``measure.measure_mask`` y errores frente a la verdad."""
     from .measure import measure_mask, relative_errors
@@ -424,12 +483,15 @@ def op_4d_staging(p: dict, data=None, filename=None):
 
 
 OPS = {
-    "2d.fantoma": op_2d_phantom, "2d.mascara": op_2d_mask,
+    "2d.fantoma": op_2d_phantom, "2d.mascara": op_2d_mask, "2d.corte": op_2d_slice,
     "3d.fantoma": op_3d_phantom, "3d.mascara": op_3d_mask,
     "cert.fantoma": op_cert_phantom, "cert.volumen": op_cert_volume,
     "4d.serie": op_4d_series, "4d.estadificacion": op_4d_staging,
     "5d.escala": op_5d_scale,
 }
+
+# Operaciones que usa el visor de bioimágenes (web/visor) y no el laboratorio: entran en la paridad igual que las demás.
+VIEWER_OPS = frozenset({"2d.corte"})
 
 
 def execute(op: str, params: dict | str | None = None, data: bytes | None = None, filename: str | None = None) -> dict:
@@ -548,6 +610,18 @@ def _case_bytes(kind: str) -> tuple[bytes, str]:
         buf = io.BytesIO()
         np.save(buf, img.astype(np.float32))
         return buf.getvalue(), "bola_intensidad.npy"
+    if kind == "png_tira_etiquetas":
+        # Tira sintética de dos cortes 60 × 50: un anillo (etiqueta 1, β1 = 1) y dos discos (etiqueta 2, β0 = 2).
+        from PIL import Image
+        y, x = np.mgrid[:60, :50]
+        r2 = (x - 25.0) ** 2 + (y - 30.0) ** 2
+        a = np.where((r2 <= 18.0 ** 2) & (r2 > 9.0 ** 2), 1, 0).astype(np.uint8)
+        b = np.zeros_like(a)
+        b[((x - 14.0) ** 2 + (y - 20.0) ** 2) <= 36] = 2
+        b[((x - 36.0) ** 2 + (y - 42.0) ** 2) <= 49] = 2
+        buf = io.BytesIO()
+        Image.fromarray(np.concatenate([a, b])).save(buf, "PNG")
+        return buf.getvalue(), "tira_etiquetas.png"
     raise ValueError(kind)
 
 
@@ -567,6 +641,11 @@ PARITY_CASES = (
     ("4d.serie", {"csv": "especimen,tiempo,valor\nE1,10.5,0.82\nE2,11.5,1.9\nE3,12.5,4.4\nE4,13.5,8.7\n", "tipo": "transversal",
                   "base_temporal": "dias_post_coito", "organismo": "Mus musculus", "modalidad": "tabla de prueba"}, None),
     ("4d.estadificacion", {"rasgo": "switch", "estimador": "spline_corrected", "n": 8, "sigma_s": 0.6, "repeticiones": 60, "semilla": 3}, None),
+    # Visor de bioimágenes (fase 5): al final, para no mover los índices de los casos anteriores.
+    ("2d.corte", {"pixel_mm_filas": 0.054, "pixel_mm_columnas": 0.054, "origen_etiqueta": "manual", "alto": 60,
+                  "ancho": 50, "fila0": 0, "etiqueta": 1, "sha256_tira": "auto"}, "png_tira_etiquetas"),
+    ("2d.corte", {"pixel_mm_filas": 0.05, "pixel_mm_columnas": 0.05, "origen_etiqueta": "propagada", "alto": 60,
+                  "ancho": 50, "fila0": 60, "etiqueta": 2, "sha256_tira": "auto"}, "png_tira_etiquetas"),
 )
 
 
@@ -575,6 +654,8 @@ def parity_run() -> dict:
     out = {"entorno": environment(), "casos": []}
     for i, (op, params, kind) in enumerate(PARITY_CASES):
         data, fn = _case_bytes(kind) if kind else (None, None)
+        if params.get("sha256_tira") == "auto":          # la huella de la tira se calcula, no se escribe a mano
+            params = {**params, "sha256_tira": _sha(data)}
         rec = execute(op, params, data, fn)["record"]
         inp = rec.get("input") or {}
         # Un PNG codificado con otra versión de Pillow cambia de bytes sin cambiar de píxeles: se compara el contenido.

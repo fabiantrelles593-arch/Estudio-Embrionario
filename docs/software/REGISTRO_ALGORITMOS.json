@@ -2193,7 +2193,8 @@
    "en_el_navegador": true,
    "pruebas": [
     "test_api.py",
-    "test_demo_runs.py"
+    "test_demo_runs.py",
+    "test_weblab_corte.py"
    ],
    "elementos": [
     {
@@ -9829,7 +9830,8 @@
     "test_certsweep.py",
     "test_h7.py",
     "test_real2d.py",
-    "test_twod.py"
+    "test_twod.py",
+    "test_weblab_corte.py"
    ],
    "elementos": [
     {
@@ -10145,7 +10147,8 @@
    "en_el_navegador": true,
    "pruebas": [
     "test_api_v1.py",
-    "test_weblab.py"
+    "test_weblab.py",
+    "test_weblab_corte.py"
    ],
    "elementos": [
     {
@@ -10181,6 +10184,18 @@
      "web": true
     },
     {
+     "nombre": "op_2d_slice",
+     "tipo": "función",
+     "argumentos": [
+      "p",
+      "data",
+      "filename"
+     ],
+     "linea": 245,
+     "doc": "Una etiqueta de un corte real del visor de bioimágenes → ``twod.measure_mask_2d`` y ``morphometry_2d``.",
+     "web": true
+    },
+    {
      "nombre": "op_3d_phantom",
      "tipo": "función",
      "argumentos": [
@@ -10188,7 +10203,7 @@
       "data",
       "filename"
      ],
-     "linea": 241,
+     "linea": 300,
      "doc": "Fantoma 3D → imagen → segmentador → ``measure.measure_mask`` y errores frente a la verdad.",
      "web": true
     },
@@ -10200,7 +10215,7 @@
       "data",
       "filename"
      ],
-     "linea": 267,
+     "linea": 326,
      "doc": "Máscara 3D subida (``> 0`` o una etiqueta) → ``measure.measure_mask``.",
      "web": true
     },
@@ -10212,7 +10227,7 @@
       "data",
       "filename"
      ],
-     "linea": 318,
+     "linea": 377,
      "doc": "Certificado de fiabilidad (volumen, topología, dominio) sobre un fantoma renderizado.",
      "web": true
     },
@@ -10224,7 +10239,7 @@
       "data",
       "filename"
      ],
-     "linea": 326,
+     "linea": 385,
      "doc": "Certificado sobre un volumen de intensidades subido (el certificado no conoce la verdad).",
      "web": true
     },
@@ -10236,7 +10251,7 @@
       "data",
       "filename"
      ],
-     "linea": 334,
+     "linea": 393,
      "doc": "Eje de escala (ADR-007): la máscara medida a k = 1, 2, 4 con ``demo_runs.run_scale``.",
      "web": true
     },
@@ -10248,7 +10263,7 @@
       "data",
       "filename"
      ],
-     "linea": 356,
+     "linea": 415,
      "doc": "Serie temporal en CSV → ``series.validate`` y ``series.growth_rates`` (se niega si el tipo no cuadra).",
      "web": true
     },
@@ -10260,7 +10275,7 @@
       "data",
       "filename"
      ],
-     "linea": 397,
+     "linea": 456,
      "doc": "Banco 4D de H2 (pseudo-tiempo): cuánto sesga el error de estadificación la trayectoria media.",
      "web": true
     },
@@ -10273,7 +10288,7 @@
       "data",
       "filename"
      ],
-     "linea": 435,
+     "linea": 497,
      "doc": "Punto de entrada del navegador. Nunca lanza: un error de entrada o de cálculo vuelve en el registro.",
      "web": true
     },
@@ -10283,7 +10298,7 @@
      "argumentos": [
       "result"
      ],
-     "linea": 475,
+     "linea": 537,
      "doc": "Identificador del certificado: SHA-256 del resultado en forma canónica (claves ordenadas).",
      "web": true
     },
@@ -10294,7 +10309,7 @@
       "record",
       "data"
      ],
-     "linea": 481,
+     "linea": 543,
      "doc": "Comprueba un registro: (1) que el identificador del certificado corresponde a su resultado y (2) que repetir",
      "web": true
     },
@@ -10302,7 +10317,7 @@
      "nombre": "environment",
      "tipo": "función",
      "argumentos": [],
-     "linea": 516,
+     "linea": 578,
      "doc": "",
      "web": true
     },
@@ -10310,7 +10325,7 @@
      "nombre": "parity_run",
      "tipo": "función",
      "argumentos": [],
-     "linea": 573,
+     "linea": 652,
      "doc": "Ejecuta los casos de paridad y devuelve, por caso, la huella de la entrada, el estado y el resultado.",
      "web": true
     },
@@ -10321,7 +10336,7 @@
       "reference",
       "rel"
      ],
-     "linea": 586,
+     "linea": 667,
      "doc": "Repite los casos aquí y los compara con ``reference`` (la salida de ``parity_run`` en CPython).",
      "web": true
     }
@@ -10592,12 +10607,13 @@
  ],
  "resumen": {
   "modulos": 97,
-  "elementos_publicos": 808,
+  "elementos_publicos": 809,
   "modulos_en_el_navegador": 20,
-  "elementos_llamados_por_el_laboratorio_web": 40,
+  "elementos_llamados_por_el_laboratorio_web": 41,
   "modulos_sin_pruebas_que_los_importen": [],
   "pipelines": 65,
   "operaciones_web": [
+   "2d.corte",
    "2d.fantoma",
    "2d.mascara",
    "3d.fantoma",

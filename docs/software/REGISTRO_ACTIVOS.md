@@ -69,7 +69,7 @@ Una licencia marcada «según el proveedor» es la que declara el proveedor en e
 | `motor:topomargin.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/topomargin.py | MIT (repositorio GEOVIDA) | cf4d827f6c08 |
 | `motor:traj4d.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/traj4d.py | MIT (repositorio GEOVIDA) | 4521f46a5215 |
 | `motor:twod.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/twod.py | MIT (repositorio GEOVIDA) | 9808250a5763 |
-| `motor:weblab.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/weblab.py | MIT (repositorio GEOVIDA) | 4fe055c9412e |
+| `motor:weblab.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/weblab.py | MIT (repositorio GEOVIDA) | 380565efdda7 |
 | `motor:frozen/h9_frozen.json` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/frozen/h9_frozen.json | MIT (repositorio GEOVIDA) | 7e5a7b2fe3ca |
 | `nih3d:3DPX-016955` | Segmentación de un embrión real, estadio de Carnegie 12 (Carnegie Collection), simplificada por scripts/build_embryo_models.py | https://3d.nih.gov/entries/3DPX-016955/3.01 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | a9df4b8de587 |
 | `nih3d:3DPX-016954` | Segmentación de un embrión real, estadio de Carnegie 14 (Carnegie Collection), simplificada por scripts/build_embryo_models.py | https://3d.nih.gov/entries/3DPX-016954/3.02 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 6c84b36a119d |

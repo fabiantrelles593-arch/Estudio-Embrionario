@@ -8,6 +8,7 @@
  * Se monta en `<div id="bioviewer" data-catalogo="…" data-base="…">`.
  */
 import type { Catalogo, Derivado, Especimen } from "./tipos.js";
+import { Motor, type Registro } from "./motor.js";
 import {
   colorEtiqueta, distanciaMm, ejesDelPlano, hex, landmarksEnCorte, mm, voxelOriginal, type Eje,
 } from "./geometria.js";
@@ -26,6 +27,9 @@ let incluidos: number | null = null;
 interface Tira {
   imagen: ImageBitmap;
   etiquetas: Uint8Array;
+  /** Bytes de la tira de etiquetas tal como se descargó y verificó: es lo que recibe el motor. */
+  bytesEtiquetas: ArrayBuffer;
+  derEtiquetas: Derivado;
   ancho: number;
   alto: number;
   der: Derivado;
@@ -108,7 +112,7 @@ async function cargarTira(base: string, esp: Especimen, eje: Eje): Promise<Tira>
   const rgba = cx.getImageData(0, 0, lab.width, lab.height).data;
   const etiquetas = new Uint8Array(lab.width * lab.height);
   for (let i = 0; i < etiquetas.length; i++) etiquetas[i] = rgba[i * 4];
-  return { imagen, etiquetas, ancho: di.ancho_corte, alto: di.alto_corte, der: di };
+  return { imagen, etiquetas, bytesEtiquetas: bl, derEtiquetas: dl, ancho: di.ancho_corte, alto: di.alto_corte, der: di };
 }
 
 export function montar(raiz: HTMLElement): void {
@@ -193,9 +197,99 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
   const lectura = el("p", { class: "bv-lectura", "aria-live": "polite" }, "Pase el puntero sobre la imagen.");
   const estado = el("p", { class: "bv-estado", role: "status" });
   const ficha = el("dl", { class: "bv-ficha" });
+  // ── medir con el motor real (Python en Pyodide) ──
+  const selEtq = el("select", { id: "bv-etq" });
+  const bMedir = el("button", { type: "button", class: "bv-medir-b" }, "Medir con el motor");
+  const estMotor = el("p", { class: "bv-estado", role: "status", id: "bv-motor-estado" });
+  const res = el("div", { class: "bv-res", "aria-live": "polite" });
+  const medir = el("section", { class: "bv-medir", "aria-labelledby": "bv-medir-t" },
+    el("h2", { id: "bv-medir-t" }, "Medir con el motor"),
+    el("p", { class: "bv-nota" }, "Las medidas las calcula el código Python de geovida (twod.measure_mask_2d y " +
+      "demo_runs.morphometry_2d) en este navegador, con Pyodide, sobre la tira de etiquetas verificada. La primera vez " +
+      "descarga unos 47 MiB. Es la medida de una etiqueta en un corte 2D: no es un volumen ni una medida anatómica validada."),
+    el("div", { class: "bv-barra" }, el("label", { for: "bv-etq" }, "Etiqueta ", selEtq), bMedir), estMotor, res);
   const principal = el("div", { class: "bv-main" },
-    el("p", { class: "bv-aviso" }, cat.aviso), barra, escena, lectura, estado,
+    el("p", { class: "bv-aviso" }, cat.aviso), barra, escena, lectura, estado, medir,
     el("h2", {}, "Ficha del espécimen"), ficha);
+  const motor = new Motor(new URL("./motor.worker.js", import.meta.url).href, new URL("/engine/", location.href).href,
+    (msg) => { estMotor.className = "bv-estado"; estMotor.textContent = msg; });
+  let claveEtq = "";
+  function actualizarEtiquetas(): void {
+    const t = st.tira;
+    const e = st.esp;
+    const clave = t && e ? `${e.id}:${st.eje}:${st.corte}` : "";
+    if (clave === claveEtq) return;
+    claveEtq = clave;
+    selEtq.replaceChildren();
+    bMedir.disabled = !t || !e;
+    if (!t || !e) return;
+    const vistos = new Set<number>();
+    const off = st.corte * t.alto * t.ancho;
+    for (let i = 0; i < t.alto * t.ancho; i++) { const v = t.etiquetas[off + i]; if (v) vistos.add(v); }
+    for (const v of [...vistos].sort((a, b) => a - b)) {
+      const et = e.etiquetas.find((x) => x.valor === v);
+      selEtq.append(el("option", { value: String(v) }, et ? et.nombre : `Etiqueta ${v}`));
+    }
+    bMedir.disabled = vistos.size === 0;
+    if (!vistos.size) selEtq.append(el("option", { value: "" }, "Ninguna etiqueta en este corte"));
+  }
+  bMedir.addEventListener("click", () => {
+    const t = st.tira;
+    const e = st.esp;
+    if (!t || !e || !selEtq.value) return;
+    const valor = Number(selEtq.value);
+    const et = e.etiquetas.find((x) => x.valor === valor);
+    const [ef, ec] = ejesDelPlano(st.eje);
+    const params = {
+      especimen: e.id, eje: st.eje, indice_original: t.der.indice_original[st.corte], etiqueta: valor,
+      origen_etiqueta: et?.origen ?? "", alto: t.alto, ancho: t.ancho, fila0: st.corte * t.alto,
+      pixel_mm_filas: e.espaciado_vista_mm[ef], pixel_mm_columnas: e.espaciado_vista_mm[ec],
+      sha256_tira: t.derEtiquetas.sha256,
+    };
+    const contexto = `${e.id} · eje ${st.eje} · índice ${params.indice_original} del original · ${et?.nombre ?? "etiqueta " + valor}`;
+    bMedir.disabled = true;
+    estMotor.className = "bv-estado";
+    estMotor.textContent = "Cargando el motor…";
+    motor.ejecutar("2d.corte", params, t.bytesEtiquetas.slice(0))
+      .then((r) => { estMotor.textContent = `Calculado en ${Math.round(r.ms)} ms.`; mostrarResultado(r, contexto, et?.origen ?? ""); })
+      .catch((err: Error) => { estMotor.className = "bv-estado bv-error"; estMotor.textContent = `El motor no pudo medir (motor_no_disponible): ${err.message}`; })
+      .finally(() => { bMedir.disabled = false; });
+  });
+  function mostrarResultado(r: Registro & { ms: number }, contexto: string, origen: string): void {
+    const rec = r.record;
+    if (rec.status !== "ok") {
+      res.replaceChildren(el("p", { class: "bv-estado bv-error" },
+        `Entrada rechazada por el motor (${rec.status}): ${(rec.errors ?? []).join("; ")}`));
+      return;
+    }
+    const out = rec.result as { n_pixeles: number; topologia_depende_de_la_conectividad: boolean;
+      mascara_completa: Record<string, number>; componente_mayor: Record<string, number> };
+    const m = out.mascara_completa;
+    const c = out.componente_mayor;
+    const f = (x: number, d = 3): string => (Number.isFinite(x) ? x.toFixed(d) : "—");
+    const filas: [string, string][] = [
+      ["Píxeles", String(out.n_pixeles)],
+      ["Área (máscara completa)", `${f(m.area, 4)} mm²`],
+      ["Perímetro de Crofton (máscara completa)", `${f(m.perim_crofton)} mm`],
+      ["β₀ · β₁ · χ (conectividad 8)", `${m.b0} · ${m.b1} · ${m.chi_8}`],
+      ["β₀ · β₁ · χ (conectividad 4)", `${m.b0_4} · ${m.b1_4} · ${m.chi_4}`],
+      ["Componente mayor: área", `${f(c.area_mm2, 4)} mm²`],
+      ["Componente mayor: circularidad · solidez", `${f(c.circularidad)} · ${f(c.solidez)}`],
+      ["Componente mayor: ejes de la elipse", `${f(c.eje_mayor_mm)} × ${f(c.eje_menor_mm)} mm`],
+    ];
+    const tabla = el("table", { class: "bv-tabla" },
+      el("caption", {}, `Resultado del motor geovida sobre una ${origen === "manual" ? "segmentación manual del conjunto" :
+        "etiqueta propagada por registro, no una anotación experta"}. ${contexto}.`),
+      el("tbody", {}, ...filas.map(([k, v]) => el("tr", {}, el("th", { scope: "row" }, k), el("td", {}, v)))));
+    const avisos: string[] = [];
+    if (out.topologia_depende_de_la_conectividad) avisos.push("β₀ y β₁ cambian con la conectividad: la topología de este corte depende de la convención elegida.");
+    avisos.push(rec.alcance ?? "");
+    const cod = Object.entries(rec.version ?? {}).map(([k, v]) => `${k} ${String(v).slice(0, 10)}`).join(" · ");
+    res.replaceChildren(tabla, ...avisos.filter(Boolean).map((a) => el("p", { class: "bv-nota" }, a)),
+      el("details", { class: "bv-det" }, el("summary", {}, `Registro ${rec.id ?? ""}`),
+        el("p", { class: "bv-nota" }, `Huella de la entrada ${String(rec.input?.sha256 ?? "").slice(0, 16)}… · código: ${cod}`),
+        el("pre", { class: "bv-json" }, JSON.stringify(rec, null, 1))));
+  }
   raiz.replaceChildren(el("div", { class: "bv" }, lado, principal));
 
   // ── interacción ──
@@ -368,6 +462,7 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
         : "Regla activa: pulse dos puntos de la imagen."
       : "";
     estado.textContent = regla;
+    actualizarEtiquetas();
     estado.className = "bv-estado";
     tLm.textContent = !lm ? "Este conjunto no tiene landmarks."
       : !lm.superponer ? `No se superponen: ${(lm.alineacion.fraccion * 100).toFixed(1)} % a ≤ 0,23 mm del tejido; el criterio pide ≥ 95 %.`

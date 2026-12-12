@@ -42,7 +42,7 @@ def test_the_module_is_typescript_with_a_pinned_compiler_and_strict_types():
     assert cfg["strict"] is True and cfg["outDir"] == "dist"
     ignored = (ROOT / ".gitignore").read_text(encoding="utf-8")
     assert "web/visor/node_modules/" in ignored and "web/visor/dist/" in ignored
-    assert {p.name for p in (VISOR / "src").glob("*.ts")} == {"visor.ts", "geometria.ts", "tipos.ts"}
+    assert {p.name for p in (VISOR / "src").glob("*.ts")} == {"visor.ts", "geometria.ts", "tipos.ts", "motor.ts", "motor.worker.ts"}
 
 
 def test_the_viewer_does_not_compute_biology_in_javascript():
@@ -94,3 +94,22 @@ def test_the_build_refuses_to_run_without_the_compiled_module(tmp_path, monkeypa
     monkeypatch.setattr(mp, "ROOT", tmp_path)
     with pytest.raises(SystemExit, match="web/visor/dist/visor.js"):
         mp.export_viewer(tmp_path / "out")
+
+
+def test_the_engine_worker_refuses_altered_code_and_computes_nothing_itself():
+    src = (VISOR / "src" / "motor.worker.ts").read_text(encoding="utf-8")
+    assert "if (malos.length) throw" in src and "git_blob_sha" in src
+    assert "weblab.execute" in src and src.count(".runPython(") == 2
+    cli = (VISOR / "src" / "motor.ts").read_text(encoding="utf-8")
+    assert "new Blob([src]" in cli, "worker blob: que hereda la CSP de la página, como el laboratorio"
+    vis = (VISOR / "src" / "visor.ts").read_text(encoding="utf-8")
+    assert 'motor.ejecutar("2d.corte"' in vis and "no una anotación experta" in vis
+
+
+@NEEDS_DIST
+def test_the_built_site_publishes_the_worker_and_the_slice_operation(site):
+    assert (site / "assets" / "visor" / "motor.worker.js").stat().st_size > 0
+    man = json.loads((site / "engine" / "manifest.json").read_text(encoding="utf-8"))
+    assert "2d.corte" in man["operaciones"]
+    par = json.loads((site / "engine" / "paridad.json").read_text(encoding="utf-8"))
+    assert [c["estado"] for c in par["casos"] if c["op"] == "2d.corte"] == ["ok", "ok"]

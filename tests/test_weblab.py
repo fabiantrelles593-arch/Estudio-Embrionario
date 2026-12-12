@@ -114,7 +114,7 @@ def test_published_engine_files_are_the_repository_files(tmp_path):
 def test_the_portal_lab_offers_exactly_the_engine_operations():
     tpl = (ROOT / "portal" / "v2" / "template.html").read_text(encoding="utf-8")
     block = tpl.split("const WB_OPS = [")[1].split("];")[0]
-    assert set(re.findall(r'\{op: "([a-z0-9.]+)"', block)) == set(weblab.OPS)
+    assert set(re.findall(r'\{op: "([a-z0-9.]+)"', block)) == set(weblab.OPS) - weblab.VIEWER_OPS
     assert "Modo sin servidor" not in tpl and 'data-wb-lab="cert"' in tpl
     assert f"pyodide/v{weblab.PYODIDE_VERSION}/full/" in tpl
 

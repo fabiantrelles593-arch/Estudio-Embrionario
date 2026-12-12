@@ -2,9 +2,9 @@
 
 > Generado por scripts/algoritmos_registro.py a partir del código; no se edita a mano.
 
-- Módulos: 97; funciones y clases públicas: 808.
-- En el navegador (Pyodide): 20 módulos; 40 elementos llamados directamente por el laboratorio web.
-- Operaciones del laboratorio web: 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen.
+- Módulos: 97; funciones y clases públicas: 809.
+- En el navegador (Pyodide): 20 módulos; 41 elementos llamados directamente por el laboratorio web.
+- Operaciones del laboratorio web: 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen.
 - Pipelines de investigación (scripts): 65.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
@@ -30,7 +30,7 @@
 | `coverage` | Matriz de cobertura biológica (Mandato V6.0 §4.3 y §15.3): qué hay, qué está a medias y qué no tiene datos. | no | 1 | Row, validate, markdown |
 | `dating` | Datación por longitud cráneo-rabadilla (CRL) con presupuesto de incertidumbre de medida. | no | 4 | in_formula_range, ga_days_intergrowth, sd_ga_days_intergrowth, ga_days_robinson, dga_dcrl, weeks_days, prob_within, certify_dating, certify_side |
 | `deidentify` | Anonimización local de imágenes (fotos o capturas de ecografía) antes de cualquier análisis. | no | 1 | load_pixels, to_pixel_box, redact, save_clean, check_clean, preview, anonymize |
-| `demo_runs` | Ejecuciones reales del motor sobre muestras de demostración autorizadas, con un registro trazable por ejecución. | sí | 2 | sha256_file, code_versions, **run**, **morphometry_2d**, roi_box, certificate_report, run_2d_hc18, central_slices, slice_stack, **surface_mesh**, run_3d_volume, stage_days, run_stage_series, **run_scale** |
+| `demo_runs` | Ejecuciones reales del motor sobre muestras de demostración autorizadas, con un registro trazable por ejecución. | sí | 3 | sha256_file, code_versions, **run**, **morphometry_2d**, roi_box, certificate_report, run_2d_hc18, central_slices, slice_stack, **surface_mesh**, run_3d_volume, stage_days, run_stage_series, **run_scale** |
 | `domain` | Guardia de dominio (v0.4): el certificado debe saber cuándo no sabe. | sí | 3 | domain_observables, fit_envelopes, in_domain, in_domain_column |
 | `experiment` | Barrido factorial de H1: ¿t/h predice el error de V, S y topología? | sí | 9 | Condition, full_design, h6_design, h3_design, run_condition, run_sweep |
 | `formats` | Lectores NRRD (``.nrrd``, ``.nhdr``) y MetaImage (``.mha``, ``.mhd``) para volúmenes 3D (Mandato V6.0 §18). | sí | 1 | FormatError, header_nrrd, read_nrrd, header_meta, read_metaimage, is_supported, **load**, header |
@@ -65,7 +65,7 @@
 | `topomargin` | Margen de persistencia topológica (v0.4): ¿cuánto aguanta la topología medida? | sí | 1 | topological_margin, critical_sites, intensity_margin |
 | `traj4d` | Banco de pruebas 4D sintético (pseudo-tiempo). | sí | 1 | smoothed_truth, simulate_cohort, estimator_matrix, **evaluate_cell**, measurement_bias_function |
 | `trajectory` | Trayectoria de referencia: dónde cae el tamaño de referencia poblacional en semanas posteriores, con la incertidumbre propagada. | no | 2 | crl_mean_mm, crl_sd_mm, projection, report_markdown |
-| `twod` | Módulo 2D (v0.2): fantomas planos con verdad exacta, imagen tipo ecografía | sí | 4 | Truth2D, Phantom2D, **make_phantom2d**, Spec2D, Rendered2D, **spec2d_for**, **render2d**, **segment2d**, clean_report_2d, Betti2D, betti_2d, **measure_mask_2d**, **relative_errors_2d**, Condition2D, design_2d, run_condition_2d, design_h7, run_condition_h7, run_sweep_2d |
+| `twod` | Módulo 2D (v0.2): fantomas planos con verdad exacta, imagen tipo ecografía | sí | 5 | Truth2D, Phantom2D, **make_phantom2d**, Spec2D, Rendered2D, **spec2d_for**, **render2d**, **segment2d**, clean_report_2d, Betti2D, betti_2d, **measure_mask_2d**, **relative_errors_2d**, Condition2D, design_2d, run_condition_2d, design_h7, run_condition_h7, run_sweep_2d |
 | `variables` | Diccionario de variables del motor (fase 2 de la hoja de ruta, auditoría v4 §9): definición, unidades, supuestos, | no | 1 | Check, Variable, run_checks |
 | `vent_signals` | Señales de fiabilidad candidatas para la medida de volumen de los ventrículos | no | 1 | signals, relative_floor, auroc, bootstrap_by_embryo, cv_logistic_risk |
 
@@ -118,7 +118,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 2 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 3 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 
