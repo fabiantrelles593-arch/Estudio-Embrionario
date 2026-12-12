@@ -465,6 +465,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <a href="#semaforo">Motor X · Fiabilidad</a>
       <a href="#laboratorio">Research Lab</a>
       <a href="#datos">Datos</a>
+      <a href="#visor">Visor de bioimágenes</a>
       <a href="#metodos">Métodos</a>
       <a href="#algoritmos">Algoritmos</a>
       <a href="#reproducibilidad">Reproducibilidad</a>
@@ -1374,11 +1375,24 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
     <div class="pagehead">
       <p class="eyebrow">Data and Resource Catalogue</p>
       <h1>Conjuntos usados, con su licencia y su uso real.</h1>
-      <p class="lede">El portal no aloja datos. Cada conjunto se descarga de su fuente oficial y conserva sus condiciones de uso. Los marcados «sin licencia declarada» solo se usan en local.</p>
+      <p class="lede">El portal no aloja los conjuntos originales: cada uno se descarga de su fuente oficial y conserva sus condiciones de uso. Solo publica derivados de visualización de los conjuntos con licencia abierta, con su huella, en el <a href="#visor">visor de bioimágenes</a>. Los marcados «sin licencia declarada» solo se usan en local.</p>
     </div>
     <div class="filters"><input type="search" id="dsq" placeholder="Buscar por especie, modalidad o licencia" aria-label="Buscar conjuntos"><span class="muted mono" id="dsn"></span></div>
     <h2 class="sr">Conjuntos de datos</h2>
     <div class="cards" id="dsCards" style="margin-top:1rem"></div>
+  </div>
+</section>
+
+<!-- ============================== VISOR DE BIOIMÁGENES ============================== -->
+<section class="view" data-view="visor" hidden aria-label="Visor de bioimágenes">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#datos">Datos</a><span>/</span><span>Visor de bioimágenes</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Bioimage Viewer</p>
+      <h1>Visor de bioimágenes: cortes reales con su procedencia.</h1>
+      <p class="lede">Cortes de ecografía 3D (Qiu et al. 2021) y de micro-TC (MusMorph / IMPC) de embriones de ratón, con sus segmentaciones y, donde pasan la comprobación de alineación, sus landmarks. Cada imagen se verifica con su huella SHA-256 antes de mostrarse. Solo investigación; sin uso clínico.</p>
+    </div>
+    <div id="bioviewer" data-catalogo="" data-base=""><p class="muted">El visor no se ha cargado: necesita JavaScript y los archivos del sitio publicado. La ficha completa está en <code>portal/bioimagen.json</code> del repositorio.</p></div>
   </div>
 </section>
 

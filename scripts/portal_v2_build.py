@@ -609,6 +609,7 @@ PAGES = [
     ("evidencia", "Centro de investigaciones", "Los 60 estudios con su estado (apoyado, no apoyado, contrario, no evaluable, no concluyente, en curso, archivado), tipo de evidencia, especie y motor; filtros y una ficha por estudio."),
     ("impacto", "Ciencia e impacto", "Trastornos congénitos según la OMS (240 000 muertes neonatales al año, 94 % de los graves en países de ingresos bajos y medianos), la necesidad de medir con error conocido, las capacidades de GEOVIDA y qué es nuevo."),
     ("datos", "Recursos de datos", "Catálogo de conjuntos: Qiu 2021, MusMorph, HC18, MEMOS, Multicentre Fetal Biometry, ACOUSLIC-AI; licencia, acceso, uso, especie, embriones de ratón, ecografía fetal."),
+    ("visor", "Visor de bioimágenes", "Cortes reales de ecografía 3D (Qiu 2021) y micro-TC (MusMorph / IMPC) de embriones de ratón con segmentaciones, landmarks, coordenadas en mm, regla y huella SHA-256 de cada imagen; estado de cada conjunto y los 15 embriones de H36 sin imágenes."),
     ("biblioteca", "Publicaciones y documentación", "Referencias externas con DOI y documentos del proyecto (preregistros, resultados, decisiones)."),
     ("geovida-ai", "GeoVida AI", "Geo-Help y Geo-Research: búsqueda documental en el navegador, sin modelo de lenguaje."),
     ("algoritmos", "Registro de algoritmos", "Los 97 módulos de geovida y sus 808 funciones y clases públicas, descubiertos al leer el código: qué hace cada uno, qué pruebas lo importan y qué se ejecuta en el navegador."),

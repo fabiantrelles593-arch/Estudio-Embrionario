@@ -106,6 +106,11 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
     # enlaces de navegación a URL limpias
     for v in all_views:
         s = s.replace(f'href="#{v}"', f'href="{href_for(v, depth)}"')
+    if view == "visor":   # módulo propio (web/visor, TypeScript compilado); solo se carga en su página
+        s = s.replace('<div id="bioviewer" data-catalogo="" data-base="">',
+                      f'<div id="bioviewer" data-catalogo="{up}assets/bioimagen/catalogo.json" data-base="{up}assets/bioimagen/">')
+        s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/visor.js"></script>\n'
+        s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
     title = "GEOVIDA" if view == "inicio" else f"GEOVIDA · {label}"
     head = [f"<title>{html.escape(title)}</title>",
             f'<meta name="description" content="{html.escape(desc[:300])}">',
@@ -134,6 +139,46 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
     return '<!doctype html>\n<html lang="es">\n' + s
 
 
+def export_viewer(out: Path) -> dict:
+    """Visor de bioimágenes: el módulo compilado, su hoja de estilo, la ficha y, si existen aquí, los derivados.
+
+    Los derivados (``results/bioimagen/files``) no se versionan; sin ellos el visor muestra la ficha y declara cada
+    imagen como no disponible en esta construcción, en lugar de fallar en silencio.
+    """
+    dist = ROOT / "web" / "visor" / "dist"
+    if not (dist / "visor.js").exists():
+        raise SystemExit("falta web/visor/dist/visor.js: ejecute «npm ci && npm run build» en web/visor")
+    dest = out / "assets" / "visor"
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in sorted(dist.glob("*.js")):
+        shutil.copy2(f, dest / f.name)
+    shutil.copy2(ROOT / "web" / "visor" / "visor.css", dest / "visor.css")
+    bio = out / "assets" / "bioimagen"
+    bio.mkdir(parents=True, exist_ok=True)
+    # solo los derivados que la ficha declara (nunca restos de construcciones anteriores), con su huella comprobada
+    src = ROOT / "results" / "bioimagen"
+    cat = json.loads((ROOT / "portal" / "bioimagen.json").read_text(encoding="utf-8"))
+    n = 0
+    for esp in cat["especimenes"]:
+        for d in esp["derivados"]:
+            f = src / d["archivo"]
+            if not f.exists():
+                continue
+            data = f.read_bytes()
+            if hashlib.sha256(data).hexdigest() != d["sha256"]:
+                raise SystemExit(f"{d['archivo']}: la huella no coincide con portal/bioimagen.json; regenere con "
+                                 "scripts/build_bioimagen.py")
+            (bio / d["archivo"]).parent.mkdir(parents=True, exist_ok=True)
+            (bio / d["archivo"]).write_bytes(data)
+            n += 1
+    total = sum(len(e["derivados"]) for e in cat["especimenes"])
+    # La ficha publicada dice si esta construcción lleva las imágenes: sin ellas el visor lo declara y no las pide.
+    cat["construccion"] = {"derivados_incluidos": n, "derivados_declarados": total}
+    (bio / "catalogo.json").write_text(json.dumps(cat, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                       encoding="utf-8", newline="\n")
+    return {"derivados": n, "declarados": total}
+
+
 def export(out: Path, base_url: str | None = None) -> dict:
     if base_url and not base_url.endswith("/"):
         base_url += "/"
@@ -151,6 +196,7 @@ def export(out: Path, base_url: str | None = None) -> dict:
         target = out / "index.html" if v == "inicio" else out / v / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page_for(tpl, v, label, desc.get(v, label), names, base_url), encoding="utf-8", newline="\n")
+    export_viewer(out)
     pv.export_engine(out)
     pv.export_figures(out)
     robots = "User-agent: *\nAllow: /\n" + (f"Sitemap: {base_url}sitemap.xml\n" if base_url else "")

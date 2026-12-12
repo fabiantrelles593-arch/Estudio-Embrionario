@@ -222,3 +222,32 @@ def test_lab_loads_the_real_engine_and_passes_parity_under_the_csp(site, browser
     assert "11 de 11 casos iguales" in text, text[-1500:]
     assert not errors, errors
     ctx.close()
+
+
+def test_bioimage_viewer_shows_the_catalogue_and_a_declared_state(site, browser):
+    """El visor lista los especímenes, los 10 conjuntos y los 15 embriones de H36 sin imágenes. Con las imágenes
+    en la construcción, dibuja el corte tras comprobar su huella; sin ellas (CI), lo declara en vez de fallar."""
+    base, _ = site
+    page = browser.new_page()
+    errors = []
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(base + "visor/")
+    page.wait_for_selector(".bv-esp", timeout=15000)
+    assert page.locator(".bv-esp").count() == 13
+    assert page.locator(".bv-conj li").count() == 10
+    assert page.locator(".bv-h36 li").count() == 15
+    assert page.locator(".bv-ficha dt").count() >= 10
+    page.wait_for_function("document.querySelector('.bv-estado[role=status]:not(:empty)') === null || "
+                           "!document.querySelector('.bv-main .bv-estado').textContent.includes('Cargando')",
+                           timeout=15000)
+    status = page.locator(".bv-main .bv-estado").inner_text()
+    built = page.evaluate("fetch('../assets/bioimagen/catalogo.json').then(r => r.json())")
+    if built["construccion"]["derivados_incluidos"] == 0:
+        assert "derivado_no_generado" in status
+    else:
+        assert "huella" not in status and "no disponible" not in status
+    page.locator(".bv-esp").nth(7).click()
+    assert "Propagada desde el atlas" in page.locator(".bv-ficha").inner_text()
+    assert errors == [], errors
+    page.close()

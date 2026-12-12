@@ -18,6 +18,16 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
+      # Visor de bioimágenes (web/visor): se compila con la versión de TypeScript fijada en package-lock.json. La
+      # construcción del sitio falla sin él, así que lo necesitan todas las pruebas que exportan el sitio.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compilar el visor (TypeScript)
+        working-directory: web/visor
+        run: |
+          npm ci
+          npm run build
       - name: Instalar
         run: |
           python -m pip install --upgrade pip
@@ -35,6 +45,16 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      # Visor de bioimágenes (web/visor): se compila con la versión de TypeScript fijada en package-lock.json. La
+      # construcción del sitio falla sin él, así que lo necesitan todas las pruebas que exportan el sitio.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compilar el visor (TypeScript)
+        working-directory: web/visor
+        run: |
+          npm ci
+          npm run build
       - name: Instalar
         run: |
           python -m pip install --upgrade pip
@@ -71,6 +91,16 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      # Visor de bioimágenes (web/visor): se compila con la versión de TypeScript fijada en package-lock.json. La
+      # construcción del sitio falla sin él, así que lo necesitan todas las pruebas que exportan el sitio.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compilar el visor (TypeScript)
+        working-directory: web/visor
+        run: |
+          npm ci
+          npm run build
       - name: Instalar
         run: |
           python -m pip install --upgrade pip
@@ -91,3 +121,20 @@ jobs:
           GEOVIDA_E2E_PYODIDE: "1"
           GEOVIDA_E2E_BROWSER: ${{ matrix.engine }}
         run: pytest tests/test_portal_e2e.py
+
+  # El módulo del visor por separado: comprobación de tipos estricta y pruebas de la geometría en Node.
+  visor:
+    name: visor (TypeScript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tipos, compilación y pruebas
+        working-directory: web/visor
+        run: |
+          npm ci
+          npm run check
+          npm run build
+          npm test

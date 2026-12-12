@@ -41,3 +41,5 @@ results/api/
 # Sonda de Pyodide: incluye medidas de una anotación de HC18 (ADR-006), solo en local
 results/pyodide/
 results/bioimagen/
+web/visor/node_modules/
+web/visor/dist/

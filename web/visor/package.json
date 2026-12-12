@@ -1,0 +1,16 @@
+{
+  "name": "geovida-visor",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Visor de bioimágenes de GEOVIDA (módulo propio, compilado a un único ES module)",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/geometria.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "type": "module"
+}

@@ -1,0 +1,96 @@
+"""Visor de bioimágenes (fase 4): módulo TypeScript propio y su integración en el sitio estático.
+
+Necesita el módulo compilado (``web/visor/dist``, «npm ci && npm run build» en web/visor); la CI lo compila antes de
+las pruebas. Las imágenes derivadas no se versionan: con ellas o sin ellas, el sitio debe declarar cuáles lleva.
+"""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+VISOR = ROOT / "web" / "visor"
+_spec = importlib.util.spec_from_file_location("portal_multipage", ROOT / "scripts" / "portal_multipage.py")
+mp = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(mp)
+CAT = json.loads((ROOT / "portal" / "bioimagen.json").read_text(encoding="utf-8"))
+NEEDS_DIST = pytest.mark.skipif(not (VISOR / "dist" / "visor.js").exists(),
+                                reason="web/visor/dist no está compilado aquí")
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory):
+    if not (VISOR / "dist" / "visor.js").exists():
+        pytest.skip("web/visor/dist no está compilado aquí")
+    out = tmp_path_factory.mktemp("visor")
+    mp.export(out, None)
+    return out
+
+
+def test_the_module_is_typescript_with_a_pinned_compiler_and_strict_types():
+    pkg = json.loads((VISOR / "package.json").read_text(encoding="utf-8"))
+    assert re.fullmatch(r"\d+\.\d+\.\d+", pkg["devDependencies"]["typescript"]), "versión exacta, sin rangos"
+    assert not pkg.get("dependencies"), "el visor no carga bibliotecas externas"
+    lock = json.loads((VISOR / "package-lock.json").read_text(encoding="utf-8"))
+    assert lock["packages"]["node_modules/typescript"]["version"] == pkg["devDependencies"]["typescript"]
+    cfg = json.loads((VISOR / "tsconfig.json").read_text(encoding="utf-8"))["compilerOptions"]
+    assert cfg["strict"] is True and cfg["outDir"] == "dist"
+    ignored = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "web/visor/node_modules/" in ignored and "web/visor/dist/" in ignored
+    assert {p.name for p in (VISOR / "src").glob("*.ts")} == {"visor.ts", "geometria.ts", "tipos.ts"}
+
+
+def test_the_viewer_does_not_compute_biology_in_javascript():
+    """La regla da distancias con el espaciado de la ficha; el visor no reimplementa medidas del motor."""
+    src = "\n".join(p.read_text(encoding="utf-8") for p in (VISOR / "src").glob("*.ts"))
+    for word in ("betti", "euler", "marching", "otsu", "threshold", "diagnos", "cribado"):
+        assert word not in src.lower(), word
+    assert "no es una medida anatómica validada" in src
+    assert "crypto.subtle.digest(\"SHA-256\"" in src
+
+
+def test_the_viewer_page_is_registered_and_linked():
+    tpl = (ROOT / "portal" / "v2" / "template.html").read_text(encoding="utf-8")
+    assert tpl.count('data-view="visor"') == 1 and '<a href="#visor">Visor de bioimágenes</a>' in tpl
+    assert '<div id="bioviewer" data-catalogo="" data-base="">' in tpl
+    assert "visor" in [r for r, _, _ in mp.pv.PAGES]
+
+
+@NEEDS_DIST
+def test_only_the_viewer_page_loads_the_module(site):
+    page = (site / "visor" / "index.html").read_text(encoding="utf-8")
+    assert '<script type="module" src="../assets/visor/visor.js"></script>' in page
+    assert '<link rel="stylesheet" href="../assets/visor/visor.css">' in page
+    assert 'data-catalogo="../assets/bioimagen/catalogo.json" data-base="../assets/bioimagen/"' in page
+    for other in ("datos", "laboratorio"):
+        assert "assets/visor/" not in (site / other / "index.html").read_text(encoding="utf-8")
+    for f in ("visor.js", "geometria.js", "visor.css"):
+        assert (site / "assets" / "visor" / f).stat().st_size > 0
+    csp = (site / "_headers").read_text(encoding="utf-8")
+    assert "/visor/\n  Content-Security-Policy: default-src 'self'; script-src 'self'" in csp
+
+
+@NEEDS_DIST
+def test_the_built_site_carries_only_declared_fingerprinted_derivatives(site):
+    built = json.loads((site / "assets" / "bioimagen" / "catalogo.json").read_text(encoding="utf-8"))
+    declared = {d["archivo"]: d["sha256"] for e in CAT["especimenes"] for d in e["derivados"]}
+    pngs = sorted(p.relative_to(site / "assets" / "bioimagen").as_posix()
+                  for p in (site / "assets" / "bioimagen").rglob("*.png"))
+    assert set(pngs) <= set(declared)
+    for rel in pngs:
+        assert hashlib.sha256((site / "assets" / "bioimagen" / rel).read_bytes()).hexdigest() == declared[rel]
+    assert built["construccion"] == {"derivados_incluidos": len(pngs), "derivados_declarados": len(declared)}
+    assert {k: v for k, v in built.items() if k != "construccion"} == CAT
+    restricted = ("musmorph_atlas", "memos", "mcfb", "acouslic", "private")
+    assert not any(r in p for p in pngs for r in restricted)
+
+
+def test_the_build_refuses_to_run_without_the_compiled_module(tmp_path, monkeypatch):
+    monkeypatch.setattr(mp, "ROOT", tmp_path)
+    with pytest.raises(SystemExit, match="web/visor/dist/visor.js"):
+        mp.export_viewer(tmp_path / "out")

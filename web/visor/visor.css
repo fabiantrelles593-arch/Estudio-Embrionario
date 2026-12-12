@@ -1,0 +1,55 @@
+/* Visor de bioimágenes de GEOVIDA. Usa los tokens de color y de tipografía del sitio (portal/v2/template.html). */
+.bv { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.4rem; margin-top: 1.2rem; }
+.bv h2 { font-size: var(--s2); margin: 0 0 .6rem; }
+.bv-lado { display: grid; gap: .9rem; align-content: start; min-width: 0; }
+.bv-main { display: grid; gap: .8rem; min-width: 0; }
+.bv-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.bv-esp { width: 100%; text-align: left; display: grid; gap: .1rem; padding: .5rem .7rem; border-radius: var(--r, 8px);
+  border: 1px solid var(--line); background: var(--panel); color: var(--paper); cursor: pointer; font: inherit; }
+.bv-esp:hover { border-color: var(--signal); }
+.bv-esp[aria-pressed="true"] { border-color: var(--signal); box-shadow: inset 3px 0 0 var(--signal); background: var(--raise); }
+.bv-esp-n { font-family: var(--f-mono); font-size: var(--s-1); overflow-wrap: anywhere; }
+.bv-esp-m, .bv-nota { color: var(--mineral); font-size: var(--s-1); }
+.bv-det { border: 1px solid var(--line); border-radius: var(--r, 8px); padding: .5rem .7rem; background: var(--deep); }
+.bv-det summary { cursor: pointer; font-weight: 600; }
+.bv-conj, .bv-h36 { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .55rem; font-size: var(--s-1); }
+.bv-conj li { display: grid; gap: .15rem; }
+.bv-h36 li { overflow-wrap: anywhere; }
+.bv-chip { justify-self: start; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .04em; padding: .05rem .45rem;
+  border-radius: 99px; border: 1px solid currentColor; }
+.bv-publicado { color: var(--ok); }
+.bv-publicado_previo { color: var(--signal); }
+.bv-restringido { color: var(--bad); }
+.bv-pendiente { color: var(--warn); }
+.bv-solo_metadatos { color: var(--mineral); }
+.bv-aviso { margin: 0; color: var(--mineral); font-size: var(--s-1); }
+.bv-barra { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; font-size: var(--s-1); }
+.bv-barra label { display: inline-flex; align-items: center; gap: .4rem; }
+.bv-barra output { font-family: var(--f-mono); color: var(--mineral); }
+.bv-barra input[type="range"] { width: 8rem; accent-color: var(--signal); }
+.bv-lmw { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+.bv-seg { display: inline-flex; gap: 0; }
+.bv-seg button { font: inherit; padding: .3rem .7rem; border: 1px solid var(--line); background: var(--panel); color: var(--paper);
+  cursor: pointer; margin-left: -1px; min-width: 2.2rem; }
+.bv-seg button:first-child { border-radius: var(--r, 8px) 0 0 var(--r, 8px); margin-left: 0; }
+.bv-seg button:last-child { border-radius: 0 var(--r, 8px) var(--r, 8px) 0; }
+.bv-seg button[aria-pressed="true"] { background: var(--signal); color: var(--void); border-color: var(--signal); }
+.bv-escena { position: relative; height: min(70vh, 36rem); min-height: 18rem; background: #000; border-radius: var(--r, 8px);
+  border: 1px solid var(--line); overflow: hidden; }
+.bv-lienzo { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.bv-modo-regla .bv-lienzo { cursor: crosshair; }
+.bv-lienzo:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+.bv-lectura { margin: 0; font-family: var(--f-mono); font-size: var(--s-1); color: var(--mineral); min-height: 1.4em; overflow-wrap: anywhere; }
+.bv-estado { margin: 0; font-size: var(--s-1); min-height: 1.4em; }
+.bv-error { color: var(--bad); }
+.bv-ficha { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: .45rem 1rem; margin: 0; font-size: var(--s-1); }
+.bv-ficha dt { color: var(--mineral); }
+.bv-ficha dd { margin: 0; overflow-wrap: anywhere; }
+.bv-hash { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+@media (max-width: 860px) {
+  .bv { grid-template-columns: minmax(0, 1fr); }
+  .bv-lista { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+  .bv-escena { height: 62vh; }
+  .bv-ficha { grid-template-columns: minmax(0, 1fr); }
+  .bv-ficha dt { margin-top: .4rem; }
+}

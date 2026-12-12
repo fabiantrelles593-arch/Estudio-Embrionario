@@ -1,0 +1,449 @@
+/**
+ * Visor de bioimágenes de GEOVIDA (fase 4).
+ *
+ * Muestra los derivados de `portal/bioimagen.json`: cortes reales, sus etiquetas y, solo donde la ficha lo permite,
+ * los landmarks. Comprueba la huella SHA-256 de cada tira antes de dibujarla. No calcula medidas biológicas: la regla
+ * da distancias en mm a partir del espaciado declarado en la ficha, y nada más.
+ *
+ * Se monta en `<div id="bioviewer" data-catalogo="…" data-base="…">`.
+ */
+import type { Catalogo, Derivado, Especimen } from "./tipos.js";
+import {
+  colorEtiqueta, distanciaMm, ejesDelPlano, hex, landmarksEnCorte, mm, voxelOriginal, type Eje,
+} from "./geometria.js";
+
+const ESTADO_TEXTO: Record<string, string> = {
+  publicado: "Publicado aquí",
+  publicado_previo: "Publicado en otra página",
+  restringido: "Restringido",
+  pendiente: "Pendiente",
+  solo_metadatos: "Solo metadatos",
+};
+
+/** Derivados incluidos en esta construcción (null si la ficha no lo dice: entonces se piden y se comprueban). */
+let incluidos: number | null = null;
+
+interface Tira {
+  imagen: ImageBitmap;
+  etiquetas: Uint8Array;
+  ancho: number;
+  alto: number;
+  der: Derivado;
+}
+
+interface Estado {
+  cat: Catalogo;
+  base: string;
+  esp: Especimen | null;
+  eje: Eje;
+  corte: number;
+  opacidad: number;
+  zoom: number;
+  pan: [number, number];
+  verLm: boolean;
+  regla: boolean;
+  puntos: [number, number][];
+  tira: Tira | null;
+  cache: Map<string, Promise<Tira>>;
+}
+
+function el<K extends keyof HTMLElementTagNameMap>(
+  tag: K, attrs: Record<string, string> = {}, ...hijos: (Node | string | null)[]
+): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else e.setAttribute(k, v);
+  }
+  for (const h of hijos) if (h !== null) e.append(h);
+  return e;
+}
+
+class ErrorVisor extends Error {
+  constructor(public codigo: string, mensaje: string) {
+    super(mensaje);
+  }
+}
+
+async function bajar(url: string, sha: string): Promise<ArrayBuffer> {
+  let r: Response;
+  try {
+    r = await fetch(url, { cache: "force-cache" });
+  } catch (e) {
+    throw new ErrorVisor("red", `No se pudo pedir ${url}: ${(e as Error).message}`);
+  }
+  if (!r.ok) throw new ErrorVisor("derivado_no_disponible", `${url} respondió HTTP ${r.status}`);
+  const buf = await r.arrayBuffer();
+  if (crypto?.subtle) {
+    const h = hex(await crypto.subtle.digest("SHA-256", buf));
+    if (h !== sha) throw new ErrorVisor("huella_no_coincide", `${url}: SHA-256 ${h.slice(0, 12)}…, la ficha dice ${sha.slice(0, 12)}…`);
+  }
+  return buf;
+}
+
+async function cargarTira(base: string, esp: Especimen, eje: Eje): Promise<Tira> {
+  if (incluidos === 0) {
+    throw new ErrorVisor("derivado_no_generado", "Esta construcción del sitio no incluye las imágenes derivadas (se " +
+      "generan en local con scripts/build_bioimagen.py a partir de los originales, que no se versionan)");
+  }
+  const der = (t: string): Derivado => {
+    const d = esp.derivados.find((x) => x.eje === eje && x.tipo === t);
+    if (!d) throw new ErrorVisor("derivado_ausente", `La ficha no tiene la tira «${t}» del eje ${eje}`);
+    return d;
+  };
+  const di = der("imagen");
+  const dl = der("etiquetas");
+  const [bi, bl] = await Promise.all([bajar(base + di.archivo, di.sha256), bajar(base + dl.archivo, dl.sha256)]);
+  const opts: ImageBitmapOptions = { colorSpaceConversion: "none", premultiplyAlpha: "none" };
+  const [imagen, lab] = await Promise.all([
+    createImageBitmap(new Blob([bi], { type: "image/png" }), opts),
+    createImageBitmap(new Blob([bl], { type: "image/png" }), opts),
+  ]);
+  const c = document.createElement("canvas");
+  c.width = lab.width;
+  c.height = lab.height;
+  const cx = c.getContext("2d", { willReadFrequently: true });
+  if (!cx) throw new ErrorVisor("lienzo", "El navegador no ofrece un lienzo 2D");
+  cx.drawImage(lab, 0, 0);
+  const rgba = cx.getImageData(0, 0, lab.width, lab.height).data;
+  const etiquetas = new Uint8Array(lab.width * lab.height);
+  for (let i = 0; i < etiquetas.length; i++) etiquetas[i] = rgba[i * 4];
+  return { imagen, etiquetas, ancho: di.ancho_corte, alto: di.alto_corte, der: di };
+}
+
+export function montar(raiz: HTMLElement): void {
+  const urlCat = raiz.dataset.catalogo ?? "";
+  const base = raiz.dataset.base ?? "";
+  const aviso = el("p", { class: "bv-estado", role: "status" }, "Cargando el catálogo de bioimágenes…");
+  raiz.replaceChildren(aviso);
+  fetch(urlCat)
+    .then((r) => {
+      if (!r.ok) throw new ErrorVisor("catalogo_no_disponible", `El catálogo respondió HTTP ${r.status}`);
+      return r.json() as Promise<Catalogo>;
+    })
+    .then((cat) => construir(raiz, cat, base))
+    .catch((e: Error) => {
+      aviso.className = "bv-estado bv-error";
+      aviso.textContent = `No se pudo cargar el catálogo de bioimágenes (${(e as ErrorVisor).codigo ?? "error"}): ${e.message}`;
+    });
+}
+
+function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
+  incluidos = cat.construccion?.derivados_incluidos ?? null;
+  const st: Estado = {
+    cat, base, esp: null, eje: 0, corte: 0, opacidad: 0.45, zoom: 1, pan: [0, 0], verLm: true, regla: false,
+    puntos: [], tira: null, cache: new Map(),
+  };
+
+  // ── panel lateral: conjuntos, especímenes y registros sin imagen ──
+  const listaEsp = el("ul", { class: "bv-lista" });
+  for (const e of cat.especimenes) {
+    const b = el("button", { type: "button", class: "bv-esp", "data-id": e.id, "aria-pressed": "false" },
+      el("span", { class: "bv-esp-n" }, e.id.replace(/^(qiu2021|musmorph)-/, "")),
+      el("span", { class: "bv-esp-m" }, `${e.conjunto === "qiu2021" ? "Qiu 2021 · ecografía" : "MusMorph · micro-TC"} · ${e.estadio}`));
+    b.addEventListener("click", () => elegir(e.id));
+    listaEsp.append(el("li", {}, b));
+  }
+  const tablaConj = el("ul", { class: "bv-conj" });
+  for (const c of cat.conjuntos) {
+    tablaConj.append(el("li", {},
+      el("span", { class: `bv-chip bv-${c.estado_visor}` }, ESTADO_TEXTO[c.estado_visor] ?? c.estado_visor),
+      el("strong", {}, c.nombre), el("span", { class: "bv-nota" }, `${c.licencia}. ${c.nota}`)));
+  }
+  const h36 = el("ul", { class: "bv-h36" });
+  for (const r of cat.registros_h36) {
+    h36.append(el("li", {}, el("code", {}, r.id.replace("slice2-", "")),
+      ` · sucesos con inicio: ${r.sucesos_con_inicio?.join(", ") || "ninguno"} · imagen: no descargada · `,
+      el("a", { href: `https://doi.org/${r.doi}`, rel: "noopener", target: "_blank" }, r.doi)));
+  }
+  const lado = el("aside", { class: "bv-lado" },
+    el("h2", {}, "Especímenes"), listaEsp,
+    el("details", { class: "bv-det" }, el("summary", {}, `Estado de los ${cat.conjuntos.length} conjuntos`), tablaConj),
+    el("details", { class: "bv-det" }, el("summary", {}, `H36: ${cat.registros_h36.length} embriones sin imágenes`),
+      el("p", { class: "bv-nota" }, "SLICE-2 (Tribolium castaneum). H36 usó solo los tiempos de inicio de sucesos de " +
+        "cada hoja de metadatos. Las imágenes están en Zenodo, no se descargaron ni se analizaron, y aquí no se " +
+        "muestra ninguna miniatura."), h36));
+
+  // ── controles ──
+  const ejes = el("div", { class: "bv-seg", role: "group", "aria-label": "Eje del corte" });
+  const botonesEje = ([0, 1, 2] as Eje[]).map((a) => {
+    const b = el("button", { type: "button", "aria-pressed": "false" }, `Eje ${a}`);
+    b.addEventListener("click", () => { st.eje = a; st.corte = 8; st.puntos = []; cargar(); });
+    ejes.append(b);
+    return b;
+  });
+  const rCorte = el("input", { type: "range", min: "0", max: "15", value: "8", id: "bv-corte" });
+  const tCorte = el("output", { for: "bv-corte" });
+  const rOpac = el("input", { type: "range", min: "0", max: "100", value: "45", id: "bv-opac" });
+  const cLm = el("input", { type: "checkbox", id: "bv-lm", checked: "" });
+  const tLm = el("span", { class: "bv-nota", id: "bv-lm-nota" });
+  const bRegla = el("button", { type: "button", "aria-pressed": "false" }, "Regla");
+  const bMas = el("button", { type: "button", "aria-label": "Acercar" }, "+");
+  const bMenos = el("button", { type: "button", "aria-label": "Alejar" }, "−");
+  const bAjustar = el("button", { type: "button" }, "Ajustar");
+  const barra = el("div", { class: "bv-barra" },
+    ejes,
+    el("label", { for: "bv-corte" }, "Corte ", rCorte, " ", tCorte),
+    el("label", { for: "bv-opac" }, "Etiquetas ", rOpac),
+    el("span", { class: "bv-lmw" }, cLm, el("label", { for: "bv-lm" }, " Landmarks"), " ", tLm),
+    el("div", { class: "bv-seg", role: "group", "aria-label": "Zoom y regla" }, bMenos, bMas, bAjustar, bRegla));
+
+  const lienzo = el("canvas", { class: "bv-lienzo", tabindex: "0", role: "img", "aria-label": "Corte seleccionado" });
+  const escena = el("div", { class: "bv-escena" }, lienzo);
+  const lectura = el("p", { class: "bv-lectura", "aria-live": "polite" }, "Pase el puntero sobre la imagen.");
+  const estado = el("p", { class: "bv-estado", role: "status" });
+  const ficha = el("dl", { class: "bv-ficha" });
+  const principal = el("div", { class: "bv-main" },
+    el("p", { class: "bv-aviso" }, cat.aviso), barra, escena, lectura, estado,
+    el("h2", {}, "Ficha del espécimen"), ficha);
+  raiz.replaceChildren(el("div", { class: "bv" }, lado, principal));
+
+  // ── interacción ──
+  rCorte.addEventListener("input", () => { st.corte = Number(rCorte.value); st.puntos = []; dibujar(); });
+  rOpac.addEventListener("input", () => { st.opacidad = Number(rOpac.value) / 100; dibujar(); });
+  cLm.addEventListener("change", () => { st.verLm = cLm.checked; dibujar(); });
+  bRegla.addEventListener("click", () => {
+    st.regla = !st.regla; st.puntos = [];
+    bRegla.setAttribute("aria-pressed", String(st.regla));
+    escena.classList.toggle("bv-modo-regla", st.regla);
+    dibujar();
+  });
+  const zoomA = (z: number): void => { st.zoom = Math.min(16, Math.max(1, z)); if (st.zoom === 1) st.pan = [0, 0]; dibujar(); };
+  bMas.addEventListener("click", () => zoomA(st.zoom * 1.5));
+  bMenos.addEventListener("click", () => zoomA(st.zoom / 1.5));
+  bAjustar.addEventListener("click", () => { st.pan = [0, 0]; zoomA(1); });
+  lienzo.addEventListener("wheel", (ev) => { ev.preventDefault(); zoomA(st.zoom * (ev.deltaY < 0 ? 1.2 : 1 / 1.2)); }, { passive: false });
+  lienzo.addEventListener("keydown", (ev) => {
+    const max = (st.tira?.der.cortes ?? 1) - 1;
+    if (ev.key === "ArrowUp" || ev.key === "PageUp") st.corte = Math.min(max, st.corte + 1);
+    else if (ev.key === "ArrowDown" || ev.key === "PageDown") st.corte = Math.max(0, st.corte - 1);
+    else if (ev.key === "+" || ev.key === "=") return zoomA(st.zoom * 1.5);
+    else if (ev.key === "-") return zoomA(st.zoom / 1.5);
+    else return;
+    ev.preventDefault();
+    rCorte.value = String(st.corte);
+    st.puntos = [];
+    dibujar();
+  });
+  let arrastre: [number, number] | null = null;
+  lienzo.addEventListener("pointerdown", (ev) => {
+    if (st.regla) {
+      const p = aPixel(ev);
+      if (p) { st.puntos = st.puntos.length >= 2 ? [p] : [...st.puntos, p]; dibujar(); }
+    } else if (st.zoom > 1) {
+      arrastre = [ev.clientX, ev.clientY];
+      lienzo.setPointerCapture(ev.pointerId);
+    }
+  });
+  lienzo.addEventListener("pointerup", () => { arrastre = null; });
+  lienzo.addEventListener("pointermove", (ev) => {
+    if (arrastre) {
+      st.pan = [st.pan[0] + ev.clientX - arrastre[0], st.pan[1] + ev.clientY - arrastre[1]];
+      arrastre = [ev.clientX, ev.clientY];
+      dibujar();
+    }
+    leer(ev);
+  });
+  new ResizeObserver(() => dibujar()).observe(escena);
+  addEventListener("hashchange", () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id && id !== st.esp?.id && cat.especimenes.some((e) => e.id === id)) elegir(id);
+  });
+
+  // ── geometría de la vista ──
+  function transformacion(): { s: number; sx: number; sy: number; ox: number; oy: number } | null {
+    const t = st.tira;
+    if (!t || !st.esp) return null;
+    const [ef, ec] = ejesDelPlano(st.eje);
+    const ev = st.esp.espaciado_vista_mm;
+    const m = Math.min(ev[ef], ev[ec]);
+    const ax = ev[ec] / m;
+    const ay = ev[ef] / m;
+    const W = lienzo.width;
+    const H = lienzo.height;
+    const s = Math.min(W / (t.ancho * ax), H / (t.alto * ay)) * st.zoom;
+    const dpr = devicePixelRatio || 1;
+    return { s, sx: s * ax, sy: s * ay, ox: (W - t.ancho * s * ax) / 2 + st.pan[0] * dpr, oy: (H - t.alto * s * ay) / 2 + st.pan[1] * dpr };
+  }
+
+  function aPixel(ev: PointerEvent): [number, number] | null {
+    const tr = transformacion();
+    const t = st.tira;
+    if (!tr || !t) return null;
+    const r = lienzo.getBoundingClientRect();
+    const dpr = devicePixelRatio || 1;
+    const col = ((ev.clientX - r.left) * dpr - tr.ox) / tr.sx;
+    const fila = ((ev.clientY - r.top) * dpr - tr.oy) / tr.sy;
+    if (col < 0 || fila < 0 || col >= t.ancho || fila >= t.alto) return null;
+    return [fila, col];
+  }
+
+  function leer(ev: PointerEvent): void {
+    const p = aPixel(ev);
+    const t = st.tira;
+    const e = st.esp;
+    if (!p || !t || !e) return;
+    const [fila, col] = [Math.floor(p[0]), Math.floor(p[1])];
+    const pOrig = t.der.indice_original[st.corte];
+    const vox = voxelOriginal(st.eje, pOrig, fila, col, e.paso_vista);
+    const pos = mm(vox, e.espaciado_mm);
+    const v = t.etiquetas[(st.corte * t.alto + fila) * t.ancho + col];
+    const et = e.etiquetas.find((x) => x.valor === v);
+    lectura.textContent = `Vóxel (${vox.join(", ")}) · ${pos.map((x) => x.toFixed(3)).join(", ")} mm desde el vóxel (0, 0, 0)` +
+      ` · ${et ? `${et.nombre} (${et.origen === "manual" ? "segmentación manual" : "propagada por registro"})` : "sin etiqueta"}`;
+  }
+
+  // ── dibujo ──
+  const capa = document.createElement("canvas");
+  function dibujar(): void {
+    const dpr = devicePixelRatio || 1;
+    const W = Math.max(1, Math.round(escena.clientWidth * dpr));
+    const H = Math.max(1, Math.round(escena.clientHeight * dpr));
+    if (lienzo.width !== W || lienzo.height !== H) { lienzo.width = W; lienzo.height = H; }
+    const cx = lienzo.getContext("2d");
+    const t = st.tira;
+    const e = st.esp;
+    const tr = transformacion();
+    if (!cx) return;
+    cx.clearRect(0, 0, W, H);
+    if (!t || !e || !tr) return;
+    const nCortes = t.der.cortes;
+    st.corte = Math.min(st.corte, nCortes - 1);
+    rCorte.max = String(nCortes - 1);
+    const pOrig = t.der.indice_original[st.corte];
+    tCorte.textContent = `${st.corte + 1} de ${nCortes} (índice ${pOrig} del original)`;
+    cx.imageSmoothingEnabled = false;
+    const dw = t.ancho * tr.sx;
+    const dh = t.alto * tr.sy;
+    cx.drawImage(t.imagen, 0, st.corte * t.alto, t.ancho, t.alto, tr.ox, tr.oy, dw, dh);
+    if (st.opacidad > 0) {
+      capa.width = t.ancho;
+      capa.height = t.alto;
+      const c2 = capa.getContext("2d");
+      if (c2) {
+        const img = c2.createImageData(t.ancho, t.alto);
+        const off = st.corte * t.alto * t.ancho;
+        const a = Math.round(st.opacidad * 255);
+        for (let i = 0; i < t.ancho * t.alto; i++) {
+          const v = t.etiquetas[off + i];
+          if (!v) continue;
+          const [r, g, b] = colorEtiqueta(v);
+          img.data.set([r, g, b, a], i * 4);
+        }
+        c2.putImageData(img, 0, 0);
+        cx.drawImage(capa, tr.ox, tr.oy, dw, dh);
+      }
+    }
+    const lm = e.landmarks;
+    let nLm = 0;
+    if (lm && lm.superponer && lm.vista_ijk && st.verLm) {
+      const pts = landmarksEnCorte(lm.vista_ijk, st.eje, pOrig / e.paso_vista);
+      nLm = pts.length;
+      cx.lineWidth = Math.max(1, dpr);
+      for (const q of pts) {
+        const x = tr.ox + (q.col + 0.5) * tr.sx;
+        const y = tr.oy + (q.fila + 0.5) * tr.sy;
+        cx.strokeStyle = "rgba(255,255,255,.95)";
+        cx.fillStyle = "rgba(230,60,90,.9)";
+        cx.beginPath();
+        cx.arc(x, y, 3.2 * dpr, 0, Math.PI * 2);
+        cx.fill();
+        cx.stroke();
+      }
+    }
+    if (st.regla && st.puntos.length) {
+      cx.strokeStyle = "#ffd24a";
+      cx.fillStyle = "#ffd24a";
+      cx.lineWidth = 2 * dpr;
+      const xy = st.puntos.map((q) => [tr.ox + q[1] * tr.sx, tr.oy + q[0] * tr.sy] as const);
+      cx.beginPath();
+      xy.forEach(([x, y], i) => (i ? cx.lineTo(x, y) : cx.moveTo(x, y)));
+      cx.stroke();
+      for (const [x, y] of xy) { cx.beginPath(); cx.arc(x, y, 3 * dpr, 0, Math.PI * 2); cx.fill(); }
+    }
+    // texto accesible y estado de la regla y de los landmarks
+    const regla = st.regla
+      ? st.puntos.length === 2
+        ? `Distancia en el plano: ${distanciaMm(st.eje, st.puntos[0], st.puntos[1], e.espaciado_vista_mm).toFixed(3)} mm (espaciado de la ficha; no es una medida anatómica validada).`
+        : "Regla activa: pulse dos puntos de la imagen."
+      : "";
+    estado.textContent = regla;
+    estado.className = "bv-estado";
+    tLm.textContent = !lm ? "Este conjunto no tiene landmarks."
+      : !lm.superponer ? `No se superponen: ${(lm.alineacion.fraccion * 100).toFixed(1)} % a ≤ 0,23 mm del tejido; el criterio pide ≥ 95 %.`
+      : `${nLm} de ${lm.n} en este corte (±1 vóxel), propagados por registro.`;
+    cLm.disabled = !lm || !lm.superponer;
+    lienzo.setAttribute("aria-label",
+      `${e.modalidad}, ${e.id}, eje ${st.eje}, corte ${st.corte + 1} de ${nCortes}, con etiquetas al ${Math.round(st.opacidad * 100)} %`);
+  }
+
+  function cargar(): void {
+    const e = st.esp;
+    if (!e) return;
+    botonesEje.forEach((b, i) => b.setAttribute("aria-pressed", String(i === st.eje)));
+    rCorte.value = String(st.corte);
+    const clave = `${e.id}:${st.eje}`;
+    let p = st.cache.get(clave);
+    if (!p) { p = cargarTira(st.base, e, st.eje); st.cache.set(clave, p); }
+    estado.className = "bv-estado";
+    estado.textContent = "Cargando y verificando las huellas SHA-256…";
+    st.tira = null;
+    dibujar();
+    p.then((t) => {
+      if (st.esp !== e || t.der.eje !== st.eje) return;
+      st.tira = t;
+      dibujar();
+    }).catch((err: ErrorVisor) => {
+      st.cache.delete(clave);
+      estado.className = "bv-estado bv-error";
+      estado.textContent = `Imagen no disponible (${err.codigo ?? "error"}): ${err.message}. La ficha sigue visible.`;
+    });
+  }
+
+  function rellenarFicha(e: Especimen): void {
+    const conj = cat.conjuntos.find((c) => c.id === e.conjunto);
+    const filas: [string, Node | string][] = [
+      ["Conjunto", conj ? conj.nombre : e.conjunto],
+      ["Especie · estadio", `${e.especie} · ${e.estadio} (${e.estadio_nota})`],
+      ...(e.genotipo ? [["Genotipo", e.genotipo] as [string, string]] : []),
+      ["Modalidad", e.modalidad],
+      ["Licencia", el("span", {}, `${e.licencia} · ${e.atribucion} · `,
+        el("a", { href: `https://doi.org/${e.doi}`, rel: "noopener", target: "_blank" }, e.doi))],
+      ["Forma del volumen", e.forma.join(" × ") + " vóxeles"],
+      ["Espaciado", `${e.espaciado_mm.map((x) => x.toFixed(4)).join(" × ")} mm. ${e.espaciado_origen}`],
+      ["Vista", `Paso ${e.paso_vista} sin interpolación (${e.espaciado_vista_mm.map((x) => x.toFixed(3)).join(" × ")} mm). ` +
+        `Ventana de intensidad: percentiles ${e.ventana.percentiles.join("–")}. ${e.ejes}`],
+      ["Segmentación", e.etiquetas.length === 0 ? "Ninguna" :
+        `${e.etiquetas.length} etiquetas. ${e.etiquetas[0].nota}` +
+        (e.recuperacion_etiquetas ? ` Recuperación de etiquetas: regla «${e.recuperacion_etiquetas.regla}», ` +
+          `${(e.recuperacion_etiquetas.fraccion_mezclados * 100).toFixed(2)} % de vóxeles mezclados (${e.recuperacion_etiquetas.referencia}).` : "")],
+      ["Landmarks", !e.landmarks ? "No tiene" :
+        `${e.landmarks.n}. ${e.landmarks.nota}. Alineación: ${(e.landmarks.alineacion.fraccion * 100).toFixed(1)} %, ` +
+        `${e.landmarks.alineacion.criterio}: ${e.landmarks.alineacion.cumple ? "cumple" : "no cumple, no se superponen"}.`],
+      ["Originales", el("ul", { class: "bv-hash" }, ...e.original.map((o) =>
+        el("li", {}, el("code", {}, o.archivo), ` · ${(o.bytes / 1e6).toFixed(1)} MB · SHA-256 `, el("code", { title: o.sha256 }, o.sha256.slice(0, 16) + "…"))))],
+      ["Generado", `${cat.generado} con ${cat.generador.script} (blob ${cat.generador.blob.slice(0, 10)}…)`],
+    ];
+    ficha.replaceChildren(...filas.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)]));
+  }
+
+  function elegir(id: string): void {
+    const e = cat.especimenes.find((x) => x.id === id);
+    if (!e) return;
+    st.esp = e;
+    st.corte = 8;
+    st.zoom = 1;
+    st.pan = [0, 0];
+    st.puntos = [];
+    listaEsp.querySelectorAll<HTMLButtonElement>(".bv-esp").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+    if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + encodeURIComponent(id));
+    rellenarFicha(e);
+    cargar();
+  }
+
+  const inicial = decodeURIComponent(location.hash.slice(1));
+  elegir(cat.especimenes.some((e) => e.id === inicial) ? inicial : cat.especimenes[0].id);
+}
+
+const raiz = document.getElementById("bioviewer");
+if (raiz) montar(raiz);
