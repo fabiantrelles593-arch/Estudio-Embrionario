@@ -131,6 +131,19 @@ MusMorph y Matula que están en el disco.
 | Mostrar imágenes fetales humanas de MCFB y ACOUSLIC | Solo se publican 6 de HC18 | Licencia NC-SA: solo sin fines comerciales y bajo la misma licencia. Decisión del autor, con revisión adulta |
 | Rama de referencia `geovida/v0.1-desde-cero` | La web se trabaja en `geovida/web-v10` | La auditoría va en una rama nueva, `geovida/bioimagen`, creada desde `geovida/web-v10` |
 
+### Respuesta del autor (11 dic 2026, en el chat)
+
+1. **Servidor: estático primero.**
+   - Sigue sin servidor.
+   - El visor publica derivados reproducibles de los conjuntos de ratón CC BY y CC0.
+   - Los volúmenes completos se quedan en local.
+2. **Frontend: el visor, como módulo propio.**
+   - El visor nuevo se escribe en TypeScript, con paso de compilación.
+   - Las 24 páginas actuales siguen como están y se migran poco a poco.
+3. **Imágenes fetales humanas: no por ahora.**
+   - Solo se mantienen los 6 casos de HC18.
+   - MCFB y ACOUSLIC figuran como «restringido, no publicado» hasta una revisión adulta.
+
 ## 7. Lo que se puede construir ya, sin decisiones nuevas
 
 Un **visor de bioimágenes estático** con derivados reproducibles, cada uno con huella, procedencia y licencia:
