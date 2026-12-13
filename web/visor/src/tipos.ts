@@ -31,7 +31,8 @@ export interface Derivado extends Original {
 export interface Etiqueta {
   valor: number;
   nombre: string;
-  origen: "manual" | "propagada";
+  /** «atlas»: etiqueta de un atlas promedio de población, no de un espécimen. */
+  origen: "manual" | "propagada" | "atlas";
   nota: string;
 }
 
@@ -61,13 +62,19 @@ export interface Especimen {
   modalidad: string;
   original: Original[];
   forma: number[];
-  espaciado_mm: number[];
+  /** null cuando el archivo no declara la escala física: entonces no hay mm, ni regla, ni medida. */
+  espaciado_mm: number[] | null;
   espaciado_origen: string;
   ejes: string;
   ejes_mundo?: string[];
   paso_vista: number;
-  espaciado_vista_mm: number[];
-  ventana: { percentiles: number[]; min: number; max: number; nota?: string };
+  espaciado_vista_mm: number[] | null;
+  /** null en los conjuntos que solo tienen etiquetas. */
+  ventana: { percentiles: number[]; min: number; max: number; nota?: string } | null;
+  /** Ausente: hay imagen. «no_descargada»: solo etiquetas; no se dibuja nada en lugar de la imagen. */
+  imagen?: "no_descargada";
+  /** Ausente o «especimen»: un embrión concreto. «atlas_poblacion»: un promedio, no un individuo. */
+  muestra?: "especimen" | "atlas_poblacion";
   etiquetas: Etiqueta[];
   recuperacion_etiquetas?: { regla: string; fraccion_mezclados: number; referencia: string };
   landmarks: Landmarks | null;

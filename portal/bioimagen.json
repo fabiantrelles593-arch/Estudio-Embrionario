@@ -1,12 +1,12 @@
 {
  "version": 1,
- "generado": "2026-12-11",
+ "generado": "2026-12-12",
  "generador": {
   "script": "scripts/build_bioimagen.py",
-  "blob": "06c6666234658503ce44779f38a6f0dc3e3d1bde",
-  "commit": null
+  "blob": "4e53325892026b42cc4ec1bcf9fc05060c6421dc",
+  "commit": "392caf5"
  },
- "aviso": "Derivados de visualización de imágenes animales publicadas. Solo investigación; sin uso clínico. Los cortes no se interpolan y las etiquetas no se editan.",
+ "aviso": "Derivados de visualización de imágenes animales publicadas. Solo investigación; sin uso clínico. Los cortes no se interpolan y las etiquetas no se editan. Matula y LAMA son solo etiquetas: no se muestra ninguna imagen en su lugar.",
  "estados": {
   "publicado": "Derivados disponibles en este visor",
   "publicado_previo": "Imágenes ya publicadas en otra página del sitio",
@@ -126,8 +126,8 @@
     "H33",
     "H34"
    ],
-   "estado_visor": "pendiente",
-   "nota": "Descargado (máscaras manuales, CC0); los derivados aún no se generan"
+   "estado_visor": "publicado",
+   "nota": "Solo etiquetas: las 7 máscaras manuales, una por estadio (E12.5–E18.5), con su escala. Las imágenes de micro-TC no se descargaron"
   },
   {
    "id": "lama_e145",
@@ -138,8 +138,8 @@
    "estudios": [
     "H35"
    ],
-   "estado_visor": "pendiente",
-   "nota": "Descargado (atlas de etiquetas, CC BY 4.0); los derivados aún no se generan"
+   "estado_visor": "publicado",
+   "nota": "Solo etiquetas: el atlas promedio de población E14.5, sin escala física (la cabecera no declara el vóxel). No es un espécimen"
   },
   {
    "id": "slice2",
@@ -16103,6 +16103,2202 @@
       298,
       310,
       320
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matula2021-E125",
+   "conjunto": "matula2021",
+   "especie": "Mus musculus",
+   "estadio": "E12.5",
+   "estadio_nota": "Días embrionarios según el conjunto; un embrión distinto por estadio",
+   "modalidad": "Micro-TC con ácido fosfotúngstico (solo la máscara; la imagen no se descargó)",
+   "imagen": "no_descargada",
+   "muestra": "especimen",
+   "original": [
+    {
+     "archivo": "E125_Masks.tar.gz",
+     "bytes": 6116468,
+     "sha256": "44f2e923111ff3dd92982bf235154903cb9493bb5af507545a573f483a847e22"
+    },
+    {
+     "archivo": "E125_info.txt",
+     "bytes": 42,
+     "sha256": "1a43c9b1f369de5627d10cb6115a09900eb109d668d9f220aa96ec9ea802d21f"
+    }
+   ],
+   "forma": [
+    1626,
+    1166,
+    1580
+   ],
+   "espaciado_mm": [
+    0.0026,
+    0.0026,
+    0.0026
+   ],
+   "espaciado_origen": "Archivo E125_info.txt del conjunto (vóxel isótropo en mm)",
+   "ejes": "Ejes del arreglo tal como está guardado; no se nombran planos anatómicos porque la postura del embrión en el escáner varía entre especímenes. El índice 0 del eje 0 es el corte 1 del archivo.",
+   "paso_vista": 13,
+   "espaciado_vista_mm": [
+    0.0338,
+    0.0338,
+    0.0338
+   ],
+   "ventana": null,
+   "etiquetas": [
+    {
+     "valor": 1,
+     "nombre": "Condensaciones mesenquimatosas y cartílago de la cápsula nasal",
+     "origen": "manual",
+     "nota": "Máscara manual publicada con el conjunto (Matula et al. 2021). Es una sola etiqueta: en E12.5 y E13.5 junta condensaciones mesenquimatosas y cartílago"
+    }
+   ],
+   "landmarks": null,
+   "licencia": "CC0 1.0",
+   "atribucion": "Matula et al. 2021, GigaScience Database (micro-TC del desarrollo craneal del ratón)",
+   "doi": "10.5524/100862",
+   "derivados": [
+    {
+     "archivo": "files/matula2021-E125/eje0_etiquetas.png",
+     "bytes": 1453,
+     "sha256": "74b1d6a2a4abc219534828a6a65f3fb5134ee39dd4c2e6589fe19ee8d2f27649",
+     "eje": 0,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 90,
+     "ancho_corte": 122,
+     "indice_original": [
+      299,
+      325,
+      351,
+      377,
+      403,
+      429,
+      455,
+      481,
+      520,
+      546,
+      572,
+      598,
+      624,
+      650,
+      676,
+      702
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E125/eje1_etiquetas.png",
+     "bytes": 1101,
+     "sha256": "fcf3dc85b1c3e74f41bac4aa7cf2a336dda6a2fe1af4a4f026cf94151a9826af",
+     "eje": 1,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 126,
+     "ancho_corte": 122,
+     "indice_original": [
+      299,
+      338,
+      390,
+      429,
+      468,
+      520,
+      559,
+      598,
+      650,
+      689,
+      728,
+      780,
+      819,
+      858,
+      910,
+      949
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E125/eje2_etiquetas.png",
+     "bytes": 1177,
+     "sha256": "59bdb8b0edec1faaa18e7979c41c514fc1d7a5caa61b92dc2d2f7d47b48c5fb5",
+     "eje": 2,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 126,
+     "ancho_corte": 90,
+     "indice_original": [
+      273,
+      312,
+      351,
+      390,
+      416,
+      455,
+      494,
+      533,
+      572,
+      611,
+      650,
+      689,
+      715,
+      754,
+      793,
+      832
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matula2021-E135",
+   "conjunto": "matula2021",
+   "especie": "Mus musculus",
+   "estadio": "E13.5",
+   "estadio_nota": "Días embrionarios según el conjunto; un embrión distinto por estadio",
+   "modalidad": "Micro-TC con ácido fosfotúngstico (solo la máscara; la imagen no se descargó)",
+   "imagen": "no_descargada",
+   "muestra": "especimen",
+   "original": [
+    {
+     "archivo": "E135_Masks.tar.gz",
+     "bytes": 6749548,
+     "sha256": "ccdda1a6efdf445ab16158f65e2bf8d0cf107cd39f0e6ca39ff0d690d16ef148"
+    },
+    {
+     "archivo": "E135_info.txt",
+     "bytes": 39,
+     "sha256": "806e36cc6da02bcd326c3abddf08fa5e4aa3cffffa40b8944f3865796311ce33"
+    }
+   ],
+   "forma": [
+    1483,
+    1390,
+    1713
+   ],
+   "espaciado_mm": [
+    0.003,
+    0.003,
+    0.003
+   ],
+   "espaciado_origen": "Archivo E135_info.txt del conjunto (vóxel isótropo en mm)",
+   "ejes": "Ejes del arreglo tal como está guardado; no se nombran planos anatómicos porque la postura del embrión en el escáner varía entre especímenes. El índice 0 del eje 0 es el corte 1 del archivo.",
+   "paso_vista": 11,
+   "espaciado_vista_mm": [
+    0.033,
+    0.033,
+    0.033
+   ],
+   "ventana": null,
+   "etiquetas": [
+    {
+     "valor": 1,
+     "nombre": "Condensaciones mesenquimatosas y cartílago de la cápsula nasal",
+     "origen": "manual",
+     "nota": "Máscara manual publicada con el conjunto (Matula et al. 2021). Es una sola etiqueta: en E12.5 y E13.5 junta condensaciones mesenquimatosas y cartílago"
+    }
+   ],
+   "landmarks": null,
+   "licencia": "CC0 1.0",
+   "atribucion": "Matula et al. 2021, GigaScience Database (micro-TC del desarrollo craneal del ratón)",
+   "doi": "10.5524/100862",
+   "derivados": [
+    {
+     "archivo": "files/matula2021-E135/eje0_etiquetas.png",
+     "bytes": 2613,
+     "sha256": "84328d595e579bb4be6be05cd15d3cf57fd7661a2dd4e46d96c83d470656e98e",
+     "eje": 0,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 127,
+     "ancho_corte": 156,
+     "indice_original": [
+      176,
+      209,
+      242,
+      275,
+      308,
+      341,
+      374,
+      407,
+      429,
+      462,
+      495,
+      528,
+      561,
+      594,
+      627,
+      660
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E135/eje1_etiquetas.png",
+     "bytes": 1992,
+     "sha256": "59db92e72e3a3db4878c266c5c227b74c1f19eec3eff6cf43d0079740936893c",
+     "eje": 1,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 135,
+     "ancho_corte": 156,
+     "indice_original": [
+      253,
+      308,
+      352,
+      407,
+      451,
+      506,
+      550,
+      605,
+      649,
+      704,
+      748,
+      803,
+      847,
+      902,
+      946,
+      1001
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E135/eje2_etiquetas.png",
+     "bytes": 1866,
+     "sha256": "28dcdb5c544455704edbed8c97c3d7c8aadbac30b25646ce78240b0e4f3dc11a",
+     "eje": 2,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 135,
+     "ancho_corte": 127,
+     "indice_original": [
+      209,
+      264,
+      319,
+      374,
+      429,
+      484,
+      539,
+      594,
+      638,
+      693,
+      748,
+      803,
+      858,
+      913,
+      968,
+      1023
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matula2021-E145",
+   "conjunto": "matula2021",
+   "especie": "Mus musculus",
+   "estadio": "E14.5",
+   "estadio_nota": "Días embrionarios según el conjunto; un embrión distinto por estadio",
+   "modalidad": "Micro-TC con ácido fosfotúngstico (solo la máscara; la imagen no se descargó)",
+   "imagen": "no_descargada",
+   "muestra": "especimen",
+   "original": [
+    {
+     "archivo": "E145_Masks.tar.gz",
+     "bytes": 1964013,
+     "sha256": "4141be262d58da7eddf87a594b748c25e752ceaa9fee106a53f91c65692bbf89"
+    },
+    {
+     "archivo": "E145_info.txt",
+     "bytes": 39,
+     "sha256": "4c8374b633584b76c78ae6a4116a79e202b8dc9af9288f1e0bdae07ec727679b"
+    }
+   ],
+   "forma": [
+    1020,
+    1110,
+    1117
+   ],
+   "espaciado_mm": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "espaciado_origen": "Archivo E145_info.txt del conjunto (vóxel isótropo en mm)",
+   "ejes": "Ejes del arreglo tal como está guardado; no se nombran planos anatómicos porque la postura del embrión en el escáner varía entre especímenes. El índice 0 del eje 0 es el corte 1 del archivo.",
+   "paso_vista": 7,
+   "espaciado_vista_mm": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "ventana": null,
+   "etiquetas": [
+    {
+     "valor": 1,
+     "nombre": "Cartílago de la cápsula nasal",
+     "origen": "manual",
+     "nota": "Máscara manual publicada con el conjunto (Matula et al. 2021). Es una sola etiqueta: en E12.5 y E13.5 junta condensaciones mesenquimatosas y cartílago"
+    }
+   ],
+   "landmarks": null,
+   "licencia": "CC0 1.0",
+   "atribucion": "Matula et al. 2021, GigaScience Database (micro-TC del desarrollo craneal del ratón)",
+   "doi": "10.5524/100862",
+   "derivados": [
+    {
+     "archivo": "files/matula2021-E145/eje0_etiquetas.png",
+     "bytes": 2284,
+     "sha256": "7d070b5f2a0537c835c39a409f7b07fe4641a2d7f2acb41158dde591fde76b89",
+     "eje": 0,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 159,
+     "ancho_corte": 160,
+     "indice_original": [
+      98,
+      133,
+      175,
+      210,
+      245,
+      287,
+      322,
+      357,
+      399,
+      434,
+      469,
+      511,
+      546,
+      581,
+      623,
+      658
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E145/eje1_etiquetas.png",
+     "bytes": 1986,
+     "sha256": "a8267ac45e49fab1967bd5403ed29ab7fef34c8c799e1440f305e59dfd29055c",
+     "eje": 1,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 146,
+     "ancho_corte": 160,
+     "indice_original": [
+      196,
+      238,
+      273,
+      315,
+      357,
+      392,
+      434,
+      476,
+      511,
+      553,
+      595,
+      630,
+      672,
+      714,
+      749,
+      791
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E145/eje2_etiquetas.png",
+     "bytes": 2190,
+     "sha256": "7c37daa531d847f989efccbc66ec7704ce52475157d88987cfe61f3e3f13b9b4",
+     "eje": 2,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 146,
+     "ancho_corte": 159,
+     "indice_original": [
+      49,
+      91,
+      126,
+      168,
+      210,
+      252,
+      287,
+      329,
+      371,
+      413,
+      448,
+      490,
+      532,
+      574,
+      609,
+      651
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matula2021-E155",
+   "conjunto": "matula2021",
+   "especie": "Mus musculus",
+   "estadio": "E15.5",
+   "estadio_nota": "Días embrionarios según el conjunto; un embrión distinto por estadio",
+   "modalidad": "Micro-TC con ácido fosfotúngstico (solo la máscara; la imagen no se descargó)",
+   "imagen": "no_descargada",
+   "muestra": "especimen",
+   "original": [
+    {
+     "archivo": "E155_Masks.tar.gz",
+     "bytes": 2203108,
+     "sha256": "0052cc4a9894faccd44331450aa063a3b978da38a4831708884e62a6cc4a4854"
+    },
+    {
+     "archivo": "E155_info.txt",
+     "bytes": 39,
+     "sha256": "6287f59a77c4ecc7974454fedf2d4ea09426a87597b7e9b33bcf9bb6500da64d"
+    }
+   ],
+   "forma": [
+    1170,
+    1053,
+    1271
+   ],
+   "espaciado_mm": [
+    0.006,
+    0.006,
+    0.006
+   ],
+   "espaciado_origen": "Archivo E155_info.txt del conjunto (vóxel isótropo en mm)",
+   "ejes": "Ejes del arreglo tal como está guardado; no se nombran planos anatómicos porque la postura del embrión en el escáner varía entre especímenes. El índice 0 del eje 0 es el corte 1 del archivo.",
+   "paso_vista": 6,
+   "espaciado_vista_mm": [
+    0.036,
+    0.036,
+    0.036
+   ],
+   "ventana": null,
+   "etiquetas": [
+    {
+     "valor": 1,
+     "nombre": "Cartílago de la cápsula nasal",
+     "origen": "manual",
+     "nota": "Máscara manual publicada con el conjunto (Matula et al. 2021). Es una sola etiqueta: en E12.5 y E13.5 junta condensaciones mesenquimatosas y cartílago"
+    }
+   ],
+   "landmarks": null,
+   "licencia": "CC0 1.0",
+   "atribucion": "Matula et al. 2021, GigaScience Database (micro-TC del desarrollo craneal del ratón)",
+   "doi": "10.5524/100862",
+   "derivados": [
+    {
+     "archivo": "files/matula2021-E155/eje0_etiquetas.png",
+     "bytes": 2889,
+     "sha256": "926c623a442a26660ae50c4f847082df1e92924a22d3dad3a2e4eb55d2306063",
+     "eje": 0,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 176,
+     "ancho_corte": 212,
+     "indice_original": [
+      84,
+      120,
+      156,
+      192,
+      228,
+      264,
+      300,
+      336,
+      378,
+      414,
+      450,
+      486,
+      522,
+      558,
+      594,
+      630
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E155/eje1_etiquetas.png",
+     "bytes": 2821,
+     "sha256": "fdae55a55caacad04d392d9f24a99f69ec0cb21c7c7b0aece03b5794454e7d9c",
+     "eje": 1,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 195,
+     "ancho_corte": 212,
+     "indice_original": [
+      240,
+      276,
+      312,
+      348,
+      384,
+      420,
+      456,
+      492,
+      528,
+      564,
+      600,
+      636,
+      672,
+      708,
+      744,
+      780
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E155/eje2_etiquetas.png",
+     "bytes": 2828,
+     "sha256": "2e031573da886aa0696d5cf6479f0fe22fcc936b24c5b4034e0b01e1feb38ce5",
+     "eje": 2,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 195,
+     "ancho_corte": 176,
+     "indice_original": [
+      114,
+      150,
+      192,
+      228,
+      270,
+      306,
+      342,
+      384,
+      420,
+      462,
+      498,
+      534,
+      576,
+      612,
+      654,
+      690
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matula2021-E165",
+   "conjunto": "matula2021",
+   "especie": "Mus musculus",
+   "estadio": "E16.5",
+   "estadio_nota": "Días embrionarios según el conjunto; un embrión distinto por estadio",
+   "modalidad": "Micro-TC con ácido fosfotúngstico (solo la máscara; la imagen no se descargó)",
+   "imagen": "no_descargada",
+   "muestra": "especimen",
+   "original": [
+    {
+     "archivo": "E165_Masks.tar.gz",
+     "bytes": 2661465,
+     "sha256": "8ebf316634245ab11decf63951a2e95fa3114e3cdc00f1fa47697b684e862429"
+    },
+    {
+     "archivo": "E165_info.txt",
+     "bytes": 39,
+     "sha256": "6287f59a77c4ecc7974454fedf2d4ea09426a87597b7e9b33bcf9bb6500da64d"
+    }
+   ],
+   "forma": [
+    1003,
+    1050,
+    1579
+   ],
+   "espaciado_mm": [
+    0.006,
+    0.006,
+    0.006
+   ],
+   "espaciado_origen": "Archivo E165_info.txt del conjunto (vóxel isótropo en mm)",
+   "ejes": "Ejes del arreglo tal como está guardado; no se nombran planos anatómicos porque la postura del embrión en el escáner varía entre especímenes. El índice 0 del eje 0 es el corte 1 del archivo.",
+   "paso_vista": 6,
+   "espaciado_vista_mm": [
+    0.036,
+    0.036,
+    0.036
+   ],
+   "ventana": null,
+   "etiquetas": [
+    {
+     "valor": 1,
+     "nombre": "Cartílago de la cápsula nasal",
+     "origen": "manual",
+     "nota": "Máscara manual publicada con el conjunto (Matula et al. 2021). Es una sola etiqueta: en E12.5 y E13.5 junta condensaciones mesenquimatosas y cartílago"
+    }
+   ],
+   "landmarks": null,
+   "licencia": "CC0 1.0",
+   "atribucion": "Matula et al. 2021, GigaScience Database (micro-TC del desarrollo craneal del ratón)",
+   "doi": "10.5524/100862",
+   "derivados": [
+    {
+     "archivo": "files/matula2021-E165/eje0_etiquetas.png",
+     "bytes": 4399,
+     "sha256": "d1a0d37ec543dad326bd771a1405e85146b98a08da1d76180eb325d60245c3f3",
+     "eje": 0,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 175,
+     "ancho_corte": 264,
+     "indice_original": [
+      84,
+      126,
+      162,
+      204,
+      240,
+      282,
+      324,
+      360,
+      402,
+      438,
+      480,
+      522,
+      558,
+      600,
+      636,
+      678
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E165/eje1_etiquetas.png",
+     "bytes": 4141,
+     "sha256": "ad5b090c2a5ab3f7d3f1f08e3f8ce5b8c2dbaa189e091cba5b029411e6086131",
+     "eje": 1,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 168,
+     "ancho_corte": 264,
+     "indice_original": [
+      174,
+      222,
+      264,
+      312,
+      360,
+      402,
+      450,
+      498,
+      540,
+      588,
+      636,
+      678,
+      726,
+      774,
+      816,
+      864
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E165/eje2_etiquetas.png",
+     "bytes": 3014,
+     "sha256": "ed41fad6e76a5264988eb541fd2cb0604c8d49f7500e59151a53e5346c357dc0",
+     "eje": 2,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 168,
+     "ancho_corte": 175,
+     "indice_original": [
+      72,
+      132,
+      198,
+      258,
+      324,
+      384,
+      450,
+      510,
+      576,
+      636,
+      702,
+      762,
+      828,
+      888,
+      954,
+      1014
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matula2021-E175",
+   "conjunto": "matula2021",
+   "especie": "Mus musculus",
+   "estadio": "E17.5",
+   "estadio_nota": "Días embrionarios según el conjunto; un embrión distinto por estadio",
+   "modalidad": "Micro-TC con ácido fosfotúngstico (solo la máscara; la imagen no se descargó)",
+   "imagen": "no_descargada",
+   "muestra": "especimen",
+   "original": [
+    {
+     "archivo": "E175_Masks.tar.gz",
+     "bytes": 4491613,
+     "sha256": "701fa6fd7622d26ee2d2bbf131af5fc646bcab169594009694cc34bf0c8f5c64"
+    },
+    {
+     "archivo": "E175_info.txt",
+     "bytes": 42,
+     "sha256": "d4f25579b602299d555c0ff40b6bc0c7e3a942d56577da408dcaf965ea3baf52"
+    }
+   ],
+   "forma": [
+    1344,
+    1344,
+    1801
+   ],
+   "espaciado_mm": [
+    0.0058,
+    0.0058,
+    0.0058
+   ],
+   "espaciado_origen": "Archivo E175_info.txt del conjunto (vóxel isótropo en mm)",
+   "ejes": "Ejes del arreglo tal como está guardado; no se nombran planos anatómicos porque la postura del embrión en el escáner varía entre especímenes. El índice 0 del eje 0 es el corte 1 del archivo.",
+   "paso_vista": 6,
+   "espaciado_vista_mm": [
+    0.0348,
+    0.0348,
+    0.0348
+   ],
+   "ventana": null,
+   "etiquetas": [
+    {
+     "valor": 1,
+     "nombre": "Cartílago de la cápsula nasal",
+     "origen": "manual",
+     "nota": "Máscara manual publicada con el conjunto (Matula et al. 2021). Es una sola etiqueta: en E12.5 y E13.5 junta condensaciones mesenquimatosas y cartílago"
+    }
+   ],
+   "landmarks": null,
+   "licencia": "CC0 1.0",
+   "atribucion": "Matula et al. 2021, GigaScience Database (micro-TC del desarrollo craneal del ratón)",
+   "doi": "10.5524/100862",
+   "derivados": [
+    {
+     "archivo": "files/matula2021-E175/eje0_etiquetas.png",
+     "bytes": 5155,
+     "sha256": "ce335700e9c608e17875fa69b29044ada198c3b42e6afaa171b9dc0af50472c6",
+     "eje": 0,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 224,
+     "ancho_corte": 301,
+     "indice_original": [
+      264,
+      312,
+      354,
+      402,
+      444,
+      492,
+      534,
+      582,
+      624,
+      672,
+      714,
+      762,
+      804,
+      852,
+      894,
+      942
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E175/eje1_etiquetas.png",
+     "bytes": 4562,
+     "sha256": "de94566013ffc5b3578369aea505dc1740edac76fbd5955c8c308806baba18c8",
+     "eje": 1,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 224,
+     "ancho_corte": 301,
+     "indice_original": [
+      258,
+      312,
+      366,
+      420,
+      474,
+      528,
+      582,
+      636,
+      684,
+      738,
+      792,
+      846,
+      900,
+      954,
+      1008,
+      1062
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E175/eje2_etiquetas.png",
+     "bytes": 3801,
+     "sha256": "95a93e5e4d711ee118c350b0980c43c16ecb940887665b53a7379554327b0b22",
+     "eje": 2,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 224,
+     "ancho_corte": 224,
+     "indice_original": [
+      84,
+      156,
+      222,
+      294,
+      366,
+      432,
+      504,
+      576,
+      642,
+      714,
+      786,
+      852,
+      924,
+      996,
+      1062,
+      1134
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matula2021-E185",
+   "conjunto": "matula2021",
+   "especie": "Mus musculus",
+   "estadio": "E18.5",
+   "estadio_nota": "Días embrionarios según el conjunto; un embrión distinto por estadio",
+   "modalidad": "Micro-TC con ácido fosfotúngstico (solo la máscara; la imagen no se descargó)",
+   "imagen": "no_descargada",
+   "muestra": "especimen",
+   "original": [
+    {
+     "archivo": "E185_Masks.tar.gz",
+     "bytes": 7842164,
+     "sha256": "0bb625d358f456ed1843f4ad9810fd76fcdc0f8286a81c2b2d6ce5b222416fe6"
+    },
+    {
+     "archivo": "E185_info.txt",
+     "bytes": 42,
+     "sha256": "6b5d02694cc40d977aec0475b0c041e8dc8c59bee17f6d1dc6ce1b05d1e11274"
+    }
+   ],
+   "forma": [
+    1438,
+    1473,
+    1981
+   ],
+   "espaciado_mm": [
+    0.0055,
+    0.0055,
+    0.0055
+   ],
+   "espaciado_origen": "Archivo E185_info.txt del conjunto (vóxel isótropo en mm)",
+   "ejes": "Ejes del arreglo tal como está guardado; no se nombran planos anatómicos porque la postura del embrión en el escáner varía entre especímenes. El índice 0 del eje 0 es el corte 1 del archivo.",
+   "paso_vista": 6,
+   "espaciado_vista_mm": [
+    0.033,
+    0.033,
+    0.033
+   ],
+   "ventana": null,
+   "etiquetas": [
+    {
+     "valor": 1,
+     "nombre": "Cartílago de la cápsula nasal",
+     "origen": "manual",
+     "nota": "Máscara manual publicada con el conjunto (Matula et al. 2021). Es una sola etiqueta: en E12.5 y E13.5 junta condensaciones mesenquimatosas y cartílago"
+    }
+   ],
+   "landmarks": null,
+   "licencia": "CC0 1.0",
+   "atribucion": "Matula et al. 2021, GigaScience Database (micro-TC del desarrollo craneal del ratón)",
+   "doi": "10.5524/100862",
+   "derivados": [
+    {
+     "archivo": "files/matula2021-E185/eje0_etiquetas.png",
+     "bytes": 5530,
+     "sha256": "bd88e519aeeab719d7b2bfa0a4c8a92433cb101b53a139fec8f9993c870518c6",
+     "eje": 0,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 246,
+     "ancho_corte": 331,
+     "indice_original": [
+      168,
+      222,
+      276,
+      330,
+      378,
+      432,
+      486,
+      540,
+      594,
+      648,
+      702,
+      756,
+      804,
+      858,
+      912,
+      966
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E185/eje1_etiquetas.png",
+     "bytes": 5010,
+     "sha256": "2c4d8c52a273fef22863de88804f4d0b3299cee5b96245956933aee900c3a8fb",
+     "eje": 1,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 240,
+     "ancho_corte": 331,
+     "indice_original": [
+      270,
+      330,
+      384,
+      444,
+      498,
+      558,
+      612,
+      672,
+      726,
+      786,
+      840,
+      900,
+      954,
+      1014,
+      1068,
+      1128
+     ]
+    },
+    {
+     "archivo": "files/matula2021-E185/eje2_etiquetas.png",
+     "bytes": 4038,
+     "sha256": "d8a16bdf4f8fe1c86c9c869040bcf68459789af320eebef5f01b46f26dc7c599",
+     "eje": 2,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 240,
+     "ancho_corte": 246,
+     "indice_original": [
+      126,
+      204,
+      288,
+      366,
+      450,
+      528,
+      606,
+      690,
+      768,
+      852,
+      930,
+      1008,
+      1092,
+      1170,
+      1254,
+      1332
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lama-E14_5_atlas_v24_40",
+   "conjunto": "lama_e145",
+   "especie": "Mus musculus",
+   "estadio": "E14.5",
+   "estadio_nota": "Atlas promedio de una población de embriones E14.5; no es un embrión concreto",
+   "modalidad": "Atlas de etiquetas 3D (NRRD); no se descargó la imagen promedio",
+   "imagen": "no_descargada",
+   "muestra": "atlas_poblacion",
+   "original": [
+    {
+     "archivo": "E14_5_atlas_v24_40.nrrd",
+     "bytes": 1792973,
+     "sha256": "bdb363943b6f08115b93351922d003f0febfb989931dc83f9d7ceace9292f81a"
+    },
+    {
+     "archivo": "E14_5_atlas_v24_40_4_label_info.csv",
+     "bytes": 11900,
+     "sha256": "92216096c63004f95bda3680102ed121cea63e8141fe0a8282d44158075bcd1e"
+    }
+   ],
+   "forma": [
+    421,
+    550,
+    932
+   ],
+   "espaciado_mm": null,
+   "espaciado_origen": "La cabecera NRRD no declara el vóxel (direcciones identidad, sin unidades). La descripción del registro de Zenodo habla de 14 µm, pero no está en el archivo; por la regla D-1 (H35) el visor no da distancias en mm ni mide este atlas",
+   "ejes": "Ejes del arreglo tal como está guardado; no se nombran planos anatómicos porque la postura del embrión en el escáner varía entre especímenes.",
+   "paso_vista": 2,
+   "espaciado_vista_mm": null,
+   "ventana": null,
+   "etiquetas": [
+    {
+     "valor": 3,
+     "nombre": "forebrain",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 21,
+     "nombre": "cerebellar primordium",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 23,
+     "nombre": "midbrain",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 24,
+     "nombre": "pons",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 25,
+     "nombre": "medulla oblongata",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 26,
+     "nombre": "retina and other eye tissues",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 27,
+     "nombre": "lens of the eye",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 29,
+     "nombre": "whiskers and tactile follicles",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 30,
+     "nombre": "cochlea",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 31,
+     "nombre": "semicircular canal",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 32,
+     "nombre": "endolymphatic ducts",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 33,
+     "nombre": "sublingual duct",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 34,
+     "nombre": "submandibular duct",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 35,
+     "nombre": "submandibular gland",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 36,
+     "nombre": "Meckel s cartilage",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 37,
+     "nombre": "mandible",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 38,
+     "nombre": "lower molar primordia",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 39,
+     "nombre": "lower incisor primordia",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 40,
+     "nombre": "stomach wall",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 41,
+     "nombre": "stomach lumen",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 42,
+     "nombre": "foregut",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 43,
+     "nombre": "mid hindgut",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 44,
+     "nombre": "rectum",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 45,
+     "nombre": "pancreas",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 46,
+     "nombre": "thyroid",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 47,
+     "nombre": "medial pterygoid muscle",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 48,
+     "nombre": "masseter muscle",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 49,
+     "nombre": "tongue",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 50,
+     "nombre": "genioglossus muscle",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 51,
+     "nombre": "vomeronasal organ",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 52,
+     "nombre": "medial lobe of liver",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 53,
+     "nombre": "left lobe of liver",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 54,
+     "nombre": "right lobe of liver",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 55,
+     "nombre": "caudate lobe of liver",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 56,
+     "nombre": "bladder wall",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 57,
+     "nombre": "bladder lumen",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 58,
+     "nombre": "metanephros",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 59,
+     "nombre": "ureteric trunk",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 60,
+     "nombre": "nephric ducts",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 61,
+     "nombre": "left lung",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 62,
+     "nombre": "right lung cranial lobe",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 63,
+     "nombre": "right lung middle lobe",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 64,
+     "nombre": "right lung caudal lobe",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 65,
+     "nombre": "right lung accessory lobe",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 66,
+     "nombre": "bronchii",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 67,
+     "nombre": "trachea",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 68,
+     "nombre": "optic II nerve",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 69,
+     "nombre": "eye muscles",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 70,
+     "nombre": "nasal cavity epithelium",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 71,
+     "nombre": "future anterior pituitary",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 72,
+     "nombre": "infundibulum of pituitary",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 73,
+     "nombre": "brain ventricles",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 74,
+     "nombre": "facial  VII  ganglia",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 75,
+     "nombre": "trigeminal  V  ganglia",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 76,
+     "nombre": "vestibulocochlear  VIII  ganglia",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 77,
+     "nombre": "superior ganglion of glossopharyngeal  IX  nerves",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 78,
+     "nombre": "inferior ganglion of glossopharyngeal  IX  nerves",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 79,
+     "nombre": "superior cervical sympathetic ganglia",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 80,
+     "nombre": "sympathetic ganglia",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 81,
+     "nombre": "oculomotor  III  nerve",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 82,
+     "nombre": "trigeminal  V1  nerves",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 83,
+     "nombre": "trigeminal  V2  nerves",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 84,
+     "nombre": "trigeminal  V3  nerves",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 85,
+     "nombre": "vestibulocochlear  VIII  nerves",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 86,
+     "nombre": "anterior  left   vagal  X  trunk",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 87,
+     "nombre": "posterior  right  vagal  X  trunk",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 88,
+     "nombre": "spinal accessory  XI  nerves",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 89,
+     "nombre": "hypoglossal  XII  nerves",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 90,
+     "nombre": "spinal nerves",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 91,
+     "nombre": "left recurrent laryngeal nerve",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 92,
+     "nombre": "right recurrent laryngeal nerve",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 93,
+     "nombre": "spinal cord mantle layer",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 94,
+     "nombre": "spinal cord marginal layer",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 95,
+     "nombre": "heart",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 96,
+     "nombre": "aorta",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 97,
+     "nombre": "ascending aorta",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 98,
+     "nombre": "descending aorta",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 99,
+     "nombre": "aortic arch",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 100,
+     "nombre": "anterior cerebral arteries",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 101,
+     "nombre": "middle cerebral arteries",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 102,
+     "nombre": "posterior cerebral arteries",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 103,
+     "nombre": "common carotid arteries",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 104,
+     "nombre": "external carotid arteries",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 105,
+     "nombre": "internal carotid arteries",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 106,
+     "nombre": "communicating arteries",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 107,
+     "nombre": "pulmonary arteries",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 108,
+     "nombre": "umbilical arteries",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 109,
+     "nombre": "vertebrobasilar artery",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 110,
+     "nombre": "ductus arteriosus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 111,
+     "nombre": "ductus venosus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 112,
+     "nombre": "jugular veins",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 113,
+     "nombre": "jugular lymph sacs",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 114,
+     "nombre": "inferior vena cava",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 115,
+     "nombre": "superior vena cava",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 116,
+     "nombre": "pulmonary veins",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 117,
+     "nombre": "subclavian veins",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 118,
+     "nombre": "adrenals",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 119,
+     "nombre": "spleen primordium",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 120,
+     "nombre": "thymus primordium",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 121,
+     "nombre": "forelimb phalanges",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 122,
+     "nombre": "metacarpals",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 123,
+     "nombre": "carpals",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 124,
+     "nombre": "radius",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 125,
+     "nombre": "ulna",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 126,
+     "nombre": "humerus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 127,
+     "nombre": "triceps brachii",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 128,
+     "nombre": "biceps brachii",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 129,
+     "nombre": "flexor carpi radialis",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 130,
+     "nombre": "flexor carpi ulnaris",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 131,
+     "nombre": "flexor digitorum superficial tendon",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 132,
+     "nombre": "flexor digitorum profundus humeral or superficial head",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 133,
+     "nombre": "flexor digitorum profundus radial head",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 134,
+     "nombre": "flexor digitorum profundus ulnar head",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 135,
+     "nombre": "flexor digitorum superficial tendon branches",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 136,
+     "nombre": "extensor carpi ulnaris",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 137,
+     "nombre": "extensor digitorum lateralis",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 138,
+     "nombre": "extensor digitorum communis",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 139,
+     "nombre": "extensor pollicis  longus and brevis ",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 140,
+     "nombre": "extensor carpi radialis  longus and brevis ",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 141,
+     "nombre": "pronator quadratus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 142,
+     "nombre": "pronator teres",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 143,
+     "nombre": "palmaris longus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 144,
+     "nombre": "teres major",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 145,
+     "nombre": "latissimus dorsi",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 146,
+     "nombre": "hindlimb phalanges",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 147,
+     "nombre": "metatarsals",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 148,
+     "nombre": "tarsals",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 149,
+     "nombre": "fibula",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 150,
+     "nombre": "tibia",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 151,
+     "nombre": "femur",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 152,
+     "nombre": "iliacus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 153,
+     "nombre": "quadratus femoris",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 154,
+     "nombre": "biceps femoris",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 155,
+     "nombre": "psoas major",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 156,
+     "nombre": "psoas minor",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 157,
+     "nombre": "ligamentum patellae",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 158,
+     "nombre": "peroneus longus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 159,
+     "nombre": "peroneus digiti quarti",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 160,
+     "nombre": "caudofemoralis",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 161,
+     "nombre": "semimembranosus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 162,
+     "nombre": "semitendinosus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 163,
+     "nombre": "gluteus maximus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 164,
+     "nombre": "tibialis anterior",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 165,
+     "nombre": "tibialis posterior",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 166,
+     "nombre": "gracilis anticus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 167,
+     "nombre": "gracilis posticus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 168,
+     "nombre": "pectineus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 169,
+     "nombre": "extensor digitorum longus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 170,
+     "nombre": "vastus intermedius",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 171,
+     "nombre": "vastus medialis",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 172,
+     "nombre": "vastus lateralis",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 173,
+     "nombre": "gastrocnemius lateral head",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 174,
+     "nombre": "gastrocnemius medial head",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 175,
+     "nombre": "flexor digitorum longus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 176,
+     "nombre": "popliteus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 177,
+     "nombre": "plantaris",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 178,
+     "nombre": "soleus",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 179,
+     "nombre": "tensor aponeurosis plantaris",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 180,
+     "nombre": "pectoralis",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 181,
+     "nombre": "trapezius",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 182,
+     "nombre": "serratus anterior",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 183,
+     "nombre": "cervical vertebrae",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 184,
+     "nombre": "thoracic vertebrae",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 185,
+     "nombre": "lumbar vertebrae",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 186,
+     "nombre": "sacral vertebrae",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 187,
+     "nombre": "tail vertebrae",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 188,
+     "nombre": "ribs",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 189,
+     "nombre": "basisphenoid bone",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 190,
+     "nombre": "exoccipital bone",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 191,
+     "nombre": "hyoid bone",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 192,
+     "nombre": "thyroid cartilage",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 193,
+     "nombre": "cricoid cartilage",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 194,
+     "nombre": "arytenoid cartilage",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 195,
+     "nombre": "epiglottis",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 196,
+     "nombre": "clavicle",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 197,
+     "nombre": "scapula",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 198,
+     "nombre": "pelvic girdle",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 199,
+     "nombre": "diaphragm",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 200,
+     "nombre": "dorsal root ganglion",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 204,
+     "nombre": "tail drg",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 205,
+     "nombre": "ovary",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 206,
+     "nombre": "peritoneal cavity",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    },
+    {
+     "valor": 207,
+     "nombre": "pleural and pericardial components",
+     "origen": "atlas",
+     "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una anotación de un espécimen"
+    }
+   ],
+   "landmarks": null,
+   "licencia": "CC BY 4.0",
+   "atribucion": "Horner et al. 2021, Development (atlas E14.5 de LAMA, v1.0.0)",
+   "doi": "10.5281/zenodo.4559800",
+   "derivados": [
+    {
+     "archivo": "files/lama-E14_5_atlas_v24_40/eje0_etiquetas.png",
+     "bytes": 46602,
+     "sha256": "09a7c34d5061aef9150f306725adb359672f2e110bbd828d9385c4b7d61b6120",
+     "eje": 0,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 275,
+     "ancho_corte": 466,
+     "indice_original": [
+      68,
+      86,
+      106,
+      124,
+      142,
+      160,
+      180,
+      198,
+      216,
+      234,
+      254,
+      272,
+      290,
+      308,
+      328,
+      346
+     ]
+    },
+    {
+     "archivo": "files/lama-E14_5_atlas_v24_40/eje1_etiquetas.png",
+     "bytes": 34237,
+     "sha256": "6bd0d60465164ecc74ee18280bc5d174b360bf530d86efe3015f026ccd06aa9f",
+     "eje": 1,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 211,
+     "ancho_corte": 466,
+     "indice_original": [
+      74,
+      100,
+      126,
+      152,
+      180,
+      206,
+      232,
+      258,
+      284,
+      310,
+      336,
+      362,
+      390,
+      416,
+      442,
+      468
+     ]
+    },
+    {
+     "archivo": "files/lama-E14_5_atlas_v24_40/eje2_etiquetas.png",
+     "bytes": 20924,
+     "sha256": "fe9c5283e40c2a14221679a18202e96aed1e0da730368cc966a1cabb2f22a6e7",
+     "eje": 2,
+     "tipo": "etiquetas",
+     "cortes": 16,
+     "alto_corte": 211,
+     "ancho_corte": 275,
+     "indice_original": [
+      132,
+      176,
+      220,
+      264,
+      308,
+      352,
+      396,
+      440,
+      482,
+      526,
+      570,
+      614,
+      658,
+      702,
+      746,
+      790
      ]
     }
    ]

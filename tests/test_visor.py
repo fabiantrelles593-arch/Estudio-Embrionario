@@ -54,6 +54,24 @@ def test_the_viewer_does_not_compute_biology_in_javascript():
     assert "crypto.subtle.digest(\"SHA-256\"" in src
 
 
+def test_label_only_sets_get_no_substitute_image_and_no_scale_without_a_declared_voxel():
+    """Matula y LAMA: sin imagen se pinta un fondo neutro, no otra imagen; sin vóxel declarado no hay mm, regla ni
+    medida del motor."""
+    src = (VISOR / "src" / "visor.ts").read_text(encoding="utf-8")
+    assert 'const di = esp.imagen ? null : der("imagen");' in src
+    assert "dibuja nada en su lugar" in src
+    assert "bMedir.disabled = vistos.size === 0 || !e.espaciado_vista_mm;" in src
+    assert "bRegla.disabled = !e.espaciado_vista_mm;" in src
+    assert "sin escala física declarada" in src
+    assert "Atlas promedio de población: no es un espécimen" in src
+
+
+def test_the_worker_refuses_to_run_with_missing_pyodide_packages():
+    """Un corte de red durante loadPackage no lanza error en Pyodide: el worker comprueba los paquetes cargados."""
+    src = (VISOR / "src" / "motor.worker.ts").read_text(encoding="utf-8")
+    assert "Object.keys(p.loadedPackages)" in src and "cargados.has(n.toLowerCase())" in src and "paquete_no_cargado" in src
+
+
 def test_the_viewer_page_is_registered_and_linked():
     tpl = (ROOT / "portal" / "v2" / "template.html").read_text(encoding="utf-8")
     assert tpl.count('data-view="visor"') == 1 and '<a href="#visor">Visor de bioimágenes</a>' in tpl

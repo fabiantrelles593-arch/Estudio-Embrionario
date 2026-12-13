@@ -46,7 +46,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from geovida import h11, h36, landmarks, minc, p3_data, realdata  # noqa: E402
+from geovida import formats, h11, h33, h35, h36, landmarks, minc, p3_data, realdata  # noqa: E402
 
 N_SLICES = 16                    # cortes por eje, repartidos en la caja de la segmentación
 WINDOW_PCT = (0.5, 99.5)         # ventana de intensidad (percentiles de todo el volumen)
@@ -71,8 +71,10 @@ VIEWER_STATE = {
                             "(11 dic 2026) hasta una revisión adulta"),
     "acouslic": ("restringido", "CC BY-NC-SA 4.0: el autor decidió no publicar imágenes fetales de este conjunto "
                                 "(11 dic 2026) hasta una revisión adulta"),
-    "matula2021": ("pendiente", "Descargado (máscaras manuales, CC0); los derivados aún no se generan"),
-    "lama_e145": ("pendiente", "Descargado (atlas de etiquetas, CC BY 4.0); los derivados aún no se generan"),
+    "matula2021": ("publicado", "Solo etiquetas: las 7 máscaras manuales, una por estadio (E12.5–E18.5), con su escala. "
+                                "Las imágenes de micro-TC no se descargaron"),
+    "lama_e145": ("publicado", "Solo etiquetas: el atlas promedio de población E14.5, sin escala física (la cabecera no "
+                               "declara el vóxel). No es un espécimen"),
     "slice2": ("solo_metadatos", "Solo se descargaron las hojas de metadatos; no hay imágenes y H36 no analizó imágenes"),
 }
 
@@ -271,6 +273,115 @@ def musmorph_specimens(data: Path, out: Path) -> list[dict]:
     return recs
 
 
+def label_derivatives(out: Path, sid: str, labels: np.ndarray, step: int) -> list[dict]:
+    """Tres tiras de etiquetas, una por eje, para los conjuntos sin imagen."""
+    rows = []
+    for axis in range(3):
+        pos = slice_positions(labels, axis)
+        h, w = np.take(labels, 0, axis=axis).shape
+        rec = write(out, f"files/{sid}/eje{axis}_etiquetas.png", png_bytes(strip(labels, axis, pos)))
+        rec.update(eje=axis, tipo="etiquetas", cortes=len(pos), alto_corte=int(h), ancho_corte=int(w),
+                   indice_original=[p * step for p in pos])
+        rows.append(rec)
+    return rows
+
+
+MATULA_TARGET_MM = 0.033   # el mismo vóxel aproximado de la comparación entre estadios (fase 6)
+MATULA_LICENSE = {"licencia": "CC0 1.0", "atribucion": "Matula et al. 2021, GigaScience Database (micro-TC del desarrollo "
+                                                       "craneal del ratón)", "doi": "10.5524/100862"}
+MATULA_STAGE = {"E125": "E12.5", "E135": "E13.5", "E145": "E14.5", "E155": "E15.5", "E165": "E16.5", "E175": "E17.5",
+                "E185": "E18.5"}
+
+
+def matula_specimens(data: Path, out: Path) -> list[dict]:
+    """Una máscara manual por estadio, sin imagen (solo se descargaron las máscaras). Submuestreo por paso entero k.
+
+    Comprueba que cada archivo es el que analizó H33 (SHA-256) y que el recuento de vóxeles de máscara a resolución
+    completa coincide con el de H33 antes de submuestrear."""
+    raw = data / "external/matula2021/raw"
+    scan = json.loads((ROOT / "results/h33/scan.json").read_text(encoding="utf-8"))
+    recs = []
+    for head, stage in MATULA_STAGE.items():
+        tar, info = raw / f"{head}_Masks.tar.gz", raw / f"{head}_info.txt"
+        digest = sha256(tar)
+        s = scan["heads"][head]
+        if digest != scan["files"][tar.name]["sha256"]:
+            raise ValueError(f"{tar.name}: no es el archivo que analizó H33")
+        if not s["contiguous"]:
+            raise ValueError(f"{head}: cortes no contiguos")
+        vx = h33.read_voxel_mm(info)
+        k = max(1, round(MATULA_TARGET_MM / vx))
+        nz, (nr, nc) = s["n_slices"], s["slice_shape"]
+        lab = np.zeros((-(-nz // k), -(-nr // k), -(-nc // k)), np.uint8)
+        native = 0
+        for z, a in h33.iter_slices(tar):
+            native += int(np.count_nonzero(a))
+            i = z - s["first"]
+            if i % k == 0:
+                lab[i // k] = (a[::k, ::k] > 0).astype(np.uint8)
+        if native != s["values"]["1"]:
+            raise ValueError(f"{head}: {native} vóxeles de máscara frente a {s['values']['1']} en H33")
+        sid = f"matula2021-{head}"
+        tissue = ("Condensaciones mesenquimatosas y cartílago de la cápsula nasal" if head in ("E125", "E135")
+                  else "Cartílago de la cápsula nasal")
+        recs.append({
+            "id": sid, "conjunto": "matula2021", "especie": "Mus musculus", "estadio": stage,
+            "estadio_nota": "Días embrionarios según el conjunto; un embrión distinto por estadio",
+            "modalidad": "Micro-TC con ácido fosfotúngstico (solo la máscara; la imagen no se descargó)",
+            "imagen": "no_descargada", "muestra": "especimen",
+            "original": [{"archivo": p.name, "bytes": p.stat().st_size, "sha256": sha256(p)} for p in (tar, info)],
+            "forma": [nz, nr, nc], "espaciado_mm": [vx, vx, vx],
+            "espaciado_origen": f"Archivo {info.name} del conjunto (vóxel isótropo en mm)",
+            "ejes": AXIS_NOTE + f" El índice 0 del eje 0 es el corte {s['first']} del archivo.",
+            "paso_vista": k, "espaciado_vista_mm": [round(vx * k, 6)] * 3, "ventana": None,
+            "etiquetas": [{"valor": 1, "nombre": tissue, "origen": "manual",
+                           "nota": "Máscara manual publicada con el conjunto (Matula et al. 2021). Es una sola "
+                                   "etiqueta: en E12.5 y E13.5 junta condensaciones mesenquimatosas y cartílago"}],
+            "landmarks": None, **MATULA_LICENSE,
+            "derivados": label_derivatives(out, sid, lab, k)})
+        print(f"  {sid}: paso {k}, vista {lab.shape}", flush=True)
+    return recs
+
+
+LAMA_LICENSE = {"licencia": "CC BY 4.0", "atribucion": "Horner et al. 2021, Development (atlas E14.5 de LAMA, v1.0.0)",
+                "doi": "10.5281/zenodo.4559800"}
+LAMA_STEP = 2
+
+
+def lama_specimen(data: Path, out: Path) -> list[dict]:
+    """El atlas de etiquetas E14.5 de LAMA: un promedio de población, no un espécimen. Sin escala física (H35, D-1)."""
+    import csv
+    base = data / "external/lama_e145"
+    atlas_p, table_p = base / h35.ATLAS, base / h35.LABEL_TABLE
+    arr, spacing, meta = formats.load(atlas_p)
+    if meta["unit_known"] or not np.array_equal(arr, np.rint(arr)) or arr.min() < 0 or arr.max() > 255:
+        raise ValueError("el atlas no es el que analizó H35 (unidad declarada o etiquetas fuera de 0–255)")
+    lab = arr[::LAMA_STEP, ::LAMA_STEP, ::LAMA_STEP].astype(np.uint8)
+    shape = list(arr.shape)
+    del arr
+    with open(table_p, encoding="utf-8", newline="") as fh:
+        names = {int(r["label"]): r for r in csv.DictReader(fh)}
+    present = sorted(int(v) for v in np.unique(lab) if v > 0)
+    sid = "lama-E14_5_atlas_v24_40"
+    return [{
+        "id": sid, "conjunto": "lama_e145", "especie": "Mus musculus", "estadio": "E14.5",
+        "estadio_nota": "Atlas promedio de una población de embriones E14.5; no es un embrión concreto",
+        "modalidad": "Atlas de etiquetas 3D (NRRD); no se descargó la imagen promedio",
+        "imagen": "no_descargada", "muestra": "atlas_poblacion",
+        "original": [{"archivo": p.name, "bytes": p.stat().st_size, "sha256": sha256(p)} for p in (atlas_p, table_p)],
+        "forma": shape, "espaciado_mm": None,
+        "espaciado_origen": ("La cabecera NRRD no declara el vóxel (direcciones identidad, sin unidades). La descripción "
+                             "del registro de Zenodo habla de 14 µm, pero no está en el archivo; por la regla D-1 "
+                             "(H35) el visor no da distancias en mm ni mide este atlas"),
+        "ejes": AXIS_NOTE, "paso_vista": LAMA_STEP, "espaciado_vista_mm": None, "ventana": None,
+        "etiquetas": [{"valor": v, "nombre": names[v]["label_name"].replace("_", " ") if v in names else f"Etiqueta {v}",
+                       "origen": "atlas",
+                       "nota": "Etiqueta del atlas de población LAMA (nombres de la tabla del conjunto); no es una "
+                               "anotación de un espécimen"} for v in present],
+        "landmarks": None, **LAMA_LICENSE,
+        "derivados": label_derivatives(out, sid, lab, LAMA_STEP)}]
+
+
 def h36_records(data: Path) -> list[dict]:
     rows = []
     manifest = {r.split(",")[0]: r.split(",") for r in
@@ -306,6 +417,10 @@ def build(data: Path, out: Path) -> dict:
     specimens = qiu_specimens(data, out)
     print("MusMorph IMPC…", flush=True)
     specimens += musmorph_specimens(data, out)
+    print("Matula 2021 (solo etiquetas)…", flush=True)
+    specimens += matula_specimens(data, out)
+    print("LAMA E14.5 (atlas de población, solo etiquetas)…", flush=True)
+    specimens += lama_specimen(data, out)
     try:
         rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True,
                              timeout=10).stdout.strip() or None
@@ -316,7 +431,8 @@ def build(data: Path, out: Path) -> dict:
         "generador": {"script": "scripts/build_bioimagen.py",
                       "blob": git_blob(Path(__file__)), "commit": rev},
         "aviso": ("Derivados de visualización de imágenes animales publicadas. Solo investigación; sin uso clínico. "
-                  "Los cortes no se interpolan y las etiquetas no se editan."),
+                  "Los cortes no se interpolan y las etiquetas no se editan. Matula y LAMA son solo etiquetas: no se muestra "
+                  "ninguna imagen en su lugar."),
         "estados": {"publicado": "Derivados disponibles en este visor",
                     "publicado_previo": "Imágenes ya publicadas en otra página del sitio",
                     "restringido": "Existe, pero la licencia o una decisión del autor impide publicarlo",

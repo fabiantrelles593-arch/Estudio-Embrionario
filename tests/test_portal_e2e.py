@@ -236,7 +236,7 @@ def test_bioimage_viewer_shows_the_catalogue_and_a_declared_state(site, browser)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(base + "visor/")
     page.wait_for_selector(".bv-esp", timeout=15000)
-    assert page.locator(".bv-esp").count() == 13
+    assert page.locator(".bv-esp").count() == 21     # 7 Qiu, 6 MusMorph, 7 Matula y el atlas LAMA
     assert page.locator(".bv-conj li").count() == 10
     assert page.locator(".bv-h36 li").count() == 15
     assert page.locator(".bv-ficha dt").count() >= 10
@@ -251,6 +251,9 @@ def test_bioimage_viewer_shows_the_catalogue_and_a_declared_state(site, browser)
         assert "huella" not in status and "no disponible" not in status
     page.locator(".bv-esp").nth(7).click()
     assert "Propagada desde el atlas" in page.locator(".bv-ficha").inner_text()
+    page.locator(".bv-esp").nth(20).click()
+    ficha = page.locator(".bv-ficha").inner_text()
+    assert "Atlas promedio de población" in ficha and "No declarado" in ficha and "No descargada" in ficha
     assert errors == [], errors
     page.close()
 

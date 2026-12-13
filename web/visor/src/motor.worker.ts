@@ -14,6 +14,7 @@ interface Pyodide {
   FS: { mkdirTree(p: string): void; writeFile(p: string, d: Uint8Array): void };
   globals: { set(k: string, v: unknown): void };
   loadPackage(pkgs: string[]): Promise<void>;
+  loadedPackages: Record<string, string>;
   runPython(code: string): string;
 }
 
@@ -49,6 +50,10 @@ async function iniciar(base: string, urlPyodide: string): Promise<void> {
   const p = await loadPyodide({ indexURL: urlPyodide });
   enviar({ type: "etapa", msg: `Descargando ${man.paquetes_pyodide.join(", ")}…` });
   await p.loadPackage(man.paquetes_pyodide);
+  // loadPackage no falla si la red corta una descarga: lo comprobamos para no ejecutar con un entorno incompleto
+  const cargados = new Set(Object.keys(p.loadedPackages).map((n) => n.toLowerCase()));   // «Pillow» frente a «pillow»
+  const faltan = man.paquetes_pyodide.filter((n) => !cargados.has(n.toLowerCase()));
+  if (faltan.length) throw new Error(`paquete_no_cargado: no se pudo descargar ${faltan.join(", ")}. Vuelva a cargar la página.`);
   enviar({ type: "etapa", msg: "Comprobando las huellas de git del código de GEOVIDA…" });
   const malos: string[] = [];
   for (const [rel, info] of Object.entries(man.archivos)) {

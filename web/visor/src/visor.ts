@@ -14,6 +14,19 @@ import {
   colorEtiqueta, distanciaMm, ejesDelPlano, hex, landmarksEnCorte, mm, voxelOriginal, type Eje,
 } from "./geometria.js";
 
+const FUENTE: Record<string, string> = {
+  qiu2021: "Qiu 2021 · ecografía",
+  musmorph_impc: "MusMorph · micro-TC",
+  matula2021: "Matula 2021 · solo máscara",
+  lama_e145: "LAMA · atlas de población",
+};
+
+const ORIGEN_TEXTO: Record<string, string> = {
+  manual: "segmentación manual",
+  propagada: "propagada por registro",
+  atlas: "atlas de población",
+};
+
 const ESTADO_TEXTO: Record<string, string> = {
   publicado: "Publicado aquí",
   publicado_previo: "Publicado en otra página",
@@ -26,7 +39,8 @@ const ESTADO_TEXTO: Record<string, string> = {
 let incluidos: number | null = null;
 
 interface Tira {
-  imagen: ImageBitmap;
+  /** null en los conjuntos que solo tienen etiquetas. */
+  imagen: ImageBitmap | null;
   etiquetas: Uint8Array;
   /** Bytes de la tira de etiquetas tal como se descargó y verificó: es lo que recibe el motor. */
   bytesEtiquetas: ArrayBuffer;
@@ -84,12 +98,12 @@ async function cargarTira(base: string, esp: Especimen, eje: Eje): Promise<Tira>
     if (!d) throw new ErrorVisor("derivado_ausente", `La ficha no tiene la tira «${t}» del eje ${eje}`);
     return d;
   };
-  const di = der("imagen");
+  const di = esp.imagen ? null : der("imagen");
   const dl = der("etiquetas");
-  const [bi, bl] = await Promise.all([bajar(base + di.archivo, di.sha256), bajar(base + dl.archivo, dl.sha256)]);
+  const [bi, bl] = await Promise.all([di ? bajar(base + di.archivo, di.sha256) : null, bajar(base + dl.archivo, dl.sha256)]);
   const opts: ImageBitmapOptions = { colorSpaceConversion: "none", premultiplyAlpha: "none" };
   const [imagen, lab] = await Promise.all([
-    createImageBitmap(new Blob([bi], { type: "image/png" }), opts),
+    bi ? createImageBitmap(new Blob([bi], { type: "image/png" }), opts) : null,
     createImageBitmap(new Blob([bl], { type: "image/png" }), opts),
   ]);
   const c = document.createElement("canvas");
@@ -101,7 +115,8 @@ async function cargarTira(base: string, esp: Especimen, eje: Eje): Promise<Tira>
   const rgba = cx.getImageData(0, 0, lab.width, lab.height).data;
   const etiquetas = new Uint8Array(lab.width * lab.height);
   for (let i = 0; i < etiquetas.length; i++) etiquetas[i] = rgba[i * 4];
-  return { imagen, etiquetas, bytesEtiquetas: bl, derEtiquetas: dl, ancho: di.ancho_corte, alto: di.alto_corte, der: di };
+  const d = di ?? dl;
+  return { imagen, etiquetas, bytesEtiquetas: bl, derEtiquetas: dl, ancho: d.ancho_corte, alto: d.alto_corte, der: d };
 }
 
 export function montar(raiz: HTMLElement): void {
@@ -132,8 +147,8 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
   const listaEsp = el("ul", { class: "bv-lista" });
   for (const e of cat.especimenes) {
     const b = el("button", { type: "button", class: "bv-esp", "data-id": e.id, "aria-pressed": "false" },
-      el("span", { class: "bv-esp-n" }, e.id.replace(/^(qiu2021|musmorph)-/, "")),
-      el("span", { class: "bv-esp-m" }, `${e.conjunto === "qiu2021" ? "Qiu 2021 · ecografía" : "MusMorph · micro-TC"} · ${e.estadio}`));
+      el("span", { class: "bv-esp-n" }, e.id.replace(/^(qiu2021|musmorph|matula2021|lama)-/, "")),
+      el("span", { class: "bv-esp-m" }, `${FUENTE[e.conjunto] ?? e.conjunto} · ${e.estadio}`));
     b.addEventListener("click", () => elegir(e.id));
     listaEsp.append(el("li", {}, b));
   }
@@ -219,13 +234,17 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
       const et = e.etiquetas.find((x) => x.valor === v);
       selEtq.append(el("option", { value: String(v) }, et ? et.nombre : `Etiqueta ${v}`));
     }
-    bMedir.disabled = vistos.size === 0;
+    bMedir.disabled = vistos.size === 0 || !e.espaciado_vista_mm;
     if (!vistos.size) selEtq.append(el("option", { value: "" }, "Ninguna etiqueta en este corte"));
+    if (!e.espaciado_vista_mm) {
+      estMotor.className = "bv-estado";
+      estMotor.textContent = "Sin escala física declarada en el archivo: el motor no mide este conjunto.";
+    } else if (estMotor.textContent?.startsWith("Sin escala")) estMotor.textContent = "";
   }
   bMedir.addEventListener("click", () => {
     const t = st.tira;
     const e = st.esp;
-    if (!t || !e || !selEtq.value) return;
+    if (!t || !e || !selEtq.value || !e.espaciado_vista_mm) return;
     const valor = Number(selEtq.value);
     const et = e.etiquetas.find((x) => x.valor === valor);
     const [ef, ec] = ejesDelPlano(st.eje);
@@ -338,7 +357,7 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     const t = st.tira;
     if (!t || !st.esp) return null;
     const [ef, ec] = ejesDelPlano(st.eje);
-    const ev = st.esp.espaciado_vista_mm;
+    const ev = st.esp.espaciado_vista_mm ?? [1, 1, 1];   // sin escala: rejilla de vóxeles, aspecto 1
     const m = Math.min(ev[ef], ev[ec]);
     const ax = ev[ec] / m;
     const ay = ev[ef] / m;
@@ -369,11 +388,12 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     const [fila, col] = [Math.floor(p[0]), Math.floor(p[1])];
     const pOrig = t.der.indice_original[st.corte];
     const vox = voxelOriginal(st.eje, pOrig, fila, col, e.paso_vista);
-    const pos = mm(vox, e.espaciado_mm);
+    const pos = e.espaciado_mm ? mm(vox, e.espaciado_mm) : null;
     const v = t.etiquetas[(st.corte * t.alto + fila) * t.ancho + col];
     const et = e.etiquetas.find((x) => x.valor === v);
-    lectura.textContent = `Vóxel (${vox.join(", ")}) · ${pos.map((x) => x.toFixed(3)).join(", ")} mm desde el vóxel (0, 0, 0)` +
-      ` · ${et ? `${et.nombre} (${et.origen === "manual" ? "segmentación manual" : "propagada por registro"})` : "sin etiqueta"}`;
+    lectura.textContent = `Vóxel (${vox.join(", ")}) · ` +
+      (pos ? `${pos.map((x) => x.toFixed(3)).join(", ")} mm desde el vóxel (0, 0, 0)` : "sin escala física declarada") +
+      ` · ${et ? `${et.nombre} (${ORIGEN_TEXTO[et.origen] ?? et.origen})` : "sin etiqueta"}`;
   }
 
   // ── dibujo ──
@@ -398,15 +418,18 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     cx.imageSmoothingEnabled = false;
     const dw = t.ancho * tr.sx;
     const dh = t.alto * tr.sy;
-    cx.drawImage(t.imagen, 0, st.corte * t.alto, t.ancho, t.alto, tr.ox, tr.oy, dw, dh);
-    if (st.opacidad > 0) {
+    if (t.imagen) cx.drawImage(t.imagen, 0, st.corte * t.alto, t.ancho, t.alto, tr.ox, tr.oy, dw, dh);
+    else { cx.fillStyle = "#111"; cx.fillRect(tr.ox, tr.oy, dw, dh); }   // fondo neutro: no hay imagen que mostrar
+    const opacidad = t.imagen ? st.opacidad : 1;
+    rOpac.disabled = !t.imagen;
+    if (opacidad > 0) {
       capa.width = t.ancho;
       capa.height = t.alto;
       const c2 = capa.getContext("2d");
       if (c2) {
         const img = c2.createImageData(t.ancho, t.alto);
         const off = st.corte * t.alto * t.ancho;
-        const a = Math.round(st.opacidad * 255);
+        const a = Math.round(opacidad * 255);
         for (let i = 0; i < t.ancho * t.alto; i++) {
           const v = t.etiquetas[off + i];
           if (!v) continue;
@@ -445,12 +468,15 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
       for (const [x, y] of xy) { cx.beginPath(); cx.arc(x, y, 3 * dpr, 0, Math.PI * 2); cx.fill(); }
     }
     // texto accesible y estado de la regla y de los landmarks
-    const regla = st.regla
+    bRegla.disabled = !e.espaciado_vista_mm;
+    if (!e.espaciado_vista_mm && st.regla) { st.regla = false; st.puntos = []; bRegla.setAttribute("aria-pressed", "false"); escena.classList.remove("bv-modo-regla"); }
+    const regla = st.regla && e.espaciado_vista_mm
       ? st.puntos.length === 2
         ? `Distancia en el plano: ${distanciaMm(st.eje, st.puntos[0], st.puntos[1], e.espaciado_vista_mm).toFixed(3)} mm (espaciado de la ficha; no es una medida anatómica validada).`
         : "Regla activa: pulse dos puntos de la imagen."
       : "";
-    estado.textContent = regla;
+    estado.textContent = regla || (t.imagen ? "" : "Solo etiquetas: la imagen original no se descargó y no se " +
+      "dibuja nada en su lugar." + (e.muestra === "atlas_poblacion" ? " Atlas promedio de población: no es un embrión concreto." : ""));
     actualizarEtiquetas();
     estado.className = "bv-estado";
     tLm.textContent = !lm ? "Este conjunto no tiene landmarks."
@@ -458,7 +484,8 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
       : `${nLm} de ${lm.n} en este corte (±1 vóxel), propagados por registro.`;
     cLm.disabled = !lm || !lm.superponer;
     lienzo.setAttribute("aria-label",
-      `${e.modalidad}, ${e.id}, eje ${st.eje}, corte ${st.corte + 1} de ${nCortes}, con etiquetas al ${Math.round(st.opacidad * 100)} %`);
+      `${e.modalidad}, ${e.id}, eje ${st.eje}, corte ${st.corte + 1} de ${nCortes}, ` +
+      (t.imagen ? `con etiquetas al ${Math.round(st.opacidad * 100)} %` : "solo etiquetas, sin imagen"));
   }
 
   function cargar(): void {
@@ -494,9 +521,12 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
       ["Licencia", el("span", {}, `${e.licencia} · ${e.atribucion} · `,
         el("a", { href: `https://doi.org/${e.doi}`, rel: "noopener", target: "_blank" }, e.doi))],
       ["Forma del volumen", e.forma.join(" × ") + " vóxeles"],
-      ["Espaciado", `${e.espaciado_mm.map((x) => x.toFixed(4)).join(" × ")} mm. ${e.espaciado_origen}`],
-      ["Vista", `Paso ${e.paso_vista} sin interpolación (${e.espaciado_vista_mm.map((x) => x.toFixed(3)).join(" × ")} mm). ` +
-        `Ventana de intensidad: percentiles ${e.ventana.percentiles.join("–")}. ${e.ejes}`],
+      ...(e.muestra === "atlas_poblacion" ? [["Tipo", "Atlas promedio de población: no es un espécimen ni un embrión concreto"] as [string, string]] : []),
+      ["Imagen", e.imagen ? "No descargada: este conjunto se usa solo por sus etiquetas, y no se muestra ninguna imagen en su lugar" : "Incluida"],
+      ["Espaciado", e.espaciado_mm ? `${e.espaciado_mm.map((x) => x.toFixed(4)).join(" × ")} mm. ${e.espaciado_origen}` : `No declarado. ${e.espaciado_origen}`],
+      ["Vista", `Paso ${e.paso_vista} sin interpolación` +
+        (e.espaciado_vista_mm ? ` (${e.espaciado_vista_mm.map((x) => x.toFixed(3)).join(" × ")} mm). ` : " (sin escala física). ") +
+        (e.ventana ? `Ventana de intensidad: percentiles ${e.ventana.percentiles.join("–")}. ` : "") + e.ejes],
       ["Segmentación", e.etiquetas.length === 0 ? "Ninguna" :
         `${e.etiquetas.length} etiquetas. ${e.etiquetas[0].nota}` +
         (e.recuperacion_etiquetas ? ` Recuperación de etiquetas: regla «${e.recuperacion_etiquetas.regla}», ` +
