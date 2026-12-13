@@ -241,9 +241,9 @@ def test_bioimage_viewer_shows_the_catalogue_and_a_declared_state(site, browser)
     assert page.locator(".bv-h36 li").count() == 15
     assert page.locator(".bv-ficha dt").count() >= 10
     page.wait_for_function("document.querySelector('.bv-estado[role=status]:not(:empty)') === null || "
-                           "!document.querySelector('.bv-main .bv-estado').textContent.includes('Cargando')",
+                           "!document.querySelector('.bv-main > .bv-estado').textContent.includes('Cargando')",
                            timeout=15000)
-    status = page.locator(".bv-main .bv-estado").inner_text()
+    status = page.locator(".bv-main > .bv-estado").inner_text()
     built = page.evaluate("fetch('../assets/bioimagen/catalogo.json').then(r => r.json())")
     if built["construccion"]["derivados_incluidos"] == 0:
         assert "derivado_no_generado" in status
