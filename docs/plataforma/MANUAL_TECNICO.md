@@ -1,0 +1,100 @@
+# Manual técnico de la plataforma GEOVIDA
+
+Fase 8 del prompt maestro de reingeniería (13 dic 2026). Describe la versión desplegable de la rama
+`geovida/bioimagen`: qué piezas tiene, cómo pasan los datos entre ellas y cómo se mantiene. Sustituye, para la
+plataforma web, a `docs/ARQUITECTURA.md` (12 nov 2026), que sigue valiendo para el motor.
+
+## 1. Piezas
+
+El prompt pide frontend, backend, API, base de datos, almacenamiento y configuración segura. Por decisión del autor
+del 11 dic 2026 (sitio estático primero, sin servidor), varias de esas piezas no existen como servicio. La tabla dice
+qué hay en su lugar.
+
+| Pieza | Qué hay | Dónde |
+|---|---|---|
+| Frontend | Sitio estático de 26 páginas generado desde una plantilla, más el módulo propio del visor en TypeScript | `portal/v2/template.html`, `scripts/portal_multipage.py`, `web/visor/src/` |
+| Cálculo («backend») | No hay servidor. El motor `geovida` (Python) se ejecuta en dos sitios: en CPython al construir (catálogos, derivados, casos de paridad) y en el navegador con Pyodide 314.0.8, dentro de un worker | `src/geovida/`, `src/geovida/weblab.py`, `web/visor/src/motor.worker.ts` |
+| API | `geovida_api`: API local de la biblioteca estándar (WSGI), con trabajos asíncronos en `/api/v1`. Escucha solo en 127.0.0.1 y **no se publica** | `src/geovida_api/app.py`, `src/geovida_api/v1.py` |
+| Base de datos | No hay. Los datos del sitio son catálogos JSON versionados y generados por scripts, cada uno con sus pruebas | `portal/estudios.json`, `portal/bioimagen.json`, `portal/estadios.json`, `portal/catalogo.json`, `docs/software/REGISTRO_*.json` |
+| Almacenamiento | Originales fuera de git (`data/`); derivados regenerables fuera de git (`results/bioimagen/`, `results/estadios/`); el sitio construido, fuera de git (`portal/site_multi/`); resultados de los estudios, en git (`results/<estudio>/`) | `.gitignore` |
+| Configuración segura | CSP por página con huellas de los scripts en línea, cabeceras globales, sin claves, sin cookies, sin formularios que envíen datos | `_headers` generado; `docs/portal/SEGURIDAD_Y_DESPLIEGUE.md` |
+
+## 2. Flujo de una imagen del visor
+
+1. **Original.** El archivo publicado por su autor (p. ej. Qiu et al. 2021, CC BY) se guarda en `data/external/`
+   con su huella. No se versiona.
+2. **Derivado.** `scripts/build_bioimagen.py` comprueba la huella y la licencia, toma cortes sin interpolar y
+   escribe tiras PNG en `results/bioimagen/files/<espécimen>/`. Anota en `portal/bioimagen.json` la huella SHA-256,
+   la forma, el índice de cada corte en el original y la procedencia del espaciado. Un conjunto sin licencia de
+   redistribución demostrada no tiene derivados (`VIEWER_STATE` en el mismo script).
+3. **Construcción.** `scripts/portal_multipage.py` copia cada derivado al sitio solo si su huella coincide con la
+   ficha, y anota cuántos incluyó (`construccion.derivados_incluidos`).
+4. **Navegador.** `web/visor/src/visor.ts` vuelve a calcular la huella de cada tira antes de dibujarla. Si no
+   coincide, o el archivo falta, muestra el código del error y deja la ficha visible.
+5. **Medida.** «Medir con el motor» envía la tira de etiquetas al worker (`motor.worker.ts`). El worker descarga
+   Pyodide de `cdn.jsdelivr.net`, copia los archivos del motor de `/engine/` y compara su huella de git con la de
+   `engine/manifest.json`; si alguna difiere, no ejecuta nada. Después llama a `weblab.execute("2d.corte", …)`,
+   que devuelve un registro con la entrada, los parámetros, la huella del código y el resultado.
+
+El visor no calcula biología en JavaScript (`tests/test_visor.py`): solo dibuja y, con la regla, convierte píxeles en
+mm con el espaciado declarado.
+
+## 3. Paridad entre CPython y el navegador
+
+Al construir, `weblab.parity_run()` ejecuta en CPython casos fijos de cada operación y los guarda en
+`engine/paridad.json`. En el sitio, el botón de paridad del laboratorio los repite con Pyodide y compara cada número
+(tolerancia relativa 10⁻⁶). En la CI, `tests/test_portal_e2e.py` lo hace en Chromium, Firefox y WebKit.
+
+## 4. Seguridad
+
+- **CSP por página.** `script-src` admite `'self'`, las huellas de los scripts en línea de esa página,
+  `cdn.jsdelivr.net` (Pyodide) y `'wasm-unsafe-eval'`. Además: `object-src 'none'`, `frame-ancestors 'none'` y
+  `base-uri 'self'`.
+- **Cabeceras globales.** `nosniff`, `X-Frame-Options: DENY`, `strict-origin-when-cross-origin`, una
+  `Permissions-Policy` que niega cámara, micrófono, ubicación, pagos y USB, y `Cross-Origin-Opener-Policy`.
+- **Sin secretos.** No hay claves de API en el sitio ni en el repositorio. No hay cuentas, cookies propias ni
+  analítica.
+- **Sin rutas locales ni correos personales** en lo publicado: lo comprueba `scripts/verificar_despliegue.py`, y en
+  el repositorio, `tests/test_privacy_no_email.py`.
+- **Sin acceso abierto.** No hay almacenamiento remoto ni CORS que abrir: los archivos se sirven del mismo origen.
+
+## 5. Calidad
+
+| Comprobación | Dónde |
+|---|---|
+| Pruebas de código (unas 1600) | `pytest`; CI con Python 3.12 y 3.13 |
+| Visor | `npm run check`, `npm run build`, `npm test` en `web/visor`; trabajo «visor (TypeScript)» de la CI |
+| Navegador | `tests/test_portal_e2e.py` en Chromium, Firefox y WebKit, con la CSP activa |
+| Registros generados | `scripts/inventory.py`, `scripts/algoritmos_registro.py`, `scripts/activos_registro.py`; las pruebas fallan si no están al día |
+| Antes de desplegar | `scripts/verificar_despliegue.py` |
+| Validación | `docs/portal/FASE7_INFORME_VALIDACION.md` |
+
+Después de cambiar código de `src/` o de `scripts/`, hay que regenerar los tres registros; si no, fallan
+`tests/test_inventory.py` y las pruebas de los registros.
+
+## 6. Añadir un conjunto de imágenes al visor
+
+1. Comprobar la licencia **en la ficha del registro de origen**, no en la del proyecto (lección de ERRATA E32), y
+   que se trata de imágenes animales. Las imágenes humanas no entran.
+2. Añadir el conjunto a `VIEWER_STATE` y una función de construcción en `scripts/build_bioimagen.py` que compruebe la
+   huella del original y declare el espaciado y su fuente. Si el archivo no declara el vóxel, el espaciado es `None`:
+   no se toma de otra parte sin una decisión registrada.
+3. Añadirlo a las licencias publicables de `tests/test_bioimagen.py` y a sus pruebas de origen de las etiquetas.
+4. Regenerar `portal/bioimagen.json`, compilar el visor y construir el sitio.
+5. Pasar `scripts/verificar_despliegue.py --completo` y las pruebas, y documentar la fase en `docs/portal/`.
+
+## 7. Versiones y ramas
+
+- El trabajo se hace en ramas de desarrollo; esta es `geovida/bioimagen`. `main` y la PR #3 no se tocan sin
+  autorización del autor.
+- La etiqueta `v1.0.0` (9 dic 2026) no se mueve. Los resultados históricos, los preregistros y la fe de erratas se
+  conservan; las correcciones se añaden en `docs/ERRATA.md`.
+- `CHANGELOG.md` registra los cambios desde `v1.0.0`.
+
+## 8. Límites conocidos
+
+- La plataforma depende de `cdn.jsdelivr.net` para Pyodide. Sin esa red, el laboratorio y las medidas del visor no
+  funcionan; el resto del sitio, sí.
+- No hay servidor, así que no hay carga de datos de terceros, ni cuentas, ni trabajos largos en la nube.
+  `docs/portal/SEGURIDAD_Y_DESPLIEGUE.md` §5 describe lo que haría falta si algún día lo hubiera.
+- Las imágenes derivadas solo se generan donde están los originales; la CI no las tiene.

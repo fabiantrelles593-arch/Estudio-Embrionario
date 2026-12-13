@@ -1,0 +1,67 @@
+# Registro de versiones
+
+Cambios de Geometría de la Vida desde la versión 1.0.0, del más reciente al más antiguo. Cada entrada cita sus
+commits; `tests/test_publicacion_fase8.py` comprueba que existen en el historial. Los resultados de los estudios no
+cambian por una versión: las correcciones van a `docs/ERRATA.md`.
+
+## [Sin versión] — rama `geovida/bioimagen`
+
+Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
+cerrar la rama.
+
+### Fase 8 — Publicación (13 dic 2026)
+- Manuales de instalación, de usuario y técnico, y política de datos, en `docs/plataforma/`.
+- `scripts/verificar_despliegue.py`: comprobación previa a cada despliegue.
+- Este registro de versiones.
+
+### Fase 7 — Validación (13 dic 2026)
+- Mapa de las pruebas mínimas de §14 y pruebas nuevas: TIFF, abstención con la imagen visible, tableta, y el visor
+  con una tira de prueba (navegación, superposición, huella alterada, tira ausente). `4a071da`, `e7acb1b`
+- **Corregido (ERRATA E33):** `geovida certify` leía las pilas TIFF de 3 o 4 cortes con los ejes cambiados. `4a071da`
+- Reproducción de H36 desde sus archivos originales: 0 diferencias. `6327c5e`
+- Informe en `docs/portal/FASE7_INFORME_VALIDACION.md`. `5a3a43b`
+
+### Visor (13 dic 2026)
+- Lista de especímenes agrupada por conjunto. `1e6c31b`
+
+### Fase 6 — Estudios y evidencias (12 dic 2026)
+- Matula 2021 y el atlas LAMA E14.5 en el visor, solo etiquetas, sin imagen en su lugar ni escala inventada.
+  `655ca2d`
+- El worker del motor se niega a ejecutar si Pyodide no cargó todos sus paquetes. `655ca2d`
+- Comparación entre estadios E12.5–E18.5 con las máscaras de Matula et al. 2021. `392caf5`
+
+### Fase 5 — Laboratorios (12 dic 2026)
+- El visor mide cortes reales con el motor de Python en el navegador (`2d.corte`). `a2f64bd`
+- La paridad de `2d.corte` compara píxeles, con orientación definida. `50a3180`, `5b8f2a4`, `91d8714`
+
+### Fases 3 y 4 — Datos, imágenes y visor (11–12 dic 2026)
+- Catálogo de derivados reproducibles de Qiu 2021 y MusMorph IMPC con procedencia y licencia. `af16e34`
+- Visor de bioimágenes como módulo TypeScript propio (`web/visor`). `8a78d53`
+
+### Fase 1 — Auditoría (11 dic 2026)
+- Matriz de estados del motor, los datos, las licencias y el sitio; decisiones del autor. `f69ea45`, `f917930`
+
+### Plataforma V8 a V11 (9–11 dic 2026)
+- Portal publicado en https://geovida.netlify.app. `ae685d7`
+- Exportación multipágina con SEO; fichas por estudio; evaluación de GeoVida AI. `f49dbc3`, `790170e`, `b49f69b`
+- El motor real en el navegador con Pyodide y el registro de algoritmos. `86f7d0a`, `febe88f`
+- API v1 de trabajos asíncronos (local). `a7d2dde`
+- Registro de activos; cabeceras de seguridad y CSP por página. `94a95bd`, `4772862`
+- Pruebas de extremo a extremo en Chromium, Firefox y WebKit. `787d160`, `1bd1a24`
+- Accesibilidad: `lang="es"`, contraste AA, enlace de salto y títulos en orden. `6cfb313`
+
+### Despliegues del sitio
+
+| Deploy de Netlify | Fecha | Desde |
+|---|---|---|
+| `6b1e9db5` | 13 dic 2026 | `1e6c31b` (lista agrupada) |
+| `6b1e9876` | 13 dic 2026 | `655ca2d` (fase 6b) |
+| `6b1e1503` | 13 dic 2026 | `392caf5` (fase 6) |
+| `6b1df8c2` | 13 dic 2026 | `91d8714` (fase 5) |
+
+Los despliegues anteriores no están anotados aquí.
+
+## [1.0.0] — 9 dic 2026
+
+Manuscrito v1.1 aprobado, correo del proyecto y notas de la versión (`docs/NOTAS_VERSION_1_0.md`). Etiqueta `v1.0.0`,
+commit `3b19ebd`.

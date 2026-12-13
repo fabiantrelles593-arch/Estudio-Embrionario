@@ -240,6 +240,10 @@ Semillas deterministas por celda: el resultado no depende del número de proceso
 del mismo barrido dan tablas idénticas (comprobado en H8). Los estudios con datos reales se reproducen con
 [`REPRODUCCION.md`](docs/REPRODUCCION.md) (entorno, descargas con MD5, orden de los pasos y huella del código).
 
+## Plataforma web
+
+El sitio publicado (https://geovida.netlify.app) se construye y se comprueba con los documentos de [`docs/plataforma/`](docs/plataforma/): [instalación](docs/plataforma/MANUAL_INSTALACION.md), [uso](docs/plataforma/MANUAL_USUARIO.md), [manual técnico](docs/plataforma/MANUAL_TECNICO.md) y [política de datos](docs/plataforma/POLITICA_DE_DATOS.md). Los cambios desde la versión 1.0.0 están en [`CHANGELOG.md`](CHANGELOG.md).
+
 ## Estructura
 
 | Módulo | Qué hace |

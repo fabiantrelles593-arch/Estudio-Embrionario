@@ -1,5 +1,7 @@
 # Arquitectura del programa «Geometría de la Vida» (geovida)
 
+> **13 dic 2026.** Este documento describe el motor tal como era el 12 nov 2026. La plataforma web (sitio estático, visor, motor en el navegador, despliegue) está en `docs/plataforma/MANUAL_TECNICO.md`.
+
 > Solo investigación y educación. Un único programa con un núcleo (instrumento + certificado), dos programas de investigación, una rama de datos reales y un paquete de gobernanza.
 > **Validado con imagen real: nada todavía** (una imagen medida en el piloto REAL2D, n = 1, sin validar).
 

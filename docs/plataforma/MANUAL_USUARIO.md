@@ -1,0 +1,99 @@
+# Manual de usuario del sitio GEOVIDA
+
+Fase 8 del prompt maestro de reingeniería (13 dic 2026). Explica qué hay en `https://geovida.netlify.app` y cómo leer
+lo que muestra. El sitio es de **investigación y educación**: no hace diagnóstico, cribado, evaluación clínica ni
+selección de embriones, y ninguna de sus cifras es una medida clínica.
+
+## 1. Antes de empezar
+
+- No hace falta cuenta. El sitio no usa cookies propias, analítica ni formularios que envíen datos.
+- Los archivos que se cargan en el laboratorio se procesan en su navegador y no salen de su dispositivo. Aun así,
+  **no cargue ecografías ni imágenes de personas**: el laboratorio no está pensado para eso.
+- Cada página funciona en ordenador, tableta y teléfono. El motor del laboratorio y del visor tarda unos segundos en
+  cargarse la primera vez (descarga Pyodide, el intérprete de Python para el navegador).
+
+## 2. Páginas
+
+| Página | Qué contiene |
+|---|---|
+| Inicio (`/`) | Qué estudia el proyecto, accesos a las investigaciones y al laboratorio |
+| Evidencia experimental (`/evidencia/`) | Catálogo de estudios con su estado y su tipo de evidencia |
+| Ficha de estudio (`/estudio/`) | Cada estudio: pregunta, método, resultado, límite y documentos de origen |
+| Laboratorio científico (`/laboratorio/`) | Ejecuta el motor real en el navegador (§4) |
+| Visor de bioimágenes (`/visor/`) | Cortes de imágenes reales de embriones de ratón con su procedencia (§3) |
+| Comparación entre estadios (`/estadios/`) | Las máscaras de la cápsula nasal de ratón de E12.5 a E18.5, medidas con el motor (§5) |
+| Motor X · Fiabilidad (`/semaforo/`) | El certificado de fiabilidad y cuándo se abstiene |
+| Motores 2D a 5D, topología, MORPHO-TRACE, métodos | Qué mide cada parte del motor y con qué fórmula |
+| Desarrollo humano (`/atlas/`) | Recorrido por el desarrollo con modelos 3D; cada modelo dice si es de terceros (con su licencia) o conceptual |
+| Recursos de datos (`/datos/`) | Conjuntos de datos usados, con licencia y estado |
+| Reproducibilidad, registro de algoritmos | Cómo repetir cada resultado y qué función del código lo produce |
+| Publicaciones, ciencia e impacto, fronteras, hoja de ruta | Documentación, contexto y planes |
+| GeoVida AI (`/geovida-ai/`) | Buscador de la documentación que devuelve pasajes con su fuente. No usa un modelo de lenguaje |
+| Legal, privacidad y gobernanza (`/legal/`) | Los borradores de los textos legales, marcados como tales: ninguno está en vigor |
+| Acerca y equipo (`/acerca/`) | Autoría del proyecto |
+
+## 3. Visor de bioimágenes
+
+1. Elija un espécimen en la lista. Está agrupada por conjunto (Qiu 2021, MusMorph, Matula 2021, LAMA), y cada
+   grupo dice su fuente, su tipo de dato y cuántos volúmenes tiene.
+2. Elija el eje y mueva el corte con el deslizador o con las flechas del teclado sobre la imagen. El rótulo dice qué
+   corte es del original: «3 de 16 (índice 56 del original)». Los cortes no se interpolan.
+3. Ajuste la opacidad de las etiquetas, el zoom y, si el conjunto declara su vóxel, use la regla.
+4. «Medir con el motor» mide la etiqueta elegida en ese corte con el motor de Python. El resultado dice que es una
+   medida del motor sobre una segmentación del conjunto, no una anotación experta.
+
+Lo que conviene saber:
+
+- La ficha de cada espécimen da su licencia, su DOI, el espaciado y de dónde sale, y la huella de cada archivo
+  original.
+- Cada imagen se comprueba con su huella SHA-256 antes de dibujarse. Si no coincide, o si el archivo no está, el
+  visor lo dice con su código (`huella_no_coincide`, `derivado_no_disponible`) y la ficha sigue visible.
+- Matula 2021 y LAMA son **solo etiquetas**: la imagen original no se descargó y no se dibuja nada en su lugar.
+- El atlas LAMA es un promedio de población, no un embrión concreto, y su archivo no declara el vóxel: el visor no da
+  distancias en mm ni lo mide.
+- H36 (*Tribolium*) aparece como lista de embriones sin imágenes, porque el estudio no usó imágenes.
+
+## 4. Laboratorio
+
+El laboratorio ejecuta en su navegador el mismo motor de Python del repositorio. El botón «Ejecutar la prueba de
+paridad» repite los casos fijos y compara cada número con el resultado de CPython (tolerancia relativa 10⁻⁶). Ofrece operaciones en 2D, 3D, 4D y 5D, y el certificado
+de fiabilidad sobre fantomas sintéticos o sobre un archivo propio.
+
+- Los **fantomas** son material computacional sintético, con verdad conocida. No son imágenes de embriones.
+- Si una entrada no declara su escala, el motor se niega a medirla y lo dice. No inventa un vóxel.
+- Cada ejecución produce un registro con la entrada (su huella), los parámetros, el código (su huella), el resultado
+  y su estado. Con el mismo archivo y los mismos parámetros, el resultado se repite.
+- El certificado puede **abstenerse**. La abstención dice que esa medida no es fiable en esas condiciones; la imagen
+  y el resultado siguen visibles.
+
+## 5. Comparación entre estadios
+
+Muestra, para cada estadio de E12.5 a E18.5, la máscara manual de la cápsula nasal de un embrión distinto por
+estadio, medida por el motor. Las advertencias de la página son parte del resultado: es un diseño transversal con un
+embrión por estadio, así que no permite estimar la variabilidad entre individuos, y la categoría anotada cambia
+(condensaciones mesenquimatosas en E12.5 y E13.5, cartílago desde E14.5), así que parte de la diferencia puede
+venir de la anotación y no de la biología.
+
+## 6. Cómo leer los estados de un estudio
+
+| Estado | Significado |
+|---|---|
+| Resultado apoyado | La hipótesis primaria cumplió el criterio preregistrado |
+| Resultado no apoyado | La hipótesis primaria no cumplió el criterio preregistrado |
+| Resultado contrario a la hipótesis | Los datos apuntan en sentido opuesto a lo que se esperaba |
+| No concluyente | El intervalo de confianza no permite decidir en ningún sentido |
+| No interpretable | Se obtuvo un número, pero la regla fijada no permite leerlo (por ejemplo, dos reglas válidas discrepan) |
+| No evaluable | No se cumplieron las condiciones para medir la hipótesis. No es lo mismo que «no apoyada»: no se apoya ni se refuta |
+| Cerrado con resultados mixtos o limitaciones | Unas hipótesis se apoyaron y otras no, o el resultado tiene una limitación declarada que restringe su lectura |
+| En curso | Preregistrado y en ejecución |
+| Pendiente de datos | Diseñado, pero sin los datos (o la aprobación) necesarios |
+| Archivado por decisión metodológica | Cerrado por el autor antes de medir, con el motivo escrito |
+| Desarrollo o verificación completados | Auditoría, herramienta o nota metodológica sin hipótesis que apoyar o refutar |
+
+Los resultados negativos y no evaluables se publican igual que los positivos. Ninguno se ha cambiado después de
+medirse; los errores corregidos están en la fe de erratas (`docs/ERRATA.md`).
+
+## 7. Citar y contactar
+
+- Cita: `CITATION.cff` del repositorio.
+- Correo del proyecto: exilyungeovida@gmail.com. También se pueden abrir incidencias en el repositorio de GitHub.
