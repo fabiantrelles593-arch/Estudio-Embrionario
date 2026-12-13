@@ -99,3 +99,13 @@ def test_the_changelog_keeps_version_1_0_0_and_does_not_invent_a_new_number():
     assert "## [1.0.0] — 9 dic 2026" in text and "`3b19ebd`" in text
     assert "## [Sin versión]" in text
     assert not re.search(r"^## \[(?!1\.0\.0\]|Sin versión\])", text, re.M)
+
+
+def test_the_package_author_is_the_one_in_citation_cff():
+    """Decisión del autor (13 dic 2026): el paquete usa el mismo nombre que CITATION.cff y el sitio."""
+    import tomllib
+    meta = tomllib.loads(_text(ROOT / "pyproject.toml"))["project"]
+    cff = _text(ROOT / "CITATION.cff")
+    given = re.search(r'given-names: "([^"]+)"', cff).group(1)
+    family = re.search(r'family-names: "([^"]+)"', cff).group(1)
+    assert [a["name"] for a in meta["authors"]] == [f"{given} {family}"] == ["Benjamín F. Ugarte Trelles"]

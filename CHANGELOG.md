@@ -13,6 +13,7 @@ cerrar la rama.
 - Manuales de instalación, de usuario y técnico, y política de datos, en `docs/plataforma/`.
 - `scripts/verificar_despliegue.py`: comprobación previa a cada despliegue.
 - Este registro de versiones.
+- Autor del paquete en `pyproject.toml`: «Benjamín F. Ugarte Trelles», como en `CITATION.cff` (decisión del autor).
 
 ### Fase 7 — Validación (13 dic 2026)
 - Mapa de las pruebas mínimas de §14 y pruebas nuevas: TIFF, abstención con la imagen visible, tableta, y el visor

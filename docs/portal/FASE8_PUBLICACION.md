@@ -67,8 +67,9 @@ No da por fallo las palabras «Desarrollo embrionario» ni el correo del proyect
 - **Historial en la CI:** la CI clona sin historial, así que allí la prueba de los commits del registro se omite; en
   local se ejecuta.
 - **Despliegue:** sigue siendo un paso manual en la cuenta del autor, con su autorización cada vez.
-- **Metadatos del paquete:** `pyproject.toml` nombra como autor a «Fabián Trelles», mientras que `CITATION.cff` y el
-  sitio usan «Benjamín F. Ugarte Trelles». No se cambió en esta fase porque es una decisión del autor.
+- **Metadatos del paquete:** `pyproject.toml` nombraba como autor a «Fabián Trelles», mientras que `CITATION.cff` y
+  el sitio usan «Benjamín F. Ugarte Trelles». Con el visto bueno del autor (13 dic 2026), el paquete usa ya el mismo
+  nombre, y `tests/test_publicacion_fase8.py` lo comprueba. El `alias` de `CITATION.cff` no se tocó.
 
 ## 5. Siguiente tarea técnica
 

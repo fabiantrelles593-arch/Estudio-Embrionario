@@ -9,7 +9,7 @@ description = "Geometría de la Vida: presupuesto de incertidumbre morfométrica
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Fabián Trelles" }]
+authors = [{ name = "Benjamín F. Ugarte Trelles" }]
 dependencies = [
   "numpy>=2.0",
   "scipy>=1.13",
