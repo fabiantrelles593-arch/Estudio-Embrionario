@@ -150,4 +150,7 @@ Las 32 omitidas de la primera ejecución, con su motivo real:
   era de la prueba y quedó corregida (27 de 27 en su archivo).
 - `npm test` del visor: 7 de 7.
 - H36 reproducido desde sus archivos: 0 diferencias en 16 campos.
-- CI: se anota abajo cuando termine, con el número de ejecución y el estado de cada trabajo.
+- CI #1591 (commit 6327c5e): pytest 3.12 y 3.13 y visor en verde; los tres trabajos de navegador en rojo. En los tres
+  fallaron solo las 3 pruebas nuevas del visor, por un error de la prueba: Playwright llama al manejador de la ruta con
+  `(route, request)` y la petición ocupaba el parámetro de la tira («TypeError: object of type 'Request' has no
+  len()»). Las otras 17 pruebas de navegador pasaron, tableta incluida. Corregida la firma del manejador.

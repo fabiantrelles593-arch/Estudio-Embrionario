@@ -302,7 +302,7 @@ def _viewer_with_test_strip(browser, base, fault=None, width=1280, height=900):
     page.route("**/assets/bioimagen/catalogo.json",
                lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(cat)))
     for tipo, body in strips.items():
-        def serve(route, body=body, tipo=tipo):
+        def serve(route, _request=None, body=body, tipo=tipo):   # Playwright pasa (route, request)
             if fault == "huella" and tipo == "imagen":
                 route.fulfill(status=200, content_type="image/png", body=body[:-1] + bytes([body[-1] ^ 1]))
             elif fault == "ausente" and tipo == "imagen":
