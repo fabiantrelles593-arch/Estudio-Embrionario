@@ -254,8 +254,19 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     el("div", { class: "bv-barra" }, el("label", { for: "bv-seg" }, "Segmentador ", selSeg), bComparar,
       el("span", {}, cDif, el("label", { for: "bv-dif" }, " Ver diferencias"))),
     estComp, resComp);
+  // ── laboratorios 1 y 2: perfil morfo-topológico 3D del espécimen con el eje de escala ──
+  const bPerfil = el("button", { type: "button", class: "bv-medir-b", disabled: "" }, "Calcular el perfil 3D");
+  const estPerfil = el("p", { class: "bv-estado", role: "status", id: "bv-perfil-estado" });
+  const resPerfil = el("div", { class: "bv-res", "aria-live": "polite" });
+  const perfil3d = el("section", { class: "bv-medir", "aria-labelledby": "bv-perfil-t" },
+    el("h2", { id: "bv-perfil-t" }, "Perfil 3D del espécimen"),
+    el("p", { class: "bv-nota" }, "Morfometría y topología de cada estructura en el volumen completo, medidas por el " +
+      "motor (maskqc, scaleaxis y profile) en este navegador: volumen, superficie y β₀, β₁ y β₂ (componentes, túneles y cavidades) a la resolución " +
+      "nativa y engrosada ×2 y ×4. Cada medida dice si es fiable según la regla fijada de antemano (τ = 10 %); una " +
+      "medida no fiable se muestra igual, con su motivo."),
+    el("div", { class: "bv-barra" }, bPerfil), estPerfil, resPerfil);
   const principal = el("div", { class: "bv-main" },
-    el("p", { class: "bv-aviso" }, cat.aviso), barra, escena, lectura, estado, medir, comparar,
+    el("p", { class: "bv-aviso" }, cat.aviso), barra, escena, lectura, estado, medir, comparar, perfil3d,
     el("h2", {}, "Ficha del espécimen"), ficha);
   const motor = new Motor(new URL("./motor.worker.js", import.meta.url).href, new URL("/engine/", location.href).href,
     (msg) => { estActivo.className = "bv-estado"; estActivo.textContent = msg; });
@@ -285,6 +296,7 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
       estMotor.textContent = "Sin escala física declarada en el archivo: el motor no mide este conjunto.";
     } else if (estMotor.textContent?.startsWith("Sin escala")) estMotor.textContent = "";
     actualizarComparar();
+    actualizarPerfil();
   }
   function actualizarComparar(): void {
     const t = st.tira;
@@ -301,6 +313,89 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     if (motivo) { estComp.className = "bv-estado"; estComp.textContent = motivo; }
     else if (c && !estComp.textContent?.startsWith("Calcul") && !resComp.childElementCount)
       estComp.textContent = `Referencia: ${c.nombre}. ${c.nota}`;
+  }
+  let perfilDe = "";
+  function actualizarPerfil(): void {
+    const e = st.esp;
+    if (!e || perfilDe === e.id) return;
+    perfilDe = e.id;
+    resPerfil.replaceChildren();
+    const vol = e.derivados.find((d) => d.tipo === "volumen_bits");
+    const motivo = !e.perfil_3d || !vol ? "Para este conjunto no se publica el volumen completo de sus máscaras " +
+      "manuales; el perfil 3D está solo en Qiu 2021." : !e.espaciado_mm ? "Sin vóxel declarado: no hay volumen en mm³." : "";
+    bPerfil.disabled = !!motivo || incluidos === 0;
+    estPerfil.className = "bv-estado";
+    estPerfil.textContent = motivo || (incluidos === 0 ? "Esta construcción no incluye los derivados (derivado_no_generado)."
+      : `${e.perfil_3d?.nota ?? ""} Volumen ${vol?.cortes} × ${vol?.alto_corte} × ${vol?.ancho_corte} vóxeles.`);
+  }
+  bPerfil.addEventListener("click", () => {
+    const e = st.esp;
+    const vol = e?.derivados.find((d) => d.tipo === "volumen_bits");
+    if (!e || !e.perfil_3d || !vol || !e.espaciado_mm) return;
+    const id = e.id;
+    bPerfil.disabled = true;
+    estPerfil.className = "bv-estado";
+    estPerfil.textContent = "Descargando el volumen y comprobando su huella…";
+    estActivo = estPerfil;
+    const origen = e.etiquetas.some((x) => x.origen === "propagada") ? "propagada" : "manual";
+    bajar(st.base + vol.archivo, vol.sha256)
+      .then((buf) => motor.ejecutar("3d.perfil", {
+        especimen: e.id, especie: e.especie, estadio: e.estadio, modalidad_perfil: e.modalidad, origen_etiqueta: origen,
+        forma: [vol.cortes, vol.alto_corte, vol.ancho_corte], voxel_mm: e.espaciado_mm, sha256_tira: vol.sha256,
+        estructuras: e.perfil_3d!.estructuras.map((s) => ({ id: s.id, bit: s.bit })),
+      }, buf))
+      .then((r) => {
+        if (st.esp?.id !== id) return;
+        estPerfil.textContent = `Calculado en ${Math.round(r.ms / 100) / 10} s.`;
+        mostrarPerfil(r, e);
+      })
+      .catch((err: Error) => {
+        estPerfil.className = "bv-estado bv-error";
+        estPerfil.textContent = `No se pudo calcular el perfil (${(err as ErrorVisor).codigo ?? "motor_no_disponible"}): ${err.message}`;
+      })
+      .finally(() => { bPerfil.disabled = false; });
+  });
+  function mostrarPerfil(r: Registro & { ms: number }, e: Especimen): void {
+    const rec = r.record;
+    if (rec.status !== "ok") {
+      resPerfil.replaceChildren(el("p", { class: "bv-estado bv-error" },
+        `Entrada rechazada por el motor (${rec.status}): ${(rec.errors ?? []).join("; ")}`));
+      return;
+    }
+    type Medida = { valor: number | number[] | null; fiable: boolean; motivo: string | null; deriva_x2?: number | null };
+    type Nivel = { k: number; volumen_mm3: number; superficie_mm2: number; betti_26_6: number[] };
+    const out = rec.result as { perfil: { estructuras: Record<string, Record<string, Medida>>;
+      derivados: Record<string, Medida>; fraccion_fiable: number };
+      escala: Record<string, Nivel[]>;
+      adyacencia: Record<string, { betti_6_26: number[]; estable_en_adyacencia: boolean }> };
+    const f = (x: number | null | undefined, d = 3): string => (typeof x === "number" && Number.isFinite(x) ? x.toFixed(d) : "—");
+    const veredicto = (m: Medida): string => (m.fiable ? "fiable" : `no fiable: ${m.motivo ?? ""}`);
+    const tablas = e.perfil_3d!.estructuras.map((s) => {
+      const m = out.perfil.estructuras[s.id];
+      const niv = out.escala[s.id];
+      const ady = out.adyacencia[s.id];
+      const filas: [string, string][] = [
+        ["Volumen", `${f(m.volumen_mm3.valor as number)} mm³ · ${veredicto(m.volumen_mm3)}`],
+        ["Superficie", `${f(m.superficie_mm2.valor as number)} mm² · ${veredicto(m.superficie_mm2)}`],
+        ["β₀ · β₁ · β₂ (26/6)", `${(m.betti_26_6.valor as number[]).join(" · ")} · ${veredicto(m.betti_26_6)}`],
+        ["β₀ · β₁ · β₂ (6/26)", `${ady.betti_6_26.join(" · ")} · ${ady.estable_en_adyacencia ? "igual" : "distinta"} con la otra adyacencia`],
+        ...niv.map((n): [string, string] => [n.k === 1 ? "Resolución nativa" : `Engrosada ×${n.k}`,
+          `${f(n.volumen_mm3)} mm³ · ${f(n.superficie_mm2)} mm² · β ${n.betti_26_6.join(" · ")}`]),
+      ];
+      return el("table", { class: "bv-tabla" },
+        el("caption", {}, `${s.nombre}: resultado del motor geovida sobre la segmentación manual del conjunto.`),
+        el("tbody", {}, ...filas.map(([k, v]) => el("tr", {}, el("th", { scope: "row" }, k), el("td", {}, v)))));
+    });
+    const der = Object.entries(out.perfil.derivados).map(([k, m]) =>
+      el("p", { class: "bv-nota" }, `${k.replace(/_/g, " ")}: ${m.fiable ? f(m.valor as number, 4) : "no se calcula"} (${veredicto(m)}).`));
+    const cod = Object.entries(rec.version ?? {}).map(([k, v]) => `${k} ${String(v).slice(0, 10)}`).join(" · ");
+    resPerfil.replaceChildren(...tablas, ...der,
+      el("p", { class: "bv-nota" }, `Medidas fiables: ${Math.round(100 * out.perfil.fraccion_fiable)} %. La deriva es ` +
+        "|ln(M×2 / M nativa)|; la topología solo es fiable si no cambia con la adyacencia ni al engrosar ×2."),
+      el("p", { class: "bv-nota" }, rec.alcance ?? ""),
+      el("details", { class: "bv-det" }, el("summary", {}, `Registro ${rec.id ?? ""}`),
+        el("p", { class: "bv-nota" }, `Huella del volumen ${String(rec.input?.sha256 ?? "").slice(0, 16)}… · código: ${cod}`),
+        el("pre", { class: "bv-json" }, JSON.stringify(rec, null, 1))));
   }
   const claveCorte = (): string => (st.esp && st.tira ? `${st.esp.id}:${st.eje}:${st.corte}` : "");
   cDif.addEventListener("change", () => dibujar());

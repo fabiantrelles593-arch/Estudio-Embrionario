@@ -45,6 +45,11 @@ selección de embriones, y ninguna de sus cifras es una medida clínica.
    preregistrados del motor, Otsu u Otsu tras suavizado gaussiano, y lo compara con la segmentación manual del
    conjunto: Dice, IoU, HD95, ASSD, las dos áreas y el recuento de píxeles. «Ver diferencias» colorea el corte:
    verde donde coinciden, naranja lo que solo marcó el umbral y azul lo que solo marcó la referencia manual.
+6. «Perfil 3D del espécimen» mide cada estructura en el volumen completo (cuerpo y ventrículos en Qiu 2021):
+   volumen, superficie y números de Betti (β₀ componentes, β₁ túneles, β₂ cavidades) a la resolución nativa y
+   engrosada ×2 y ×4. Cada medida dice si es fiable según la regla del perfil (τ = 10 %): volumen y superficie si
+   cambian menos del 5 % al engrosar ×2; la topología si no cambia con la adyacencia ni al engrosar. Una medida no
+   fiable se muestra con su valor y su motivo. El volumen mayor tarda unos 20 s.
 
 Lo que conviene saber:
 

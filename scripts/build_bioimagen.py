@@ -149,6 +149,19 @@ def derivatives(out: Path, sid: str, image8: np.ndarray, labels: np.ndarray, ste
     return rows
 
 
+def volume_bits(out: Path, sid: str, masks: list[np.ndarray]) -> dict:
+    """El volumen completo, sin submuestrear, como una tira de todos los cortes del eje 0. Cada máscara manual es un
+    bit (bit 0 → 1, bit 1 → 2...), así que cada una se recupera exacta aunque se solapen. Lo lee ``weblab 3d.perfil``."""
+    bits = np.zeros(masks[0].shape, np.uint8)
+    for i, m in enumerate(masks):
+        bits |= (np.asarray(m, bool).astype(np.uint8) << i)
+    n0, n1, n2 = bits.shape
+    rec = write(out, f"files/{sid}/eje0_volumen_bits.png", png_bytes(bits.reshape(n0 * n1, n2)))
+    rec.update(eje=0, tipo="volumen_bits", cortes=int(n0), alto_corte=int(n1), ancho_corte=int(n2),
+               indice_original=list(range(n0)))
+    return rec
+
+
 def qiu_specimens(data: Path, out: Path) -> list[dict]:
     base = data / "external/ieee_qiu2021/nii/nii_train"
     mutants = set((data / "external/ieee_qiu2021/clasificacion_meta/mutant_image_names.txt")
@@ -200,7 +213,14 @@ def qiu_specimens(data: Path, out: Path) -> list[dict]:
                          f"cuerpo; {int(((bv > 0.5) & ~(body > 0.5)).sum())} vóxeles de BV quedan fuera de BODY en el "
                          "original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido "
                          "claro no los busca.")},
-            "derivados": derivatives(out, sid, to_uint8(arr, lo, hi), labels, 1)})
+            # Perfil 3D (laboratorios 1 y 2): la misma tubería que scripts/build_qiu_profiles.py, por espécimen.
+            "perfil_3d": {
+                "estructuras": [{"id": "organismo", "bit": 1, "nombre": "Cuerpo (BODY)"},
+                                {"id": "ventriculos_cerebrales", "bit": 2, "nombre": "Ventrículos cerebrales (BV)"}],
+                "nota": ("Volumen completo con las dos máscaras manuales originales, cada una en un bit, sin "
+                         "submuestrear ni recortar.")},
+            "derivados": derivatives(out, sid, to_uint8(arr, lo, hi), labels, 1)
+            + [volume_bits(out, sid, [body > 0.5, bv > 0.5])]})
         print(f"  {sid}: {arr.shape}", flush=True)
     return recs
 

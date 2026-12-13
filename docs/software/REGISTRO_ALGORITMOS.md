@@ -2,9 +2,9 @@
 
 > Generado por scripts/algoritmos_registro.py a partir del código; no se edita a mano.
 
-- Módulos: 97; funciones y clases públicas: 810.
-- En el navegador (Pyodide): 21 módulos; 43 elementos llamados directamente por el laboratorio web.
-- Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen.
+- Módulos: 97; funciones y clases públicas: 811.
+- En el navegador (Pyodide): 24 módulos; 47 elementos llamados directamente por el laboratorio web.
+- Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen.
 - Pipelines de investigación (scripts): 66.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | `agreement` | Acuerdo entre dos segmentaciones y entre dos lectores (solo investigación y educación). | sí | 2 | **compare_masks**, bland_altman |
 | `analysis` | Análisis preregistrado de H1 (ver docs/PREREGISTRO_H1.md, secciones 4-6). | sí | 4 | wilson_interval, find_t_star, spread_in_steps, add_predictors, success_by_level, compare_predictors, t_star_table, ratio_spread, add_vq_predictors, fit_frozen_logit, predict_frozen, logloss, calibration_error, x_at_probability, tristate_all, status_label, auc_score, fit_logit_multi, predict_logit_multi |
-| `anatomy` | Catálogo anatómico jerárquico (Mandato V6.0 §5): organismo → región → sistema → órgano → subestructura. | no | 2 | Structure, AnatomyError, validate_catalog, lineage, observation |
+| `anatomy` | Catálogo anatómico jerárquico (Mandato V6.0 §5): organismo → región → sistema → órgano → subestructura. | sí | 2 | Structure, AnatomyError, validate_catalog, lineage, observation |
 | `atlas` | Atlas de estadios de Carnegie del desarrollo embrionario humano. | no | 2 | Stage, embryonic_to_clinical_days, clinical_ga_days, stages_for_age, stages_for_length, voxels_across |
 | `atlas_anchor` | MT-B (docs/morpho_trace/PREREGISTRO_ANCLAJE_ATLAS.md): ¿la separación entre estadios es la diferencia entre atlas? | no | 4 | project_to_tangent, shape_space, decompose, verdict_mtb1, verdict_mtb2, anchor_decomposition, gate_d, gate_projection, gate_tangent, sensitivity_in_gpa, sensitivity_regpa, split_halves, sensitivity_halves, subset_rows, landmark_contributions, verdict_mtc2, gate_order |
 | `atlas_effect` | MT-A (MORPHO-TRACE): efecto del atlas sobre la forma, con los mismos especímenes registrados a dos atlas. | no | 4 | to_sitk, downsample, world_to_index, fraction_inside, stream_volume, distance_to_tissue, register, transfer_points, head_box, box_mask, crop_to_box, landmark_affine, affine_to_sitk, register_head, gate_g1_identity, published_direction, verdict_mta1, atlas_effect, gate_g1 |
@@ -30,7 +30,7 @@
 | `coverage` | Matriz de cobertura biológica (Mandato V6.0 §4.3 y §15.3): qué hay, qué está a medias y qué no tiene datos. | no | 1 | Row, validate, markdown |
 | `dating` | Datación por longitud cráneo-rabadilla (CRL) con presupuesto de incertidumbre de medida. | no | 4 | in_formula_range, ga_days_intergrowth, sd_ga_days_intergrowth, ga_days_robinson, dga_dcrl, weeks_days, prob_within, certify_dating, certify_side |
 | `deidentify` | Anonimización local de imágenes (fotos o capturas de ecografía) antes de cualquier análisis. | no | 1 | load_pixels, to_pixel_box, redact, save_clean, check_clean, preview, anonymize |
-| `demo_runs` | Ejecuciones reales del motor sobre muestras de demostración autorizadas, con un registro trazable por ejecución. | sí | 4 | sha256_file, code_versions, **run**, **morphometry_2d**, roi_box, certificate_report, run_2d_hc18, central_slices, slice_stack, **surface_mesh**, run_3d_volume, stage_days, run_stage_series, **run_scale** |
+| `demo_runs` | Ejecuciones reales del motor sobre muestras de demostración autorizadas, con un registro trazable por ejecución. | sí | 5 | sha256_file, code_versions, **run**, **morphometry_2d**, roi_box, certificate_report, run_2d_hc18, central_slices, slice_stack, **surface_mesh**, run_3d_volume, stage_days, run_stage_series, **run_scale** |
 | `domain` | Guardia de dominio (v0.4): el certificado debe saber cuándo no sabe. | sí | 3 | domain_observables, fit_envelopes, in_domain, in_domain_column |
 | `experiment` | Barrido factorial de H1: ¿t/h predice el error de V, S y topología? | sí | 9 | Condition, full_design, h6_design, h3_design, run_condition, run_sweep |
 | `formats` | Lectores NRRD (``.nrrd``, ``.nhdr``) y MetaImage (``.mha``, ``.mhd``) para volúmenes 3D (Mandato V6.0 §18). | sí | 2 | FormatError, header_nrrd, read_nrrd, header_meta, read_metaimage, is_supported, **load**, header |
@@ -43,7 +43,7 @@
 | `local_contrast` | Contraste local de la imagen alrededor de puntos del mundo (MT-K, docs/morpho_trace/PREREGISTRO_CONTRASTE_LOCAL.md). | no | 1 | spacing_of, gradient_magnitude, tissue_mask, world_to_index, sphere_fits, sphere_index, ImageStats, measure, group_median, classify, robust_class, gate_spheres, percentile_in, summarize, phantom, gate_phantom |
 | `manifest` | Manifiesto de datos externos (ADR-005). | no | 1 | sha256_file, build_manifest, write_manifest, read_manifest, verify_manifest, main |
 | `manual_landmarks` | MT-D (docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md): anotación manual independiente de los landmarks 17–22. | no | 2 | label, parse_label, read_markups, write_markups, write_template, check_annotation, points_array, box_slices, shifted_affine, save_nifti, world_to_index, phantom, gate_space, gate_phantom, choose_references, plan_sessions, repeat_stats, replace_rows, manual_atlas_difference, q_value, r_manual, verdict_mtd1, bootstrap_q, gate_precision, gate_references, discrepancy_table, kabsch, specimen_offsets |
-| `maskqc` | Control topológico de máscaras de referencia (Mandato V6.0 §11.4): ¿sirve su topología como verdad? | no | 2 | components, drop_small, topology_qc, summarize |
+| `maskqc` | Control topológico de máscaras de referencia (Mandato V6.0 §11.4): ¿sirve su topología como verdad? | sí | 3 | components, drop_small, **topology_qc**, summarize |
 | `measure` | Estimadores sobre una máscara binaria y comparación con la verdad. | sí | 6 | **measure_mask**, **relative_errors**, dice, surface_distance_stats |
 | `metrics` | Métricas de detección de fallos y de calibración (Mandato V6.0 §14.1) que faltaban en el motor. | no | 1 | brier, ece, auprc, confusion, risk_coverage |
 | `minc` | Lector de volúmenes MINC (.mnc) para el piloto con MusMorph (ADR-005). | no | 3 | minc_format, world_axes, load_minc, minc_slabs, minc_box_reader, minc_header |
@@ -52,13 +52,13 @@
 | `phantoms` | Fantomas geométricos con verdad analítica (volumen, área, Betti, grosores). | sí | 19 | Truth, Phantom, **make_phantom** |
 | `print_measure` | FI-1 (docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md): medir sobre la foto de una impresión de ecografía. | no | 3 | homography, warp_points, rectify, photo_aspect_estimate, scale_mm_per_unit, scale_cv, edge_bend_deg, distance_mm, measure_photo, gate_photo, gate_ethics, relative_errors, verdict_fi1a, verdict_fi1b, analyze |
 | `printchain` | Cadena pantalla → impresión → foto → JPEG (H15). Solo simulación. | no | 1 | tone_b, sample_chain, sample_chain_b, apply_chain |
-| `profile` | Perfil morfo-topológico del espécimen (GEOVIDA-TRACE, propuesta D; Mandato V6.0 §6.5). | no | 1 | structure_features, build_profile, comparable |
+| `profile` | Perfil morfo-topológico del espécimen (GEOVIDA-TRACE, propuesta D; Mandato V6.0 §6.5). | sí | 2 | structure_features, **build_profile**, comparable |
 | `provenance` | Procedencia de una corrida: commit y si el CÓDIGO tenía cambios sin commitear. | sí | 4 | git_blob_sha, code_fingerprint, compare_fingerprint, git_state |
 | `real2d` | Rama de imagen 2D real: medir una longitud sobre una ecografía fotografiada o exportada. | no | 1 | Scale, scale_from_ruler, scale_from_ticks, caliper_mm, LoadedImage, load_gray, working_geometry, measure_roi, compare_printed, save_overlay, report_dict, report_markdown |
 | `realdata` | Lector y comparador para imágenes reales (v0.5). | no | 4 | load_volume, load_pair, datasheet, scan, crop_to_reference, compare_case |
 | `reference` | Estimadores de referencia independientes para verificar el motor 3D (tarea P1 del informe de progreso). | no | 3 | euler_cubical, crofton_weights, crofton_area, voxelize |
 | `samplesize` | Planificación de tamaño muestral para comparar volúmenes de órganos entre dos grupos (p. ej. mutantes frente a | no | 1 | log_sd, detectable_ratio, n_required |
-| `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | sí | 4 | **block_mean**, pyramid_levels, scale_observables, mask_scale_profile |
+| `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | sí | 5 | **block_mean**, pyramid_levels, scale_observables, **mask_scale_profile** |
 | `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | sí | 7 | working_image_and_threshold, clean_report, **segment** |
 | `series` | Series temporales con identidad del espécimen: la base de datos del motor 4D (x, y, z, t). | sí | 1 | **SeriesError**, **Observation**, **TemporalSeries**, observed_structure, validate, **growth_rates** |
 | `topology` | Topología digital 3D con adyacencia explícita. | sí | 6 | Betti, betti_numbers |
@@ -118,7 +118,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 7 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 8 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_3d_profile**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 

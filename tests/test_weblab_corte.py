@@ -75,7 +75,7 @@ def test_an_rgb_png_is_not_taken_as_a_label_strip():
 
 
 def test_the_viewer_operation_is_in_the_parity_cases_and_not_in_the_lab():
-    assert "2d.corte" in weblab.OPS and weblab.VIEWER_OPS == {"2d.corte", "2d.comparar"}   # el segundo: laboratorio 3
+    assert "2d.corte" in weblab.OPS and weblab.VIEWER_OPS == {"2d.corte", "2d.comparar", "3d.perfil"}   # laboratorios 3, y 1 y 2
     assert sum(op == "2d.corte" for op, _, _ in weblab.PARITY_CASES) == 2
     par = weblab.parity_run()
     cases = [c for c in par["casos"] if c["op"] == "2d.corte"]

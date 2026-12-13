@@ -21,7 +21,8 @@ export interface Original {
 
 export interface Derivado extends Original {
   eje: 0 | 1 | 2;
-  tipo: "imagen" | "etiquetas";
+  /** «volumen_bits»: el volumen completo del eje 0, una máscara manual por bit (perfil 3D). */
+  tipo: "imagen" | "etiquetas" | "volumen_bits";
   cortes: number;
   alto_corte: number;
   ancho_corte: number;
@@ -80,6 +81,8 @@ export interface Especimen {
   landmarks: Landmarks | null;
   /** Solo donde hay una segmentación manual adecuada como referencia para el umbral automático (laboratorio 3). */
   comparacion_umbral?: { referencia: number[]; nombre: string; nota: string };
+  /** Solo donde se publica el volumen completo de las máscaras manuales (laboratorios 1 y 2). */
+  perfil_3d?: { estructuras: { id: string; bit: number; nombre: string }[]; nota: string };
   licencia: string;
   atribucion: string;
   doi: string;

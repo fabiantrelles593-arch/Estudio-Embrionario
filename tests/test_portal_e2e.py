@@ -364,6 +364,10 @@ def test_viewer_offers_the_threshold_comparison_only_with_a_manual_reference(sit
     assert "Cuerpo (BODY ∪ BV)" in page.locator("#bv-comp-estado").inner_text()
     boton = page.locator("#bv-comp-t + p + .bv-barra .bv-medir-b")
     assert boton.is_enabled() and page.locator("#bv-seg option").count() == 2
+    # laboratorios 1 y 2: el perfil 3D se ofrece y declara el volumen completo que va a medir
+    perfil = page.locator("#bv-perfil-estado").inner_text()
+    assert "sin submuestrear ni recortar" in perfil and " × ".join(map(str, esp["forma"])) in perfil, perfil
+    assert page.locator("#bv-perfil-t + p + .bv-barra .bv-medir-b").is_enabled()
     if PYODIDE:
         page.locator(".bv-lienzo").focus()
         page.keyboard.press("ArrowDown")                       # corte 3 de 4: tiene la etiqueta del cuerpo

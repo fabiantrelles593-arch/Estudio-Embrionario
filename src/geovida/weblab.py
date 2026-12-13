@@ -32,15 +32,16 @@ import numpy as np
 from . import demo_runs
 
 # Módulos que el navegador necesita (cierre de importaciones de este archivo; tests/test_weblab.py lo comprueba).
-BROWSER_MODULES = ("__init__", "agreement", "analysis", "budget", "certificate", "certsweep", "demo_runs", "domain", "experiment",
-                   "formats", "imaging", "measure", "phantoms", "provenance", "scaleaxis", "segment", "series", "topology",
-                   "topomargin", "traj4d", "twod", "weblab")
+BROWSER_MODULES = ("__init__", "agreement", "analysis", "anatomy", "budget", "certificate", "certsweep", "demo_runs",
+                   "domain", "experiment", "formats", "imaging", "maskqc", "measure", "phantoms", "profile", "provenance",
+                   "scaleaxis", "segment", "series", "topology", "topomargin", "traj4d", "twod", "weblab")
 BROWSER_DATA = ("frozen/h9_frozen.json",)
 PYODIDE_VERSION = "314.0.8"     # la versión probada en docs/portal/PRUEBA_PYODIDE.md
 PYODIDE_PACKAGES = ("numpy", "scipy", "scikit-image", "pandas", "pillow")
 
 MAX_VOXELS = 160 ** 3          # límite de memoria y tiempo en un navegador
 MAX_PIXELS = 2048 * 2048
+MAX_PROFILE_VOXELS = 16 * 2 ** 20   # 3d.perfil: máscaras de 1 bit por estructura (el mayor volumen de Qiu, 13,2 M)
 SYNTHETIC = "Fantoma sintético con verdad analítica, generado en esta ejecución (no es un dato biológico)"
 NOT_CLINICAL = "Investigación y educación. No es un dispositivo médico ni una medida diagnóstica."
 
@@ -380,6 +381,85 @@ def op_2d_compare(p: dict, data: bytes, filename=None):
     return rec, view
 
 
+PROFILE_ORIGINS = {"manual": "manual", "propagada": "propagada_por_registro"}
+
+
+def op_3d_profile(p: dict, data: bytes, filename=None):
+    """Laboratorios 1 y 2 del visor: perfil morfo-topológico 3D de un espécimen real (GEOVIDA-TRACE, propuesta D).
+
+    La entrada es el volumen completo publicado como tira PNG de bits (``scripts/build_bioimagen.py``), comprobado
+    contra su SHA-256. Cada estructura es un bit. Por estructura se hace lo mismo que ``scripts/build_qiu_profiles.py``:
+    ``maskqc.topology_qc`` (Betti con las dos adyacencias) y ``scaleaxis.mask_scale_profile`` (s = 1, 2, 4); después
+    ``profile.build_profile`` decide qué medida es fiable con la regla fijada (τ = 10 %).
+    """
+    from PIL import Image
+
+    if not data:
+        raise InputError("falta el volumen de etiquetas")
+    if _sha(data) != str(p.get("sha256_tira", "")):
+        raise InputError("el volumen no coincide con la huella SHA-256 de la ficha")
+    origin = PROFILE_ORIGINS.get(str(p.get("origen_etiqueta")))
+    if origin is None:
+        raise InputError("falta el origen de las etiquetas (manual o propagada)")
+    shape = [int(x) for x in p.get("forma", [])]
+    if len(shape) != 3 or min(shape) < 2:
+        raise InputError("la forma del volumen debe tener tres ejes de al menos 2 vóxeles")
+    if math.prod(shape) > MAX_PROFILE_VOXELS:
+        raise InputError(f"{math.prod(shape)} vóxeles; el máximo en el navegador es {MAX_PROFILE_VOXELS}")
+    vox = p.get("voxel_mm")
+    if not isinstance(vox, list) or len(vox) != 3:
+        raise InputError("falta el vóxel en mm de los tres ejes (el motor no lo inventa)")
+    spacing = [_pos({"v": v}, "v", "el vóxel") for v in vox]
+    structs = p.get("estructuras") or []
+    if not structs:
+        raise InputError("no se pidió ninguna estructura")
+    try:
+        img = Image.open(io.BytesIO(data))
+        img.load()
+    except Exception as e:  # noqa: BLE001
+        raise InputError(f"no es un PNG legible: {e}") from None
+    a = np.asarray(img)
+    if a.ndim != 2 or a.dtype != np.uint8 or a.shape != (shape[0] * shape[1], shape[2]):
+        raise InputError(f"la tira no tiene la forma declarada ({shape[0] * shape[1]} × {shape[2]}, 8 bits)")
+    vol = a.reshape(shape)
+    from . import anatomy, maskqc, profile, scaleaxis
+
+    masks = {}
+    for s in structs:
+        sid, bit = str(s.get("id")), int(s.get("bit", 0))
+        if sid not in anatomy.BY_ID:
+            raise InputError(f"estructura fuera del catálogo anatómico: {sid}")
+        if bit not in (1, 2, 4, 8, 16, 32, 64, 128):
+            raise InputError("cada estructura es un bit: 1, 2, 4… 128")
+        masks[sid] = (vol & bit) > 0
+    inputs = {"origen": ORIGINS["manual" if origin == "manual" else "propagada"], "especimen": str(p.get("especimen", "")),
+              "sha256": _sha(data), "sha256_pixeles": _sha(a), "forma": shape, "voxel_mm": spacing,
+              "estructuras": {sid: int(m.sum()) for sid, m in masks.items()}}
+    params = {"tau": profile.DEFAULT_TAU, "escalas": [1, 2, 4],
+              "procedimiento": ("maskqc.topology_qc + scaleaxis.mask_scale_profile por estructura → "
+                                "profile.build_profile (como scripts/build_qiu_profiles.py)"),
+              "alcance": ("Perfil descriptivo de un espécimen; cada estadio es un embrión distinto. No es una medida "
+                          "anatómica validada ni un diagnóstico")}
+
+    def go():
+        per = {}
+        for sid, m in masks.items():
+            if not m.any():
+                raise ValueError(f"la estructura {sid} está vacía en este volumen")
+            per[sid] = {"maskqc": maskqc.topology_qc(m), "escala": scaleaxis.mask_scale_profile(m, spacing)}
+        prof = profile.build_profile(str(p.get("especimen", "")), str(p.get("especie", "")), str(p.get("estadio", "")),
+                                     per, modality=str(p.get("modalidad_perfil", "desconocida")), label_origin=origin)
+        return {"perfil": prof, "escala": {sid: v["escala"]["niveles"] for sid, v in per.items()},
+                "adyacencia": {sid: {k: v["maskqc"][k] for k in ("betti_26_6", "betti_6_26", "estable_en_adyacencia",
+                                                                 "componentes_26", "voxeles")}
+                               for sid, v in per.items()},
+                "unidades": {"volumen_mm3": "mm³", "superficie_mm2": "mm²", "deriva": "|ln(M_s / M_1)|"}}, {}
+
+    rec, _ = demo_runs.run("weblab.3d.perfil", inputs, params,
+                           ("anatomy", "maskqc", "profile", "scaleaxis", "topology", "measure", "weblab"), go)
+    return rec, {}
+
+
 def op_3d_phantom(p: dict, data=None, filename=None):
     """Fantoma 3D → imagen → segmentador → ``measure.measure_mask`` y errores frente a la verdad."""
     from .measure import measure_mask, relative_errors
@@ -567,14 +647,14 @@ def op_4d_staging(p: dict, data=None, filename=None):
 
 OPS = {
     "2d.fantoma": op_2d_phantom, "2d.mascara": op_2d_mask, "2d.corte": op_2d_slice, "2d.comparar": op_2d_compare,
-    "3d.fantoma": op_3d_phantom, "3d.mascara": op_3d_mask,
+    "3d.fantoma": op_3d_phantom, "3d.mascara": op_3d_mask, "3d.perfil": op_3d_profile,
     "cert.fantoma": op_cert_phantom, "cert.volumen": op_cert_volume,
     "4d.serie": op_4d_series, "4d.estadificacion": op_4d_staging,
     "5d.escala": op_5d_scale,
 }
 
 # Operaciones que usa el visor de bioimágenes (web/visor) y no el laboratorio: entran en la paridad igual que las demás.
-VIEWER_OPS = frozenset({"2d.corte", "2d.comparar"})
+VIEWER_OPS = frozenset({"2d.corte", "2d.comparar", "3d.perfil"})
 
 
 def execute(op: str, params: dict | str | None = None, data: bytes | None = None, filename: str | None = None) -> dict:
@@ -724,6 +804,18 @@ def _case_bytes(kind: str) -> tuple[bytes, str]:
         buf = io.BytesIO()
         Image.fromarray(img).save(buf, "PNG")
         return buf.getvalue() + lab_bytes, f"imagen_y_etiquetas.{len(buf.getvalue())}"
+    if kind == "png_volumen_bits":
+        # Volumen de prueba 12 × 14 × 16: un cuerpo hueco con un asa (bit 1) y una cavidad interior (bit 2), en bits
+        # como los publica scripts/build_bioimagen.py. Material de la paridad, no un espécimen.
+        from PIL import Image
+        z, y, x = np.mgrid[:12, :14, :16]
+        body = ((x - 7.5) / 6.5) ** 2 + ((y - 6.5) / 5.5) ** 2 + ((z - 5.5) / 4.5) ** 2 <= 1
+        hole = ((x - 7.5) ** 2 + (y - 6.5) ** 2 <= 2.0 ** 2)
+        cav = ((x - 10) / 1.6) ** 2 + ((y - 6.5) / 1.6) ** 2 + ((z - 5.5) / 1.6) ** 2 <= 1
+        bits = ((body & ~hole).astype(np.uint8)) | ((cav & body).astype(np.uint8) << 1)
+        buf = io.BytesIO()
+        Image.fromarray(bits.reshape(12 * 14, 16)).save(buf, "PNG")
+        return buf.getvalue(), "volumen_bits.png"
     raise ValueError(kind)
 
 
@@ -752,6 +844,10 @@ PARITY_CASES = (
     ("2d.comparar", {"pixel_mm_filas": 0.05, "pixel_mm_columnas": 0.05, "origen_etiqueta": "manual", "alto": 60,
                      "ancho": 50, "fila0": 0, "referencia": [1], "segmentador": "smoothed_otsu", "sha256_tira": "auto"},
      "png_imagen_y_etiquetas"),
+    # Laboratorios 1 y 2 del visor: perfil 3D por estructura con el eje de escala.
+    ("3d.perfil", {"forma": [12, 14, 16], "voxel_mm": [0.05, 0.05, 0.05], "origen_etiqueta": "manual",
+                   "estructuras": [{"id": "organismo", "bit": 1}, {"id": "ventriculos_cerebrales", "bit": 2}],
+                   "sha256_tira": "auto"}, "png_volumen_bits"),
 )
 
 

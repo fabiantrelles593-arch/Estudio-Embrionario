@@ -56,6 +56,8 @@ def test_the_viewer_does_not_compute_biology_in_javascript():
     scan = src
     for o in opts:
         scan = scan.replace(o, "")
+    # El perfil 3D lee del registro del motor los campos betti_26_6 y betti_6_26 y los muestra; no los calcula.
+    scan = re.sub(r"\bbetti_(?:26_6|6_26)\b", "", scan)
     for word in ("betti", "euler", "marching", "otsu", "threshold", "diagnos", "cribado"):
         assert word not in scan.lower(), word
     assert "no es una medida anatómica validada" in src

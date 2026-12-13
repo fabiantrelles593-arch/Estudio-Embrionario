@@ -271,7 +271,7 @@
    "archivo": "src/geovida/anatomy.py",
    "doc": "Catálogo anatómico jerárquico (Mandato V6.0 §5): organismo → región → sistema → órgano → subestructura.",
    "grupo": "general",
-   "en_el_navegador": false,
+   "en_el_navegador": true,
    "pruebas": [
     "test_komp2.py",
     "test_ontology_anatomy_coverage.py"
@@ -2197,6 +2197,7 @@
     "test_api.py",
     "test_demo_runs.py",
     "test_laboratorio_segmentacion.py",
+    "test_perfil_3d.py",
     "test_weblab_corte.py"
    ],
    "elementos": [
@@ -7534,10 +7535,11 @@
    "archivo": "src/geovida/maskqc.py",
    "doc": "Control topológico de máscaras de referencia (Mandato V6.0 §11.4): ¿sirve su topología como verdad?",
    "grupo": "general",
-   "en_el_navegador": false,
+   "en_el_navegador": true,
    "pruebas": [
     "test_komp2.py",
-    "test_maskqc.py"
+    "test_maskqc.py",
+    "test_perfil_3d.py"
    ],
    "elementos": [
     {
@@ -7572,7 +7574,7 @@
      ],
      "linea": 44,
      "doc": "",
-     "web": false
+     "web": true
     },
     {
      "nombre": "summarize",
@@ -8537,8 +8539,9 @@
    "archivo": "src/geovida/profile.py",
    "doc": "Perfil morfo-topológico del espécimen (GEOVIDA-TRACE, propuesta D; Mandato V6.0 §6.5).",
    "grupo": "general",
-   "en_el_navegador": false,
+   "en_el_navegador": true,
    "pruebas": [
+    "test_perfil_3d.py",
     "test_profile.py"
    ],
    "elementos": [
@@ -8570,7 +8573,7 @@
      ],
      "linea": 58,
      "doc": "``structures`` = {id del catálogo: {\"maskqc\": ..., \"escala\": ...}}.",
-     "web": false
+     "web": true
     },
     {
      "nombre": "comparable",
@@ -8996,6 +8999,7 @@
     "test_h33.py",
     "test_komp2.py",
     "test_mask_scale_profile.py",
+    "test_perfil_3d.py",
     "test_scaleaxis.py"
    ],
    "elementos": [
@@ -9046,7 +9050,7 @@
      ],
      "linea": 94,
      "doc": "Eje de escala sobre una **máscara** (ADR-007): se engrosa con ``block_mean`` y umbral 0,5 y se mide a cada",
-     "web": false
+     "web": true
     }
    ]
   },
@@ -10156,6 +10160,7 @@
     "test_api_v1.py",
     "test_estadios.py",
     "test_laboratorio_segmentacion.py",
+    "test_perfil_3d.py",
     "test_portal_e2e.py",
     "test_validacion_fase7.py",
     "test_weblab.py",
@@ -10166,7 +10171,7 @@
      "nombre": "InputError",
      "tipo": "clase",
      "argumentos": [],
-     "linea": 48,
+     "linea": 49,
      "doc": "La entrada no cumple lo que la operación necesita; el mensaje dice qué falta.",
      "web": true
     },
@@ -10178,7 +10183,7 @@
       "data",
       "filename"
      ],
-     "linea": 195,
+     "linea": 196,
      "doc": "Fantoma 2D con verdad exacta → imagen tipo ecografía → segmentador preregistrado → medidas y errores.",
      "web": true
     },
@@ -10190,7 +10195,7 @@
       "data",
       "filename"
      ],
-     "linea": 226,
+     "linea": 227,
      "doc": "Máscara 2D subida → morfometría (``demo_runs.morphometry_2d``) con la escala declarada.",
      "web": true
     },
@@ -10202,7 +10207,7 @@
       "data",
       "filename"
      ],
-     "linea": 245,
+     "linea": 246,
      "doc": "Una etiqueta de un corte real del visor de bioimágenes → ``twod.measure_mask_2d`` y ``morphometry_2d``.",
      "web": true
     },
@@ -10214,8 +10219,20 @@
       "data",
       "filename"
      ],
-     "linea": 315,
+     "linea": 316,
      "doc": "Laboratorio 3 del visor: umbral automático del motor frente a la segmentación manual publicada, en un corte.",
+     "web": true
+    },
+    {
+     "nombre": "op_3d_profile",
+     "tipo": "función",
+     "argumentos": [
+      "p",
+      "data",
+      "filename"
+     ],
+     "linea": 387,
+     "doc": "Laboratorios 1 y 2 del visor: perfil morfo-topológico 3D de un espécimen real (GEOVIDA-TRACE, propuesta D).",
      "web": true
     },
     {
@@ -10226,7 +10243,7 @@
       "data",
       "filename"
      ],
-     "linea": 383,
+     "linea": 463,
      "doc": "Fantoma 3D → imagen → segmentador → ``measure.measure_mask`` y errores frente a la verdad.",
      "web": true
     },
@@ -10238,7 +10255,7 @@
       "data",
       "filename"
      ],
-     "linea": 409,
+     "linea": 489,
      "doc": "Máscara 3D subida (``> 0`` o una etiqueta) → ``measure.measure_mask``.",
      "web": true
     },
@@ -10250,7 +10267,7 @@
       "data",
       "filename"
      ],
-     "linea": 460,
+     "linea": 540,
      "doc": "Certificado de fiabilidad (volumen, topología, dominio) sobre un fantoma renderizado.",
      "web": true
     },
@@ -10262,7 +10279,7 @@
       "data",
       "filename"
      ],
-     "linea": 468,
+     "linea": 548,
      "doc": "Certificado sobre un volumen de intensidades subido (el certificado no conoce la verdad).",
      "web": true
     },
@@ -10274,7 +10291,7 @@
       "data",
       "filename"
      ],
-     "linea": 476,
+     "linea": 556,
      "doc": "Eje de escala (ADR-007): la máscara medida a k = 1, 2, 4 con ``demo_runs.run_scale``.",
      "web": true
     },
@@ -10286,7 +10303,7 @@
       "data",
       "filename"
      ],
-     "linea": 498,
+     "linea": 578,
      "doc": "Serie temporal en CSV → ``series.validate`` y ``series.growth_rates`` (se niega si el tipo no cuadra).",
      "web": true
     },
@@ -10298,7 +10315,7 @@
       "data",
       "filename"
      ],
-     "linea": 539,
+     "linea": 619,
      "doc": "Banco 4D de H2 (pseudo-tiempo): cuánto sesga el error de estadificación la trayectoria media.",
      "web": true
     },
@@ -10311,7 +10328,7 @@
       "data",
       "filename"
      ],
-     "linea": 580,
+     "linea": 660,
      "doc": "Punto de entrada del navegador. Nunca lanza: un error de entrada o de cálculo vuelve en el registro.",
      "web": true
     },
@@ -10321,7 +10338,7 @@
      "argumentos": [
       "result"
      ],
-     "linea": 620,
+     "linea": 700,
      "doc": "Identificador del certificado: SHA-256 del resultado en forma canónica (claves ordenadas).",
      "web": true
     },
@@ -10332,7 +10349,7 @@
       "record",
       "data"
      ],
-     "linea": 626,
+     "linea": 706,
      "doc": "Comprueba un registro: (1) que el identificador del certificado corresponde a su resultado y (2) que repetir",
      "web": true
     },
@@ -10340,7 +10357,7 @@
      "nombre": "environment",
      "tipo": "función",
      "argumentos": [],
-     "linea": 661,
+     "linea": 741,
      "doc": "",
      "web": true
     },
@@ -10348,7 +10365,7 @@
      "nombre": "parity_run",
      "tipo": "función",
      "argumentos": [],
-     "linea": 758,
+     "linea": 854,
      "doc": "Ejecuta los casos de paridad y devuelve, por caso, la huella de la entrada, el estado y el resultado.",
      "web": true
     },
@@ -10359,7 +10376,7 @@
       "reference",
       "rel"
      ],
-     "linea": 777,
+     "linea": 873,
      "doc": "Repite los casos aquí y los compara con ``reference`` (la salida de ``parity_run`` en CPython).",
      "web": true
     }
@@ -10634,9 +10651,9 @@
  ],
  "resumen": {
   "modulos": 97,
-  "elementos_publicos": 810,
-  "modulos_en_el_navegador": 21,
-  "elementos_llamados_por_el_laboratorio_web": 43,
+  "elementos_publicos": 811,
+  "modulos_en_el_navegador": 24,
+  "elementos_llamados_por_el_laboratorio_web": 47,
   "modulos_sin_pruebas_que_los_importen": [],
   "pipelines": 66,
   "operaciones_web": [
@@ -10646,6 +10663,7 @@
    "2d.mascara",
    "3d.fantoma",
    "3d.mascara",
+   "3d.perfil",
    "4d.estadificacion",
    "4d.serie",
    "5d.escala",

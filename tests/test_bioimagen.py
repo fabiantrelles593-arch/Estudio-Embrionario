@@ -63,7 +63,9 @@ def test_every_derivative_is_fingerprinted_and_located_under_its_specimen():
     for s in SPECIMENS:
         kinds = {(d["eje"], d["tipo"]) for d in s["derivados"]}
         types = ("etiquetas",) if s.get("imagen") == "no_descargada" else ("imagen", "etiquetas")
-        assert kinds == {(a, t) for a in range(3) for t in types}
+        # el volumen completo de bits (perfil 3D) solo acompaña a las fichas que declaran perfil_3d
+        extra = {(0, "volumen_bits")} if s.get("perfil_3d") else set()
+        assert kinds == {(a, t) for a in range(3) for t in types} | extra
         for d in s["derivados"]:
             assert d["archivo"] == f"files/{s['id']}/eje{d['eje']}_{d['tipo']}.png"
             assert re.fullmatch(r"[0-9a-f]{64}", d["sha256"]) and d["bytes"] > 0

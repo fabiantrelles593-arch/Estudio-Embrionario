@@ -9,6 +9,11 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Perfil 3D en el visor (13 dic 2026)
+- «Perfil 3D del espécimen»: volumen, superficie y Betti de cuerpo y ventrículos de Qiu 2021 en el volumen completo,
+  a escala nativa, ×2 y ×4, con la regla de fiabilidad del perfil (propuesta D). Reproduce los perfiles del 3 dic.
+- Siete volúmenes de máscaras manuales publicados como derivados (unos 325 KB en total).
+
 ### Laboratorio de segmentación en el visor (13 dic 2026)
 - «Comparar con un umbral automático»: un segmentador preregistrado del motor frente a la segmentación manual de
   Qiu 2021, con Dice, IoU, HD95, ASSD y la capa de diferencias. Solo donde la referencia es manual y hay imagen.
@@ -60,6 +65,7 @@ cerrar la rama.
 
 | Deploy de Netlify | Fecha | Desde |
 |---|---|---|
+| `6b1efbd9` | 13 dic 2026 | `286096a` (laboratorio de segmentación) |
 | `6b1e9db5` | 13 dic 2026 | `1e6c31b` (lista agrupada) |
 | `6b1e9876` | 13 dic 2026 | `655ca2d` (fase 6b) |
 | `6b1e1503` | 13 dic 2026 | `392caf5` (fase 6) |
