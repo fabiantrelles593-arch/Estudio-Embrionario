@@ -10147,6 +10147,7 @@
    "en_el_navegador": true,
    "pruebas": [
     "test_api_v1.py",
+    "test_portal_e2e.py",
     "test_weblab.py",
     "test_weblab_corte.py"
    ],

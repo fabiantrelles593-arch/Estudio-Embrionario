@@ -219,7 +219,9 @@ def test_lab_loads_the_real_engine_and_passes_parity_under_the_csp(site, browser
     page.locator("#wbParity").click()
     page.wait_for_function("() => /casos iguales|distint|Error/.test(document.querySelector('#wb').innerText)", timeout=300000)
     text = page.locator("#wb").inner_text()
-    assert "11 de 11 casos iguales" in text, text[-1500:]
+    from geovida import weblab
+    n = len(weblab.PARITY_CASES)        # el número sale del motor, no se escribe a mano
+    assert f"{n} de {n} casos iguales" in text, text[-1500:]
     assert not errors, errors
     ctx.close()
 

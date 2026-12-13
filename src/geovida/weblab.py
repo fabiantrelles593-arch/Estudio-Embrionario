@@ -281,7 +281,7 @@ def op_2d_slice(p: dict, data: bytes, filename=None):
 
     inputs = {"origen": ORIGINS[origin], "especimen": str(p.get("especimen", "")), "eje": int(p.get("eje", -1)),
               "indice_original": int(p.get("indice_original", -1)), "etiqueta": label, "sha256": expected,
-              "sha256_corte": _sha(cut), "forma_px": [h, w], "pixel_mm": px}
+              "sha256_pixeles": _sha(strip), "sha256_corte": _sha(cut), "forma_px": [h, w], "pixel_mm": px}
     params = {"medidas": "twod.measure_mask_2d (máscara completa) y demo_runs.morphometry_2d (componente mayor)",
               "alcance": "Medida de un corte 2D de la máscara; no es un volumen ni una medida anatómica validada"}
 

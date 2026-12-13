@@ -118,7 +118,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 3 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 4 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 

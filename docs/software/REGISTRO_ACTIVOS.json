@@ -640,9 +640,9 @@
    "origen": "src/geovida/weblab.py",
    "licencia": "MIT (repositorio GEOVIDA)",
    "usado_en": "laboratorio",
-   "sha256": "380565efdda7b35d3360f9701411fd8f60e17b342487b14728ee10671a6a09b1",
-   "git_blob_sha": "7cd043425e3c3c7c768eb7864448eb1e8ea6332e",
-   "bytes": 36249
+   "sha256": "84c2db9195a0153f43d2e255340cb0a13f16d28e62121ea15a7d8d96aa116e39",
+   "git_blob_sha": "15385484016f67da66379e94b96d6e0e2cf688c2",
+   "bytes": 36280
   },
   {
    "id": "motor:frozen/h9_frozen.json",

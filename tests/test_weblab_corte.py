@@ -107,3 +107,13 @@ def test_real_strips_give_what_the_engine_gives_directly():
             assert rec["result"]["mascara_completa"][key] == pytest.approx(direct[key], rel=1e-6)   # el registro redondea a 6 cifras
         assert rec["result"]["componente_mayor"]["area_mm2"] == pytest.approx(
             demo_runs.morphometry_2d(cut == label, px)["area_mm2"], rel=1e-6)
+
+
+def test_parity_compares_the_pixels_not_the_png_bytes():
+    # Pillow de Pyodide y de CPython codifican la misma tira con bytes distintos; la paridad compara los píxeles.
+    from PIL import Image
+    rec = run()
+    pixels = np.asarray(Image.open(io.BytesIO(STRIP)))
+    assert rec["input"]["sha256_pixeles"] == hashlib.sha256(np.ascontiguousarray(pixels).tobytes()).hexdigest()
+    case = next(c for c in weblab.parity_run()["casos"] if c["op"] == "2d.corte")
+    assert case["sha256"] == rec["input"]["sha256_pixeles"]
