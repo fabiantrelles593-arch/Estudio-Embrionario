@@ -24,7 +24,7 @@
 | `certificate` | Certificado vectorial de una medida (v0.4): volumen, topología y dominio. | sí | 3 | load_frozen, **certify**, min_depth_for_green, planning_table |
 | `certsweep` | Barridos del certificado vectorial (v0.4): diseños, semillas y observables. | sí | 2 | design_cal, design_unseen, design_shift, design_us_cal, design_us_unseen, design_us_shift, cert_extra |
 | `chainguard` | Guardia de cadena (H16): el certificado condiciona su incertidumbre a lo que la propia imagen delata (solo investigación y educación). | no | 3 | image_indices, Regime, ChainModel, fit_chain_model, AdjustedModel, certify, RecalRegime, RecalModel, fit_recal_model, certify_recal |
-| `cli` | Línea de órdenes de geovida. | no | 6 | main |
+| `cli` | Línea de órdenes de geovida. | no | 7 | main |
 | `colorbar` | Linealización de un mapa de color con la barra de color de la propia captura (solo investigación y educación). | no | 1 | ColorLUT, lut_from_bar, linearize |
 | `contentcheck` | Comprobación del **contenido** imagen–máscara: ¿la máscara cae sobre la anatomía de su imagen? (paso E3). | no | 1 | read_reduced, within_class_cost, best_offset, check_content, issues_from |
 | `coverage` | Matriz de cobertura biológica (Mandato V6.0 §4.3 y §15.3): qué hay, qué está a medias y qué no tiene datos. | no | 1 | Row, validate, markdown |
@@ -118,7 +118,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 5 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 6 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 

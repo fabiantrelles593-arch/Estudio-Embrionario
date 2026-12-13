@@ -58,8 +58,10 @@ def _load(path: Path):
     if path.suffix == ".npy":
         return np.load(path, allow_pickle=False), None
     if path.suffix in (".tif", ".tiff"):
-        from skimage import io
-        return np.asarray(io.imread(path)), None
+        # tifffile, no skimage.io: este toma una pila de 3 o 4 cortes en gris por RGB/RGBA y pasa ese eje al final
+        # (ERRATA E33). tifffile ya llega con scikit-image y es el lector de geovida.h33.
+        import tifffile
+        return np.asarray(tifffile.imread(path)), None
     raise SystemExit(f"formato no admitido: {path.suffix} (use .npy, .tif, .nii/.nii.gz o .mnc/.mnc.gz)")
 
 

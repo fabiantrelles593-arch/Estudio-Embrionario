@@ -46,7 +46,7 @@ def harness(tmp_path_factory):
 
 def run(harness, calls):
     assert PAGE.exists(), "falta prototype/calibre_geovida.html"
-    p = subprocess.run(["node", str(harness), str(PAGE)], input=json.dumps(calls), capture_output=True, text=True, timeout=120)
+    p = subprocess.run(["node", str(harness), str(PAGE)], input=json.dumps(calls), capture_output=True, text=True, encoding="utf-8", timeout=120)
     assert p.returncode == 0, p.stderr
     return json.loads(p.stdout)
 

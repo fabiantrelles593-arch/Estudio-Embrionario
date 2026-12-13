@@ -1815,7 +1815,8 @@
     "test_headercheck.py",
     "test_minc.py",
     "test_real2d.py",
-    "test_trajectory.py"
+    "test_trajectory.py",
+    "test_validacion_fase7.py"
    ],
    "elementos": [
     {
@@ -1824,7 +1825,7 @@
      "argumentos": [
       "argv"
      ],
-     "linea": 329,
+     "linea": 331,
      "doc": "",
      "web": false
     }
@@ -10152,6 +10153,7 @@
     "test_api_v1.py",
     "test_estadios.py",
     "test_portal_e2e.py",
+    "test_validacion_fase7.py",
     "test_weblab.py",
     "test_weblab_corte.py"
    ],

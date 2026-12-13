@@ -96,7 +96,7 @@ def _open(browser, url, width=1280, height=900, fonts=False):
     return ctx, page, errors, resp
 
 
-@pytest.mark.parametrize("width,height", [(1280, 900), (375, 812)], ids=["escritorio", "telefono"])
+@pytest.mark.parametrize("width,height", [(1280, 900), (768, 1024), (375, 812)], ids=["escritorio", "tableta", "telefono"])
 def test_every_page_loads_under_its_csp_without_errors_or_horizontal_scroll(site, browser, width, height):
     base, views = site
     problems = []
@@ -261,6 +261,95 @@ def test_bioimage_viewer_shows_the_catalogue_and_a_declared_state(site, browser)
     assert errors == [], errors
     page.close()
 
+
+
+# ── Visor con una tira de prueba (fase 7) ──
+# La CI construye el sitio sin las tiras derivadas (no se versionan: results/bioimagen está en .gitignore), así que el
+# visor solo llega allí a «derivado_no_generado». Para probar la navegación por cortes, la superposición y los errores
+# de huella y de archivo ausente, estas pruebas sirven al navegador, por enrutado de Playwright y solo dentro de la
+# prueba, una ficha del catálogo real con dos tiras sintéticas de 4 cortes de 8 × 8 px. Nada de esto se publica.
+
+def _png_strip(values, ancho=8, alto=8):
+    import io
+    from PIL import Image
+    im = Image.new("L", (ancho, alto * len(values)))
+    for k, v in enumerate(values):
+        im.paste(v, (0, k * alto, ancho, (k + 1) * alto))
+    buf = io.BytesIO()
+    im.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def _viewer_with_test_strip(browser, base, fault=None, width=1280, height=900):
+    import hashlib
+    import json as _json
+    import urllib.request
+
+    cat = _json.loads(urllib.request.urlopen(base + "assets/bioimagen/catalogo.json").read().decode("utf-8"))
+    esp = cat["especimenes"][0]
+    lab = esp["etiquetas"][0]["valor"]
+    strips = {"imagen": _png_strip([40, 90, 140, 190]), "etiquetas": _png_strip([0, lab, lab, 0])}
+    cat["construccion"]["derivados_incluidos"] = 2
+    for d in esp["derivados"]:
+        if d["eje"] == 0 and d["tipo"] in strips:
+            d.update(cortes=4, alto_corte=8, ancho_corte=8, indice_original=[10, 20, 30, 40],
+                     bytes=len(strips[d["tipo"]]), sha256=hashlib.sha256(strips[d["tipo"]]).hexdigest())
+    ctx = browser.new_context(viewport={"width": width, "height": height})
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.route("**/fonts.*/**", lambda r: r.abort())
+    page.route("**/assets/bioimagen/catalogo.json",
+               lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(cat)))
+    for tipo, body in strips.items():
+        def serve(route, body=body, tipo=tipo):
+            if fault == "huella" and tipo == "imagen":
+                route.fulfill(status=200, content_type="image/png", body=body[:-1] + bytes([body[-1] ^ 1]))
+            elif fault == "ausente" and tipo == "imagen":
+                route.fulfill(status=404, body="")
+            else:
+                route.fulfill(status=200, content_type="image/png", body=body)
+        page.route(f"**/files/{esp['id']}/eje0_{tipo}.png", serve)
+    page.goto(base + "visor/")
+    page.wait_for_selector(".bv-ficha dt", timeout=15000)
+    return ctx, page, esp, errors
+
+
+def test_viewer_navigates_slices_with_original_indices_and_controls_the_overlay(site, browser):
+    base, _ = site
+    ctx, page, esp, errors = _viewer_with_test_strip(browser, base)
+    out = page.locator("output[for=bv-corte]")
+    page.wait_for_function("document.querySelector('output[for=bv-corte]').textContent.includes('de 4')", timeout=15000)
+    assert out.inner_text() == "4 de 4 (índice 40 del original)"      # el corte inicial (8) se ajusta al último
+    page.locator(".bv-lienzo").focus()
+    page.keyboard.press("ArrowDown")
+    assert out.inner_text() == "3 de 4 (índice 30 del original)"
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowDown")                                     # no baja de 0
+    assert out.inner_text() == "1 de 4 (índice 10 del original)"
+    lienzo = page.locator(".bv-lienzo")
+    assert "corte 1 de 4" in lienzo.get_attribute("aria-label") and "etiquetas al 45 %" in lienzo.get_attribute("aria-label")
+    page.eval_on_selector("#bv-opac", "e => { e.value = '0'; e.dispatchEvent(new Event('input')); }")
+    assert "etiquetas al 0 %" in lienzo.get_attribute("aria-label")
+    estado = page.locator(".bv-main > .bv-estado").inner_text()
+    assert "no disponible" not in estado and "huella" not in estado, estado
+    assert errors == [], errors
+    ctx.close()
+
+
+@pytest.mark.parametrize("fault,code", [("huella", "huella_no_coincide"), ("ausente", "derivado_no_disponible")])
+def test_viewer_names_the_failure_and_keeps_the_card_when_a_strip_is_bad(site, browser, fault, code):
+    base, _ = site
+    ctx, page, esp, errors = _viewer_with_test_strip(browser, base, fault=fault)
+    page.wait_for_function(f"document.querySelector('.bv-main > .bv-estado').textContent.includes('{code}')",
+                           timeout=15000)
+    estado = page.locator(".bv-main > .bv-estado")
+    assert "bv-error" in estado.get_attribute("class")
+    assert "La ficha sigue visible" in estado.inner_text() and f"eje0_imagen.png" in estado.inner_text()
+    assert page.locator(".bv-ficha dt").count() >= 10 and esp["licencia"].split(" ")[0] in page.locator(".bv-ficha").inner_text()
+    assert errors == [], errors
+    ctx.close()
 
 def test_stage_comparison_lists_seven_stages_with_caveats_and_a_declared_state(site, browser):
     """La comparación entre estadios muestra los siete embriones, sus avisos y la fuente. Sin las máscaras engrosadas
