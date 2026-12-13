@@ -2645,6 +2645,7 @@
    "grupo": "general",
    "en_el_navegador": true,
    "pruebas": [
+    "test_estadios.py",
     "test_formats.py"
    ],
    "elementos": [
@@ -5485,6 +5486,7 @@
    "grupo": "estudio",
    "en_el_navegador": false,
    "pruebas": [
+    "test_estadios.py",
     "test_h33.py"
    ],
    "elementos": [
@@ -8588,6 +8590,7 @@
    "en_el_navegador": true,
    "pruebas": [
     "test_code_fingerprint.py",
+    "test_estadios.py",
     "test_provenance.py",
     "test_weblab.py"
    ],
@@ -10147,6 +10150,7 @@
    "en_el_navegador": true,
    "pruebas": [
     "test_api_v1.py",
+    "test_estadios.py",
     "test_portal_e2e.py",
     "test_weblab.py",
     "test_weblab_corte.py"
@@ -10414,6 +10418,10 @@
    "doc": "Mallas ligeras de embriones humanos de referencia para el portal (mandato web V10, §20.3)."
   },
   {
+   "script": "scripts/build_estadios.py",
+   "doc": "Catálogo de la comparación entre estadios (fase 6): máscaras manuales de Matula et al. 2021 en una rejilla común."
+  },
+  {
    "script": "scripts/build_musmorph_profiles.py",
    "doc": "Perfiles multiórgano (GEOVIDA-TRACE D) de los especímenes E15.5 de MusMorph ya descargados."
   },
@@ -10612,7 +10620,7 @@
   "modulos_en_el_navegador": 20,
   "elementos_llamados_por_el_laboratorio_web": 41,
   "modulos_sin_pruebas_que_los_importen": [],
-  "pipelines": 65,
+  "pipelines": 66,
   "operaciones_web": [
    "2d.corte",
    "2d.fantoma",

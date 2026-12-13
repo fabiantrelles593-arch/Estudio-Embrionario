@@ -8,6 +8,7 @@
  * Se monta en `<div id="bioviewer" data-catalogo="…" data-base="…">`.
  */
 import type { Catalogo, Derivado, Especimen } from "./tipos.js";
+import { el } from "./dom.js";
 import { Motor, type Registro } from "./motor.js";
 import {
   colorEtiqueta, distanciaMm, ejesDelPlano, hex, landmarksEnCorte, mm, voxelOriginal, type Eje,
@@ -49,18 +50,6 @@ interface Estado {
   puntos: [number, number][];
   tira: Tira | null;
   cache: Map<string, Promise<Tira>>;
-}
-
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K, attrs: Record<string, string> = {}, ...hijos: (Node | string | null)[]
-): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k === "class") e.className = v;
-    else e.setAttribute(k, v);
-  }
-  for (const h of hijos) if (h !== null) e.append(h);
-  return e;
 }
 
 class ErrorVisor extends Error {

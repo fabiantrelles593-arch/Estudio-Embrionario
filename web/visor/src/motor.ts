@@ -60,12 +60,12 @@ export class Motor {
     return this.listo;
   }
 
-  async ejecutar(op: string, params: unknown, data: ArrayBuffer): Promise<Registro & { ms: number }> {
+  async ejecutar(op: string, params: unknown, data: ArrayBuffer, filename?: string): Promise<Registro & { ms: number }> {
     await this.cargar();
     const id = this.siguiente++;
     return new Promise((ok, ko) => {
       this.pendientes.set(id, { ok, ko });
-      this.worker?.postMessage({ type: "run", id, op, params, data }, []);
+      this.worker?.postMessage({ type: "run", id, op, params, data, filename }, []);
     });
   }
 }

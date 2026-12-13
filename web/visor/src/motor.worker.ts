@@ -27,7 +27,7 @@ interface Manifiesto {
 
 type Mensaje =
   | { type: "init"; base: string; pyodide: string }
-  | { type: "run"; id: number; op: string; params: unknown; data: ArrayBuffer };
+  | { type: "run"; id: number; op: string; params: unknown; data: ArrayBuffer; filename?: string };
 
 const enviar = (m: unknown): void => (self as unknown as { postMessage(x: unknown): void }).postMessage(m);
 let py: Pyodide | null = null;
@@ -70,8 +70,9 @@ function ejecutar(m: Extract<Mensaje, { type: "run" }>): void {
   py.globals.set("_op", m.op);
   py.globals.set("_params", JSON.stringify(m.params));
   py.globals.set("_data", new Uint8Array(m.data));
+  py.globals.set("_fn", m.filename ?? "");   // el motor elige el lector por la extensión (.nrrd, .mha, .npy)
   const out = py.runPython("import json\nfrom geovida import weblab\n" +
-    "json.dumps(weblab.execute(_op, _params, bytes(_data.to_py()), None), ensure_ascii=False, allow_nan=False)");
+    "json.dumps(weblab.execute(_op, _params, bytes(_data.to_py()), _fn or None), ensure_ascii=False, allow_nan=False)");
   enviar({ type: "resultado", id: m.id, json: out, ms: performance.now() - t0 });
 }
 

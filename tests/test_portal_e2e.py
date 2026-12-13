@@ -253,3 +253,28 @@ def test_bioimage_viewer_shows_the_catalogue_and_a_declared_state(site, browser)
     assert "Propagada desde el atlas" in page.locator(".bv-ficha").inner_text()
     assert errors == [], errors
     page.close()
+
+
+def test_stage_comparison_lists_seven_stages_with_caveats_and_a_declared_state(site, browser):
+    """La comparación entre estadios muestra los siete embriones, sus avisos y la fuente. Sin las máscaras engrosadas
+    en la construcción (CI), desactiva la medida y lo declara; con ellas, el botón queda listo."""
+    base, _ = site
+    page = browser.new_page()
+    errors = []
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(base + "estadios/")
+    page.wait_for_selector(".es-tabla tbody tr", timeout=15000)
+    assert page.locator(".es-tabla tbody tr").count() == 7
+    assert page.locator(".es-avisos li").count() == 5
+    assert "embrión distinto" in page.locator(".es-avisos").inner_text()
+    assert "10.5524/100862" in page.locator(".es").inner_text()
+    built = page.evaluate("fetch('../assets/estadios/catalogo.json').then(r => r.json())")
+    button = page.locator("#estadios-lab .bv-medir-b")
+    if built["construccion"]["derivados_incluidos"] == 0:
+        assert button.is_disabled()
+        assert "derivado_no_generado" in page.locator("#es-motor-estado").inner_text()
+    else:
+        assert button.is_enabled()
+    assert errors == [], errors
+    page.close()

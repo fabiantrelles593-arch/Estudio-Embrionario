@@ -67,3 +67,11 @@
 .bv-tabla td { font-family: var(--f-mono); }
 .bv-json { max-height: 18rem; overflow: auto; font-size: .75rem; background: var(--panel); padding: .6rem; border-radius: var(--r, 8px); }
 .bv-tabla th { text-transform: none; letter-spacing: normal; font-family: inherit; font-size: inherit; color: var(--paper); }
+.es { display: grid; gap: .8rem; min-width: 0; }
+.es-avisos { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; color: var(--paper); }
+.es-scroll { overflow-x: auto; }
+.es-tabla td.es-num { text-align: right; white-space: nowrap; }
+.es-bien { color: var(--ok); }
+.es-mal { color: var(--bad); }
+.es-registros { display: grid; gap: .4rem; }
+.es-tabla td.es-tejido { font-family: inherit; min-width: 10rem; }

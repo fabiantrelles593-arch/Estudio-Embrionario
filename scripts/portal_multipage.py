@@ -111,6 +111,11 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
                       f'<div id="bioviewer" data-catalogo="{up}assets/bioimagen/catalogo.json" data-base="{up}assets/bioimagen/">')
         s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/visor.js"></script>\n'
         s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
+    if view == "estadios":   # comparación entre estadios: otro punto de entrada del mismo módulo TypeScript
+        s = s.replace('<div id="estadios-lab" data-catalogo="" data-base="">',
+                      f'<div id="estadios-lab" data-catalogo="{up}assets/estadios/catalogo.json" data-base="{up}assets/estadios/">')
+        s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/estadios.js"></script>\n'
+        s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
     title = "GEOVIDA" if view == "inicio" else f"GEOVIDA · {label}"
     head = [f"<title>{html.escape(title)}</title>",
             f'<meta name="description" content="{html.escape(desc[:300])}">',
@@ -176,7 +181,33 @@ def export_viewer(out: Path) -> dict:
     cat["construccion"] = {"derivados_incluidos": n, "derivados_declarados": total}
     (bio / "catalogo.json").write_text(json.dumps(cat, ensure_ascii=False, separators=(",", ":")) + "\n",
                                        encoding="utf-8", newline="\n")
-    return {"derivados": n, "declarados": total}
+    stages = export_stages(out)
+    return {"derivados": n, "declarados": total, "estadios": stages}
+
+
+def export_stages(out: Path) -> dict:
+    """Comparación entre estadios: la ficha y, si existen aquí, las máscaras engrosadas (``results/estadios``)."""
+    dest = out / "assets" / "estadios"
+    dest.mkdir(parents=True, exist_ok=True)
+    cat = json.loads((ROOT / "portal" / "estadios.json").read_text(encoding="utf-8"))
+    src = ROOT / "results" / "estadios"
+    n = 0
+    for st in cat["estadios"]:
+        d = st["derivado"]
+        f = src / d["archivo"]
+        if not f.exists():
+            continue
+        data = f.read_bytes()
+        if hashlib.sha256(data).hexdigest() != d["sha256"]:
+            raise SystemExit(f"{d['archivo']}: la huella no coincide con portal/estadios.json; regenere con "
+                             "scripts/build_estadios.py")
+        (dest / d["archivo"]).parent.mkdir(parents=True, exist_ok=True)
+        (dest / d["archivo"]).write_bytes(data)
+        n += 1
+    cat["construccion"] = {"derivados_incluidos": n, "derivados_declarados": len(cat["estadios"])}
+    (dest / "catalogo.json").write_text(json.dumps(cat, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                        encoding="utf-8", newline="\n")
+    return {"derivados": n, "declarados": len(cat["estadios"])}
 
 
 def export(out: Path, base_url: str | None = None) -> dict:

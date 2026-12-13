@@ -42,7 +42,7 @@ def test_the_module_is_typescript_with_a_pinned_compiler_and_strict_types():
     assert cfg["strict"] is True and cfg["outDir"] == "dist"
     ignored = (ROOT / ".gitignore").read_text(encoding="utf-8")
     assert "web/visor/node_modules/" in ignored and "web/visor/dist/" in ignored
-    assert {p.name for p in (VISOR / "src").glob("*.ts")} == {"visor.ts", "geometria.ts", "tipos.ts", "motor.ts", "motor.worker.ts"}
+    assert {p.name for p in (VISOR / "src").glob("*.ts")} == {"visor.ts", "geometria.ts", "tipos.ts", "motor.ts", "motor.worker.ts", "dom.ts", "estadios.ts"}
 
 
 def test_the_viewer_does_not_compute_biology_in_javascript():

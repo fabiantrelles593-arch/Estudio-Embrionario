@@ -1,0 +1,442 @@
+{
+ "version": 1,
+ "fase": "Fase 6: comparación entre estadios",
+ "generador": {
+  "script": "scripts/build_estadios.py",
+  "git_blob": "c12ab71ba15c683897d640e2cb60e4ddb160b1ee",
+  "operacion_navegador": "weblab 3d.mascara (measure.measure_mask)",
+  "engrosado": "h33.coarsen (fracción del bloque k³ ≥ 0,5)",
+  "voxel_objetivo_mm": 0.033
+ },
+ "fuente": {
+  "conjunto": "Matula et al. 2021, atlas de microtomografía del desarrollo craneal del ratón",
+  "doi": "10.5524/100862",
+  "licencia": "CC0 1.0",
+  "atribucion": "Matula J, Tesarova M, Zikmund T, Kaucka M, Adameyko I, Kaiser J (2021). GigaScience Database.",
+  "segmentacion": "manual (publicada con el conjunto)",
+  "organismo": "Mus musculus",
+  "modalidad": "micro-TC con ácido fosfotúngstico; solo se descargaron las máscaras, no las imágenes"
+ },
+ "avisos": [
+  "Diseño transversal: cada estadio es un embrión distinto, uno por estadio. No es el seguimiento de un mismo embrión y, con n = 1 por estadio, no se puede estimar la variabilidad entre individuos.",
+  "La categoría anotada cambia: en E12.5 y E13.5 la máscara incluye condensaciones mesenquimatosas; desde E14.5, cartílago. Parte de la diferencia entre estadios puede venir de la anotación, no de la biología.",
+  "Escala: las máscaras se engrosan a unos 33–36 µm (factor entero por cabeza, porque el vóxel original va de 2,6 a 6 µm). Las estructuras de menos de unos dos vóxeles se pierden y β₀, β₁ y β₂ dependen de la escala (véase H33). El volumen nativo, contado a resolución completa, permite ver cuánto cambia el volumen al engrosar.",
+  "Edad en días embrionarios (E) según el conjunto; no son estadios de Carnegie ni de Theiler.",
+  "Análisis descriptivo, sin hipótesis preregistrada. Investigación y educación; no es una medida clínica."
+ ],
+ "estadios": [
+  {
+   "id": "matula2021-E125",
+   "estadio": "E12.5",
+   "tejido": "condensaciones mesenquimatosas y cartílago de la cápsula nasal",
+   "archivo_original": "E125_Masks.tar.gz",
+   "sha256_original": "44f2e923111ff3dd92982bf235154903cb9493bb5af507545a573f483a847e22",
+   "voxel_nativo_mm": 0.0026,
+   "factor_engrosado": 13,
+   "voxel_mm": 0.0338,
+   "forma": [
+    33,
+    53,
+    45
+   ],
+   "n_voxeles_nativos": 6125105,
+   "volumen_nativo_mm3": 0.10765484547999998,
+   "derivado": {
+    "archivo": "files/matula2021_E125.nrrd",
+    "sha256": "615925927c4b259697381f9c39756586d71f604fba8ab318adcf88e0b332f2a3",
+    "bytes": 1668
+   },
+   "referencia_cpython": {
+    "id": "weblab.3d.mascara-820a29639ca5f359",
+    "resultado": {
+     "medidas": {
+      "volume": 0.101209,
+      "area_mc": 1.59105,
+      "area_faces": 6.788378,
+      "area_sdf": 3.99959,
+      "d_mean": 0.018621,
+      "b0_26": 3,
+      "b1_26": 20,
+      "b2_26": 0,
+      "chi_26": -17,
+      "b0_6": 47,
+      "b1_6": 62,
+      "b2_6": 0,
+      "chi_6": -15
+     },
+     "n_voxeles": 2621
+    },
+    "entorno": {
+     "python": "3.13.17",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "scikit-image": "0.26.0",
+     "plataforma": "win32",
+     "implementacion": "CPython"
+    },
+    "version": {
+     "geovida": "1.0.0",
+     "formats": "856259fc6604400ff9bb459f9d2c04d82c82524b",
+     "measure": "88853a92ebcd167507da6387257b10f64ac3b414",
+     "topology": "5f6f8d8eb8665df769a39468a5979b2d90e37d3e",
+     "weblab": "53dc96faf1ce9ef5361fc2b18fddbf0cfbe90c5b",
+     "demo_runs": "adc3856be085a7afcfb26aeefd2e75e4e2af29e7"
+    }
+   }
+  },
+  {
+   "id": "matula2021-E135",
+   "estadio": "E13.5",
+   "tejido": "condensaciones mesenquimatosas y cartílago de la cápsula nasal",
+   "archivo_original": "E135_Masks.tar.gz",
+   "sha256_original": "ccdda1a6efdf445ab16158f65e2bf8d0cf107cd39f0e6ca39ff0d690d16ef148",
+   "voxel_nativo_mm": 0.003,
+   "factor_engrosado": 11,
+   "voxel_mm": 0.033,
+   "forma": [
+    45,
+    70,
+    82
+   ],
+   "n_voxeles_nativos": 11759386,
+   "volumen_nativo_mm3": 0.317503422,
+   "derivado": {
+    "archivo": "files/matula2021_E135.nrrd",
+    "sha256": "df4bcc5d8d718396de568a7c823eeac531214bd3d85129b018a8c0e4d4a10caf",
+    "bytes": 4135
+   },
+   "referencia_cpython": {
+    "id": "weblab.3d.mascara-5bbddc25364662fd",
+    "resultado": {
+     "medidas": {
+      "volume": 0.303991,
+      "area_mc": 6.419756,
+      "area_faces": 17.787726,
+      "area_sdf": 11.454756,
+      "d_mean": 0.018905,
+      "b0_26": 2,
+      "b1_26": 33,
+      "b2_26": 0,
+      "chi_26": -31,
+      "b0_6": 16,
+      "b1_6": 128,
+      "b2_6": 0,
+      "chi_6": -112
+     },
+     "n_voxeles": 8459
+    },
+    "entorno": {
+     "python": "3.13.17",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "scikit-image": "0.26.0",
+     "plataforma": "win32",
+     "implementacion": "CPython"
+    },
+    "version": {
+     "geovida": "1.0.0",
+     "formats": "856259fc6604400ff9bb459f9d2c04d82c82524b",
+     "measure": "88853a92ebcd167507da6387257b10f64ac3b414",
+     "topology": "5f6f8d8eb8665df769a39468a5979b2d90e37d3e",
+     "weblab": "53dc96faf1ce9ef5361fc2b18fddbf0cfbe90c5b",
+     "demo_runs": "adc3856be085a7afcfb26aeefd2e75e4e2af29e7"
+    }
+   }
+  },
+  {
+   "id": "matula2021-E145",
+   "estadio": "E14.5",
+   "tejido": "cartílago de la cápsula nasal",
+   "archivo_original": "E145_Masks.tar.gz",
+   "sha256_original": "4141be262d58da7eddf87a594b748c25e752ceaa9fee106a53f91c65692bbf89",
+   "voxel_nativo_mm": 0.005,
+   "factor_engrosado": 7,
+   "voxel_mm": 0.035,
+   "forma": [
+    82,
+    88,
+    88
+   ],
+   "n_voxeles_nativos": 4074397,
+   "volumen_nativo_mm3": 0.509299625,
+   "derivado": {
+    "archivo": "files/matula2021_E145.nrrd",
+    "sha256": "4cbe21f54f94fc0ad7f0afa53bb71a6898b504317b937267a047f2c5871ac74c",
+    "bytes": 6207
+   },
+   "referencia_cpython": {
+    "id": "weblab.3d.mascara-2c0ca817d59f50e2",
+    "resultado": {
+     "medidas": {
+      "volume": 0.501638,
+      "area_mc": 10.270748,
+      "area_faces": 26.1709,
+      "area_sdf": 17.848612,
+      "d_mean": 0.021044,
+      "b0_26": 2,
+      "b1_26": 32,
+      "b2_26": 3,
+      "chi_26": -27,
+      "b0_6": 22,
+      "b1_6": 363,
+      "b2_6": 0,
+      "chi_6": -341
+     },
+     "n_voxeles": 11700
+    },
+    "entorno": {
+     "python": "3.13.17",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "scikit-image": "0.26.0",
+     "plataforma": "win32",
+     "implementacion": "CPython"
+    },
+    "version": {
+     "geovida": "1.0.0",
+     "formats": "856259fc6604400ff9bb459f9d2c04d82c82524b",
+     "measure": "88853a92ebcd167507da6387257b10f64ac3b414",
+     "topology": "5f6f8d8eb8665df769a39468a5979b2d90e37d3e",
+     "weblab": "53dc96faf1ce9ef5361fc2b18fddbf0cfbe90c5b",
+     "demo_runs": "adc3856be085a7afcfb26aeefd2e75e4e2af29e7"
+    }
+   }
+  },
+  {
+   "id": "matula2021-E155",
+   "estadio": "E15.5",
+   "tejido": "cartílago de la cápsula nasal",
+   "archivo_original": "E155_Masks.tar.gz",
+   "sha256_original": "0052cc4a9894faccd44331450aa063a3b978da38a4831708884e62a6cc4a4854",
+   "voxel_nativo_mm": 0.006,
+   "factor_engrosado": 6,
+   "voxel_mm": 0.036000000000000004,
+   "forma": [
+    92,
+    92,
+    98
+   ],
+   "n_voxeles_nativos": 3746890,
+   "volumen_nativo_mm3": 0.80932824,
+   "derivado": {
+    "archivo": "files/matula2021_E155.nrrd",
+    "sha256": "e966631f2f4806d0234bded5d6869e689439c1ab9dd72089560645299d26afc9",
+    "bytes": 8373
+   },
+   "referencia_cpython": {
+    "id": "weblab.3d.mascara-6f789e009d50661e",
+    "resultado": {
+     "medidas": {
+      "volume": 0.803603,
+      "area_mc": 16.64325,
+      "area_faces": 38.34864,
+      "area_sdf": 26.302346,
+      "d_mean": 0.021588,
+      "b0_26": 2,
+      "b1_26": 17,
+      "b2_26": 0,
+      "chi_26": -15,
+      "b0_6": 26,
+      "b1_6": 308,
+      "b2_6": 0,
+      "chi_6": -282
+     },
+     "n_voxeles": 17224
+    },
+    "entorno": {
+     "python": "3.13.17",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "scikit-image": "0.26.0",
+     "plataforma": "win32",
+     "implementacion": "CPython"
+    },
+    "version": {
+     "geovida": "1.0.0",
+     "formats": "856259fc6604400ff9bb459f9d2c04d82c82524b",
+     "measure": "88853a92ebcd167507da6387257b10f64ac3b414",
+     "topology": "5f6f8d8eb8665df769a39468a5979b2d90e37d3e",
+     "weblab": "53dc96faf1ce9ef5361fc2b18fddbf0cfbe90c5b",
+     "demo_runs": "adc3856be085a7afcfb26aeefd2e75e4e2af29e7"
+    }
+   }
+  },
+  {
+   "id": "matula2021-E165",
+   "estadio": "E16.5",
+   "tejido": "cartílago de la cápsula nasal",
+   "archivo_original": "E165_Masks.tar.gz",
+   "sha256_original": "8ebf316634245ab11decf63951a2e95fa3114e3cdc00f1fa47697b684e862429",
+   "voxel_nativo_mm": 0.006,
+   "factor_engrosado": 6,
+   "voxel_mm": 0.036000000000000004,
+   "forma": [
+    100,
+    124,
+    159
+   ],
+   "n_voxeles_nativos": 8270987,
+   "volumen_nativo_mm3": 1.786533192,
+   "derivado": {
+    "archivo": "files/matula2021_E165.nrrd",
+    "sha256": "5e86c1f884589c49d2e8fa9c97d851f1b0004f14dfa8359c68ed6a8ad1a4bb58",
+    "bytes": 17707
+   },
+   "referencia_cpython": {
+    "id": "weblab.3d.mascara-c300313e07d20e7a",
+    "resultado": {
+     "medidas": {
+      "volume": 1.77988,
+      "area_mc": 35.190196,
+      "area_faces": 72.091296,
+      "area_sdf": 48.727575,
+      "d_mean": 0.025306,
+      "b0_26": 5,
+      "b1_26": 86,
+      "b2_26": 3,
+      "chi_26": -78,
+      "b0_6": 34,
+      "b1_6": 657,
+      "b2_6": 1,
+      "chi_6": -622
+     },
+     "n_voxeles": 38149
+    },
+    "entorno": {
+     "python": "3.13.17",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "scikit-image": "0.26.0",
+     "plataforma": "win32",
+     "implementacion": "CPython"
+    },
+    "version": {
+     "geovida": "1.0.0",
+     "formats": "856259fc6604400ff9bb459f9d2c04d82c82524b",
+     "measure": "88853a92ebcd167507da6387257b10f64ac3b414",
+     "topology": "5f6f8d8eb8665df769a39468a5979b2d90e37d3e",
+     "weblab": "53dc96faf1ce9ef5361fc2b18fddbf0cfbe90c5b",
+     "demo_runs": "adc3856be085a7afcfb26aeefd2e75e4e2af29e7"
+    }
+   }
+  },
+  {
+   "id": "matula2021-E175",
+   "estadio": "E17.5",
+   "tejido": "cartílago de la cápsula nasal",
+   "archivo_original": "E175_Masks.tar.gz",
+   "sha256_original": "701fa6fd7622d26ee2d2bbf131af5fc646bcab169594009694cc34bf0c8f5c64",
+   "voxel_nativo_mm": 0.0058,
+   "factor_engrosado": 6,
+   "voxel_mm": 0.0348,
+   "forma": [
+    114,
+    135,
+    177
+   ],
+   "n_voxeles_nativos": 11973287,
+   "volumen_nativo_mm3": 2.3361319731439996,
+   "derivado": {
+    "archivo": "files/matula2021_E175.nrrd",
+    "sha256": "953fa7986c25c171c8866adc16eca0f3b4a028c593298ef714086d7b34cdb788",
+    "bytes": 22850
+   },
+   "referencia_cpython": {
+    "id": "weblab.3d.mascara-4c753e36d7d179a7",
+    "resultado": {
+     "medidas": {
+      "volume": 2.317678,
+      "area_mc": 46.597552,
+      "area_faces": 84.954456,
+      "area_sdf": 57.624437,
+      "d_mean": 0.026238,
+      "b0_26": 5,
+      "b1_26": 109,
+      "b2_26": 1,
+      "chi_26": -103,
+      "b0_6": 18,
+      "b1_6": 390,
+      "b2_6": 0,
+      "chi_6": -372
+     },
+     "n_voxeles": 54994
+    },
+    "entorno": {
+     "python": "3.13.17",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "scikit-image": "0.26.0",
+     "plataforma": "win32",
+     "implementacion": "CPython"
+    },
+    "version": {
+     "geovida": "1.0.0",
+     "formats": "856259fc6604400ff9bb459f9d2c04d82c82524b",
+     "measure": "88853a92ebcd167507da6387257b10f64ac3b414",
+     "topology": "5f6f8d8eb8665df769a39468a5979b2d90e37d3e",
+     "weblab": "53dc96faf1ce9ef5361fc2b18fddbf0cfbe90c5b",
+     "demo_runs": "adc3856be085a7afcfb26aeefd2e75e4e2af29e7"
+    }
+   }
+  },
+  {
+   "id": "matula2021-E185",
+   "estadio": "E18.5",
+   "tejido": "cartílago de la cápsula nasal",
+   "archivo_original": "E185_Masks.tar.gz",
+   "sha256_original": "0bb625d358f456ed1843f4ad9810fd76fcdc0f8286a81c2b2d6ce5b222416fe6",
+   "voxel_nativo_mm": 0.0055,
+   "factor_engrosado": 6,
+   "voxel_mm": 0.033,
+   "forma": [
+    135,
+    145,
+    202
+   ],
+   "n_voxeles_nativos": 13919777,
+   "volumen_nativo_mm3": 2.3159028983749996,
+   "derivado": {
+    "archivo": "files/matula2021_E185.nrrd",
+    "sha256": "e6061a9b36a9b88a981d50f6ddc691bcf7f43d83252c9b5a71c43a701ad7f4c5",
+    "bytes": 28762
+   },
+   "referencia_cpython": {
+    "id": "weblab.3d.mascara-0aa8bea7fb52fd7c",
+    "resultado": {
+     "medidas": {
+      "volume": 2.309707,
+      "area_mc": 49.176868,
+      "area_faces": 90.739836,
+      "area_sdf": 61.663524,
+      "d_mean": 0.025359,
+      "b0_26": 4,
+      "b1_26": 124,
+      "b2_26": 0,
+      "chi_26": -120,
+      "b0_6": 14,
+      "b1_6": 691,
+      "b2_6": 0,
+      "chi_6": -677
+     },
+     "n_voxeles": 64271
+    },
+    "entorno": {
+     "python": "3.13.17",
+     "numpy": "2.5.4",
+     "scipy": "1.18.1",
+     "scikit-image": "0.26.0",
+     "plataforma": "win32",
+     "implementacion": "CPython"
+    },
+    "version": {
+     "geovida": "1.0.0",
+     "formats": "856259fc6604400ff9bb459f9d2c04d82c82524b",
+     "measure": "88853a92ebcd167507da6387257b10f64ac3b414",
+     "topology": "5f6f8d8eb8665df769a39468a5979b2d90e37d3e",
+     "weblab": "53dc96faf1ce9ef5361fc2b18fddbf0cfbe90c5b",
+     "demo_runs": "adc3856be085a7afcfb26aeefd2e75e4e2af29e7"
+    }
+   }
+  }
+ ]
+}

@@ -5,7 +5,7 @@
 - Módulos: 97; funciones y clases públicas: 809.
 - En el navegador (Pyodide): 20 módulos; 41 elementos llamados directamente por el laboratorio web.
 - Operaciones del laboratorio web: 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen.
-- Pipelines de investigación (scripts): 65.
+- Pipelines de investigación (scripts): 66.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
 ## Algoritmos de uso general y herramientas (56)
@@ -33,7 +33,7 @@
 | `demo_runs` | Ejecuciones reales del motor sobre muestras de demostración autorizadas, con un registro trazable por ejecución. | sí | 3 | sha256_file, code_versions, **run**, **morphometry_2d**, roi_box, certificate_report, run_2d_hc18, central_slices, slice_stack, **surface_mesh**, run_3d_volume, stage_days, run_stage_series, **run_scale** |
 | `domain` | Guardia de dominio (v0.4): el certificado debe saber cuándo no sabe. | sí | 3 | domain_observables, fit_envelopes, in_domain, in_domain_column |
 | `experiment` | Barrido factorial de H1: ¿t/h predice el error de V, S y topología? | sí | 9 | Condition, full_design, h6_design, h3_design, run_condition, run_sweep |
-| `formats` | Lectores NRRD (``.nrrd``, ``.nhdr``) y MetaImage (``.mha``, ``.mhd``) para volúmenes 3D (Mandato V6.0 §18). | sí | 1 | FormatError, header_nrrd, read_nrrd, header_meta, read_metaimage, is_supported, **load**, header |
+| `formats` | Lectores NRRD (``.nrrd``, ``.nhdr``) y MetaImage (``.mha``, ``.mhd``) para volúmenes 3D (Mandato V6.0 §18). | sí | 2 | FormatError, header_nrrd, read_nrrd, header_meta, read_metaimage, is_supported, **load**, header |
 | `growth` | H8: el semáforo de adecuación en la estimación de crecimiento 4D. | no | 2 | Series, stage_sizes, design_h8, run_series, run_h8, fit_rate, rates_table, evaluate_h8 |
 | `headercheck` | Inspección de la cabecera de un solo volumen, antes de fijar puertas sobre él (lección de H35). | no | 1 | is_placeholder, compare_expected, inspect |
 | `imaging` | Simulación de adquisición: volumen parcial, anisotropía, PSF y ruido. | sí | 12 | **ImagingSpec**, Rendered, spec_for_t_over_h, speckle_field, **render** |
@@ -53,7 +53,7 @@
 | `print_measure` | FI-1 (docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md): medir sobre la foto de una impresión de ecografía. | no | 3 | homography, warp_points, rectify, photo_aspect_estimate, scale_mm_per_unit, scale_cv, edge_bend_deg, distance_mm, measure_photo, gate_photo, gate_ethics, relative_errors, verdict_fi1a, verdict_fi1b, analyze |
 | `printchain` | Cadena pantalla → impresión → foto → JPEG (H15). Solo simulación. | no | 1 | tone_b, sample_chain, sample_chain_b, apply_chain |
 | `profile` | Perfil morfo-topológico del espécimen (GEOVIDA-TRACE, propuesta D; Mandato V6.0 §6.5). | no | 1 | structure_features, build_profile, comparable |
-| `provenance` | Procedencia de una corrida: commit y si el CÓDIGO tenía cambios sin commitear. | sí | 3 | git_blob_sha, code_fingerprint, compare_fingerprint, git_state |
+| `provenance` | Procedencia de una corrida: commit y si el CÓDIGO tenía cambios sin commitear. | sí | 4 | git_blob_sha, code_fingerprint, compare_fingerprint, git_state |
 | `real2d` | Rama de imagen 2D real: medir una longitud sobre una ecografía fotografiada o exportada. | no | 1 | Scale, scale_from_ruler, scale_from_ticks, caliper_mm, LoadedImage, load_gray, working_geometry, measure_roi, compare_printed, save_overlay, report_dict, report_markdown |
 | `realdata` | Lector y comparador para imágenes reales (v0.5). | no | 4 | load_volume, load_pair, datasheet, scan, crop_to_reference, compare_case |
 | `reference` | Estimadores de referencia independientes para verificar el motor 3D (tarea P1 del informe de progreso). | no | 3 | euler_cubical, crofton_weights, crofton_area, voxelize |
@@ -97,7 +97,7 @@
 | `h3` | Veredictos de la confirmación H3 (Q) y de la evaluación H4 (área SDF). | no | 2 | grade, evaluate_h3, evaluate_h4 |
 | `h30` | H30: un índice de ESTRUCTURA para la guardia del certificado de H27. | no | 1 | struct_indices, fit_envelope, inside, lights, anatomy_rows, green_share, femur_verdict, retention, abdomen_summary |
 | `h31` | H31: umbral de estructura fijado de antemano para la guardia del certificado de H27 (``docs/h31/PREREGISTRO_H31_BORRADOR.md``, | no | 1 | threshold, envelope, relight, gate_d, eligible, analyse |
-| `h33` | H33 (línea A): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? | no | 1 | read_voxel_mm, iter_slices, scan, crop_box, load_crop, coarsen, identical_fraction, interior_depth, window_rows, auc, ppv_gain, statistics, gate_counts, phantom_slabs, gate_phantom |
+| `h33` | H33 (línea A): ¿anticipa la deriva entre escalas el error de una máscara experta engrosada? | no | 2 | read_voxel_mm, iter_slices, scan, crop_box, load_crop, coarsen, identical_fraction, interior_depth, window_rows, auc, ppv_gain, statistics, gate_counts, phantom_slabs, gate_phantom |
 | `h34` | H34 (línea A): ¿anticipa el desacuerdo topológico entre escalas el error topológico de una máscara experta engrosada? | no | 2 | margin, window_rows, delta_r, sens_spec, statistics, gate_counts, gate_signal, phantom, gate_phantom |
 | `h35` | H35 (línea A): ¿se replica H34a en un atlas embrionario de otro laboratorio? | no | 2 | load_atlas, voxel_um, gate_voxel, label_boxes, label_rows, statistics, gate_counts, write_label_nrrd, reader_phantom, gate_reader, gate_g1 |
 | `h36` | H36 (docs/h36/PREREGISTRO_H36_BORRADOR.md): error de estadificación real en SLICE-2. | no | 1 | file_name, read_metadata, incubation_h, laying_window_h, tp_interval_h, onset_tps, embryo_row, sigma_s, bootstrap, verdict, gate_counts, phantom, gate_g1 |
@@ -118,7 +118,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 4 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 5 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 
@@ -143,6 +143,7 @@ En negrita, los elementos que el laboratorio web ejecuta.
 | `scripts/build_demo_runs.py` | Ejecuta el motor sobre las muestras de demostración y deja registros y recursos de dibujo en ``results/demo/``. |
 | `scripts/build_early_models.py` | Modelos 3D conceptuales de la primera semana del desarrollo humano (estadios de Carnegie 1 a 3). |
 | `scripts/build_embryo_models.py` | Mallas ligeras de embriones humanos de referencia para el portal (mandato web V10, §20.3). |
+| `scripts/build_estadios.py` | Catálogo de la comparación entre estadios (fase 6): máscaras manuales de Matula et al. 2021 en una rejilla común. |
 | `scripts/build_musmorph_profiles.py` | Perfiles multiórgano (GEOVIDA-TRACE D) de los especímenes E15.5 de MusMorph ya descargados. |
 | `scripts/build_prototype.py` | Ensambla el prototipo del navegador (prototype/src/*) en dos archivos. |
 | `scripts/build_qiu_profiles.py` | Perfiles morfo-topológicos (GEOVIDA-TRACE D) de los embriones de Qiu 2021, a partir de los controles ya hechos. |
