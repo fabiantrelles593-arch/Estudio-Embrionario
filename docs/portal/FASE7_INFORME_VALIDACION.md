@@ -154,3 +154,10 @@ Las 32 omitidas de la primera ejecución, con su motivo real:
   fallaron solo las 3 pruebas nuevas del visor, por un error de la prueba: Playwright llama al manejador de la ruta con
   `(route, request)` y la petición ocupaba el parámetro de la tira («TypeError: object of type 'Request' has no
   len()»). Las otras 17 pruebas de navegador pasaron, tableta incluida. Corregida la firma del manejador.
+- CI #1592 (commit e7acb1b): los seis trabajos en verde. pytest 3.12 y 3.13, visor (TypeScript) y navegador en
+  Chromium, Firefox y WebKit, con las 20 pruebas de navegador, las 3 nuevas del visor incluidas.
+
+## 7. Siguiente tarea técnica
+
+Fase 8 del prompt maestro (publicación): manuales de instalación, de usuario y técnico, política de datos y registro
+de versiones de la versión desplegable.
