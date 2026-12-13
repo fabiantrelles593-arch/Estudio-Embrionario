@@ -3,6 +3,9 @@
 .bv h2 { font-size: var(--s2); margin: 0 0 .6rem; }
 .bv-lado { display: grid; gap: .9rem; align-content: start; min-width: 0; }
 .bv-main { display: grid; gap: .8rem; min-width: 0; }
+.bv-grupos { display: grid; gap: .7rem; }
+.bv-grupo summary { cursor: pointer; padding: .15rem 0; }
+.bv-grupo-n { margin: .1rem 0 .45rem; }
 .bv-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
 .bv-esp { width: 100%; text-align: left; display: grid; gap: .1rem; padding: .5rem .7rem; border-radius: var(--r, 8px);
   border: 1px solid var(--line); background: var(--panel); color: var(--paper); cursor: pointer; font: inherit; }

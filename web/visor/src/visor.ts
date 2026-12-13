@@ -144,13 +144,26 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
   };
 
   // ── panel lateral: conjuntos, especímenes y registros sin imagen ──
-  const listaEsp = el("ul", { class: "bv-lista" });
+  // Agrupados por conjunto, en el orden del catálogo: cada grupo dice de qué fuente y de qué tipo de dato es.
+  const listaEsp = el("div", { class: "bv-grupos" });
+  const grupos = new Map<string, HTMLUListElement>();
   for (const e of cat.especimenes) {
+    let ul = grupos.get(e.conjunto);
+    if (!ul) {
+      ul = el("ul", { class: "bv-lista" });
+      grupos.set(e.conjunto, ul);
+      const n = cat.especimenes.filter((x) => x.conjunto === e.conjunto).length;
+      const nombre = cat.conjuntos.find((c) => c.id === e.conjunto)?.nombre ?? e.conjunto;
+      listaEsp.append(el("details", { class: "bv-grupo", open: "", "data-conjunto": e.conjunto },
+        el("summary", {}, el("strong", {}, FUENTE[e.conjunto] ?? e.conjunto),
+          el("span", { class: "bv-nota" }, ` · ${n} ${n === 1 ? "volumen" : "volúmenes"}`)),
+        el("p", { class: "bv-nota bv-grupo-n" }, nombre), ul));
+    }
     const b = el("button", { type: "button", class: "bv-esp", "data-id": e.id, "aria-pressed": "false" },
       el("span", { class: "bv-esp-n" }, e.id.replace(/^(qiu2021|musmorph|matula2021|lama)-/, "")),
-      el("span", { class: "bv-esp-m" }, `${FUENTE[e.conjunto] ?? e.conjunto} · ${e.estadio}`));
+      el("span", { class: "bv-esp-m" }, e.estadio));
     b.addEventListener("click", () => elegir(e.id));
-    listaEsp.append(el("li", {}, b));
+    ul.append(el("li", {}, b));
   }
   const tablaConj = el("ul", { class: "bv-conj" });
   for (const c of cat.conjuntos) {
@@ -550,6 +563,9 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     st.pan = [0, 0];
     st.puntos = [];
     listaEsp.querySelectorAll<HTMLButtonElement>(".bv-esp").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+    // Si el grupo del espécimen elegido estaba plegado (p. ej. al llegar por el enlace #id), se abre.
+    const g = listaEsp.querySelector<HTMLDetailsElement>(`.bv-grupo[data-conjunto="${CSS.escape(e.conjunto)}"]`);
+    if (g) g.open = true;
     if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + encodeURIComponent(id));
     rellenarFicha(e);
     cargar();

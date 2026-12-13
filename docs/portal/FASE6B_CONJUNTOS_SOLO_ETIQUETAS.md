@@ -77,8 +77,25 @@ distinguir mayúsculas («Pillow» frente a «pillow»). Si falta un paquete, se
 - LAMA no se mide. Si el autor del atlas publicara el vóxel en la cabecera, o un archivo oficial lo declarara, haría
   falta una decisión nueva; no basta la descripción del registro.
 - Los colores de las etiquetas de LAMA son los de la paleta del visor, no los del atlas original.
-- Los 21 elementos van en una sola lista. Con más conjuntos convendrá agruparla por conjunto.
+- ~~Los 21 elementos van en una sola lista.~~ Resuelto en el anexo siguiente.
+
+## Anexo (13 dic 2026): lista agrupada por conjunto
+
+La fase 6b se desplegó como deploy 6b1e9876 (desde 655ca2d, CI #1589). Después, la lista lateral del visor se
+agrupó por conjunto:
+
+- Un grupo plegable (`details.bv-grupo`, abierto por defecto) por conjunto, en el orden del catálogo: Qiu 2021 (7),
+  MusMorph (6), Matula 2021 (7) y LAMA (1). La cabecera da la fuente, el tipo de dato y el número de volúmenes; debajo
+  va el nombre completo del conjunto tal como lo da el catálogo.
+- Cada botón muestra ya solo el identificador y el estadio, porque la fuente está en la cabecera del grupo.
+- Si se llega por un enlace `#id` a un espécimen cuyo grupo está plegado, el grupo se abre.
+- No cambia ningún dato, ningún derivado ni el orden de los especímenes.
+
+Verificación: `npm run check`, `npm run build` y `npm test` (7/7); pytest de visor, bioimagen y e2e (24 pasadas; la
+prueba de navegador se salta en local porque Playwright no está instalado y corre en CI, donde comprueba los cuatro
+grupos y sus recuentos). En la vista previa local: cuatro grupos abiertos con 7, 6, 7 y 1 botones; tras plegar
+Matula y cambiar a `#matula2021-E185`, el grupo se reabre y el botón queda marcado; sin errores en la consola.
 
 ## Siguiente tarea técnica
 
-Agrupar la lista de especímenes por conjunto. Después, fase 7 del prompt maestro.
+Fase 7 del prompt maestro.

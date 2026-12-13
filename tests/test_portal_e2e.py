@@ -237,6 +237,10 @@ def test_bioimage_viewer_shows_the_catalogue_and_a_declared_state(site, browser)
     page.goto(base + "visor/")
     page.wait_for_selector(".bv-esp", timeout=15000)
     assert page.locator(".bv-esp").count() == 21     # 7 Qiu, 6 MusMorph, 7 Matula y el atlas LAMA
+    # Un grupo por conjunto, con su recuento; cada botón queda dentro del grupo de su conjunto.
+    grupos = page.eval_on_selector_all(".bv-grupo", "gs => gs.map(g => [g.dataset.conjunto, "
+                                       "g.querySelectorAll('.bv-esp').length, g.open])")
+    assert grupos == [["qiu2021", 7, True], ["musmorph_impc", 6, True], ["matula2021", 7, True], ["lama_e145", 1, True]]
     assert page.locator(".bv-conj li").count() == 10
     assert page.locator(".bv-h36 li").count() == 15
     assert page.locator(".bv-ficha dt").count() >= 10
