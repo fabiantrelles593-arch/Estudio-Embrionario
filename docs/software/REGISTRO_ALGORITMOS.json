@@ -10326,7 +10326,7 @@
      "nombre": "parity_run",
      "tipo": "función",
      "argumentos": [],
-     "linea": 652,
+     "linea": 660,
      "doc": "Ejecuta los casos de paridad y devuelve, por caso, la huella de la entrada, el estado y el resultado.",
      "web": true
     },
@@ -10337,7 +10337,7 @@
       "reference",
       "rel"
      ],
-     "linea": 667,
+     "linea": 675,
      "doc": "Repite los casos aquí y los compara con ``reference`` (la salida de ``parity_run`` en CPython).",
      "web": true
     }

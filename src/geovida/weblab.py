@@ -611,14 +611,22 @@ def _case_bytes(kind: str) -> tuple[bytes, str]:
         np.save(buf, img.astype(np.float32))
         return buf.getvalue(), "bola_intensidad.npy"
     if kind == "png_tira_etiquetas":
-        # Tira sintética de dos cortes 60 × 50: un anillo (etiqueta 1, β1 = 1) y dos discos (etiqueta 2, β0 = 2).
+        # Tira sintética de dos cortes 60 × 50: un anillo elíptico (etiqueta 1, β1 = 1) y dos elipses (etiqueta 2,
+        # β0 = 2). Las elipses están inclinadas 30°: en una figura con simetría circular la orientación no está
+        # definida y cada plataforma la redondea distinto, lo que rompería la paridad sin que el motor falle.
         from PIL import Image
         y, x = np.mgrid[:60, :50]
-        r2 = (x - 25.0) ** 2 + (y - 30.0) ** 2
-        a = np.where((r2 <= 18.0 ** 2) & (r2 > 9.0 ** 2), 1, 0).astype(np.uint8)
+
+        def ellipse(cx, cy, a_, b_, deg=30.0):
+            t = math.radians(deg)
+            u = (x - cx) * math.cos(t) + (y - cy) * math.sin(t)
+            v = -(x - cx) * math.sin(t) + (y - cy) * math.cos(t)
+            return (u / a_) ** 2 + (v / b_) ** 2 <= 1.0
+
+        a = np.where(ellipse(25.0, 30.0, 21.0, 14.0) & ~ellipse(25.0, 30.0, 10.0, 6.0), 1, 0).astype(np.uint8)
         b = np.zeros_like(a)
-        b[((x - 14.0) ** 2 + (y - 20.0) ** 2) <= 36] = 2
-        b[((x - 36.0) ** 2 + (y - 42.0) ** 2) <= 49] = 2
+        b[ellipse(14.0, 18.0, 8.0, 4.0)] = 2
+        b[ellipse(35.0, 42.0, 10.0, 5.0)] = 2
         buf = io.BytesIO()
         Image.fromarray(np.concatenate([a, b])).save(buf, "PNG")
         return buf.getvalue(), "tira_etiquetas.png"

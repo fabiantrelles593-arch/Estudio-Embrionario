@@ -33,7 +33,7 @@ def test_a_ring_has_one_hole_and_two_discs_are_two_components():
     assert ring["status"] == "ok"
     m = ring["result"]["mascara_completa"]
     assert (m["b0"], m["b1"], m["chi_8"]) == (1, 1, 0)
-    truth = math.pi * (18 ** 2 - 9 ** 2) * 0.05 ** 2
+    truth = math.pi * (21 * 14 - 10 * 6) * 0.05 ** 2
     assert abs(m["area"] - truth) / truth < 0.02
     discs = run(fila0=60, etiqueta=2)["result"]
     assert (discs["mascara_completa"]["b0"], discs["mascara_completa"]["b1"]) == (2, 0)
@@ -117,3 +117,10 @@ def test_parity_compares_the_pixels_not_the_png_bytes():
     assert rec["input"]["sha256_pixeles"] == hashlib.sha256(np.ascontiguousarray(pixels).tobytes()).hexdigest()
     case = next(c for c in weblab.parity_run()["casos"] if c["op"] == "2d.corte")
     assert case["sha256"] == rec["input"]["sha256_pixeles"]
+
+
+def test_the_parity_shapes_have_a_defined_orientation():
+    # Una forma con simetría circular no tiene orientación: la paridad entre plataformas no debe depender de ella.
+    for over in ({}, {"fila0": 60, "etiqueta": 2}):
+        c = run(**over)["result"]["componente_mayor"]
+        assert c["relacion_aspecto"] > 1.3 and c["excentricidad"] > 0.5
