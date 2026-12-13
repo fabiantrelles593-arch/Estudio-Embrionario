@@ -1,0 +1,75 @@
+{
+ "estudio": "H36",
+ "guardado": "results/h36/results.json",
+ "entradas": {
+  "DS0002": {
+   "md5": "e1e1cbae2b6f627f2aca43544a386e73",
+   "coincide_con_zenodo": true
+  },
+  "DS0003": {
+   "md5": "5f24ea45b695516d947beb26e0a69f00",
+   "coincide_con_zenodo": true
+  },
+  "DS0004": {
+   "md5": "506dd4d10400a643c2290402c7b0d047",
+   "coincide_con_zenodo": true
+  },
+  "DS0005": {
+   "md5": "0b5aad241f422f65c83df798113ca9c7",
+   "coincide_con_zenodo": true
+  },
+  "DS0006": {
+   "md5": "8aa300d66d9409a64a7b0266a3598c74",
+   "coincide_con_zenodo": true
+  },
+  "DS0007": {
+   "md5": "3216404e234032ca6925002f9128adeb",
+   "coincide_con_zenodo": true
+  },
+  "DS0008": {
+   "md5": "c9af69921998b09177729625f0acdaae",
+   "coincide_con_zenodo": true
+  },
+  "DS0009": {
+   "md5": "4d815f00a2f79e089945cbcc62547568",
+   "coincide_con_zenodo": true
+  },
+  "DS0010": {
+   "md5": "1ad6fba0e05cee1906e5bf43544afb13",
+   "coincide_con_zenodo": true
+  },
+  "DS0011": {
+   "md5": "acab84902cb628aa387b1ecbbf2fb6fe",
+   "coincide_con_zenodo": true
+  },
+  "DS0012": {
+   "md5": "8f0f8aab88c20c0775b0489927fe0689",
+   "coincide_con_zenodo": true
+  },
+  "DS0013": {
+   "md5": "26f007697ee4f1317da8a4979e7f10e5",
+   "coincide_con_zenodo": true
+  },
+  "DS0014": {
+   "md5": "50e2705cc68ab9af0ca1209beefd4bda",
+   "coincide_con_zenodo": true
+  },
+  "DS0015": {
+   "md5": "b8c0da0b1fc7465dd88fa9d5fbd281a4",
+   "coincide_con_zenodo": true
+  },
+  "DS0016": {
+   "md5": "f3b6a82dbdeb738a3aa0adf78370de1a",
+   "coincide_con_zenodo": true
+  }
+ },
+ "estado": "reproducido",
+ "campos_comparados": 16,
+ "diferencias": [],
+ "veredicto_guardado": "dentro del rango de H2",
+ "veredicto_reproducido": "dentro del rango de H2",
+ "codigo": {
+  "commit": "4a071da2c8968fb34dfd219c7eaf3563bf054ce5",
+  "dirty_code": false
+ }
+}
