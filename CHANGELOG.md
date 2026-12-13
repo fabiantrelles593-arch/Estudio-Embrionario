@@ -65,6 +65,8 @@ cerrar la rama.
 
 | Deploy de Netlify | Fecha | Desde |
 |---|---|---|
+| `6b1f2261` | 13 dic 2026 | `4b4aa1b` (cabeceras rechazadas no se miden, ERRATA E34) |
+| `6b1f15a8` | 13 dic 2026 | `bb5c467` (perfil 3D) |
 | `6b1efbd9` | 13 dic 2026 | `286096a` (laboratorio de segmentación) |
 | `6b1e9db5` | 13 dic 2026 | `1e6c31b` (lista agrupada) |
 | `6b1e9876` | 13 dic 2026 | `655ca2d` (fase 6b) |
