@@ -2,9 +2,9 @@
 
 > Generado por scripts/algoritmos_registro.py a partir del código; no se edita a mano.
 
-- Módulos: 97; funciones y clases públicas: 809.
-- En el navegador (Pyodide): 20 módulos; 41 elementos llamados directamente por el laboratorio web.
-- Operaciones del laboratorio web: 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen.
+- Módulos: 97; funciones y clases públicas: 810.
+- En el navegador (Pyodide): 21 módulos; 43 elementos llamados directamente por el laboratorio web.
+- Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen.
 - Pipelines de investigación (scripts): 66.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
@@ -12,7 +12,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `agreement` | Acuerdo entre dos segmentaciones y entre dos lectores (solo investigación y educación). | no | 1 | compare_masks, bland_altman |
+| `agreement` | Acuerdo entre dos segmentaciones y entre dos lectores (solo investigación y educación). | sí | 2 | **compare_masks**, bland_altman |
 | `analysis` | Análisis preregistrado de H1 (ver docs/PREREGISTRO_H1.md, secciones 4-6). | sí | 4 | wilson_interval, find_t_star, spread_in_steps, add_predictors, success_by_level, compare_predictors, t_star_table, ratio_spread, add_vq_predictors, fit_frozen_logit, predict_frozen, logloss, calibration_error, x_at_probability, tristate_all, status_label, auc_score, fit_logit_multi, predict_logit_multi |
 | `anatomy` | Catálogo anatómico jerárquico (Mandato V6.0 §5): organismo → región → sistema → órgano → subestructura. | no | 2 | Structure, AnatomyError, validate_catalog, lineage, observation |
 | `atlas` | Atlas de estadios de Carnegie del desarrollo embrionario humano. | no | 2 | Stage, embryonic_to_clinical_days, clinical_ga_days, stages_for_age, stages_for_length, voxels_across |
@@ -30,7 +30,7 @@
 | `coverage` | Matriz de cobertura biológica (Mandato V6.0 §4.3 y §15.3): qué hay, qué está a medias y qué no tiene datos. | no | 1 | Row, validate, markdown |
 | `dating` | Datación por longitud cráneo-rabadilla (CRL) con presupuesto de incertidumbre de medida. | no | 4 | in_formula_range, ga_days_intergrowth, sd_ga_days_intergrowth, ga_days_robinson, dga_dcrl, weeks_days, prob_within, certify_dating, certify_side |
 | `deidentify` | Anonimización local de imágenes (fotos o capturas de ecografía) antes de cualquier análisis. | no | 1 | load_pixels, to_pixel_box, redact, save_clean, check_clean, preview, anonymize |
-| `demo_runs` | Ejecuciones reales del motor sobre muestras de demostración autorizadas, con un registro trazable por ejecución. | sí | 3 | sha256_file, code_versions, **run**, **morphometry_2d**, roi_box, certificate_report, run_2d_hc18, central_slices, slice_stack, **surface_mesh**, run_3d_volume, stage_days, run_stage_series, **run_scale** |
+| `demo_runs` | Ejecuciones reales del motor sobre muestras de demostración autorizadas, con un registro trazable por ejecución. | sí | 4 | sha256_file, code_versions, **run**, **morphometry_2d**, roi_box, certificate_report, run_2d_hc18, central_slices, slice_stack, **surface_mesh**, run_3d_volume, stage_days, run_stage_series, **run_scale** |
 | `domain` | Guardia de dominio (v0.4): el certificado debe saber cuándo no sabe. | sí | 3 | domain_observables, fit_envelopes, in_domain, in_domain_column |
 | `experiment` | Barrido factorial de H1: ¿t/h predice el error de V, S y topología? | sí | 9 | Condition, full_design, h6_design, h3_design, run_condition, run_sweep |
 | `formats` | Lectores NRRD (``.nrrd``, ``.nhdr``) y MetaImage (``.mha``, ``.mhd``) para volúmenes 3D (Mandato V6.0 §18). | sí | 2 | FormatError, header_nrrd, read_nrrd, header_meta, read_metaimage, is_supported, **load**, header |
@@ -59,7 +59,7 @@
 | `reference` | Estimadores de referencia independientes para verificar el motor 3D (tarea P1 del informe de progreso). | no | 3 | euler_cubical, crofton_weights, crofton_area, voxelize |
 | `samplesize` | Planificación de tamaño muestral para comparar volúmenes de órganos entre dos grupos (p. ej. mutantes frente a | no | 1 | log_sd, detectable_ratio, n_required |
 | `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | sí | 4 | **block_mean**, pyramid_levels, scale_observables, mask_scale_profile |
-| `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | sí | 6 | working_image_and_threshold, clean_report, **segment** |
+| `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | sí | 7 | working_image_and_threshold, clean_report, **segment** |
 | `series` | Series temporales con identidad del espécimen: la base de datos del motor 4D (x, y, z, t). | sí | 1 | **SeriesError**, **Observation**, **TemporalSeries**, observed_structure, validate, **growth_rates** |
 | `topology` | Topología digital 3D con adyacencia explícita. | sí | 6 | Betti, betti_numbers |
 | `topomargin` | Margen de persistencia topológica (v0.4): ¿cuánto aguanta la topología medida? | sí | 1 | topological_margin, critical_sites, intensity_margin |
@@ -118,7 +118,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 6 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 7 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 

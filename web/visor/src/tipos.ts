@@ -78,6 +78,8 @@ export interface Especimen {
   etiquetas: Etiqueta[];
   recuperacion_etiquetas?: { regla: string; fraccion_mezclados: number; referencia: string };
   landmarks: Landmarks | null;
+  /** Solo donde hay una segmentación manual adecuada como referencia para el umbral automático (laboratorio 3). */
+  comparacion_umbral?: { referencia: number[]; nombre: string; nota: string };
   licencia: string;
   atribucion: string;
   doi: string;

@@ -32,7 +32,7 @@ import numpy as np
 from . import demo_runs
 
 # Módulos que el navegador necesita (cierre de importaciones de este archivo; tests/test_weblab.py lo comprueba).
-BROWSER_MODULES = ("__init__", "analysis", "budget", "certificate", "certsweep", "demo_runs", "domain", "experiment",
+BROWSER_MODULES = ("__init__", "agreement", "analysis", "budget", "certificate", "certsweep", "demo_runs", "domain", "experiment",
                    "formats", "imaging", "measure", "phantoms", "provenance", "scaleaxis", "segment", "series", "topology",
                    "topomargin", "traj4d", "twod", "weblab")
 BROWSER_DATA = ("frozen/h9_frozen.json",)
@@ -297,6 +297,89 @@ def op_2d_slice(p: dict, data: bytes, filename=None):
     return rec, {}
 
 
+COMPARE_SEGMENTERS = ("otsu", "smoothed_otsu")   # los preregistrados de H1 que no conocen el contraste (global sí)
+
+
+def _strip(data: bytes, what: str) -> np.ndarray:
+    from PIL import Image
+
+    try:
+        a = np.asarray(Image.open(io.BytesIO(data)))
+    except Exception as e:  # noqa: BLE001
+        raise InputError(f"la tira de {what} no es un PNG legible: {e}") from None
+    if a.ndim != 2 or a.dtype != np.uint8:
+        raise InputError(f"la tira de {what} debe ser un PNG de un canal de 8 bits")
+    return a
+
+
+def op_2d_compare(p: dict, data: bytes, filename=None):
+    """Laboratorio 3 del visor: umbral automático del motor frente a la segmentación manual publicada, en un corte.
+
+    ``data`` son las dos tiras publicadas una tras otra (imagen y etiquetas; ``bytes_imagen`` dice dónde se corta), y
+    cada una se comprueba contra su SHA-256. Solo se compara con una referencia **manual** publicada con el conjunto:
+    una etiqueta propagada desde un atlas no es una referencia adecuada. El segmentador es uno de los preregistrados
+    (``segment.segment``) aplicado al derivado de 8 bits con ventana, no a las intensidades originales; las métricas
+    son las de ``agreement.compare_masks`` con la máscara manual como referencia.
+    """
+    if not data:
+        raise InputError("faltan las tiras de imagen y de etiquetas")
+    n = int(p.get("bytes_imagen", -1))
+    if not 0 < n < len(data):
+        raise InputError("bytes_imagen no separa las dos tiras")
+    raw_img, raw_lab = data[:n], data[n:]
+    if _sha(raw_img) != str(p.get("sha256_imagen", "")):
+        raise InputError("la tira de imagen no coincide con la huella SHA-256 de la ficha")
+    if _sha(raw_lab) != str(p.get("sha256_tira", "")):
+        raise InputError("la tira de etiquetas no coincide con la huella SHA-256 de la ficha")
+    if p.get("origen_etiqueta") != "manual":
+        raise InputError("solo se compara con una segmentación manual publicada con el conjunto; esta etiqueta es "
+                         f"«{p.get('origen_etiqueta')}» y no es una referencia adecuada")
+    seg = p.get("segmentador", "otsu")
+    if seg not in COMPARE_SEGMENTERS:
+        raise InputError(f"segmentador fuera de {COMPARE_SEGMENTERS}")
+    py, px = _pos(p, "pixel_mm_filas", "el espaciado de las filas"), _pos(p, "pixel_mm_columnas", "el de las columnas")
+    if not math.isclose(py, px, rel_tol=1e-6):
+        raise InputError("píxel no cuadrado: las distancias de superficie se calculan aquí con píxel isótropo")
+    img, lab = _strip(raw_img, "imagen"), _strip(raw_lab, "etiquetas")
+    if img.shape != lab.shape:
+        raise InputError(f"las tiras tienen formas distintas: {img.shape} y {lab.shape}")
+    h, w, row0 = int(p.get("alto", 0)), int(p.get("ancho", 0)), int(p.get("fila0", -1))
+    if w != img.shape[1] or h <= 0 or row0 < 0 or row0 + h > img.shape[0] or row0 % h:
+        raise InputError("el corte pedido no está dentro de la tira")
+    ref_values = sorted({int(v) for v in p.get("referencia", [])})
+    if not ref_values or not all(1 <= v <= 255 for v in ref_values):
+        raise InputError("la referencia debe ser una lista de etiquetas entre 1 y 255")
+    cut, cut_lab = img[row0:row0 + h], lab[row0:row0 + h]
+    ref = np.isin(cut_lab, ref_values)
+    if not ref.any():
+        raise InputError("la referencia está vacía en este corte")
+    from .agreement import compare_masks
+    from .segment import segment
+
+    inputs = {"origen": ORIGINS["manual"], "especimen": str(p.get("especimen", "")), "eje": int(p.get("eje", -1)),
+              "indice_original": int(p.get("indice_original", -1)), "referencia": ref_values,
+              "sha256_imagen": _sha(raw_img), "sha256": _sha(raw_lab), "sha256_pixeles": _sha(np.stack([img, lab])),
+              "sha256_corte": _sha(np.stack([cut, cut_lab])), "forma_px": [h, w], "pixel_mm": px}
+    params = {"segmentador": f"segment.segment({seg!r}) sobre el derivado de 8 bits / 255",
+              "metricas": "agreement.compare_masks (b = referencia manual)",
+              "alcance": ("Acuerdo de un umbral automático con la segmentación manual en un corte 2D. El umbral no es "
+                          "un modelo entrenado ni una anotación; no es una medida anatómica validada")}
+    view = {}
+
+    def go():
+        auto = segment(seg, cut.astype(np.float64) / 255.0, (px, px))
+        m = compare_masks(auto, ref, spacing=(px, px))
+        tp = int(np.logical_and(auto, ref).sum())
+        view["automatica"] = _u8(auto, 0, 1)
+        return {"metricas": m, "pixeles": {"coinciden": tp, "solo_automatica": int(auto.sum()) - tp,
+                                           "solo_referencia": int(ref.sum()) - tp},
+                "unidades": {"size_a": "mm²", "size_b": "mm²", "hd95_pooled": "mm", "hd95_max": "mm", "assd": "mm",
+                             "msd_mean_of_means": "mm", "dice": "1", "iou": "1", "size_diff_rel": "1"}}, {}
+
+    rec, _ = demo_runs.run("weblab.2d.comparar", inputs, params, ("agreement", "segment", "measure", "weblab"), go)
+    return rec, view
+
+
 def op_3d_phantom(p: dict, data=None, filename=None):
     """Fantoma 3D → imagen → segmentador → ``measure.measure_mask`` y errores frente a la verdad."""
     from .measure import measure_mask, relative_errors
@@ -483,7 +566,7 @@ def op_4d_staging(p: dict, data=None, filename=None):
 
 
 OPS = {
-    "2d.fantoma": op_2d_phantom, "2d.mascara": op_2d_mask, "2d.corte": op_2d_slice,
+    "2d.fantoma": op_2d_phantom, "2d.mascara": op_2d_mask, "2d.corte": op_2d_slice, "2d.comparar": op_2d_compare,
     "3d.fantoma": op_3d_phantom, "3d.mascara": op_3d_mask,
     "cert.fantoma": op_cert_phantom, "cert.volumen": op_cert_volume,
     "4d.serie": op_4d_series, "4d.estadificacion": op_4d_staging,
@@ -491,7 +574,7 @@ OPS = {
 }
 
 # Operaciones que usa el visor de bioimágenes (web/visor) y no el laboratorio: entran en la paridad igual que las demás.
-VIEWER_OPS = frozenset({"2d.corte"})
+VIEWER_OPS = frozenset({"2d.corte", "2d.comparar"})
 
 
 def execute(op: str, params: dict | str | None = None, data: bytes | None = None, filename: str | None = None) -> dict:
@@ -630,6 +713,17 @@ def _case_bytes(kind: str) -> tuple[bytes, str]:
         buf = io.BytesIO()
         Image.fromarray(np.concatenate([a, b])).save(buf, "PNG")
         return buf.getvalue(), "tira_etiquetas.png"
+    if kind == "png_imagen_y_etiquetas":
+        # La tira de etiquetas de arriba y una imagen sintética de 8 bits con su ruido: cuerpo claro sobre fondo
+        # oscuro. Es material de prueba de la paridad, no una ecografía.
+        from PIL import Image
+        lab_bytes, _ = _case_bytes("png_tira_etiquetas")
+        lab = np.asarray(Image.open(io.BytesIO(lab_bytes)))
+        rng = np.random.default_rng(11)
+        img = np.clip(60 + 120 * (lab > 0) + rng.normal(0, 25, lab.shape), 0, 255).astype(np.uint8)
+        buf = io.BytesIO()
+        Image.fromarray(img).save(buf, "PNG")
+        return buf.getvalue() + lab_bytes, f"imagen_y_etiquetas.{len(buf.getvalue())}"
     raise ValueError(kind)
 
 
@@ -654,6 +748,10 @@ PARITY_CASES = (
                   "ancho": 50, "fila0": 0, "etiqueta": 1, "sha256_tira": "auto"}, "png_tira_etiquetas"),
     ("2d.corte", {"pixel_mm_filas": 0.05, "pixel_mm_columnas": 0.05, "origen_etiqueta": "propagada", "alto": 60,
                   "ancho": 50, "fila0": 60, "etiqueta": 2, "sha256_tira": "auto"}, "png_tira_etiquetas"),
+    # Laboratorio 3 del visor: umbral automático frente a la referencia manual.
+    ("2d.comparar", {"pixel_mm_filas": 0.05, "pixel_mm_columnas": 0.05, "origen_etiqueta": "manual", "alto": 60,
+                     "ancho": 50, "fila0": 0, "referencia": [1], "segmentador": "smoothed_otsu", "sha256_tira": "auto"},
+     "png_imagen_y_etiquetas"),
 )
 
 
@@ -662,7 +760,11 @@ def parity_run() -> dict:
     out = {"entorno": environment(), "casos": []}
     for i, (op, params, kind) in enumerate(PARITY_CASES):
         data, fn = _case_bytes(kind) if kind else (None, None)
-        if params.get("sha256_tira") == "auto":          # la huella de la tira se calcula, no se escribe a mano
+        if kind == "png_imagen_y_etiquetas":            # dos tiras seguidas: el nombre dice dónde se cortan
+            k = int(fn.rsplit(".", 1)[1])
+            params = {**params, "bytes_imagen": k, "sha256_imagen": _sha(data[:k]), "sha256_tira": _sha(data[k:])}
+            fn = None
+        elif params.get("sha256_tira") == "auto":          # la huella de la tira se calcula, no se escribe a mano
             params = {**params, "sha256_tira": _sha(data)}
         rec = execute(op, params, data, fn)["record"]
         inp = rec.get("input") or {}

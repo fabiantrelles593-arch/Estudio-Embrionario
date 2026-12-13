@@ -9,6 +9,11 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Laboratorio de segmentación en el visor (13 dic 2026)
+- «Comparar con un umbral automático»: un segmentador preregistrado del motor frente a la segmentación manual de
+  Qiu 2021, con Dice, IoU, HD95, ASSD y la capa de diferencias. Solo donde la referencia es manual y hay imagen.
+- `scripts/verificar_despliegue.py` comprueba también los bytes del motor tal como los recibe el navegador.
+
 ### Fase 8 — Publicación (13 dic 2026)
 - Manuales de instalación, de usuario y técnico, y política de datos, en `docs/plataforma/`.
 - `scripts/verificar_despliegue.py`: comprobación previa a cada despliegue.

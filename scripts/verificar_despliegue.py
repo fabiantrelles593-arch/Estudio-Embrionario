@@ -126,6 +126,18 @@ def check(site: Path, complete: bool = False) -> dict:
                                              complete, fails)
 
     # 5. paridad del motor en el navegador
+    # 5b. el worker compara los bytes servidos, tal cual, con la huella del manifiesto: un CRLF la rompe
+    pm = site / "engine" / "manifest.json"
+    if pm.exists():
+        raw_bad = []
+        for rel, info in json.loads(pm.read_text(encoding="utf-8"))["archivos"].items():
+            f = site / "engine" / "geovida" / rel
+            data = f.read_bytes() if f.exists() else b""
+            if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != info["git_blob_sha"]:
+                raw_bad.append(rel)
+        if raw_bad:
+            fails.append(f"engine/: el navegador rechazaría {raw_bad} (bytes distintos de la huella; ¿finales CRLF?)")
+
     pp = site / "engine" / "paridad.json"
     if pp.exists():
         casos = json.loads(pp.read_text(encoding="utf-8"))["casos"]

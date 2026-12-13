@@ -6,7 +6,7 @@
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
-| `agreement` | Acuerdo entre dos segmentaciones y entre dos lectores (solo investigación y educación). | ver docstring | ver docstring | `test_agreement.py` | — | Implementado y probado |
+| `agreement` | Acuerdo entre dos segmentaciones y entre dos lectores (solo investigación y educación). | ver docstring | ver docstring | `test_agreement.py`, `test_laboratorio_segmentacion.py` | — | Implementado y probado |
 | `analysis` | Análisis preregistrado de H1 (ver docs/PREREGISTRO_H1.md, secciones 4-6). | ver docstring | ver docstring | `test_analysis.py`, `test_budget.py`, `test_logit_multi.py` (+1) | — | Implementado y probado |
 | `anatomy` | Catálogo anatómico jerárquico (Mandato V6.0 §5): organismo → región → sistema → órgano → subestructura. | ver docstring | ver docstring | `test_komp2.py`, `test_ontology_anatomy_coverage.py` | — | Implementado y probado |
 | `atlas` | Atlas de estadios de Carnegie del desarrollo embrionario humano. | ver docstring | ver docstring | `test_atlas.py`, `test_atlas_doc.py` | — | Implementado y probado |
@@ -26,7 +26,7 @@
 | `coverage` | Matriz de cobertura biológica (Mandato V6.0 §4.3 y §15.3): qué hay, qué está a medias y qué no tiene datos. | ver docstring | ver docstring | `test_ontology_anatomy_coverage.py` | — | Implementado y probado |
 | `dating` | Datación por longitud cráneo-rabadilla (CRL) con presupuesto de incertidumbre de medida. | ver docstring | ver docstring | `test_dating.py`, `test_h13.py`, `test_prototype_core.py` (+1) | — | Implementado y probado |
 | `deidentify` | Anonimización local de imágenes (fotos o capturas de ecografía) antes de cualquier análisis. | ver docstring | ver docstring | `test_deidentify.py` | — | Implementado y probado |
-| `demo_runs` | Ejecuciones reales del motor sobre muestras de demostración autorizadas, con un registro trazable por ejecución. | muestras HC18 y Qiu 2021 | registros de ejecución trazables | `test_api.py`, `test_demo_runs.py`, `test_weblab_corte.py` | `docs/AUDITORIA_V5_2026-12-01.md` | Exploratorio |
+| `demo_runs` | Ejecuciones reales del motor sobre muestras de demostración autorizadas, con un registro trazable por ejecución. | muestras HC18 y Qiu 2021 | registros de ejecución trazables | `test_api.py`, `test_demo_runs.py`, `test_laboratorio_segmentacion.py` (+1) | `docs/AUDITORIA_V5_2026-12-01.md` | Exploratorio |
 | `domain` | Guardia de dominio (v0.4): el certificado debe saber cuándo no sabe. | índices de imagen | dentro / fuera de dominio | `test_domain.py`, `test_h25.py`, `test_h9.py` | `docs/RESULTADOS_V04.md` | Validado con datos sintéticos |
 | `experiment` | Barrido factorial de H1: ¿t/h predice el error de V, S y topología? | ver docstring | ver docstring | `test_budget.py`, `test_certsweep.py`, `test_experiment.py` (+6) | — | Implementado y probado |
 | `fi1s` | FI-1s (docs/prenatal/PREREGISTRO_FOTO_IMPRESION_SINTETICA.md): hojas sintéticas y análisis de FI-1 sin datos humanos. | ver docstring | ver docstring | `test_fi1s.py` | — | Implementado y probado |
@@ -90,7 +90,7 @@
 | `reference` | Estimadores de referencia independientes para verificar el motor 3D (tarea P1 del informe de progreso). | máscara | estimadores de referencia | `test_compare_sitk.py`, `test_h21.py`, `test_reference.py` | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
 | `samplesize` | Planificación de tamaño muestral para comparar volúmenes de órganos entre dos grupos (p. ej. mutantes frente a | CV de controles, n por grupo | cambio de volumen detectable, n necesario | `test_samplesize.py` | `docs/trace/RESULTADOS_PERFILES_MUSMORPH.md` | Validado con datos sintéticos |
 | `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | imagen o máscara + vóxel | deriva y Betti por escala | `test_h33.py`, `test_komp2.py`, `test_mask_scale_profile.py` (+1) | `docs/RESULTADOS_V04.md` | Validado con datos sintéticos |
-| `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | ver docstring | ver docstring | `test_budget.py`, `test_domain.py`, `test_h18.py` (+3) | — | Implementado y probado |
+| `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | ver docstring | ver docstring | `test_budget.py`, `test_domain.py`, `test_h18.py` (+4) | — | Implementado y probado |
 | `series` | Series temporales con identidad del espécimen: la base de datos del motor 4D (x, y, z, t). | ver docstring | ver docstring | `test_series.py` | — | Implementado y probado |
 | `topology` | Topología digital 3D con adyacencia explícita. | máscara 3D | β0, β1, β2, χ | `test_h21.py`, `test_phantoms.py`, `test_phantoms_v04.py` (+3) | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
 | `topomargin` | Margen de persistencia topológica (v0.4): ¿cuánto aguanta la topología medida? | máscara | margen topológico | `test_topomargin.py` | `docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md` | Contrastado con referencia independiente |
@@ -102,4 +102,4 @@
 | `twod` | Módulo 2D (v0.2): fantomas planos con verdad exacta, imagen tipo ecografía | imagen 2D + píxel | máscara, área, perímetro, HC, Betti | `test_certsweep.py`, `test_h7.py`, `test_real2d.py` (+2) | `docs/RESULTADOS_V02.md` | Validado con datos sintéticos |
 | `variables` | Diccionario de variables del motor (fase 2 de la hoja de ruta, auditoría v4 §9): definición, unidades, supuestos, | ver docstring | ver docstring | `test_variables.py` | — | Implementado y probado |
 | `vent_signals` | Señales de fiabilidad candidatas para la medida de volumen de los ventrículos | filas de H25 (ventrículos) | 8 señales, AURC con IC por embrión, suelo de discretización | `test_vent_signals.py` | `docs/trace/RESULTADOS_SENALES_VENTRICULOS.md` | Evaluado con datos biológicos |
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | ver docstring | ver docstring | `test_api_v1.py`, `test_estadios.py`, `test_portal_e2e.py` (+3) | — | Implementado y probado |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | ver docstring | ver docstring | `test_api_v1.py`, `test_estadios.py`, `test_laboratorio_segmentacion.py` (+4) | — | Implementado y probado |

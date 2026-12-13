@@ -192,6 +192,14 @@ def qiu_specimens(data: Path, out: Path) -> list[dict]:
                 {"valor": 2, "nombre": "Ventrículos cerebrales (BV)", "origen": "manual",
                  "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo"}],
             "landmarks": None, **QIU_LICENSE,
+            # Laboratorio 3 del visor: el umbral automático busca tejido claro, así que solo se compara con el cuerpo.
+            # En la tira los ventrículos tapan al cuerpo: la referencia es la unión de las dos etiquetas.
+            "comparacion_umbral": {
+                "referencia": [1, 2], "nombre": "Cuerpo (BODY ∪ BV)",
+                "nota": ("Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del "
+                         f"cuerpo; {int(((bv > 0.5) & ~(body > 0.5)).sum())} vóxeles de BV quedan fuera de BODY en el "
+                         "original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido "
+                         "claro no los busca.")},
             "derivados": derivatives(out, sid, to_uint8(arr, lo, hi), labels, 1)})
         print(f"  {sid}: {arr.shape}", flush=True)
     return recs

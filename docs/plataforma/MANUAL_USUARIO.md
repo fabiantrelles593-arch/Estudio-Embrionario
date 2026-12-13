@@ -41,6 +41,10 @@ selección de embriones, y ninguna de sus cifras es una medida clínica.
 3. Ajuste la opacidad de las etiquetas, el zoom y, si el conjunto declara su vóxel, use la regla.
 4. «Medir con el motor» mide la etiqueta elegida en ese corte con el motor de Python. El resultado dice que es una
    medida del motor sobre una segmentación del conjunto, no una anotación experta.
+5. «Comparar con un umbral automático» (laboratorio de segmentación) aplica al corte uno de los segmentadores
+   preregistrados del motor, Otsu u Otsu tras suavizado gaussiano, y lo compara con la segmentación manual del
+   conjunto: Dice, IoU, HD95, ASSD, las dos áreas y el recuento de píxeles. «Ver diferencias» colorea el corte:
+   verde donde coinciden, naranja lo que solo marcó el umbral y azul lo que solo marcó la referencia manual.
 
 Lo que conviene saber:
 
@@ -52,6 +56,13 @@ Lo que conviene saber:
 - El atlas LAMA es un promedio de población, no un embrión concreto, y su archivo no declara el vóxel: el visor no da
   distancias en mm ni lo mide.
 - H36 (*Tribolium*) aparece como lista de embriones sin imágenes, porque el estudio no usó imágenes.
+- La comparación con un umbral solo está en Qiu 2021, el único conjunto con imagen y segmentación manual. La
+  referencia es el cuerpo con los ventrículos incluidos. Los ventrículos solos no se comparan: son líquido oscuro y
+  un umbral de tejido claro no los busca. MusMorph no se compara porque sus etiquetas se propagaron desde un atlas,
+  y Matula y LAMA porque no tienen imagen. El visor dice el motivo en cada caso.
+- Un acuerdo bajo con la referencia no es un fallo que haya que ocultar: muestra lo que un umbral global hace en una
+  ecografía, donde la pared del útero también es clara. El umbral se aplica a la imagen de 8 bits con ventana, no a
+  las intensidades originales.
 
 ## 4. Laboratorio
 

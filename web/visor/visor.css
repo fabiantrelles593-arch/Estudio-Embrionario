@@ -78,3 +78,6 @@
 .es-mal { color: var(--bad); }
 .es-registros { display: grid; gap: .4rem; }
 .es-tabla td.es-tejido { font-family: inherit; min-width: 10rem; }
+.bv-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.bv-sw { display: inline-block; width: .9em; height: .9em; border-radius: 2px; border: 1px solid var(--line); }
+.bv-sw-c { background: rgb(70, 190, 110); } .bv-sw-a { background: rgb(245, 160, 40); } .bv-sw-r { background: rgb(80, 150, 255); }

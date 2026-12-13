@@ -3,7 +3,7 @@
  "nota": "Generado por scripts/activos_registro.py. Las páginas HTML y assets/geodata.js se comprueban con check() en cada construcción.",
  "resumen": {
   "Figura": 30,
-  "Código del motor": 22,
+  "Código del motor": 23,
   "Modelo 3D de terceros": 6,
   "Modelo 3D conceptual": 6,
   "Biblioteca externa": 1,
@@ -405,6 +405,18 @@
    "bytes": 62
   },
   {
+   "id": "motor:agreement.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/agreement.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/agreement.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "c1c30fa99e6013367c0d06a58726cde9694694021307d5d21d02dc39aabf0b95",
+   "git_blob_sha": "def885587e592c414c4296af346a47926237a286",
+   "bytes": 5269
+  },
+  {
    "id": "motor:analysis.py",
    "clase": "Código del motor",
    "ruta": "engine/geovida/analysis.py",
@@ -640,9 +652,9 @@
    "origen": "src/geovida/weblab.py",
    "licencia": "MIT (repositorio GEOVIDA)",
    "usado_en": "laboratorio",
-   "sha256": "0b6cf1bfffbfee36b31614868e9c3b1fba6d8be11bce21cde3e63484f8cbd200",
-   "git_blob_sha": "53dc96faf1ce9ef5361fc2b18fddbf0cfbe90c5b",
-   "bytes": 36738
+   "sha256": "444aeb8a1e49da0d9882a767d7d28decaf988d000e3135bb5c7773c504f17cbd",
+   "git_blob_sha": "d195b33e3fa817254859dbdc7443ab69d84c8281",
+   "bytes": 43168
   },
   {
    "id": "motor:frozen/h9_frozen.json",

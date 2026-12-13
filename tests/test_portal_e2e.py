@@ -351,6 +351,28 @@ def test_viewer_names_the_failure_and_keeps_the_card_when_a_strip_is_bad(site, b
     assert errors == [], errors
     ctx.close()
 
+def test_viewer_offers_the_threshold_comparison_only_with_a_manual_reference(site, browser):
+    """Laboratorio 3: en Qiu (imagen + segmentación manual) el botón queda listo y nombra la referencia. Con
+    ``GEOVIDA_E2E_PYODIDE=1`` además compara de verdad con el motor y dibuja las métricas."""
+    base, _ = site
+    ctx, page, esp, errors = _viewer_with_test_strip(browser, base)
+    assert esp["comparacion_umbral"]["referencia"] == [1, 2]
+    page.wait_for_function("document.querySelector('#bv-comp-estado').textContent.includes('Referencia')", timeout=15000)
+    assert "Cuerpo (BODY ∪ BV)" in page.locator("#bv-comp-estado").inner_text()
+    boton = page.locator("#bv-comp-t + p + .bv-barra .bv-medir-b")
+    assert boton.is_enabled() and page.locator("#bv-seg option").count() == 2
+    if PYODIDE:
+        page.locator(".bv-lienzo").focus()
+        page.keyboard.press("ArrowDown")                       # corte 3 de 4: tiene la etiqueta del cuerpo
+        boton.click()
+        page.wait_for_function("document.querySelector('#bv-comp-t').parentElement.querySelector('table')",
+                               timeout=240000)
+        tabla = page.locator("#bv-comp-t ~ .bv-res table").inner_text()
+        assert "Dice" in tabla and "HD95" in tabla and "ASSD" in tabla
+    assert errors == [], errors
+    ctx.close()
+
+
 def test_stage_comparison_lists_seven_stages_with_caveats_and_a_declared_state(site, browser):
     """La comparación entre estadios muestra los siete embriones, sus avisos y la fuente. Sin las máscaras engrosadas
     en la construcción (CI), desactiva la medida y lo declara; con ellas, el botón queda listo."""

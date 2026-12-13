@@ -45,6 +45,9 @@ interface Tira {
   /** Bytes de la tira de etiquetas tal como se descargó y verificó: es lo que recibe el motor. */
   bytesEtiquetas: ArrayBuffer;
   derEtiquetas: Derivado;
+  /** Bytes verificados de la tira de imagen (null si no hay imagen): el laboratorio 3 los pasa al motor. */
+  bytesImagen: ArrayBuffer | null;
+  derImagen: Derivado | null;
   ancho: number;
   alto: number;
   der: Derivado;
@@ -64,7 +67,12 @@ interface Estado {
   puntos: [number, number][];
   tira: Tira | null;
   cache: Map<string, Promise<Tira>>;
+  /** Máscara automática del último cálculo del laboratorio 3, ligada a su corte. */
+  dif: { clave: string; auto: Uint8Array; referencia: number[] } | null;
 }
+
+// Colores de la capa de diferencias del laboratorio 3; los mismos en visor.css (.bv-sw-c, -a, -r) para la leyenda.
+const DIF = { coinciden: [70, 190, 110], auto: [245, 160, 40], ref: [80, 150, 255] } as const;
 
 class ErrorVisor extends Error {
   constructor(public codigo: string, mensaje: string) {
@@ -116,7 +124,8 @@ async function cargarTira(base: string, esp: Especimen, eje: Eje): Promise<Tira>
   const etiquetas = new Uint8Array(lab.width * lab.height);
   for (let i = 0; i < etiquetas.length; i++) etiquetas[i] = rgba[i * 4];
   const d = di ?? dl;
-  return { imagen, etiquetas, bytesEtiquetas: bl, derEtiquetas: dl, ancho: d.ancho_corte, alto: d.alto_corte, der: d };
+  return { imagen, etiquetas, bytesEtiquetas: bl, derEtiquetas: dl, bytesImagen: bi, derImagen: di, ancho: d.ancho_corte,
+    alto: d.alto_corte, der: d };
 }
 
 export function montar(raiz: HTMLElement): void {
@@ -139,7 +148,7 @@ export function montar(raiz: HTMLElement): void {
 function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
   incluidos = cat.construccion?.derivados_incluidos ?? null;
   const st: Estado = {
-    cat, base, esp: null, eje: 0, corte: 0, opacidad: 0.45, zoom: 1, pan: [0, 0], verLm: true, regla: false,
+    cat, base, esp: null, eje: 0, corte: 0, opacidad: 0.45, zoom: 1, pan: [0, 0], verLm: true, regla: false, dif: null,
     puntos: [], tira: null, cache: new Map(),
   };
 
@@ -225,11 +234,33 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
       "demo_runs.morphometry_2d) en este navegador, con Pyodide, sobre la tira de etiquetas verificada. La primera vez " +
       "descarga unos 47 MiB. Es la medida de una etiqueta en un corte 2D: no es un volumen ni una medida anatómica validada."),
     el("div", { class: "bv-barra" }, el("label", { for: "bv-etq" }, "Etiqueta ", selEtq), bMedir), estMotor, res);
+  // ── laboratorio 3: umbral automático frente a la segmentación manual ──
+  const selSeg = el("select", { id: "bv-seg" },
+    el("option", { value: "otsu" }, "Otsu"), el("option", { value: "smoothed_otsu" }, "Otsu tras suavizado gaussiano"));
+  const bComparar = el("button", { type: "button", class: "bv-medir-b" }, "Comparar");
+  const cDif = el("input", { type: "checkbox", id: "bv-dif", checked: "" }) as HTMLInputElement;
+  const estComp = el("p", { class: "bv-estado", role: "status", id: "bv-comp-estado" });
+  const resComp = el("div", { class: "bv-res", "aria-live": "polite" });
+  const leyenda = el("p", { class: "bv-nota bv-leyenda" },
+    el("span", { class: "bv-sw bv-sw-c" }), " coinciden · ",
+    el("span", { class: "bv-sw bv-sw-a" }), " solo el umbral · ",
+    el("span", { class: "bv-sw bv-sw-r" }), " solo la referencia manual");
+  const comparar = el("section", { class: "bv-medir", "aria-labelledby": "bv-comp-t" },
+    el("h2", { id: "bv-comp-t" }, "Comparar con un umbral automático"),
+    el("p", { class: "bv-nota" }, "Laboratorio de segmentación. El motor aplica un segmentador preregistrado " +
+      "(segment.segment) al corte de 8 bits publicado y lo compara con la segmentación manual del conjunto " +
+      "(agreement.compare_masks): Dice, IoU, HD95 y ASSD. Solo se ofrece donde hay una referencia manual adecuada. " +
+      "El umbral no es un modelo entrenado ni una anotación experta."),
+    el("div", { class: "bv-barra" }, el("label", { for: "bv-seg" }, "Segmentador ", selSeg), bComparar,
+      el("span", {}, cDif, el("label", { for: "bv-dif" }, " Ver diferencias"))),
+    estComp, resComp);
   const principal = el("div", { class: "bv-main" },
-    el("p", { class: "bv-aviso" }, cat.aviso), barra, escena, lectura, estado, medir,
+    el("p", { class: "bv-aviso" }, cat.aviso), barra, escena, lectura, estado, medir, comparar,
     el("h2", {}, "Ficha del espécimen"), ficha);
   const motor = new Motor(new URL("./motor.worker.js", import.meta.url).href, new URL("/engine/", location.href).href,
-    (msg) => { estMotor.className = "bv-estado"; estMotor.textContent = msg; });
+    (msg) => { estActivo.className = "bv-estado"; estActivo.textContent = msg; });
+  // Las etapas de carga del motor se escriben en el panel que lo pidió (medir o comparar).
+  let estActivo = estMotor;
   let claveEtq = "";
   function actualizarEtiquetas(): void {
     const t = st.tira;
@@ -253,6 +284,99 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
       estMotor.className = "bv-estado";
       estMotor.textContent = "Sin escala física declarada en el archivo: el motor no mide este conjunto.";
     } else if (estMotor.textContent?.startsWith("Sin escala")) estMotor.textContent = "";
+    actualizarComparar();
+  }
+  function actualizarComparar(): void {
+    const t = st.tira;
+    const e = st.esp;
+    const c = e?.comparacion_umbral;
+    const motivo = !e || !t ? ""
+      : !t.bytesImagen ? "Solo etiquetas: no hay imagen publicada que umbralizar, así que no hay nada que comparar."
+      : !c && e.etiquetas.some((x) => x.origen === "propagada") ? "Las etiquetas de este conjunto se propagaron desde " +
+        "un atlas por registro: no son una anotación experta de este espécimen ni una referencia adecuada para un umbral."
+      : !c ? "Este conjunto no tiene una segmentación manual adecuada como referencia para un umbral automático."
+      : !e.espaciado_vista_mm ? "Sin escala física declarada: las distancias de superficie no tendrían unidad." : "";
+    bComparar.disabled = !!motivo || !e || !t;
+    selSeg.disabled = bComparar.disabled;
+    if (motivo) { estComp.className = "bv-estado"; estComp.textContent = motivo; }
+    else if (c && !estComp.textContent?.startsWith("Calcul") && !resComp.childElementCount)
+      estComp.textContent = `Referencia: ${c.nombre}. ${c.nota}`;
+  }
+  const claveCorte = (): string => (st.esp && st.tira ? `${st.esp.id}:${st.eje}:${st.corte}` : "");
+  cDif.addEventListener("change", () => dibujar());
+  bComparar.addEventListener("click", () => {
+    const t = st.tira;
+    const e = st.esp;
+    const c = e?.comparacion_umbral;
+    if (!t || !e || !c || !t.bytesImagen || !t.derImagen || !e.espaciado_vista_mm) return;
+    const [ef, ec] = ejesDelPlano(st.eje);
+    const bi = new Uint8Array(t.bytesImagen);
+    const bl = new Uint8Array(t.bytesEtiquetas);
+    const datos = new Uint8Array(bi.length + bl.length);
+    datos.set(bi, 0);
+    datos.set(bl, bi.length);
+    const params = {
+      especimen: e.id, eje: st.eje, indice_original: t.der.indice_original[st.corte], origen_etiqueta: "manual",
+      referencia: c.referencia, segmentador: selSeg.value, alto: t.alto, ancho: t.ancho, fila0: st.corte * t.alto,
+      pixel_mm_filas: e.espaciado_vista_mm[ef], pixel_mm_columnas: e.espaciado_vista_mm[ec],
+      bytes_imagen: bi.length, sha256_imagen: t.derImagen.sha256, sha256_tira: t.derEtiquetas.sha256,
+    };
+    const clave = claveCorte();
+    const contexto = `${e.id} · eje ${st.eje} · índice ${params.indice_original} del original · ${selSeg.selectedOptions[0]?.textContent ?? ""}`;
+    bComparar.disabled = true;
+    estComp.className = "bv-estado";
+    estComp.textContent = "Calculando con el motor…";
+    estActivo = estComp;
+    motor.ejecutar("2d.comparar", params, datos.buffer)
+      .then((r) => {
+        estComp.textContent = `Calculado en ${Math.round(r.ms)} ms. Referencia: ${c.nombre}.`;
+        const v = r.view as { automatica?: { b64: string; h: number; w: number } };
+        if (r.record.status === "ok" && v.automatica) {
+          const bin = atob(v.automatica.b64);
+          const auto = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) auto[i] = bin.charCodeAt(i) ? 1 : 0;
+          st.dif = { clave, auto, referencia: c.referencia };
+        }
+        mostrarComparacion(r, contexto);
+        dibujar();
+      })
+      .catch((err: Error) => { estComp.className = "bv-estado bv-error"; estComp.textContent = `El motor no pudo comparar (motor_no_disponible): ${err.message}`; })
+      .finally(() => { bComparar.disabled = false; });
+  });
+  function mostrarComparacion(r: Registro & { ms: number }, contexto: string): void {
+    const rec = r.record;
+    if (rec.status !== "ok") {
+      resComp.replaceChildren(el("p", { class: "bv-estado bv-error" },
+        `Entrada rechazada por el motor (${rec.status}): ${(rec.errors ?? []).join("; ")}`));
+      return;
+    }
+    const out = rec.result as { metricas: Record<string, number | null>;
+      pixeles: { coinciden: number; solo_automatica: number; solo_referencia: number } };
+    const m = out.metricas;
+    const f = (x: number | null | undefined, d = 3): string => (typeof x === "number" && Number.isFinite(x) ? x.toFixed(d) : "— (máscara vacía)");
+    const filas: [string, string][] = [
+      ["Dice", f(m.dice)],
+      ["IoU (Jaccard)", f(m.iou)],
+      ["HD95, superficies juntas", `${f(m.hd95_pooled)} mm`],
+      ["HD95, el mayor de los dos sentidos", `${f(m.hd95_max)} mm`],
+      ["ASSD", `${f(m.assd)} mm`],
+      ["Área del umbral · de la referencia", `${f(m.size_a, 4)} · ${f(m.size_b, 4)} mm²`],
+      ["Diferencia relativa de área", typeof m.size_diff_rel === "number" ? `${(100 * m.size_diff_rel).toFixed(1)} %` : "—"],
+      ["Píxeles: coinciden · solo umbral · solo referencia",
+        `${out.pixeles.coinciden} · ${out.pixeles.solo_automatica} · ${out.pixeles.solo_referencia}`],
+    ];
+    const cod = Object.entries(rec.version ?? {}).map(([k, v]) => `${k} ${String(v).slice(0, 10)}`).join(" · ");
+    resComp.replaceChildren(
+      el("table", { class: "bv-tabla" },
+        el("caption", {}, `Acuerdo del umbral automático con la segmentación manual del conjunto (referencia). ${contexto}.`),
+        el("tbody", {}, ...filas.map(([k, v]) => el("tr", {}, el("th", { scope: "row" }, k), el("td", {}, v))))),
+      leyenda,
+      el("p", { class: "bv-nota" }, "Un corte no describe el volumen, y el umbral se aplica a la imagen con ventana de 8 " +
+        "bits, no a las intensidades originales. Convenciones de las métricas: docstring de geovida.agreement."),
+      el("p", { class: "bv-nota" }, rec.alcance ?? ""),
+      el("details", { class: "bv-det" }, el("summary", {}, `Registro ${rec.id ?? ""}`),
+        el("p", { class: "bv-nota" }, `Huellas de la entrada ${String(rec.input?.sha256_imagen ?? "").slice(0, 12)}… y ${String(rec.input?.sha256 ?? "").slice(0, 12)}… · código: ${cod}`),
+        el("pre", { class: "bv-json" }, JSON.stringify(rec, null, 1))));
   }
   bMedir.addEventListener("click", () => {
     const t = st.tira;
@@ -271,6 +395,7 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     bMedir.disabled = true;
     estMotor.className = "bv-estado";
     estMotor.textContent = "Cargando el motor…";
+    estActivo = estMotor;
     motor.ejecutar("2d.corte", params, t.bytesEtiquetas.slice(0))
       .then((r) => { estMotor.textContent = `Calculado en ${Math.round(r.ms)} ms.`; mostrarResultado(r, contexto, et?.origen ?? ""); })
       .catch((err: Error) => { estMotor.className = "bv-estado bv-error"; estMotor.textContent = `El motor no pudo medir (motor_no_disponible): ${err.message}`; })
@@ -443,8 +568,17 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
         const img = c2.createImageData(t.ancho, t.alto);
         const off = st.corte * t.alto * t.ancho;
         const a = Math.round(opacidad * 255);
+        const dif = st.dif && cDif.checked && st.dif.clave === claveCorte() ? st.dif : null;
         for (let i = 0; i < t.ancho * t.alto; i++) {
           const v = t.etiquetas[off + i];
+          if (dif) {
+            const enRef = dif.referencia.includes(v);
+            const enAuto = dif.auto[i] === 1;
+            if (!enRef && !enAuto) continue;
+            const [r, g, b] = enRef && enAuto ? DIF.coinciden : enAuto ? DIF.auto : DIF.ref;
+            img.data.set([r, g, b, a], i * 4);
+            continue;
+          }
           if (!v) continue;
           const [r, g, b] = colorEtiqueta(v);
           img.data.set([r, g, b, a], i * 4);

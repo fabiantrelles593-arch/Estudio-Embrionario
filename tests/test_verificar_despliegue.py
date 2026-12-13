@@ -81,6 +81,14 @@ def test_a_stale_viewer_module_is_caught(site):
     assert "assets/visor/visor.js no es el compilado en web/visor" in rep["fallos"]
 
 
+def test_an_engine_file_the_browser_would_refuse_is_caught(site):
+    """El worker hashea los bytes servidos tal cual: un CRLF cambia la huella aunque git la normalice."""
+    f = site / "engine/geovida/weblab.py"
+    f.write_bytes(f.read_bytes().replace(b"\n", b"\r\n"))
+    rep = vd.check(site)
+    assert any("el navegador rechazaría ['weblab.py']" in x for x in rep["fallos"]), rep["fallos"]
+
+
 def test_a_broken_parity_case_is_caught(site):
     p = site / "engine/paridad.json"
     par = json.loads(p.read_text(encoding="utf-8"))

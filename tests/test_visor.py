@@ -48,8 +48,16 @@ def test_the_module_is_typescript_with_a_pinned_compiler_and_strict_types():
 def test_the_viewer_does_not_compute_biology_in_javascript():
     """La regla da distancias con el espaciado de la ficha; el visor no reimplementa medidas del motor."""
     src = "\n".join(p.read_text(encoding="utf-8") for p in (VISOR / "src").glob("*.ts"))
+    # El laboratorio 3 nombra los segmentadores del motor en un desplegable; eso no los implementa. Se quitan esas
+    # dos opciones exactas y la regla sigue cazando cualquier otra mención (una función, un umbral calculado aquí).
+    opts = ('el("option", { value: "otsu" }, "Otsu")',
+            'el("option", { value: "smoothed_otsu" }, "Otsu tras suavizado gaussiano")')
+    assert all(src.count(o) == 1 for o in opts)
+    scan = src
+    for o in opts:
+        scan = scan.replace(o, "")
     for word in ("betti", "euler", "marching", "otsu", "threshold", "diagnos", "cribado"):
-        assert word not in src.lower(), word
+        assert word not in scan.lower(), word
     assert "no es una medida anatómica validada" in src
     assert "crypto.subtle.digest(\"SHA-256\"" in src
 

@@ -6,9 +6,10 @@
    "archivo": "src/geovida/agreement.py",
    "doc": "Acuerdo entre dos segmentaciones y entre dos lectores (solo investigación y educación).",
    "grupo": "general",
-   "en_el_navegador": false,
+   "en_el_navegador": true,
    "pruebas": [
-    "test_agreement.py"
+    "test_agreement.py",
+    "test_laboratorio_segmentacion.py"
    ],
    "elementos": [
     {
@@ -20,7 +21,7 @@
      ],
      "linea": 41,
      "doc": "Acuerdo de la máscara ``a`` (medida) con ``b`` (referencia). Ver las convenciones en el docstring del módulo.",
-     "web": false
+     "web": true
     },
     {
      "nombre": "bland_altman",
@@ -2195,6 +2196,7 @@
    "pruebas": [
     "test_api.py",
     "test_demo_runs.py",
+    "test_laboratorio_segmentacion.py",
     "test_weblab_corte.py"
    ],
    "elementos": [
@@ -9058,6 +9060,7 @@
     "test_budget.py",
     "test_domain.py",
     "test_h18.py",
+    "test_laboratorio_segmentacion.py",
     "test_scaleaxis.py",
     "test_segment.py",
     "test_topomargin.py"
@@ -10152,6 +10155,7 @@
    "pruebas": [
     "test_api_v1.py",
     "test_estadios.py",
+    "test_laboratorio_segmentacion.py",
     "test_portal_e2e.py",
     "test_validacion_fase7.py",
     "test_weblab.py",
@@ -10203,6 +10207,18 @@
      "web": true
     },
     {
+     "nombre": "op_2d_compare",
+     "tipo": "función",
+     "argumentos": [
+      "p",
+      "data",
+      "filename"
+     ],
+     "linea": 315,
+     "doc": "Laboratorio 3 del visor: umbral automático del motor frente a la segmentación manual publicada, en un corte.",
+     "web": true
+    },
+    {
      "nombre": "op_3d_phantom",
      "tipo": "función",
      "argumentos": [
@@ -10210,7 +10226,7 @@
       "data",
       "filename"
      ],
-     "linea": 300,
+     "linea": 383,
      "doc": "Fantoma 3D → imagen → segmentador → ``measure.measure_mask`` y errores frente a la verdad.",
      "web": true
     },
@@ -10222,7 +10238,7 @@
       "data",
       "filename"
      ],
-     "linea": 326,
+     "linea": 409,
      "doc": "Máscara 3D subida (``> 0`` o una etiqueta) → ``measure.measure_mask``.",
      "web": true
     },
@@ -10234,7 +10250,7 @@
       "data",
       "filename"
      ],
-     "linea": 377,
+     "linea": 460,
      "doc": "Certificado de fiabilidad (volumen, topología, dominio) sobre un fantoma renderizado.",
      "web": true
     },
@@ -10246,7 +10262,7 @@
       "data",
       "filename"
      ],
-     "linea": 385,
+     "linea": 468,
      "doc": "Certificado sobre un volumen de intensidades subido (el certificado no conoce la verdad).",
      "web": true
     },
@@ -10258,7 +10274,7 @@
       "data",
       "filename"
      ],
-     "linea": 393,
+     "linea": 476,
      "doc": "Eje de escala (ADR-007): la máscara medida a k = 1, 2, 4 con ``demo_runs.run_scale``.",
      "web": true
     },
@@ -10270,7 +10286,7 @@
       "data",
       "filename"
      ],
-     "linea": 415,
+     "linea": 498,
      "doc": "Serie temporal en CSV → ``series.validate`` y ``series.growth_rates`` (se niega si el tipo no cuadra).",
      "web": true
     },
@@ -10282,7 +10298,7 @@
       "data",
       "filename"
      ],
-     "linea": 456,
+     "linea": 539,
      "doc": "Banco 4D de H2 (pseudo-tiempo): cuánto sesga el error de estadificación la trayectoria media.",
      "web": true
     },
@@ -10295,7 +10311,7 @@
       "data",
       "filename"
      ],
-     "linea": 497,
+     "linea": 580,
      "doc": "Punto de entrada del navegador. Nunca lanza: un error de entrada o de cálculo vuelve en el registro.",
      "web": true
     },
@@ -10305,7 +10321,7 @@
      "argumentos": [
       "result"
      ],
-     "linea": 537,
+     "linea": 620,
      "doc": "Identificador del certificado: SHA-256 del resultado en forma canónica (claves ordenadas).",
      "web": true
     },
@@ -10316,7 +10332,7 @@
       "record",
       "data"
      ],
-     "linea": 543,
+     "linea": 626,
      "doc": "Comprueba un registro: (1) que el identificador del certificado corresponde a su resultado y (2) que repetir",
      "web": true
     },
@@ -10324,7 +10340,7 @@
      "nombre": "environment",
      "tipo": "función",
      "argumentos": [],
-     "linea": 578,
+     "linea": 661,
      "doc": "",
      "web": true
     },
@@ -10332,7 +10348,7 @@
      "nombre": "parity_run",
      "tipo": "función",
      "argumentos": [],
-     "linea": 660,
+     "linea": 758,
      "doc": "Ejecuta los casos de paridad y devuelve, por caso, la huella de la entrada, el estado y el resultado.",
      "web": true
     },
@@ -10343,7 +10359,7 @@
       "reference",
       "rel"
      ],
-     "linea": 675,
+     "linea": 777,
      "doc": "Repite los casos aquí y los compara con ``reference`` (la salida de ``parity_run`` en CPython).",
      "web": true
     }
@@ -10618,12 +10634,13 @@
  ],
  "resumen": {
   "modulos": 97,
-  "elementos_publicos": 809,
-  "modulos_en_el_navegador": 20,
-  "elementos_llamados_por_el_laboratorio_web": 41,
+  "elementos_publicos": 810,
+  "modulos_en_el_navegador": 21,
+  "elementos_llamados_por_el_laboratorio_web": 43,
   "modulos_sin_pruebas_que_los_importen": [],
   "pipelines": 66,
   "operaciones_web": [
+   "2d.comparar",
    "2d.corte",
    "2d.fantoma",
    "2d.mascara",

@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generado": "2026-12-12",
+ "generado": "2026-12-13",
  "generador": {
   "script": "scripts/build_bioimagen.py",
-  "blob": "4e53325892026b42cc4ec1bcf9fc05060c6421dc",
-  "commit": "392caf5"
+  "blob": "e4ec1b49e06ddf6003f38cd27aa133bf62aae00e",
+  "commit": "c32d20b"
  },
  "aviso": "Derivados de visualización de imágenes animales publicadas. Solo investigación; sin uso clínico. Los cortes no se interpolan y las etiquetas no se editan. Matula y LAMA son solo etiquetas: no se muestra ninguna imagen en su lugar.",
  "estados": {
@@ -224,6 +224,14 @@
    "licencia": "CC BY",
    "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
    "doi": "10.21227/drmd-xq36",
+   "comparacion_umbral": {
+    "referencia": [
+     1,
+     2
+    ],
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "nota": "Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del cuerpo; 1 vóxeles de BV quedan fuera de BODY en el original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido claro no los busca."
+   },
    "derivados": [
     {
      "archivo": "files/qiu2021-20170313_EN1_E10_E1a_reg_filt/eje0_imagen.png",
@@ -464,6 +472,14 @@
    "licencia": "CC BY",
    "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
    "doi": "10.21227/drmd-xq36",
+   "comparacion_umbral": {
+    "referencia": [
+     1,
+     2
+    ],
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "nota": "Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del cuerpo; 436 vóxeles de BV quedan fuera de BODY en el original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido claro no los busca."
+   },
    "derivados": [
     {
      "archivo": "files/qiu2021-20170314_En1_E11_E1a/eje0_imagen.png",
@@ -704,6 +720,14 @@
    "licencia": "CC BY",
    "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
    "doi": "10.21227/drmd-xq36",
+   "comparacion_umbral": {
+    "referencia": [
+     1,
+     2
+    ],
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "nota": "Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del cuerpo; 0 vóxeles de BV quedan fuera de BODY en el original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido claro no los busca."
+   },
    "derivados": [
     {
      "archivo": "files/qiu2021-20171212_En1_E11_E10a/eje0_imagen.png",
@@ -944,6 +968,14 @@
    "licencia": "CC BY",
    "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
    "doi": "10.21227/drmd-xq36",
+   "comparacion_umbral": {
+    "referencia": [
+     1,
+     2
+    ],
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "nota": "Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del cuerpo; 0 vóxeles de BV quedan fuera de BODY en el original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido claro no los busca."
+   },
    "derivados": [
     {
      "archivo": "files/qiu2021-20170206_En1_E12_E1b/eje0_imagen.png",
@@ -1184,6 +1216,14 @@
    "licencia": "CC BY",
    "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
    "doi": "10.21227/drmd-xq36",
+   "comparacion_umbral": {
+    "referencia": [
+     1,
+     2
+    ],
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "nota": "Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del cuerpo; 7 vóxeles de BV quedan fuera de BODY en el original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido claro no los busca."
+   },
    "derivados": [
     {
      "archivo": "files/qiu2021-20171122_En1_E12_Ext_E10a_reg/eje0_imagen.png",
@@ -1424,6 +1464,14 @@
    "licencia": "CC BY",
    "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
    "doi": "10.21227/drmd-xq36",
+   "comparacion_umbral": {
+    "referencia": [
+     1,
+     2
+    ],
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "nota": "Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del cuerpo; 0 vóxeles de BV quedan fuera de BODY en el original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido claro no los busca."
+   },
    "derivados": [
     {
      "archivo": "files/qiu2021-20170207_En1_E13_E2a/eje0_imagen.png",
@@ -1664,6 +1712,14 @@
    "licencia": "CC BY",
    "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
    "doi": "10.21227/drmd-xq36",
+   "comparacion_umbral": {
+    "referencia": [
+     1,
+     2
+    ],
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "nota": "Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del cuerpo; 0 vóxeles de BV quedan fuera de BODY en el original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido claro no los busca."
+   },
    "derivados": [
     {
      "archivo": "files/qiu2021-20170317_En1_E14_E1a/eje0_imagen.png",

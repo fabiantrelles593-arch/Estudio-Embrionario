@@ -35,6 +35,14 @@ qué hay en su lugar.
    Pyodide de `cdn.jsdelivr.net`, copia los archivos del motor de `/engine/` y compara su huella de git con la de
    `engine/manifest.json`; si alguna difiere, no ejecuta nada. Después llama a `weblab.execute("2d.corte", …)`,
    que devuelve un registro con la entrada, los parámetros, la huella del código y el resultado.
+6. **Comparación (laboratorio 3).** «Comparar con un umbral automático» envía las dos tiras verificadas, una tras
+   otra, a `weblab.execute("2d.comparar", …)`. El motor vuelve a comprobar las dos huellas, rechaza cualquier
+   referencia que no sea manual, aplica `segment.segment` y mide el acuerdo con `agreement.compare_masks`. Solo se
+   ofrece donde la ficha trae `comparacion_umbral` (Qiu 2021), que escribe `scripts/build_bioimagen.py`.
+
+El worker compara los bytes servidos tal cual con la huella del manifiesto. Un archivo del motor guardado con finales
+de línea CRLF tiene otra huella y el navegador no lo ejecuta; `scripts/verificar_despliegue.py` lo detecta antes de
+desplegar.
 
 El visor no calcula biología en JavaScript (`tests/test_visor.py`): solo dibuja y, con la regla, convierte píxeles en
 mm con el espaciado declarado.
