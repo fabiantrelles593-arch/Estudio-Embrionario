@@ -101,9 +101,39 @@ def test_the_catalogue_publishes_the_full_volume_only_for_qiu_with_both_manual_m
         assert [d["cortes"], d["alto_corte"], d["ancho_corte"]] == e["forma"]        # sin submuestrear ni recortar
         assert d["indice_original"] == list(range(e["forma"][0]))
         assert np.prod(e["forma"]) <= weblab.MAX_PROFILE_VOXELS
-        assert [s["bit"] for s in e["perfil_3d"]["estructuras"]] == [1, 2]
+        kept = [s["bit"] for s in e["perfil_3d"]["estructuras"]]
+        excluded = [s["id"] for s in e["perfil_3d"].get("excluidas", [])]
+        assert kept and set(kept) <= {1, 2} and len(kept) + len(excluded) == 2
     assert not any(d["tipo"] == "volumen_bits" for e in CATALOGUE["especimenes"] if not e.get("perfil_3d")
                    for d in e["derivados"])
+
+
+# Lo que rechazó scripts/audit_qiu_masks.py el 3 dic (results/maskqc, fuera de git): el cuerpo de E10, E11.5 y E12.5.
+REJECTED_BODY = {"E10", "E11.5", "E12.5"}
+
+
+def test_masks_rejected_by_the_header_check_are_shown_but_never_measured():
+    """ERRATA E34: la ficha marca las máscaras cuya cabecera no coincide con la imagen; siguen en el visor (sus tiras
+    se publican) pero no entran en la comparación con el umbral ni en el perfil 3D."""
+    qiu = [e for e in CATALOGUE["especimenes"] if e["conjunto"] == "qiu2021"]
+    for e in qiu:
+        hdr = {x["valor"]: x["cabecera"] for x in e["etiquetas"]}
+        assert hdr[2]["coincide"] and hdr[1]["coincide"] == (e["estadio"] not in REJECTED_BODY), e["estadio"]
+        assert all("calibcheck" in h["comprobacion"] for h in hdr.values())
+        assert {d["tipo"] for d in e["derivados"]} >= {"imagen", "etiquetas"}          # se siguen mostrando
+        ids = [s["id"] for s in e["perfil_3d"]["estructuras"]]
+        if e["estadio"] in REJECTED_BODY:
+            assert "espaciado" in hdr[1]["motivo"] and "organismo" not in ids
+            assert [x["id"] for x in e["perfil_3d"]["excluidas"]] == ["organismo"]
+            assert "comparacion_umbral" not in e and "no coincide" in e["comparacion_umbral_motivo"]
+        else:
+            assert ids == ["organismo", "ventriculos_cerebrales"] and e.get("comparacion_umbral")
+
+
+def test_the_viewer_never_measures_a_rejected_mask():
+    src = (ROOT / "web" / "visor" / "src" / "visor.ts").read_text(encoding="utf-8")
+    assert "if (et?.cabecera?.coincide === false) return;" in src                 # «Medir con el motor»
+    assert "Se dibuja tal como se publicó, sin corregir, y no se mide." in src      # aviso sobre la imagen
 
 
 def test_the_operation_is_in_the_browser_and_in_the_parity_cases():

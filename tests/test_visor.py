@@ -70,7 +70,9 @@ def test_label_only_sets_get_no_substitute_image_and_no_scale_without_a_declared
     src = (VISOR / "src" / "visor.ts").read_text(encoding="utf-8")
     assert 'const di = esp.imagen ? null : der("imagen");' in src
     assert "dibuja nada en su lugar" in src
-    assert "bMedir.disabled = vistos.size === 0 || !e.espaciado_vista_mm;" in src
+    # sin etiquetas en el corte el selector queda con valor "" (opción «Ninguna etiqueta en este corte»)
+    assert "bMedir.disabled = !st.tira || !e || !selEtq.value || !e.espaciado_vista_mm || rechazada;" in src
+    assert 'selEtq.append(el("option", { value: "" }, "Ninguna etiqueta en este corte"));' in src
     assert "bRegla.disabled = !e.espaciado_vista_mm;" in src
     assert "sin escala física declarada" in src
     assert "Atlas promedio de población: no es un espécimen" in src

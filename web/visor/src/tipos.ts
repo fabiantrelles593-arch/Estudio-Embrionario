@@ -35,6 +35,8 @@ export interface Etiqueta {
   /** «atlas»: etiqueta de un atlas promedio de población, no de un espécimen. */
   origen: "manual" | "propagada" | "atlas";
   nota: string;
+  /** Comprobación de cabeceras imagen–máscara (calibcheck). Si no coincide, se dibuja con aviso y no se mide. */
+  cabecera?: { coincide: boolean; motivo: string | null; comprobacion: string };
 }
 
 export interface Alineacion {
@@ -81,8 +83,11 @@ export interface Especimen {
   landmarks: Landmarks | null;
   /** Solo donde hay una segmentación manual adecuada como referencia para el umbral automático (laboratorio 3). */
   comparacion_umbral?: { referencia: number[]; nombre: string; nota: string };
+  /** Por qué no se ofrece la comparación aunque el conjunto la tenga (p. ej. cabecera rechazada). */
+  comparacion_umbral_motivo?: string;
   /** Solo donde se publica el volumen completo de las máscaras manuales (laboratorios 1 y 2). */
-  perfil_3d?: { estructuras: { id: string; bit: number; nombre: string }[]; nota: string };
+  perfil_3d?: { estructuras: { id: string; bit: number; nombre: string }[]; nota: string;
+    excluidas?: { id: string; nombre: string; motivo: string }[] };
   licencia: string;
   atribucion: string;
   doi: string;

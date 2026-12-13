@@ -3,8 +3,8 @@
  "generado": "2026-12-13",
  "generador": {
   "script": "scripts/build_bioimagen.py",
-  "blob": "66c34416babfda8696ff5bd6dcc02e1b0625a2ae",
-  "commit": "286096a"
+  "blob": "3fabecf73a1d1419ff3afede93205e40f8e911fa",
+  "commit": "bb5c467"
  },
  "aviso": "Derivados de visualización de imágenes animales publicadas. Solo investigación; sin uso clínico. Los cortes no se interpolan y las etiquetas no se editan. Matula y LAMA son solo etiquetas: no se muestra ninguna imagen en su lugar.",
  "estados": {
@@ -211,38 +211,43 @@
      "valor": 1,
      "nombre": "Cuerpo (BODY)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)"
+     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)",
+     "cabecera": {
+      "coincide": false,
+      "motivo": "espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles",
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     },
     {
      "valor": 2,
      "nombre": "Ventrículos cerebrales (BV)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo"
+     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     }
    ],
    "landmarks": null,
    "licencia": "CC BY",
    "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
    "doi": "10.21227/drmd-xq36",
-   "comparacion_umbral": {
-    "referencia": [
-     1,
-     2
-    ],
-    "nombre": "Cuerpo (BODY ∪ BV)",
-    "nota": "Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del cuerpo; 1 vóxeles de BV quedan fuera de BODY en el original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido claro no los busca."
-   },
+   "comparacion_umbral_motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles",
    "perfil_3d": {
     "estructuras": [
-     {
-      "id": "organismo",
-      "bit": 1,
-      "nombre": "Cuerpo (BODY)"
-     },
      {
       "id": "ventriculos_cerebrales",
       "bit": 2,
       "nombre": "Ventrículos cerebrales (BV)"
+     }
+    ],
+    "excluidas": [
+     {
+      "id": "organismo",
+      "nombre": "Cuerpo (BODY)",
+      "motivo": "cabecera de la máscara distinta de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
      }
     ],
     "nota": "Volumen completo con las dos máscaras manuales originales, cada una en un bit, sin submuestrear ni recortar."
@@ -636,13 +641,23 @@
      "valor": 1,
      "nombre": "Cuerpo (BODY)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)"
+     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     },
     {
      "valor": 2,
      "nombre": "Ventrículos cerebrales (BV)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo"
+     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     }
    ],
    "landmarks": null,
@@ -670,6 +685,7 @@
       "nombre": "Ventrículos cerebrales (BV)"
      }
     ],
+    "excluidas": [],
     "nota": "Volumen completo con las dos máscaras manuales originales, cada una en un bit, sin submuestrear ni recortar."
    },
    "derivados": [
@@ -1091,38 +1107,43 @@
      "valor": 1,
      "nombre": "Cuerpo (BODY)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)"
+     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)",
+     "cabecera": {
+      "coincide": false,
+      "motivo": "espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles",
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     },
     {
      "valor": 2,
      "nombre": "Ventrículos cerebrales (BV)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo"
+     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     }
    ],
    "landmarks": null,
    "licencia": "CC BY",
    "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
    "doi": "10.21227/drmd-xq36",
-   "comparacion_umbral": {
-    "referencia": [
-     1,
-     2
-    ],
-    "nombre": "Cuerpo (BODY ∪ BV)",
-    "nota": "Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del cuerpo; 0 vóxeles de BV quedan fuera de BODY en el original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido claro no los busca."
-   },
+   "comparacion_umbral_motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles",
    "perfil_3d": {
     "estructuras": [
-     {
-      "id": "organismo",
-      "bit": 1,
-      "nombre": "Cuerpo (BODY)"
-     },
      {
       "id": "ventriculos_cerebrales",
       "bit": 2,
       "nombre": "Ventrículos cerebrales (BV)"
+     }
+    ],
+    "excluidas": [
+     {
+      "id": "organismo",
+      "nombre": "Cuerpo (BODY)",
+      "motivo": "cabecera de la máscara distinta de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
      }
     ],
     "nota": "Volumen completo con las dos máscaras manuales originales, cada una en un bit, sin submuestrear ni recortar."
@@ -1546,13 +1567,23 @@
      "valor": 1,
      "nombre": "Cuerpo (BODY)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)"
+     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     },
     {
      "valor": 2,
      "nombre": "Ventrículos cerebrales (BV)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo"
+     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     }
    ],
    "landmarks": null,
@@ -1580,6 +1611,7 @@
       "nombre": "Ventrículos cerebrales (BV)"
      }
     ],
+    "excluidas": [],
     "nota": "Volumen completo con las dos máscaras manuales originales, cada una en un bit, sin submuestrear ni recortar."
    },
    "derivados": [
@@ -2001,38 +2033,43 @@
      "valor": 1,
      "nombre": "Cuerpo (BODY)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)"
+     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)",
+     "cabecera": {
+      "coincide": false,
+      "motivo": "espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles",
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     },
     {
      "valor": 2,
      "nombre": "Ventrículos cerebrales (BV)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo"
+     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     }
    ],
    "landmarks": null,
    "licencia": "CC BY",
    "atribucion": "Qiu et al. 2021, IEEE TUFFC 68(7):2460–2471",
    "doi": "10.21227/drmd-xq36",
-   "comparacion_umbral": {
-    "referencia": [
-     1,
-     2
-    ],
-    "nombre": "Cuerpo (BODY ∪ BV)",
-    "nota": "Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del cuerpo; 7 vóxeles de BV quedan fuera de BODY en el original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido claro no los busca."
-   },
+   "comparacion_umbral_motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles",
    "perfil_3d": {
     "estructuras": [
-     {
-      "id": "organismo",
-      "bit": 1,
-      "nombre": "Cuerpo (BODY)"
-     },
      {
       "id": "ventriculos_cerebrales",
       "bit": 2,
       "nombre": "Ventrículos cerebrales (BV)"
+     }
+    ],
+    "excluidas": [
+     {
+      "id": "organismo",
+      "nombre": "Cuerpo (BODY)",
+      "motivo": "cabecera de la máscara distinta de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
      }
     ],
     "nota": "Volumen completo con las dos máscaras manuales originales, cada una en un bit, sin submuestrear ni recortar."
@@ -2456,13 +2493,23 @@
      "valor": 1,
      "nombre": "Cuerpo (BODY)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)"
+     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     },
     {
      "valor": 2,
      "nombre": "Ventrículos cerebrales (BV)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo"
+     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     }
    ],
    "landmarks": null,
@@ -2490,6 +2537,7 @@
       "nombre": "Ventrículos cerebrales (BV)"
      }
     ],
+    "excluidas": [],
     "nota": "Volumen completo con las dos máscaras manuales originales, cada una en un bit, sin submuestrear ni recortar."
    },
    "derivados": [
@@ -2911,13 +2959,23 @@
      "valor": 1,
      "nombre": "Cuerpo (BODY)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)"
+     "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     },
     {
      "valor": 2,
      "nombre": "Ventrículos cerebrales (BV)",
      "origen": "manual",
-     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo"
+     "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo",
+     "cabecera": {
+      "coincide": true,
+      "motivo": null,
+      "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+     }
     }
    ],
    "landmarks": null,
@@ -2945,6 +3003,7 @@
       "nombre": "Ventrículos cerebrales (BV)"
      }
     ],
+    "excluidas": [],
     "nota": "Volumen completo con las dos máscaras manuales originales, cada una en un bit, sin submuestrear ni recortar."
    },
    "derivados": [

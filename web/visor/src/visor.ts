@@ -287,9 +287,10 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     for (let i = 0; i < t.alto * t.ancho; i++) { const v = t.etiquetas[off + i]; if (v) vistos.add(v); }
     for (const v of [...vistos].sort((a, b) => a - b)) {
       const et = e.etiquetas.find((x) => x.valor === v);
-      selEtq.append(el("option", { value: String(v) }, et ? et.nombre : `Etiqueta ${v}`));
+      const rechazada = et?.cabecera?.coincide === false;
+      selEtq.append(el("option", { value: String(v) }, (et ? et.nombre : `Etiqueta ${v}`) + (rechazada ? " (cabecera rechazada)" : "")));
     }
-    bMedir.disabled = vistos.size === 0 || !e.espaciado_vista_mm;
+    estadoMedir();
     if (!vistos.size) selEtq.append(el("option", { value: "" }, "Ninguna etiqueta en este corte"));
     if (!e.espaciado_vista_mm) {
       estMotor.className = "bv-estado";
@@ -298,12 +299,26 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     actualizarComparar();
     actualizarPerfil();
   }
+  /** Una máscara cuya cabecera no coincide con la de la imagen se dibuja, pero no se mide (ERRATA E34). */
+  function estadoMedir(): void {
+    const e = st.esp;
+    const et = e?.etiquetas.find((x) => x.valor === Number(selEtq.value));
+    const rechazada = et?.cabecera?.coincide === false;
+    bMedir.disabled = !st.tira || !e || !selEtq.value || !e.espaciado_vista_mm || rechazada;
+    if (rechazada) {
+      estMotor.className = "bv-estado";
+      estMotor.textContent = `No se mide «${et.nombre}»: la cabecera de la máscara no coincide con la de la imagen ` +
+        `(${et.cabecera?.motivo ?? ""}). Se dibuja como se publicó, sin corregir.`;
+    } else if (estMotor.textContent?.startsWith("No se mide")) estMotor.textContent = "";
+  }
+  selEtq.addEventListener("change", estadoMedir);
   function actualizarComparar(): void {
     const t = st.tira;
     const e = st.esp;
     const c = e?.comparacion_umbral;
     const motivo = !e || !t ? ""
       : !t.bytesImagen ? "Solo etiquetas: no hay imagen publicada que umbralizar, así que no hay nada que comparar."
+      : !c && e.comparacion_umbral_motivo ? `No se compara. ${e.comparacion_umbral_motivo}`
       : !c && e.etiquetas.some((x) => x.origen === "propagada") ? "Las etiquetas de este conjunto se propagaron desde " +
         "un atlas por registro: no son una anotación experta de este espécimen ni una referencia adecuada para un umbral."
       : !c ? "Este conjunto no tiene una segmentación manual adecuada como referencia para un umbral automático."
@@ -321,12 +336,14 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     perfilDe = e.id;
     resPerfil.replaceChildren();
     const vol = e.derivados.find((d) => d.tipo === "volumen_bits");
-    const motivo = !e.perfil_3d || !vol ? "Para este conjunto no se publica el volumen completo de sus máscaras " +
+    const motivo = e.perfil_3d && vol && !e.perfil_3d.estructuras.length ? "Ninguna estructura pasó la comprobación de " +
+      "cabeceras: no hay nada que medir." : !e.perfil_3d || !vol ? "Para este conjunto no se publica el volumen completo de sus máscaras " +
       "manuales; el perfil 3D está solo en Qiu 2021." : !e.espaciado_mm ? "Sin vóxel declarado: no hay volumen en mm³." : "";
     bPerfil.disabled = !!motivo || incluidos === 0;
     estPerfil.className = "bv-estado";
     estPerfil.textContent = motivo || (incluidos === 0 ? "Esta construcción no incluye los derivados (derivado_no_generado)."
-      : `${e.perfil_3d?.nota ?? ""} Volumen ${vol?.cortes} × ${vol?.alto_corte} × ${vol?.ancho_corte} vóxeles.`);
+      : `${e.perfil_3d?.nota ?? ""} Volumen ${vol?.cortes} × ${vol?.alto_corte} × ${vol?.ancho_corte} vóxeles.` +
+        (e.perfil_3d?.excluidas ?? []).map((x) => ` No se mide «${x.nombre}»: ${x.motivo}.`).join(""));
   }
   bPerfil.addEventListener("click", () => {
     const e = st.esp;
@@ -479,6 +496,7 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     if (!t || !e || !selEtq.value || !e.espaciado_vista_mm) return;
     const valor = Number(selEtq.value);
     const et = e.etiquetas.find((x) => x.valor === valor);
+    if (et?.cabecera?.coincide === false) return;
     const [ef, ec] = ejesDelPlano(st.eje);
     const params = {
       especimen: e.id, eje: st.eje, indice_original: t.der.indice_original[st.corte], etiqueta: valor,
@@ -717,8 +735,12 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
         ? `Distancia en el plano: ${distanciaMm(st.eje, st.puntos[0], st.puntos[1], e.espaciado_vista_mm).toFixed(3)} mm (espaciado de la ficha; no es una medida anatómica validada).`
         : "Regla activa: pulse dos puntos de la imagen."
       : "";
-    estado.textContent = regla || (t.imagen ? "" : "Solo etiquetas: la imagen original no se descargó y no se " +
-      "dibuja nada en su lugar." + (e.muestra === "atlas_poblacion" ? " Atlas promedio de población: no es un embrión concreto." : ""));
+    const malas = e.etiquetas.filter((x) => x.cabecera?.coincide === false);
+    const avisoCab = malas.length ? `Aviso: ${malas.map((x) => `«${x.nombre}»`).join(" y ")} no coincide con la cabecera ` +
+      `de la imagen (${malas[0].cabecera?.motivo ?? ""}). Se dibuja tal como se publicó, sin corregir, y no se mide.` : "";
+    estado.textContent = regla || [t.imagen ? "" : "Solo etiquetas: la imagen original no se descargó y no se " +
+      "dibuja nada en su lugar." + (e.muestra === "atlas_poblacion" ? " Atlas promedio de población: no es un embrión concreto." : ""),
+    avisoCab].filter(Boolean).join(" ");
     actualizarEtiquetas();
     estado.className = "bv-estado";
     tLm.textContent = !lm ? "Este conjunto no tiene landmarks."

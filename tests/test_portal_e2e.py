@@ -282,13 +282,13 @@ def _png_strip(values, ancho=8, alto=8):
     return buf.getvalue()
 
 
-def _viewer_with_test_strip(browser, base, fault=None, width=1280, height=900):
+def _viewer_with_test_strip(browser, base, fault=None, width=1280, height=900, sid=None):
     import hashlib
     import json as _json
     import urllib.request
 
     cat = _json.loads(urllib.request.urlopen(base + "assets/bioimagen/catalogo.json").read().decode("utf-8"))
-    esp = cat["especimenes"][0]
+    esp = next(e for e in cat["especimenes"] if e["id"] == sid) if sid else cat["especimenes"][0]
     lab = esp["etiquetas"][0]["valor"]
     strips = {"imagen": _png_strip([40, 90, 140, 190]), "etiquetas": _png_strip([0, lab, lab, 0])}
     cat["construccion"]["derivados_incluidos"] = 2
@@ -312,7 +312,7 @@ def _viewer_with_test_strip(browser, base, fault=None, width=1280, height=900):
             else:
                 route.fulfill(status=200, content_type="image/png", body=body)
         page.route(f"**/files/{esp['id']}/eje0_{tipo}.png", serve)
-    page.goto(base + "visor/")
+    page.goto(base + "visor/" + (f"#{sid}" if sid else ""))
     page.wait_for_selector(".bv-ficha dt", timeout=15000)
     return ctx, page, esp, errors
 
@@ -357,7 +357,11 @@ def test_viewer_offers_the_threshold_comparison_only_with_a_manual_reference(sit
     """Laboratorio 3: en Qiu (imagen + segmentación manual) el botón queda listo y nombra la referencia. Con
     ``GEOVIDA_E2E_PYODIDE=1`` además compara de verdad con el motor y dibuja las métricas."""
     base, _ = site
-    ctx, page, esp, errors = _viewer_with_test_strip(browser, base)
+    import json as _json
+    import urllib.request
+    cat = _json.loads(urllib.request.urlopen(base + "assets/bioimagen/catalogo.json").read().decode("utf-8"))
+    sid = next(e["id"] for e in cat["especimenes"] if e.get("comparacion_umbral"))
+    ctx, page, esp, errors = _viewer_with_test_strip(browser, base, sid=sid)
     assert esp["comparacion_umbral"]["referencia"] == [1, 2]
     # selectores, no wait_for_function: la CSP del visor prohíbe evaluar cadenas (sin 'unsafe-eval')
     page.wait_for_selector("#bv-comp-estado:has-text('Referencia')", timeout=15000)

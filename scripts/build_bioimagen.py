@@ -46,7 +46,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from geovida import formats, h11, h33, h35, h36, landmarks, minc, p3_data, realdata  # noqa: E402
+from geovida import calibcheck, formats, h11, h33, h35, h36, landmarks, minc, p3_data, realdata  # noqa: E402
 
 N_SLICES = 16                    # cortes por eje, repartidos en la caja de la segmentación
 WINDOW_PCT = (0.5, 99.5)         # ventana de intensidad (percentiles de todo el volumen)
@@ -162,6 +162,14 @@ def volume_bits(out: Path, sid: str, masks: list[np.ndarray]) -> dict:
     return rec
 
 
+def header_check(img_p: Path, mask_p: Path) -> dict:
+    """La misma comprobación de cabeceras que ``scripts/audit_qiu_masks.py`` (``calibcheck`` con las unidades de H11).
+    Una máscara rechazada se sigue mostrando, con el aviso, pero no se mide (ERRATA E34)."""
+    errors = [i for i in calibcheck.check_pair_files(img_p, mask_p, h11.QIU2021_UNITS) if i.severity == "error"]
+    return {"coincide": not errors, "motivo": "; ".join(i.message for i in errors) or None,
+            "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"}
+
+
 def qiu_specimens(data: Path, out: Path) -> list[dict]:
     base = data / "external/ieee_qiu2021/nii/nii_train"
     mutants = set((data / "external/ieee_qiu2021/clasificacion_meta/mutant_image_names.txt")
@@ -188,6 +196,9 @@ def qiu_specimens(data: Path, out: Path) -> list[dict]:
         labels[bv > 0.5] = 2
         lo, hi = window(arr)
         sid = "qiu2021-" + name.removesuffix(".nii")
+        hdr = {"BODY": header_check(img_p, body_p), "BV": header_check(img_p, bv_p)}
+        structs = [{"id": "organismo", "bit": 1, "nombre": "Cuerpo (BODY)", "clave": "BODY"},
+                   {"id": "ventriculos_cerebrales", "bit": 2, "nombre": "Ventrículos cerebrales (BV)", "clave": "BV"}]
         recs.append({
             "id": sid, "conjunto": "qiu2021", "especie": "Mus musculus", "estadio": stage, "genotipo": genotype,
             "estadio_nota": "Días tras el apareamiento, según la carpeta del conjunto",
@@ -201,22 +212,26 @@ def qiu_specimens(data: Path, out: Path) -> list[dict]:
             "ventana": {"percentiles": list(WINDOW_PCT), "min": lo, "max": hi},
             "etiquetas": [
                 {"valor": 1, "nombre": "Cuerpo (BODY)", "origen": "manual",
-                 "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)"},
+                 "nota": "Segmentación manual publicada con el conjunto (Qiu et al. 2021)", "cabecera": hdr["BODY"]},
                 {"valor": 2, "nombre": "Ventrículos cerebrales (BV)", "origen": "manual",
-                 "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo"}],
+                 "nota": "Segmentación manual publicada con el conjunto; se dibuja encima del cuerpo",
+                 "cabecera": hdr["BV"]}],
             "landmarks": None, **QIU_LICENSE,
             # Laboratorio 3 del visor: el umbral automático busca tejido claro, así que solo se compara con el cuerpo.
             # En la tira los ventrículos tapan al cuerpo: la referencia es la unión de las dos etiquetas.
-            "comparacion_umbral": {
+            **({"comparacion_umbral": {
                 "referencia": [1, 2], "nombre": "Cuerpo (BODY ∪ BV)",
                 "nota": ("Unión de las dos máscaras manuales, porque en la tira los ventrículos se dibujan encima del "
                          f"cuerpo; {int(((bv > 0.5) & ~(body > 0.5)).sum())} vóxeles de BV quedan fuera de BODY en el "
                          "original. Los ventrículos solos no se comparan: son líquido oscuro y un umbral de tejido "
-                         "claro no los busca.")},
+                         "claro no los busca.")}} if hdr["BODY"]["coincide"] and hdr["BV"]["coincide"] else
+               {"comparacion_umbral_motivo": "La cabecera de la máscara no coincide con la de la imagen: "
+                + "; ".join(h["motivo"] for h in hdr.values() if h["motivo"])}),
             # Perfil 3D (laboratorios 1 y 2): la misma tubería que scripts/build_qiu_profiles.py, por espécimen.
             "perfil_3d": {
-                "estructuras": [{"id": "organismo", "bit": 1, "nombre": "Cuerpo (BODY)"},
-                                {"id": "ventriculos_cerebrales", "bit": 2, "nombre": "Ventrículos cerebrales (BV)"}],
+                "estructuras": [{k: s[k] for k in ("id", "bit", "nombre")} for s in structs if hdr[s["clave"]]["coincide"]],
+                "excluidas": [{"id": s["id"], "nombre": s["nombre"], "motivo": "cabecera de la máscara distinta de la "
+                               "imagen: " + hdr[s["clave"]]["motivo"]} for s in structs if not hdr[s["clave"]]["coincide"]],
                 "nota": ("Volumen completo con las dos máscaras manuales originales, cada una en un bit, sin "
                          "submuestrear ni recortar.")},
             "derivados": derivatives(out, sid, to_uint8(arr, lo, hi), labels, 1)

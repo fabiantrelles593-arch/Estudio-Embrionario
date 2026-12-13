@@ -104,7 +104,8 @@ def test_inadequate_or_unverified_inputs_are_refused_with_the_reason(over, msg):
 
 def test_the_comparison_is_offered_only_where_a_manual_reference_and_an_image_exist():
     with_rule = [e for e in CATALOGUE["especimenes"] if e.get("comparacion_umbral")]
-    assert {e["conjunto"] for e in with_rule} == {"qiu2021"} and len(with_rule) == 7
+    # 7 volúmenes de Qiu menos los 3 cuyo cuerpo no pasa la comprobación de cabeceras (ERRATA E34)
+    assert {e["conjunto"] for e in with_rule} == {"qiu2021"} and len(with_rule) == 4
     for e in CATALOGUE["especimenes"]:
         c = e.get("comparacion_umbral")
         if not c:
