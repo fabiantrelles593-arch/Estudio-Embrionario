@@ -6621,6 +6621,7 @@
     "test_h22.py",
     "test_imaging.py",
     "test_measure.py",
+    "test_multiscale.py",
     "test_reliability.py",
     "test_scaleaxis.py",
     "test_segment.py",
@@ -7906,6 +7907,73 @@
    ]
   },
   {
+   "modulo": "multiscale",
+   "archivo": "src/geovida/multiscale.py",
+   "doc": "Laboratorio 6 — validación multiescala sobre especímenes reales (solo investigación y educación).",
+   "grupo": "general",
+   "en_el_navegador": false,
+   "pruebas": [
+    "test_multiscale.py"
+   ],
+   "elementos": [
+    {
+     "nombre": "mask_axis",
+     "tipo": "función",
+     "argumentos": [
+      "mask",
+      "spacing",
+      "label_origin"
+     ],
+     "linea": 47,
+     "doc": "La máscara a ×1, ×2 y ×4. Con etiquetas propagadas desde un atlas, β es del atlas: se marca así.",
+     "web": false
+    },
+    {
+     "nombre": "image_axis",
+     "tipo": "función",
+     "argumentos": [
+      "image",
+      "spacing",
+      "ref_volume",
+      "frozen",
+      "factors"
+     ],
+     "linea": 82,
+     "doc": "La imagen promediada a cada factor, certificada con cada segmentador.",
+     "web": false
+    },
+    {
+     "nombre": "certificate_summary",
+     "tipo": "función",
+     "argumentos": [
+      "levels"
+     ],
+     "linea": 101,
+     "doc": "Cuántas luces cambian de color al engrosar, y cuántas entran o salen del dominio.",
+     "web": false
+    },
+    {
+     "nombre": "dataset_drift",
+     "tipo": "función",
+     "argumentos": [
+      "profiles",
+      "stages"
+     ],
+     "linea": 125,
+     "doc": "Deriva ×2 de volumen y superficie y estabilidad de β al engrosar ×2, por estadio y estructura (por exploración).",
+     "web": false
+    },
+    {
+     "nombre": "limits",
+     "tipo": "función",
+     "argumentos": [],
+     "linea": 144,
+     "doc": "",
+     "web": false
+    }
+   ]
+  },
+  {
    "modulo": "onto_map",
    "archivo": "src/geovida/onto_map.py",
    "doc": "ONTO-MAP, piloto P4 (``docs/onto_map/PROTOCOLO_ONTOMAP.md``): selección, comprobaciones y análisis.",
@@ -8380,6 +8448,7 @@
     "test_h22.py",
     "test_imaging.py",
     "test_measure.py",
+    "test_multiscale.py",
     "test_phantoms.py",
     "test_phantoms_v04.py",
     "test_reference.py",
@@ -8654,6 +8723,7 @@
    "grupo": "general",
    "en_el_navegador": true,
    "pruebas": [
+    "test_multiscale.py",
     "test_perfil_3d.py",
     "test_profile.py"
    ],
@@ -9276,6 +9346,7 @@
     "test_domain.py",
     "test_h18.py",
     "test_laboratorio_segmentacion.py",
+    "test_multiscale.py",
     "test_reliability.py",
     "test_scaleaxis.py",
     "test_segment.py",
@@ -10791,6 +10862,10 @@
    "doc": "Laboratorio 7: ficha de fiabilidad técnica de cada espécimen del visor (``portal/fiabilidad.json``)."
   },
   {
+   "script": "scripts/build_multiescala.py",
+   "doc": "Laboratorio 6: validación multiescala de los especímenes del visor (``portal/multiescala.json``)."
+  },
+  {
    "script": "scripts/build_musmorph_profiles.py",
    "doc": "Perfiles multiórgano (GEOVIDA-TRACE D) de los especímenes E15.5 de MusMorph ya descargados."
   },
@@ -10984,12 +11059,12 @@
   }
  ],
  "resumen": {
-  "modulos": 100,
-  "elementos_publicos": 835,
+  "modulos": 101,
+  "elementos_publicos": 840,
   "modulos_en_el_navegador": 25,
   "elementos_llamados_por_el_laboratorio_web": 51,
   "modulos_sin_pruebas_que_los_importen": [],
-  "pipelines": 68,
+  "pipelines": 69,
   "operaciones_web": [
    "2d.comparar",
    "2d.corte",

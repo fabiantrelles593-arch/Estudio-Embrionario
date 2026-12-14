@@ -468,6 +468,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <a href="#visor">Visor de bioimágenes</a>
       <a href="#estadios">Comparación entre estadios</a>
       <a href="#comparacion">Comparación estadística entre estadios</a>
+      <a href="#multiescala">Validación multiescala</a>
       <a href="#morfogenesis">Modelos sintéticos de morfogénesis</a>
       <a href="#inventario">Inventario de imágenes</a>
       <a href="#metodos">Métodos</a>
@@ -1421,6 +1422,18 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <p class="lede">139 embriones de ratón de control de Qiu et al. 2021, medidos por el motor sobre las máscaras manuales de los autores. Cada embrión cuenta una vez, solo entran las medidas fiables y cada mediana lleva su intervalo de confianza por bootstrap: por embrión y por fecha de adquisición, que puede ser una camada. Es descriptivo y transversal: cada estadio son embriones distintos.</p>
     </div>
     <div id="comparacion-lab" data-datos=""><p class="muted">La comparación no se ha cargado: necesita JavaScript. Las cifras están en <code>portal/comparacion_qiu.json</code> y el cálculo en <code>src/geovida/stagecomp.py</code> del repositorio.</p></div>
+  </div>
+</section>
+
+<section class="view" data-view="multiescala" hidden aria-label="Validación multiescala">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#laboratorio">Laboratorio</a><span>/</span><span>Validación multiescala</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Laboratorio 6 · Validación multiescala</p>
+      <h1>¿Cuánto cambia una medida si se mide con vóxeles más grandes?</h1>
+      <p class="lede">Las imágenes reales del visor y sus máscaras, medidas otra vez a ×2 y ×4 del tamaño de vóxel: volumen, superficie, β₀, β₁ y β₂, y lo que dice el certificado a cada escala. Todo lo calcula de antemano el motor de Python. La escala es una dimensión de la medición, no del embrión: un vóxel más grande no es otro estadio ni otro espécimen.</p>
+    </div>
+    <div id="multiescala-lab" data-datos=""><p class="muted">El laboratorio no se ha cargado: necesita JavaScript. Las cifras están en <code>portal/multiescala.json</code> y el cálculo en <code>src/geovida/multiscale.py</code> del repositorio.</p></div>
   </div>
 </section>
 

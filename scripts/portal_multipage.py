@@ -116,6 +116,10 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
         s = s.replace('<div id="comparacion-lab" data-datos="">', f'<div id="comparacion-lab" data-datos="{up}assets/comparacion/comparacion.json">')
         s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/comparacion.js"></script>\n'
         s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
+    if view == "multiescala":   # laboratorio 6: validación multiescala (multiescala.ts)
+        s = s.replace('<div id="multiescala-lab" data-datos="">', f'<div id="multiescala-lab" data-datos="{up}assets/multiescala/multiescala.json">')
+        s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/multiescala.js"></script>\n'
+        s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
     if view == "morfogenesis":   # laboratorio 5: modelos morfológicos sintéticos (morfogenesis.ts, ops sint.*)
         s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/morfogenesis.js"></script>\n'
         s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
@@ -207,6 +211,10 @@ def export_comparison(out: Path) -> None:
     dest = out / "assets" / "comparacion"
     dest.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "portal" / "comparacion_qiu.json", dest / "comparacion.json")
+    # Laboratorio 6: las cifras versionadas de scripts/build_multiescala.py, tal cual.
+    ms = out / "assets" / "multiescala"
+    ms.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "portal" / "multiescala.json", ms / "multiescala.json")
 
 
 # Colores fijos de las etiquetas en las miniaturas: los mismos tonos que el visor usa para 1, 2 y 3.

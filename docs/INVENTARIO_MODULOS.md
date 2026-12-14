@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**100 módulos.** Implementado y probado: 63 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**101 módulos.** Implementado y probado: 64 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -63,7 +63,7 @@
 | `h7` | Veredictos de H7: limpieza 2D que escala con el objeto (``docs/PREREGISTRO_H7.md``). | ver docstring | ver docstring | `test_h7.py` | — | Implementado y probado |
 | `h9` | H9/H10: semáforo topológico por margen de persistencia y guardia de dominio. | ver docstring | ver docstring | `test_h12.py`, `test_h9.py` | — | Implementado y probado |
 | `headercheck` | Inspección de la cabecera de un solo volumen, antes de fijar puertas sobre él (lección de H35). | ver docstring | ver docstring | `test_headercheck.py` | — | Implementado y probado |
-| `imaging` | Simulación de adquisición: volumen parcial, anisotropía, PSF y ruido. | ver docstring | ver docstring | `test_budget.py`, `test_certificate.py`, `test_cli.py` (+10) | — | Implementado y probado |
+| `imaging` | Simulación de adquisición: volumen parcial, anisotropía, PSF y ruido. | ver docstring | ver docstring | `test_budget.py`, `test_certificate.py`, `test_cli.py` (+11) | — | Implementado y probado |
 | `incidents` | Registro estructurado de incidencias del software (mandato v3, §6.1). | ver docstring | ver docstring | `test_calibcheck_incidents.py`, `test_h11.py` | — | Implementado y probado |
 | `komp2` | Etiquetas KOMP2 del atlas de cuerpo E15.5 (IMPC) y su correspondencia con el catálogo anatómico de GEOVIDA. | segmentación KOMP2 propagada | máscaras de 12 estructuras del catálogo | `test_komp2.py` | `docs/trace/RESULTADOS_PERFILES_MUSMORPH.md` | Evaluado con datos biológicos |
 | `labeling` | Rotulado: validación de manifiestos de anotación. | ver docstring | ver docstring | `test_labeling.py` | — | Implementado y probado |
@@ -76,15 +76,16 @@
 | `metrics` | Métricas de detección de fallos y de calibración (Mandato V6.0 §14.1) que faltaban en el motor. | ver docstring | ver docstring | `test_metrics.py` | — | Implementado y probado |
 | `minc` | Lector de volúmenes MINC (.mnc) para el piloto con MusMorph (ADR-005). | ver docstring | ver docstring | `test_atlas_stream.py`, `test_minc.py` | — | Implementado y probado |
 | `morphogen` | Laboratorio 5 de GEOVIDA 2.0: modelos morfológicos sintéticos. | ver docstring | ver docstring | `test_morphogen.py` | — | Implementado y probado |
+| `multiscale` | Laboratorio 6 — validación multiescala sobre especímenes reales (solo investigación y educación). | ver docstring | ver docstring | `test_multiscale.py` | — | Implementado y probado |
 | `onto_map` | ONTO-MAP, piloto P4 (``docs/onto_map/PROTOCOLO_ONTOMAP.md``): selección, comprobaciones y análisis. | landmarks MusMorph | ángulo alometría-desarrollo (negativo) | `test_onto_map.py` | `docs/onto_map/RESULTADOS_P4.md` | Evaluado con datos biológicos |
 | `ontology` | Ontología del desarrollo por especie (Mandato V6.0 §4.2): sistemas de estadios y convenciones temporales. | ver docstring | ver docstring | `test_ontology_anatomy_coverage.py`, `test_passport.py` | — | Implementado y probado |
 | `p3` | Análisis del preregistro P3 (``docs/PREREGISTRO_P3.md``, §4–§6): variación técnica frente a la del espécimen. | micro-TC de ratón (MusMorph) | fracción técnica de la varianza | `test_p3.py` | `docs/p3/RESULTADOS_P3.md` | Evaluado con datos biológicos |
 | `p3_data` | Datos del piloto P3: qué archivos hacen falta y comprobaciones previas (``docs/PREREGISTRO_P3.md`` §3). | ver docstring | ver docstring | `test_p3_data.py` | — | Implementado y probado |
 | `passport` | Pasaporte morfométrico del espécimen (GEOVIDA-TRACE, propuesta A; Mandato V6.0 §6.2). | ver docstring | ver docstring | `test_passport.py` | — | Implementado y probado |
-| `phantoms` | Fantomas geométricos con verdad analítica (volumen, área, Betti, grosores). | parámetros | fantoma con verdad analítica | `test_budget.py`, `test_certificate.py`, `test_certsweep.py` (+17) | `docs/RESULTADOS.md` | Validado con datos sintéticos |
+| `phantoms` | Fantomas geométricos con verdad analítica (volumen, área, Betti, grosores). | parámetros | fantoma con verdad analítica | `test_budget.py`, `test_certificate.py`, `test_certsweep.py` (+18) | `docs/RESULTADOS.md` | Validado con datos sintéticos |
 | `print_measure` | FI-1 (docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md): medir sobre la foto de una impresión de ecografía. | ver docstring | ver docstring | `test_fi1_script.py`, `test_fi1s.py`, `test_print_measure.py` | — | Implementado y probado |
 | `printchain` | Cadena pantalla → impresión → foto → JPEG (H15). Solo simulación. | ver docstring | ver docstring | `test_printchain.py` | — | Implementado y probado |
-| `profile` | Perfil morfo-topológico del espécimen (GEOVIDA-TRACE, propuesta D; Mandato V6.0 §6.5). | controles de máscara y de escala por estructura | perfil con fiabilidad por medida | `test_perfil_3d.py`, `test_profile.py` | `docs/trace/RESULTADOS_PERFILES_QIU.md` | Exploratorio |
+| `profile` | Perfil morfo-topológico del espécimen (GEOVIDA-TRACE, propuesta D; Mandato V6.0 §6.5). | controles de máscara y de escala por estructura | perfil con fiabilidad por medida | `test_multiscale.py`, `test_perfil_3d.py`, `test_profile.py` | `docs/trace/RESULTADOS_PERFILES_QIU.md` | Exploratorio |
 | `provenance` | Procedencia de una corrida: commit y si el CÓDIGO tenía cambios sin commitear. | ver docstring | ver docstring | `test_code_fingerprint.py`, `test_estadios.py`, `test_provenance.py` (+1) | — | Implementado y probado |
 | `real2d` | Rama de imagen 2D real: medir una longitud sobre una ecografía fotografiada o exportada. | una ecografía 2D con escala | CRL (n = 1) | `test_real2d.py` | `docs/RESULTADOS_V08.md` | Exploratorio |
 | `realdata` | Lector y comparador para imágenes reales (v0.5). | ver docstring | ver docstring | `test_calibcheck_incidents.py`, `test_formats.py`, `test_minc.py` (+1) | — | Implementado y probado |
@@ -92,7 +93,7 @@
 | `reliability` | Laboratorio 7 — ficha de fiabilidad técnica de cada espécimen del visor (solo investigación y educación). | ver docstring | ver docstring | `test_reliability.py` | — | Implementado y probado |
 | `samplesize` | Planificación de tamaño muestral para comparar volúmenes de órganos entre dos grupos (p. ej. mutantes frente a | CV de controles, n por grupo | cambio de volumen detectable, n necesario | `test_samplesize.py` | `docs/trace/RESULTADOS_PERFILES_MUSMORPH.md` | Validado con datos sintéticos |
 | `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | imagen o máscara + vóxel | deriva y Betti por escala | `test_h33.py`, `test_komp2.py`, `test_mask_scale_profile.py` (+2) | `docs/RESULTADOS_V04.md` | Validado con datos sintéticos |
-| `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | ver docstring | ver docstring | `test_budget.py`, `test_domain.py`, `test_h18.py` (+5) | — | Implementado y probado |
+| `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | ver docstring | ver docstring | `test_budget.py`, `test_domain.py`, `test_h18.py` (+6) | — | Implementado y probado |
 | `series` | Series temporales con identidad del espécimen: la base de datos del motor 4D (x, y, z, t). | ver docstring | ver docstring | `test_series.py` | — | Implementado y probado |
 | `stagecomp` | Laboratorio 4 de GEOVIDA 2.0: comparación morfológica entre estadios con el embrión como unidad. | ver docstring | ver docstring | `test_stagecomp.py` | — | Implementado y probado |
 | `topology` | Topología digital 3D con adyacencia explícita. | máscara 3D | β0, β1, β2, χ | `test_h21.py`, `test_phantoms.py`, `test_phantoms_v04.py` (+3) | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |

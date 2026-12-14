@@ -489,6 +489,25 @@ def test_stage_comparison_lab_shows_embryo_level_medians_with_intervals_and_excl
     ctx.close()
 
 
+def test_multiscale_lab_shows_three_scales_with_the_certificate_and_switches_specimen(site, browser):
+    """Laboratorio 6 (GEOVIDA 2.0): un espécimen real a ×1, ×2 y ×4 (máscaras y certificado), la deriva ×2 de los
+    perfiles de Qiu y el aviso de que la escala no es una dimensión biológica; elegir otro espécimen redibuja."""
+    base, _ = site
+    ctx, page, errors, _ = _open(browser, base + "multiescala/")
+    page.wait_for_selector("#multiescala-lab canvas", timeout=15000)
+    text = page.locator("#multiescala-lab").inner_text()
+    assert "dimensión de la medición, no del espécimen" in text
+    assert "×1" in text and "×2" in text and "×4" in text
+    assert "Todo Qiu 2021: deriva ×2 de 231 perfiles" in text
+    assert page.locator("#ms-esp option").count() == 13
+    assert page.locator("#multiescala-lab .fb-luz").count() >= 18          # 3 escalas × 3 segmentadores × 2 luces
+    otro = page.locator("#ms-esp option").nth(8).get_attribute("value")
+    page.select_option("#ms-esp", otro)
+    assert otro in page.url and "Embrión entero" in page.locator("#multiescala-lab").inner_text()
+    assert errors == [], errors
+    ctx.close()
+
+
 def test_morphogenesis_lab_runs_a_synthetic_model_with_its_label_and_its_analytic_check(site, browser):
     """Laboratorio 5 (GEOVIDA 2.0): el editor ejecuta la deformación con el motor real y muestra la etiqueta de modelo
     sintético, la tabla de áreas y el registro. La deformación es el modelo más rápido. Sin

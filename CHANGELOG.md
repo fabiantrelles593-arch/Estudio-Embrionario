@@ -9,6 +9,16 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Laboratorio 6: validación multiescala (14 dic 2026, GEOVIDA 2.0 bloque IV)
+- Nuevo `src/geovida/multiscale.py`: el eje de escala (`scaleaxis`, ×2 y ×4) sobre las máscaras y las imágenes reales
+  del visor, con el certificado a cada escala, y la deriva ×2 de los 231 perfiles de Qiu por estadio.
+- `scripts/build_multiescala.py` genera `portal/multiescala.json`. La escala ×1 coincide con la del laboratorio 7 (lo
+  comprueba una prueba).
+- Página `/multiescala/` y nota `docs/plataforma/LABORATORIO_6_MULTIESCALA.md`.
+- Resultado: en Qiu, la segmentación automática cambia ≤ 2,6 % a ×2, pero queda de +113 a +848 % por encima de la
+  máscara manual a todas las escalas (deriva pequeña no es fiabilidad). La topología de 9 de 11 máscaras manuales
+  cambia a ×2. No aparece ninguna luz verde al engrosar.
+
 ### Laboratorio 7: fiabilidad y certificación en el visor (14 dic 2026, GEOVIDA 2.0 bloque IV)
 - Nuevo `src/geovida/reliability.py`: junta certificate, domain, agreement y topomargin en una ficha por espécimen;
   chainguard se evalúa y se declara no aplicable (volúmenes 3D, no biometría 2D).

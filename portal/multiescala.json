@@ -1,0 +1,5817 @@
+{
+ "version": 1,
+ "aviso": "La escala es una dimensión de la medición, no del espécimen: medir con vóxeles más grandes no crea otro embrión ni otro estadio. Solo investigación y educación: sin interpretación clínica.",
+ "fuente": {
+  "ficha_visor_sha256": "7c8d2be2fb60345c1227d02e45d9b90d906120a5c729dd9c5fe8c1b41c610b75",
+  "perfiles_sha256": "90fef8e3dd4afe04b7841b9c3e97df5f2d7ea131ede76ca2cacda9188ae04c94",
+  "perfil_declarado": "realistic",
+  "segmentadores": [
+   "global",
+   "otsu",
+   "smoothed_otsu"
+  ],
+  "factores": [
+   1,
+   2,
+   4
+  ],
+  "operacion": "promedio de bloques 2×2×2 (scaleaxis.block_mean); en las máscaras, umbral 0,5 tras promediar"
+ },
+ "limites": [
+  "La escala es una dimensión de la medición, no del espécimen: no es una dimensión biológica.",
+  "El promedio de bloques reduce el ruido y no reproduce la PSF de una adquisición real a menor resolución.",
+  "Solo se puede engrosar, no refinar: una deriva pequeña es necesaria, no suficiente, para fiarse de la medida.",
+  "Un rasgo que la imagen inicial ya perdió no aparece a ninguna escala.",
+  "La máscara manual es una anotación, no la verdad: la diferencia con ella es acuerdo, no error exacto.",
+  "Solo investigación y educación: sin interpretación clínica."
+ ],
+ "generado_por": "scripts/build_multiescala.py (geovida.multiscale)",
+ "especimenes": [
+  {
+   "id": "qiu2021-20170313_EN1_E10_E1a_reg_filt",
+   "conjunto": "qiu2021",
+   "estadio": "E10",
+   "imagen": {
+    "archivo": "20170313_EN1_E10_E1a_reg_filt.nii",
+    "sha256": "a02fec68f314d1173ea5e1db6ed602d57b4841b31a1ce21a9faa6ea1feb20465",
+    "forma": [
+     150,
+     161,
+     141
+    ],
+    "voxel_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso_inicial": 1
+   },
+   "mascaras": [
+    {
+     "id": "ventriculos_cerebrales",
+     "nombre": "Ventrículos cerebrales (BV)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 1.7566250000000003,
+       "superficie_mm2": 12.107022722964913,
+       "beta": [
+        2,
+        1,
+        0
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 1.8550000000000004,
+       "superficie_mm2": 11.019316262648625,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "cambio_volumen": 0.054490341620626534,
+       "cambio_superficie": -0.0941359179008625,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 1.7120000000000004,
+       "superficie_mm2": 5.293031142390193,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "cambio_volumen": -0.0257320767192216,
+       "cambio_superficie": -0.8273945980169126,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": true
+    }
+   ],
+   "mascaras_excluidas": [
+    {
+     "id": "organismo",
+     "nombre": "Cuerpo (BODY)",
+     "motivo": "cabecera de la máscara distinta de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+    }
+   ],
+   "referencia_imagen": {
+    "motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "forma": [
+      150,
+      161,
+      141
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 238.36975000000007,
+       "diferencia_referencia": null,
+       "beta": [
+        125,
+        583,
+        442
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "verde",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 201.84275000000005,
+       "diferencia_referencia": null,
+       "beta": [
+        174,
+        789,
+        470
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 200.52875000000006,
+       "diferencia_referencia": null,
+       "beta": [
+        45,
+        107,
+        32
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "forma": [
+      75,
+      80,
+      70
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 234.76900000000006,
+       "diferencia_referencia": null,
+       "beta": [
+        27,
+        130,
+        74
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.015220987576055901
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 197.84800000000004,
+       "diferencia_referencia": null,
+       "beta": [
+        48,
+        181,
+        89
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.01998986978102081
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 199.76300000000003,
+       "diferencia_referencia": null,
+       "beta": [
+        7,
+        30,
+        1
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.003825964107865142
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "forma": [
+      37,
+      40,
+      35
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 235.64000000000004,
+       "diferencia_referencia": null,
+       "beta": [
+        6,
+        47,
+        8
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.011517822902905045
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 194.52000000000004,
+       "diferencia_referencia": null,
+       "beta": [
+        13,
+        46,
+        14
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.03695394335759323
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 191.67200000000005,
+       "diferencia_referencia": null,
+       "beta": [
+        3,
+        10,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "amarillo",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": -0.045172050159180466
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  },
+  {
+   "id": "qiu2021-20170314_En1_E11_E1a",
+   "conjunto": "qiu2021",
+   "estadio": "E11",
+   "imagen": {
+    "archivo": "20170314_En1_E11_E1a.nii",
+    "sha256": "6867e80bfbda8ffd5140e333c26c8e5e4d65d047d121fcb365a15846bb61a756",
+    "forma": [
+     180,
+     201,
+     141
+    ],
+    "voxel_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso_inicial": 1
+   },
+   "mascaras": [
+    {
+     "id": "organismo",
+     "nombre": "Cuerpo (BODY)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 40.27612500000001,
+       "superficie_mm2": 84.81008786621811,
+       "beta": [
+        1,
+        11,
+        1
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 41.00200000000001,
+       "superficie_mm2": 80.02868573362737,
+       "beta": [
+        1,
+        8,
+        1
+       ],
+       "cambio_volumen": 0.017861984368569412,
+       "cambio_superficie": -0.05802935433636457,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 40.48000000000001,
+       "superficie_mm2": 70.23831786223602,
+       "beta": [
+        1,
+        4,
+        0
+       ],
+       "cambio_volumen": 0.005049163345396196,
+       "cambio_superficie": -0.18852049579961797,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": true
+    },
+    {
+     "id": "ventriculos_cerebrales",
+     "nombre": "Ventrículos cerebrales (BV)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 2.9673750000000005,
+       "superficie_mm2": 18.993533331851907,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 3.1070000000000007,
+       "superficie_mm2": 17.58825134222051,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "cambio_volumen": 0.04597990679558025,
+       "cambio_superficie": -0.0768674285107499,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 2.8640000000000008,
+       "superficie_mm2": 10.640171528748425,
+       "beta": [
+        1,
+        3,
+        0
+       ],
+       "cambio_volumen": -0.035458474516930835,
+       "cambio_superficie": -0.5794619653722194,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": true
+    }
+   ],
+   "mascaras_excluidas": [],
+   "referencia_imagen": {
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "volumen_mm3": 40.33062500000001
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "forma": [
+      180,
+      201,
+      141
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 253.12900000000005,
+       "diferencia_referencia": 5.276347068759781,
+       "beta": [
+        3113,
+        21701,
+        22204
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": true,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 221.45362500000005,
+       "diferencia_referencia": 4.49095445458631,
+       "beta": [
+        3415,
+        22137,
+        19821
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 225.37012500000006,
+       "diferencia_referencia": 4.588064281175905,
+       "beta": [
+        253,
+        386,
+        135
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "forma": [
+      90,
+      100,
+      70
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 249.09900000000005,
+       "diferencia_referencia": 5.176423003610779,
+       "beta": [
+        304,
+        1397,
+        1052
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.016048832397032167
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 223.01600000000005,
+       "diferencia_referencia": 4.529693626121588,
+       "beta": [
+        336,
+        1385,
+        1007
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.007030318146376507
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 221.71000000000006,
+       "diferencia_referencia": 4.4973112863983635,
+       "beta": [
+        16,
+        20,
+        2
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": -0.01637382906977685
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "forma": [
+      45,
+      50,
+      35
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 247.40000000000006,
+       "diferencia_referencia": 5.134296207906522,
+       "beta": [
+        27,
+        102,
+        28
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.022892780246694135
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 222.76800000000006,
+       "diferencia_referencia": 4.52354445288165,
+       "beta": [
+        25,
+        93,
+        27
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.005917671548091483
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 195.08800000000005,
+       "diferencia_referencia": 3.8372173751336605,
+       "beta": [
+        10,
+        7,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "amarillo",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": -0.14429331185598668
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 2,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "amarillo"
+      ],
+      "dentro": [
+       true,
+       false
+      ]
+     },
+     {
+      "k": 2,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "amarillo"
+      ],
+      "dentro": [
+       true,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  },
+  {
+   "id": "qiu2021-20171212_En1_E11_E10a",
+   "conjunto": "qiu2021",
+   "estadio": "E11.5",
+   "imagen": {
+    "archivo": "20171212_En1_E11_E10a.nii",
+    "sha256": "015c14a0c30ba92e15bd9be8e88bd760dcf0132dd4f47001d4435593717be549",
+    "forma": [
+     180,
+     201,
+     121
+    ],
+    "voxel_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso_inicial": 1
+   },
+   "mascaras": [
+    {
+     "id": "ventriculos_cerebrales",
+     "nombre": "Ventrículos cerebrales (BV)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 2.4056250000000006,
+       "superficie_mm2": 16.961937310081858,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 2.517000000000001,
+       "superficie_mm2": 15.268488285872266,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "cambio_volumen": 0.04525797109730534,
+       "cambio_superficie": -0.10518073665974137,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 2.3120000000000007,
+       "superficie_mm2": 7.470390303291409,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "cambio_volumen": -0.03969679424574241,
+       "cambio_superficie": -0.8200246048126305,
+       "beta_igual_inicial": true
+      }
+     ],
+     "topologia_es_evidencia": true
+    }
+   ],
+   "mascaras_excluidas": [
+    {
+     "id": "organismo",
+     "nombre": "Cuerpo (BODY)",
+     "motivo": "cabecera de la máscara distinta de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+    }
+   ],
+   "referencia_imagen": {
+    "motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "forma": [
+      180,
+      201,
+      121
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 285.52262500000006,
+       "diferencia_referencia": null,
+       "beta": [
+        4992,
+        21617,
+        26111
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "verde",
+       "luz_topologia_sin_guardia": "verde",
+       "dentro_volumen": false,
+       "dentro_topologia": true,
+       "fuera_volumen": [
+        "edge_width"
+       ],
+       "fuera_topologia": [],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 236.55725000000007,
+       "diferencia_referencia": null,
+       "beta": [
+        3779,
+        21888,
+        23291
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 239.29562500000006,
+       "diferencia_referencia": null,
+       "beta": [
+        99,
+        247,
+        87
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "forma": [
+      90,
+      100,
+      60
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 282.83000000000004,
+       "diferencia_referencia": null,
+       "beta": [
+        121,
+        682,
+        793
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "verde",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.009475262458502469
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 233.49000000000007,
+       "diferencia_referencia": null,
+       "beta": [
+        134,
+        810,
+        686
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.01305100087951748
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 240.24900000000005,
+       "diferencia_referencia": null,
+       "beta": [
+        11,
+        29,
+        5
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.003976173254230706
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "forma": [
+      45,
+      50,
+      30
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 285.8640000000001,
+       "diferencia_referencia": null,
+       "beta": [
+        17,
+        60,
+        34
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.0011949003553158176
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 236.00000000000006,
+       "diferencia_referencia": null,
+       "beta": [
+        18,
+        83,
+        40
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.0023584454933139693
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 257.1840000000001,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        5,
+        5
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.07209206977370466
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 2,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "verde",
+       "amarillo"
+      ],
+      "dentro": [
+       true,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "verde",
+       "amarillo"
+      ],
+      "dentro": [
+       true,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 1
+   }
+  },
+  {
+   "id": "qiu2021-20170206_En1_E12_E1b",
+   "conjunto": "qiu2021",
+   "estadio": "E12",
+   "imagen": {
+    "archivo": "20170206_En1_E12_E1b.nii",
+    "sha256": "0e747b182d449be09c5f23d36d24ea4537a78f35c37395b1b7d25efcb3c30628",
+    "forma": [
+     180,
+     201,
+     181
+    ],
+    "voxel_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso_inicial": 1
+   },
+   "mascaras": [
+    {
+     "id": "organismo",
+     "nombre": "Cuerpo (BODY)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 86.31012500000001,
+       "superficie_mm2": 131.6765025939534,
+       "beta": [
+        60,
+        37,
+        19
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 87.27100000000002,
+       "superficie_mm2": 126.78902410492537,
+       "beta": [
+        1,
+        5,
+        2
+       ],
+       "cambio_volumen": 0.01107130530259804,
+       "cambio_superficie": -0.03782369911825463,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 86.32800000000002,
+       "superficie_mm2": 115.56048405221597,
+       "beta": [
+        1,
+        2,
+        0
+       ],
+       "cambio_volumen": 0.00020708056304339674,
+       "cambio_superficie": -0.13055411234651607,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": true
+    },
+    {
+     "id": "ventriculos_cerebrales",
+     "nombre": "Ventrículos cerebrales (BV)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 4.002000000000001,
+       "superficie_mm2": 26.38961390212332,
+       "beta": [
+        1,
+        2,
+        1
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 4.147000000000001,
+       "superficie_mm2": 23.366585131312156,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "cambio_volumen": 0.03559094510270274,
+       "cambio_superficie": -0.12166350396794386,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 3.7920000000000007,
+       "superficie_mm2": 11.772658929187992,
+       "beta": [
+        2,
+        0,
+        0
+       ],
+       "cambio_volumen": -0.05390065176876628,
+       "cambio_superficie": -0.8071907168651411,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": true
+    }
+   ],
+   "mascaras_excluidas": [],
+   "referencia_imagen": {
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "volumen_mm3": 86.31012500000001
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "forma": [
+      180,
+      201,
+      181
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 818.5725000000002,
+       "diferencia_referencia": 8.484084283274994,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 320.8857500000001,
+       "diferencia_referencia": 2.717822793096407,
+       "beta": [
+        4039,
+        31547,
+        34604
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 333.57425000000006,
+       "diferencia_referencia": 2.8648333552986975,
+       "beta": [
+        255,
+        720,
+        282
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "forma": [
+      90,
+      100,
+      90
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 810.0000000000002,
+       "diferencia_referencia": 8.384762216483873,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.010527721886654396
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 323.78600000000006,
+       "diferencia_referencia": 2.7514254555882056,
+       "beta": [
+        292,
+        2264,
+        1731
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.008997662970326926
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 336.00500000000005,
+       "diferencia_referencia": 2.892996331542794,
+       "beta": [
+        9,
+        40,
+        10
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.007260561548839911
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "forma": [
+      45,
+      50,
+      45
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 810.0000000000002,
+       "diferencia_referencia": 8.384762216483873,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.010527721886654396
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 329.3520000000001,
+       "diferencia_referencia": 2.8159138339795016,
+       "beta": [
+        11,
+        171,
+        71
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.026041946862742592
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 313.51200000000006,
+       "diferencia_referencia": 2.6323895950793723,
+       "beta": [
+        3,
+        9,
+        2
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.06202784240365312
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  },
+  {
+   "id": "qiu2021-20171122_En1_E12_Ext_E10a_reg",
+   "conjunto": "qiu2021",
+   "estadio": "E12.5",
+   "imagen": {
+    "archivo": "20171122_En1_E12_Ext_E10a_reg.nii",
+    "sha256": "c3b8cf2dcc961a684a8120a8c263f141ad0c4574a6c846a6898aba3ca6894248",
+    "forma": [
+     180,
+     201,
+     161
+    ],
+    "voxel_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso_inicial": 1
+   },
+   "mascaras": [
+    {
+     "id": "ventriculos_cerebrales",
+     "nombre": "Ventrículos cerebrales (BV)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 3.985500000000001,
+       "superficie_mm2": 25.885908762611074,
+       "beta": [
+        1,
+        5,
+        4
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 4.172000000000001,
+       "superficie_mm2": 23.46721251852066,
+       "beta": [
+        1,
+        1,
+        0
+       ],
+       "cambio_volumen": 0.04573276225268518,
+       "cambio_superficie": -0.09809452247197033,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 3.8240000000000007,
+       "superficie_mm2": 13.618517815459377,
+       "beta": [
+        1,
+        2,
+        0
+       ],
+       "cambio_volumen": -0.04136577969668606,
+       "cambio_superficie": -0.6422682867520786,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": true
+    }
+   ],
+   "mascaras_excluidas": [
+    {
+     "id": "organismo",
+     "nombre": "Cuerpo (BODY)",
+     "motivo": "cabecera de la máscara distinta de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+    }
+   ],
+   "referencia_imagen": {
+    "motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "forma": [
+      180,
+      201,
+      161
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 281.03212500000006,
+       "diferencia_referencia": null,
+       "beta": [
+        5203,
+        22603,
+        20147
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "verde",
+       "luz_topologia_sin_guardia": "verde",
+       "dentro_volumen": false,
+       "dentro_topologia": true,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 245.96675000000005,
+       "diferencia_referencia": null,
+       "beta": [
+        4372,
+        20721,
+        17570
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 249.31137500000006,
+       "diferencia_referencia": null,
+       "beta": [
+        143,
+        386,
+        103
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "forma": [
+      90,
+      100,
+      80
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 280.5640000000001,
+       "diferencia_referencia": null,
+       "beta": [
+        235,
+        1150,
+        950
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "verde",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.001667123712513849
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 240.97300000000007,
+       "diferencia_referencia": null,
+       "beta": [
+        235,
+        1186,
+        817
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.02051147017600194
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 255.82400000000007,
+       "diferencia_referencia": null,
+       "beta": [
+        17,
+        67,
+        5
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.025787090796745234
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "forma": [
+      45,
+      50,
+      40
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 284.46400000000006,
+       "diferencia_referencia": null,
+       "beta": [
+        11,
+        127,
+        45
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.012137721131526226
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 245.40000000000006,
+       "diferencia_referencia": null,
+       "beta": [
+        24,
+        134,
+        45
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.002306831918638074
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 273.98400000000004,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        10,
+        3
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.09436709327616147
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 2,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "verde",
+       "amarillo"
+      ],
+      "dentro": [
+       true,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "verde",
+       "amarillo"
+      ],
+      "dentro": [
+       true,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 1
+   }
+  },
+  {
+   "id": "qiu2021-20170207_En1_E13_E2a",
+   "conjunto": "qiu2021",
+   "estadio": "E13",
+   "imagen": {
+    "archivo": "20170207_En1_E13_E2a.nii",
+    "sha256": "a0a5f45e2160493c82bc97d59b43104b675baa126ae9f4416c74bec19d4c9e71",
+    "forma": [
+     180,
+     221,
+     121
+    ],
+    "voxel_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso_inicial": 1
+   },
+   "mascaras": [
+    {
+     "id": "organismo",
+     "nombre": "Cuerpo (BODY)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 83.39187500000001,
+       "superficie_mm2": 122.64963493582991,
+       "beta": [
+        1,
+        1,
+        8
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 84.38000000000002,
+       "superficie_mm2": 118.07184379475291,
+       "beta": [
+        1,
+        2,
+        3
+       ],
+       "cambio_volumen": 0.011779524139679184,
+       "cambio_superficie": -0.03803850931650001,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 83.32800000000002,
+       "superficie_mm2": 109.16185042351243,
+       "beta": [
+        1,
+        1,
+        3
+       ],
+       "cambio_volumen": -0.0007662554104641849,
+       "cambio_superficie": -0.11650014705299623,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": true
+    },
+    {
+     "id": "ventriculos_cerebrales",
+     "nombre": "Ventrículos cerebrales (BV)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 2.3630000000000004,
+       "superficie_mm2": 22.206697433561068,
+       "beta": [
+        3,
+        3,
+        0
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 2.5030000000000006,
+       "superficie_mm2": 17.42061278538543,
+       "beta": [
+        3,
+        0,
+        0
+       ],
+       "cambio_volumen": 0.05755801424486644,
+       "cambio_superficie": -0.2427397816534733,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 2.1120000000000005,
+       "superficie_mm2": 2.62280587433201,
+       "beta": [
+        3,
+        0,
+        0
+       ],
+       "cambio_volumen": -0.11229663236075564,
+       "cambio_superficie": -2.1361492404538667,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": true
+    }
+   ],
+   "mascaras_excluidas": [],
+   "referencia_imagen": {
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "volumen_mm3": 83.39187500000001
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "forma": [
+      180,
+      221,
+      121
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 601.6725000000001,
+       "diferencia_referencia": 6.215001461473316,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 177.69162500000004,
+       "diferencia_referencia": 1.1308026111656564,
+       "beta": [
+        8405,
+        17241,
+        17358
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 181.76650000000004,
+       "diferencia_referencia": 1.179666784084181,
+       "beta": [
+        104,
+        222,
+        81
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "forma": [
+      90,
+      110,
+      60
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 594.0000000000001,
+       "diferencia_referencia": 6.122996095243092,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.0128339579800864
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 178.58800000000005,
+       "diferencia_referencia": 1.1415515600290798,
+       "beta": [
+        170,
+        760,
+        558
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.005031872879799984
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 184.36500000000004,
+       "diferencia_referencia": 1.21082689410689,
+       "beta": [
+        8,
+        36,
+        13
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.014194591998030453
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "forma": [
+      45,
+      55,
+      30
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 594.0000000000001,
+       "diferencia_referencia": 6.122996095243092,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.0128339579800864
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 182.20000000000005,
+       "diferencia_referencia": 1.1848651322445984,
+       "beta": [
+        13,
+        84,
+        35
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.025055380770277996
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 191.16000000000005,
+       "diferencia_referencia": 1.2923096524691406,
+       "beta": [
+        4,
+        10,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.05038787737293425
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 2,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "rojo",
+       "amarillo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  },
+  {
+   "id": "qiu2021-20170317_En1_E14_E1a",
+   "conjunto": "qiu2021",
+   "estadio": "E14",
+   "imagen": {
+    "archivo": "20170317_En1_E14_E1a.nii",
+    "sha256": "d211bdbaca35578bfeea145a41ab4893a1b7775bd65a50c4726a9a96b99bf26e",
+    "forma": [
+     180,
+     261,
+     281
+    ],
+    "voxel_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso_inicial": 1
+   },
+   "mascaras": [
+    {
+     "id": "organismo",
+     "nombre": "Cuerpo (BODY)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 227.98637500000007,
+       "superficie_mm2": 252.3365699398779,
+       "beta": [
+        2,
+        6,
+        7
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 230.12400000000005,
+       "superficie_mm2": 244.63807664113116,
+       "beta": [
+        1,
+        4,
+        0
+       ],
+       "cambio_volumen": 0.009332425682494299,
+       "cambio_superficie": -0.030983911244131523,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 228.52800000000005,
+       "superficie_mm2": 230.9813901003246,
+       "beta": [
+        1,
+        7,
+        0
+       ],
+       "cambio_volumen": 0.0023728727233881105,
+       "cambio_superficie": -0.08842664645707674,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": true
+    },
+    {
+     "id": "ventriculos_cerebrales",
+     "nombre": "Ventrículos cerebrales (BV)",
+     "origen": "manual",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "volumen_mm3": 2.9070000000000005,
+       "superficie_mm2": 24.23432938534174,
+       "beta": [
+        5,
+        2,
+        0
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "volumen_mm3": 3.0830000000000006,
+       "superficie_mm2": 19.674748637243514,
+       "beta": [
+        4,
+        0,
+        0
+       ],
+       "cambio_volumen": 0.05878152732727442,
+       "cambio_superficie": -0.2084341791072857,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "volumen_mm3": 2.6400000000000006,
+       "superficie_mm2": 5.950590262379825,
+       "beta": [
+        6,
+        0,
+        0
+       ],
+       "cambio_volumen": -0.09634270441851397,
+       "cambio_superficie": -1.4042797791869976,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": true
+    }
+   ],
+   "mascaras_excluidas": [],
+   "referencia_imagen": {
+    "nombre": "Cuerpo (BODY ∪ BV)",
+    "volumen_mm3": 227.98637500000007
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "forma": [
+      180,
+      261,
+      281
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 1650.1725000000004,
+       "diferencia_referencia": 6.238031220067426,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 707.6843750000002,
+       "diferencia_referencia": 2.104064332791817,
+       "beta": [
+        9430,
+        67005,
+        76890
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 718.5816250000001,
+       "diferencia_referencia": 2.1518621452707425,
+       "beta": [
+        626,
+        1648,
+        748
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "forma": [
+      90,
+      130,
+      140
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 1638.0000000000005,
+       "diferencia_referencia": 6.184639871571273,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.007403842471661773
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 702.2560000000002,
+       "diferencia_referencia": 2.0802542476496675,
+       "beta": [
+        863,
+        4838,
+        4127
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.007700186359962792
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 727.0610000000001,
+       "diferencia_referencia": 2.1890546090747747,
+       "beta": [
+        45,
+        121,
+        27
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.011731076679861688
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "forma": [
+      45,
+      65,
+      70
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 1638.0000000000005,
+       "diferencia_referencia": 6.184639871571273,
+       "beta": [
+        1,
+        0,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": -0.007403842471661773
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 718.6640000000002,
+       "diferencia_referencia": 2.1522234607221593,
+       "beta": [
+        64,
+        367,
+        202
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.015395736505114345
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 737.2560000000002,
+       "diferencia_referencia": 2.233772193623413,
+       "beta": [
+        9,
+        23,
+        4
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "edge_width"
+       ],
+       "cambio_volumen": 0.025655882215621848
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0040",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen": {
+    "archivo": "IMPC_E15.5_0040.mnc",
+    "sha256": "725f0d093be1574d67752ee34d638e4f398ce9aaca0adac45203468dac6f7f71",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "voxel_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso_inicial": 2,
+    "nota": "La escala inicial ya es la de paso 2 (54 µm), la del visor; ×2 y ×4 parten de ella."
+   },
+   "mascaras": [
+    {
+     "id": "embrion",
+     "nombre": "Embrión entero (unión de las etiquetas propagadas)",
+     "origen": "propagada_por_registro",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.054,
+        0.054,
+        0.054
+       ],
+       "volumen_mm3": 68.961673728,
+       "superficie_mm2": 221.65627622005061,
+       "beta": [
+        29,
+        119,
+        17
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.108,
+        0.108,
+        0.108
+       ],
+       "volumen_mm3": 70.71519283199999,
+       "superficie_mm2": 189.7409514638487,
+       "beta": [
+        23,
+        130,
+        11
+       ],
+       "cambio_volumen": 0.02510954429979081,
+       "cambio_superficie": -0.15546814817519156,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.216,
+        0.216,
+        0.216
+       ],
+       "volumen_mm3": 68.498099712,
+       "superficie_mm2": 146.7000874041145,
+       "beta": [
+        1,
+        35,
+        4
+       ],
+       "cambio_volumen": -0.006744893605859454,
+       "cambio_superficie": -0.4127375957433612,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": false,
+     "topologia_nota": "Etiquetas propagadas desde un atlas por registro: β es del atlas, no de este espécimen."
+    }
+   ],
+   "mascaras_excluidas": [],
+   "referencia_imagen": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas: no son una referencia del espécimen para el umbral."
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.054,
+      0.054,
+      0.054
+     ],
+     "forma": [
+      362,
+      284,
+      243
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 39.521102039999995,
+       "diferencia_referencia": null,
+       "beta": [
+        1352,
+        2216,
+        266
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 230.28306933599998,
+       "diferencia_referencia": null,
+       "beta": [
+        210,
+        2496,
+        1923
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 255.50628271199997,
+       "diferencia_referencia": null,
+       "beta": [
+        36,
+        311,
+        198
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.108,
+      0.108,
+      0.108
+     ],
+     "forma": [
+      181,
+      142,
+      121
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 35.556630911999996,
+       "diferencia_referencia": null,
+       "beta": [
+        413,
+        635,
+        23
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "amarillo",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.10570809571820039
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 239.59722239999996,
+       "diferencia_referencia": null,
+       "beta": [
+        57,
+        673,
+        602
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.039649985088021145
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 275.822760384,
+       "diferencia_referencia": null,
+       "beta": [
+        5,
+        50,
+        47
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.07651148770204556
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.216,
+      0.216,
+      0.216
+     ],
+     "forma": [
+      90,
+      71,
+      60
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 23.874061823999998,
+       "diferencia_referencia": null,
+       "beta": [
+        78,
+        46,
+        1
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "amarillo",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.5040421678535312
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 260.27665459199994,
+       "diferencia_referencia": null,
+       "beta": [
+        2,
+        105,
+        167
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.12243583300049442
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 291.25549209599995,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        6,
+        5
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.13095386247181925
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 2,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 2,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0071",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen": {
+    "archivo": "IMPC_E15.5_0071.mnc",
+    "sha256": "14616631c07053868566a49f2053e5bba3448fa9e0c2b355cbc9ce644e809024",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "voxel_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso_inicial": 2,
+    "nota": "La escala inicial ya es la de paso 2 (54 µm), la del visor; ×2 y ×4 parten de ella."
+   },
+   "mascaras": [
+    {
+     "id": "embrion",
+     "nombre": "Embrión entero (unión de las etiquetas propagadas)",
+     "origen": "propagada_por_registro",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.054,
+        0.054,
+        0.054
+       ],
+       "volumen_mm3": 75.7952964,
+       "superficie_mm2": 239.5277349586582,
+       "beta": [
+        28,
+        135,
+        9
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.108,
+        0.108,
+        0.108
+       ],
+       "volumen_mm3": 77.64108940799998,
+       "superficie_mm2": 206.61933851007515,
+       "beta": [
+        18,
+        135,
+        14
+       ],
+       "cambio_volumen": 0.024060551779982856,
+       "cambio_superficie": -0.14779105779590532,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.216,
+        0.216,
+        0.216
+       ],
+       "volumen_mm3": 75.56256460799999,
+       "superficie_mm2": 164.5643026361934,
+       "beta": [
+        2,
+        37,
+        3
+       ],
+       "cambio_volumen": -0.003075254550583531,
+       "cambio_superficie": -0.3753678224220969,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": false,
+     "topologia_nota": "Etiquetas propagadas desde un atlas por registro: β es del atlas, no de este espécimen."
+    }
+   ],
+   "mascaras_excluidas": [],
+   "referencia_imagen": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas: no son una referencia del espécimen para el umbral."
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.054,
+      0.054,
+      0.054
+     ],
+     "forma": [
+      362,
+      284,
+      243
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 27.614934071999997,
+       "diferencia_referencia": null,
+       "beta": [
+        1274,
+        2196,
+        391
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 246.69066067199998,
+       "diferencia_referencia": null,
+       "beta": [
+        344,
+        3664,
+        3900
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 277.29961524,
+       "diferencia_referencia": null,
+       "beta": [
+        12,
+        331,
+        267
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.108,
+      0.108,
+      0.108
+     ],
+     "forma": [
+      181,
+      142,
+      121
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 23.440720896,
+       "diferencia_referencia": null,
+       "beta": [
+        250,
+        444,
+        20
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "amarillo",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.16388199676745419
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 259.600189248,
+       "diferencia_referencia": null,
+       "beta": [
+        27,
+        763,
+        936
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.05100754803413908
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 301.900058496,
+       "diferencia_referencia": null,
+       "beta": [
+        2,
+        44,
+        76
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.08499746537406647
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.216,
+      0.216,
+      0.216
+     ],
+     "forma": [
+      90,
+      71,
+      60
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 14.794057727999999,
+       "diferencia_referencia": null,
+       "beta": [
+        45,
+        24,
+        0
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "amarillo",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.624131120671603
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 284.684834304,
+       "diferencia_referencia": null,
+       "beta": [
+        3,
+        80,
+        251
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.1432475580300609
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 316.59081983999994,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        3,
+        9
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.13251158584490016
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 2,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 2,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0092",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen": {
+    "archivo": "IMPC_E15.5_0092.mnc",
+    "sha256": "440c70a8a0f888418f2e74e26068650a8bcd556e4084c20b65dc5ee814adeda4",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "voxel_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso_inicial": 2,
+    "nota": "La escala inicial ya es la de paso 2 (54 µm), la del visor; ×2 y ×4 parten de ella."
+   },
+   "mascaras": [
+    {
+     "id": "embrion",
+     "nombre": "Embrión entero (unión de las etiquetas propagadas)",
+     "origen": "propagada_por_registro",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.054,
+        0.054,
+        0.054
+       ],
+       "volumen_mm3": 68.363467992,
+       "superficie_mm2": 218.79851234881585,
+       "beta": [
+        33,
+        156,
+        11
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.108,
+        0.108,
+        0.108
+       ],
+       "volumen_mm3": 70.092895104,
+       "superficie_mm2": 190.66459564038865,
+       "beta": [
+        25,
+        101,
+        15
+       ],
+       "cambio_volumen": 0.024982846915198607,
+       "cambio_superficie": -0.13763543076091045,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.216,
+        0.216,
+        0.216
+       ],
+       "volumen_mm3": 67.61126246399999,
+       "superficie_mm2": 152.13509519050865,
+       "beta": [
+        4,
+        40,
+        4
+       ],
+       "cambio_volumen": -0.011064014596485792,
+       "cambio_superficie": -0.3633823611280722,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": false,
+     "topologia_nota": "Etiquetas propagadas desde un atlas por registro: β es del atlas, no de este espécimen."
+    }
+   ],
+   "mascaras_excluidas": [],
+   "referencia_imagen": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas: no son una referencia del espécimen para el umbral."
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.054,
+      0.054,
+      0.054
+     ],
+     "forma": [
+      362,
+      284,
+      243
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 71.215613424,
+       "diferencia_referencia": null,
+       "beta": [
+        1289,
+        2996,
+        699
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 239.02594300799998,
+       "diferencia_referencia": null,
+       "beta": [
+        29,
+        1569,
+        1959
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 252.51147489599998,
+       "diferencia_referencia": null,
+       "beta": [
+        11,
+        216,
+        202
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.108,
+      0.108,
+      0.108
+     ],
+     "forma": [
+      181,
+      142,
+      121
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 65.154824064,
+       "diferencia_referencia": null,
+       "beta": [
+        276,
+        635,
+        129
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.08894573771575448
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 244.44837331199997,
+       "diferencia_referencia": null,
+       "beta": [
+        6,
+        549,
+        552
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.022432040329810235
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 267.94830067199996,
+       "diferencia_referencia": null,
+       "beta": [
+        2,
+        19,
+        55
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.05933736114593918
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.216,
+      0.216,
+      0.216
+     ],
+     "forma": [
+      90,
+      71,
+      60
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 54.08699443199999,
+       "diferencia_referencia": null,
+       "beta": [
+        92,
+        63,
+        14
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.2751183257574752
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 256.557984768,
+       "diferencia_referencia": null,
+       "beta": [
+        2,
+        40,
+        164
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.07078260634524959
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 283.193335296,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        5,
+        6
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.11467313516783514
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 2,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0120",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen": {
+    "archivo": "IMPC_E15.5_0120.mnc",
+    "sha256": "1ba03bef06781a1ae94f39f52481bcda4accb672a202a291d1b18314adb6ad19",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "voxel_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso_inicial": 2,
+    "nota": "La escala inicial ya es la de paso 2 (54 µm), la del visor; ×2 y ×4 parten de ella."
+   },
+   "mascaras": [
+    {
+     "id": "embrion",
+     "nombre": "Embrión entero (unión de las etiquetas propagadas)",
+     "origen": "propagada_por_registro",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.054,
+        0.054,
+        0.054
+       ],
+       "volumen_mm3": 52.016972687999996,
+       "superficie_mm2": 178.43969700529868,
+       "beta": [
+        33,
+        146,
+        15
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.108,
+        0.108,
+        0.108
+       ],
+       "volumen_mm3": 53.415567935999995,
+       "superficie_mm2": 152.93435908163673,
+       "beta": [
+        17,
+        120,
+        10
+       ],
+       "cambio_volumen": 0.026532174688888903,
+       "cambio_superficie": -0.15424190851415245,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.216,
+        0.216,
+        0.216
+       ],
+       "volumen_mm3": 51.27531724799999,
+       "superficie_mm2": 115.37867366404504,
+       "beta": [
+        3,
+        34,
+        2
+       ],
+       "cambio_volumen": -0.014360572045350541,
+       "cambio_superficie": -0.4360311788473056,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": false,
+     "topologia_nota": "Etiquetas propagadas desde un atlas por registro: β es del atlas, no de este espécimen."
+    }
+   ],
+   "mascaras_excluidas": [],
+   "referencia_imagen": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas: no son una referencia del espécimen para el umbral."
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.054,
+      0.054,
+      0.054
+     ],
+     "forma": [
+      362,
+      284,
+      243
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 43.783809983999994,
+       "diferencia_referencia": null,
+       "beta": [
+        1112,
+        1890,
+        325
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 178.00769822399997,
+       "diferencia_referencia": null,
+       "beta": [
+        183,
+        1490,
+        1708
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 188.23152081599997,
+       "diferencia_referencia": null,
+       "beta": [
+        13,
+        157,
+        171
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.108,
+      0.108,
+      0.108
+     ],
+     "forma": [
+      181,
+      142,
+      121
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 39.811938047999995,
+       "diferencia_referencia": null,
+       "beta": [
+        251,
+        333,
+        45
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.0950972957131545
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 182.46172492799997,
+       "diferencia_referencia": null,
+       "beta": [
+        33,
+        359,
+        492
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.024713626798630716
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 200.10525119999997,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        26,
+        40
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.061170785258225266
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.216,
+      0.216,
+      0.216
+     ],
+     "forma": [
+      90,
+      71,
+      60
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 32.601346559999996,
+       "diferencia_referencia": null,
+       "beta": [
+        79,
+        15,
+        10
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.29491052094094145
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 191.39560243199998,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        40,
+        125
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.07251570514919707
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 210.08972851199997,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        4,
+        3
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.10986201922283598
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 2,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0124",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen": {
+    "archivo": "IMPC_E15.5_0124.mnc",
+    "sha256": "bb0fb5a658c317bfaac38001f791fc657051114f1a03a4f517d59bc9e251387e",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "voxel_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso_inicial": 2,
+    "nota": "La escala inicial ya es la de paso 2 (54 µm), la del visor; ×2 y ×4 parten de ella."
+   },
+   "mascaras": [
+    {
+     "id": "embrion",
+     "nombre": "Embrión entero (unión de las etiquetas propagadas)",
+     "origen": "propagada_por_registro",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.054,
+        0.054,
+        0.054
+       ],
+       "volumen_mm3": 76.27540413599999,
+       "superficie_mm2": 244.75148475333833,
+       "beta": [
+        35,
+        125,
+        16
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.108,
+        0.108,
+        0.108
+       ],
+       "volumen_mm3": 78.199141824,
+       "superficie_mm2": 209.34670276534868,
+       "beta": [
+        26,
+        137,
+        14
+       ],
+       "cambio_volumen": 0.02490814437762582,
+       "cambio_superficie": -0.1562516053259924,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.216,
+        0.216,
+        0.216
+       ],
+       "volumen_mm3": 75.33077759999999,
+       "superficie_mm2": 163.2368654905572,
+       "beta": [
+        6,
+        45,
+        3
+       ],
+       "cambio_volumen": -0.012461744630805504,
+       "cambio_superficie": -0.4050410392935151,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": false,
+     "topologia_nota": "Etiquetas propagadas desde un atlas por registro: β es del atlas, no de este espécimen."
+    }
+   ],
+   "mascaras_excluidas": [],
+   "referencia_imagen": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas: no son una referencia del espécimen para el umbral."
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.054,
+      0.054,
+      0.054
+     ],
+     "forma": [
+      362,
+      284,
+      243
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 25.859997791999998,
+       "diferencia_referencia": null,
+       "beta": [
+        1539,
+        1855,
+        218
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 270.50331153599996,
+       "diferencia_referencia": null,
+       "beta": [
+        272,
+        4365,
+        2790
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 294.98109033599997,
+       "diferencia_referencia": null,
+       "beta": [
+        12,
+        512,
+        217
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.108,
+      0.108,
+      0.108
+     ],
+     "forma": [
+      181,
+      142,
+      121
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 21.240004031999998,
+       "diferencia_referencia": null,
+       "beta": [
+        329,
+        267,
+        23
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "amarillo",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.19681090175664867
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 281.36801260799996,
+       "diferencia_referencia": null,
+       "beta": [
+        30,
+        948,
+        812
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.039379125406142086
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 318.598800768,
+       "diferencia_referencia": null,
+       "beta": [
+        3,
+        36,
+        78
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.07702137967170841
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.216,
+      0.216,
+      0.216
+     ],
+     "forma": [
+      90,
+      71,
+      60
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 15.086310911999998,
+       "diferencia_referencia": null,
+       "beta": [
+        34,
+        26,
+        1
+       ],
+       "luz_volumen": "rojo",
+       "luz_volumen_sin_guardia": "rojo",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.5389095174351649
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 298.17886924799996,
+       "diferencia_referencia": null,
+       "beta": [
+        3,
+        102,
+        238
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.09740919832497762
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 337.421417472,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        6,
+        8
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.1344213923524548
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 2,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 2,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "global",
+      "medida": "volumen",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0218",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen": {
+    "archivo": "IMPC_E15.5_0218.mnc",
+    "sha256": "944175a49d47dfbd35744642303b5543f5efbf5d0ab6a3ec9e996bf6cec69cd2",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "voxel_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso_inicial": 2,
+    "nota": "La escala inicial ya es la de paso 2 (54 µm), la del visor; ×2 y ×4 parten de ella."
+   },
+   "mascaras": [
+    {
+     "id": "embrion",
+     "nombre": "Embrión entero (unión de las etiquetas propagadas)",
+     "origen": "propagada_por_registro",
+     "niveles": [
+      {
+       "k": 1,
+       "voxel_mm": [
+        0.054,
+        0.054,
+        0.054
+       ],
+       "volumen_mm3": 65.174664528,
+       "superficie_mm2": 210.49267804046323,
+       "beta": [
+        25,
+        138,
+        15
+       ],
+       "cambio_volumen": 0.0,
+       "cambio_superficie": 0.0,
+       "beta_igual_inicial": true
+      },
+      {
+       "k": 2,
+       "voxel_mm": [
+        0.108,
+        0.108,
+        0.108
+       ],
+       "volumen_mm3": 66.84157843199999,
+       "superficie_mm2": 180.78590854551715,
+       "beta": [
+        20,
+        134,
+        14
+       ],
+       "cambio_volumen": 0.0252545059725452,
+       "cambio_superficie": -0.15213736340171086,
+       "beta_igual_inicial": false
+      },
+      {
+       "k": 4,
+       "voxel_mm": [
+        0.216,
+        0.216,
+        0.216
+       ],
+       "volumen_mm3": 64.26546739199999,
+       "superficie_mm2": 140.26375141783333,
+       "beta": [
+        5,
+        33,
+        2
+       ],
+       "cambio_volumen": -0.014048380135250515,
+       "cambio_superficie": -0.40592627994041447,
+       "beta_igual_inicial": false
+      }
+     ],
+     "topologia_es_evidencia": false,
+     "topologia_nota": "Etiquetas propagadas desde un atlas por registro: β es del atlas, no de este espécimen."
+    }
+   ],
+   "mascaras_excluidas": [],
+   "referencia_imagen": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas: no son una referencia del espécimen para el umbral."
+   },
+   "imagen_escalas": [
+    {
+     "k": 1,
+     "voxel_mm": [
+      0.054,
+      0.054,
+      0.054
+     ],
+     "forma": [
+      362,
+      284,
+      243
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 36.596208239999996,
+       "diferencia_referencia": null,
+       "beta": [
+        1381,
+        2457,
+        363
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 218.31108141599998,
+       "diferencia_referencia": null,
+       "beta": [
+        82,
+        1780,
+        2789
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 233.68507905599998,
+       "diferencia_referencia": null,
+       "beta": [
+        2,
+        113,
+        173
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.0
+      }
+     ]
+    },
+    {
+     "k": 2,
+     "voxel_mm": [
+      0.108,
+      0.108,
+      0.108
+     ],
+     "forma": [
+      181,
+      142,
+      121
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 31.311401471999996,
+       "diferencia_referencia": null,
+       "beta": [
+        269,
+        290,
+        32
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "amarillo",
+       "luz_topologia_sin_guardia": "amarillo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.15596233954133862
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 225.08911929599998,
+       "diferencia_referencia": null,
+       "beta": [
+        4,
+        250,
+        639
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.030575384948554756
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 244.79353439999997,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        16,
+        36
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "cambio_volumen": 0.04644074559066416
+      }
+     ]
+    },
+    {
+     "k": 4,
+     "voxel_mm": [
+      0.216,
+      0.216,
+      0.216
+     ],
+     "forma": [
+      90,
+      71,
+      60
+     ],
+     "filas": [
+      {
+       "segmentador": "global",
+       "segmentador_nombre": "Umbral global",
+       "volumen_mm3": 24.750821375999998,
+       "diferencia_referencia": null,
+       "beta": [
+        42,
+        16,
+        1
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "amarillo",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat",
+        "edge_width"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": -0.39108595966735293
+      },
+      {
+       "segmentador": "otsu",
+       "segmentador_nombre": "Otsu",
+       "volumen_mm3": 237.24911923199997,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        31,
+        150
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.08318970048390202
+      },
+      {
+       "segmentador": "smoothed_otsu",
+       "segmentador_nombre": "Otsu tras suavizado gaussiano",
+       "volumen_mm3": 251.83154534399998,
+       "diferencia_referencia": null,
+       "beta": [
+        1,
+        4,
+        1
+       ],
+       "luz_volumen": "amarillo",
+       "luz_volumen_sin_guardia": "verde",
+       "luz_topologia": "rojo",
+       "luz_topologia_sin_guardia": "rojo",
+       "dentro_volumen": false,
+       "dentro_topologia": false,
+       "fuera_volumen": [
+        "snr_hat"
+       ],
+       "fuera_topologia": [
+        "snr_hat"
+       ],
+       "cambio_volumen": 0.07478600019401344
+      }
+     ]
+    }
+   ],
+   "certificado_resumen": {
+    "cambios": [
+     {
+      "k": 2,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "global",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     },
+     {
+      "k": 4,
+      "segmentador": "otsu",
+      "medida": "topologia",
+      "luz": [
+       "amarillo",
+       "rojo"
+      ],
+      "dentro": [
+       false,
+       false
+      ]
+     }
+    ],
+    "verdes": 0
+   }
+  }
+ ],
+ "sin_imagen": [
+  {
+   "id": "matula2021-E125",
+   "motivo": "Solo máscaras: la imagen de intensidades no se descargó."
+  },
+  {
+   "id": "matula2021-E135",
+   "motivo": "Solo máscaras: la imagen de intensidades no se descargó."
+  },
+  {
+   "id": "matula2021-E145",
+   "motivo": "Solo máscaras: la imagen de intensidades no se descargó."
+  },
+  {
+   "id": "matula2021-E155",
+   "motivo": "Solo máscaras: la imagen de intensidades no se descargó."
+  },
+  {
+   "id": "matula2021-E165",
+   "motivo": "Solo máscaras: la imagen de intensidades no se descargó."
+  },
+  {
+   "id": "matula2021-E175",
+   "motivo": "Solo máscaras: la imagen de intensidades no se descargó."
+  },
+  {
+   "id": "matula2021-E185",
+   "motivo": "Solo máscaras: la imagen de intensidades no se descargó."
+  },
+  {
+   "id": "lama-E14_5_atlas_v24_40",
+   "motivo": "Solo máscaras: la imagen de intensidades no se descargó."
+  }
+ ],
+ "conjunto_qiu": {
+  "perfiles": 231,
+  "unidad": "exploración (la pregunta es sobre la medición)",
+  "tau": 0.1,
+  "regla": "medida fiable si su deriva ×2 ≤ τ/2 = 0,05",
+  "filas": [
+   {
+    "estadio": "E10",
+    "estructura": "organismo",
+    "exploraciones": 7,
+    "deriva_volumen_x2": {
+     "n": 7,
+     "q1": 0.014012846736050164,
+     "mediana": 0.015488603213236874,
+     "q3": 0.017611088823166934,
+     "max": 0.02015099878129039
+    },
+    "deriva_superficie_x2": {
+     "n": 7,
+     "q1": 0.03623308374075883,
+     "mediana": 0.04012523103643885,
+     "q3": 0.041640588600319134,
+     "max": 0.05105366450752759
+    },
+    "beta_estable_x2": 2
+   },
+   {
+    "estadio": "E10",
+    "estructura": "ventriculos_cerebrales",
+    "exploraciones": 19,
+    "deriva_volumen_x2": {
+     "n": 19,
+     "q1": 0.04461133531355069,
+     "mediana": 0.04885612940577636,
+     "q3": 0.05569269223930598,
+     "max": 0.06179148862720009
+    },
+    "deriva_superficie_x2": {
+     "n": 19,
+     "q1": 0.09386065142811592,
+     "mediana": 0.10665673212371891,
+     "q3": 0.11230992087922927,
+     "max": 0.1289275798468036
+    },
+    "beta_estable_x2": 6
+   },
+   {
+    "estadio": "E11",
+    "estructura": "organismo",
+    "exploraciones": 24,
+    "deriva_volumen_x2": {
+     "n": 24,
+     "q1": 0.014889194233595806,
+     "mediana": 0.015434403849352653,
+     "q3": 0.017919119693515853,
+     "max": 0.02198430571834065
+    },
+    "deriva_superficie_x2": {
+     "n": 24,
+     "q1": 0.037498947418628484,
+     "mediana": 0.044529247600186686,
+     "q3": 0.05822849194388879,
+     "max": 0.09862579456271373
+    },
+    "beta_estable_x2": 0
+   },
+   {
+    "estadio": "E11",
+    "estructura": "ventriculos_cerebrales",
+    "exploraciones": 28,
+    "deriva_volumen_x2": {
+     "n": 28,
+     "q1": 0.036003515681611725,
+     "mediana": 0.03938562738278001,
+     "q3": 0.043891917828110846,
+     "max": 0.05019408145508614
+    },
+    "deriva_superficie_x2": {
+     "n": 28,
+     "q1": 0.08328775586523052,
+     "mediana": 0.09258253388714859,
+     "q3": 0.10221195224223813,
+     "max": 0.11798040298641688
+    },
+    "beta_estable_x2": 17
+   },
+   {
+    "estadio": "E11.5",
+    "estructura": "ventriculos_cerebrales",
+    "exploraciones": 4,
+    "deriva_volumen_x2": {
+     "n": 4,
+     "q1": 0.03206219406366395,
+     "mediana": 0.03896496975660434,
+     "q3": 0.04592510607025505,
+     "max": 0.0479265109891042
+    },
+    "deriva_superficie_x2": {
+     "n": 4,
+     "q1": 0.09615707851543841,
+     "mediana": 0.10073920722751531,
+     "q3": 0.10755629103960718,
+     "max": 0.11468295417920463
+    },
+    "beta_estable_x2": 3
+   },
+   {
+    "estadio": "E12",
+    "estructura": "organismo",
+    "exploraciones": 72,
+    "deriva_volumen_x2": {
+     "n": 72,
+     "q1": 0.010353020795620385,
+     "mediana": 0.011676892754486823,
+     "q3": 0.012732083132900475,
+     "max": 0.017809711221535865
+    },
+    "deriva_superficie_x2": {
+     "n": 72,
+     "q1": 0.03211110420743466,
+     "mediana": 0.03787543594033057,
+     "q3": 0.04452947102917338,
+     "max": 0.0880718403769244
+    },
+    "beta_estable_x2": 1
+   },
+   {
+    "estadio": "E12",
+    "estructura": "ventriculos_cerebrales",
+    "exploraciones": 74,
+    "deriva_volumen_x2": {
+     "n": 74,
+     "q1": 0.04101396036264644,
+     "mediana": 0.04497591719890617,
+     "q3": 0.04965463595532051,
+     "max": 0.07153590115845271
+    },
+    "deriva_superficie_x2": {
+     "n": 74,
+     "q1": 0.12193347750080466,
+     "mediana": 0.1589176790442209,
+     "q3": 0.21752282006750429,
+     "max": 0.5424147432378842
+    },
+    "beta_estable_x2": 19
+   },
+   {
+    "estadio": "E12.5",
+    "estructura": "ventriculos_cerebrales",
+    "exploraciones": 10,
+    "deriva_volumen_x2": {
+     "n": 10,
+     "q1": 0.04272132273159578,
+     "mediana": 0.04750489292476821,
+     "q3": 0.05298775583950038,
+     "max": 0.057669418705614504
+    },
+    "deriva_superficie_x2": {
+     "n": 10,
+     "q1": 0.0950294721963569,
+     "mediana": 0.10249552419974126,
+     "q3": 0.11144998789368435,
+     "max": 0.25059219981656705
+    },
+    "beta_estable_x2": 1
+   },
+   {
+    "estadio": "E13",
+    "estructura": "organismo",
+    "exploraciones": 35,
+    "deriva_volumen_x2": {
+     "n": 35,
+     "q1": 0.009632733393044247,
+     "mediana": 0.010259082331662813,
+     "q3": 0.011001234038991281,
+     "max": 0.014186458311580889
+    },
+    "deriva_superficie_x2": {
+     "n": 35,
+     "q1": 0.03357155007847812,
+     "mediana": 0.03676784388315402,
+     "q3": 0.04408644970682163,
+     "max": 0.063070803951502
+    },
+    "beta_estable_x2": 2
+   },
+   {
+    "estadio": "E13",
+    "estructura": "ventriculos_cerebrales",
+    "exploraciones": 47,
+    "deriva_volumen_x2": {
+     "n": 47,
+     "q1": 0.04449173720664075,
+     "mediana": 0.049504131015824585,
+     "q3": 0.052611435315580254,
+     "max": 0.06822486698081251
+    },
+    "deriva_superficie_x2": {
+     "n": 47,
+     "q1": 0.18423234419834508,
+     "mediana": 0.2199092275812314,
+     "q3": 0.24695599140683316,
+     "max": 0.32723551953224095
+    },
+    "beta_estable_x2": 15
+   },
+   {
+    "estadio": "E14",
+    "estructura": "organismo",
+    "exploraciones": 14,
+    "deriva_volumen_x2": {
+     "n": 14,
+     "q1": 0.008043041000809941,
+     "mediana": 0.009044315486010819,
+     "q3": 0.009710578754245965,
+     "max": 0.010394789601358884
+    },
+    "deriva_superficie_x2": {
+     "n": 14,
+     "q1": 0.027642140769634276,
+     "mediana": 0.030679342018028716,
+     "q3": 0.032542619720416006,
+     "max": 0.03886954029433174
+    },
+    "beta_estable_x2": 0
+   },
+   {
+    "estadio": "E14",
+    "estructura": "ventriculos_cerebrales",
+    "exploraciones": 14,
+    "deriva_volumen_x2": {
+     "n": 14,
+     "q1": 0.044299770755343124,
+     "mediana": 0.05119731791733293,
+     "q3": 0.0566311678875808,
+     "max": 0.05878152732727421
+    },
+    "deriva_superficie_x2": {
+     "n": 14,
+     "q1": 0.2349910455431852,
+     "mediana": 0.2619935642338192,
+     "q3": 0.28568265127680503,
+     "max": 0.34273042361422157
+    },
+    "beta_estable_x2": 4
+   }
+  ]
+ }
+}

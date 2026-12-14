@@ -153,3 +153,7 @@
 .fb-lista { margin: .4rem 0 0; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: var(--s-1); }
 .fb-extra { display: grid; gap: .5rem; }
 .fb-aviso { border-left-color: var(--bad); }
+
+/* Laboratorio 6: muestras de la leyenda (el color de cada serie se asigna desde el módulo, por el DOM) */
+.ms-sw { height: 0; border-top: 3px solid var(--paper); }
+.ms-sw-d { border-top-style: dashed; }

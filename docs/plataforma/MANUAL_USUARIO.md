@@ -22,6 +22,7 @@ selección de embriones, y ninguna de sus cifras es una medida clínica.
 | Laboratorio científico (`/laboratorio/`) | Ejecuta el motor real en el navegador (§4) |
 | Visor de bioimágenes (`/visor/`) | Cortes de imágenes reales de embriones de ratón con su procedencia (§3) |
 | Comparación estadística entre estadios (`/comparacion/`) | Laboratorio 4: 139 embriones de ratón de control por estadio, con intervalos de confianza (§5a) |
+| Validación multiescala (`/multiescala/`) | Laboratorio 6: especímenes reales medidos con vóxeles ×1, ×2 y ×4, con el certificado a cada escala (§5d) |
 | Modelos sintéticos de morfogénesis (`/morfogenesis/`) | Laboratorio 5: tres modelos matemáticos con parámetros editables (§5c) |
 | Inventario de imágenes (`/inventario/`) | Cada archivo del proyecto con su estado, su licencia y su motivo (§5b) |
 | Comparación entre estadios (`/estadios/`) | Las máscaras de la cápsula nasal de ratón de E12.5 a E18.5, medidas con el motor (§5) |
@@ -122,6 +123,22 @@ volumen y superficie del cuerpo, volumen de los ventrículos y su cociente. Elij
 - Debajo hay una tabla con todas las cifras, la topología y la lista de lo que no entra y por qué.
 
 Es una comparación entre embriones distintos, no el crecimiento de uno. No es una tabla de referencia clínica.
+
+## 5d. Validación multiescala (laboratorio 6)
+
+`/multiescala/` toma los 13 especímenes del visor que tienen imagen (7 de Qiu 2021 y 6 de MusMorph) y los mide otra
+vez con vóxeles 2 y 4 veces más grandes (promedio de bloques). Elija el espécimen en el desplegable.
+
+- El gráfico muestra cuánto cambia el volumen respecto a la escala inicial: líneas continuas para las máscaras,
+  discontinuas para la imagen resegmentada por cada segmentador.
+- La tabla de cada máscara da volumen, superficie y β₀, β₁, β₂ a cada escala, y si la topología sigue igual. En
+  MusMorph la máscara es el embrión entero propagado desde un atlas: su topología es la del atlas.
+- La tabla del certificado da, a cada escala y con cada segmentador, el volumen, la diferencia con la máscara manual
+  (si la hay), las luces y qué índices caen fuera del dominio de calibración.
+- Abajo, la deriva ×2 de las máscaras manuales de los 231 perfiles de Qiu 2021, por estadio.
+
+Todo se calcula de antemano en Python (`scripts/build_multiescala.py`). La escala es una propiedad de la medición: un
+vóxel más grande no es otro embrión ni otro estadio. Detalle en `LABORATORIO_6_MULTIESCALA.md`.
 
 ## 5c. Modelos sintéticos de morfogénesis (laboratorio 5)
 
