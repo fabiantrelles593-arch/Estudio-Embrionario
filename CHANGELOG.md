@@ -74,6 +74,7 @@ cerrar la rama.
 
 | Deploy de Netlify | Fecha | Desde |
 |---|---|---|
+| `6b1f448b` | 13 dic 2026 | `c807965` (ejecuciones reales repuestas, ERRATA E35; inventario de activos) |
 | `6b1f2261` | 13 dic 2026 | `4b4aa1b` (cabeceras rechazadas no se miden, ERRATA E34) |
 | `6b1f15a8` | 13 dic 2026 | `bb5c467` (perfil 3D) |
 | `6b1efbd9` | 13 dic 2026 | `286096a` (laboratorio de segmentación) |
