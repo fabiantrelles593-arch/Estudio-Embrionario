@@ -2,13 +2,13 @@
 
 > Generado por scripts/algoritmos_registro.py a partir del código; no se edita a mano.
 
-- Módulos: 99; funciones y clases públicas: 827.
+- Módulos: 100; funciones y clases públicas: 835.
 - En el navegador (Pyodide): 25 módulos; 51 elementos llamados directamente por el laboratorio web.
 - Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen, sint.deformacion, sint.flujo, sint.rd.
-- Pipelines de investigación (scripts): 67.
+- Pipelines de investigación (scripts): 68.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
-## Algoritmos de uso general y herramientas (58)
+## Algoritmos de uso general y herramientas (59)
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@
 | `formats` | Lectores NRRD (``.nrrd``, ``.nhdr``) y MetaImage (``.mha``, ``.mhd``) para volúmenes 3D (Mandato V6.0 §18). | sí | 2 | FormatError, header_nrrd, read_nrrd, header_meta, read_metaimage, is_supported, **load**, header |
 | `growth` | H8: el semáforo de adecuación en la estimación de crecimiento 4D. | no | 2 | Series, stage_sizes, design_h8, run_series, run_h8, fit_rate, rates_table, evaluate_h8 |
 | `headercheck` | Inspección de la cabecera de un solo volumen, antes de fijar puertas sobre él (lección de H35). | no | 1 | is_placeholder, compare_expected, inspect |
-| `imaging` | Simulación de adquisición: volumen parcial, anisotropía, PSF y ruido. | sí | 12 | **ImagingSpec**, Rendered, spec_for_t_over_h, speckle_field, **render** |
+| `imaging` | Simulación de adquisición: volumen parcial, anisotropía, PSF y ruido. | sí | 13 | **ImagingSpec**, Rendered, spec_for_t_over_h, speckle_field, **render** |
 | `incidents` | Registro estructurado de incidencias del software (mandato v3, §6.1). | no | 2 | Incident, record, load, from_calibration |
 | `labeling` | Rotulado: validación de manifiestos de anotación. | no | 2 | validate_manifest |
 | `landmarks` | Morfometría geométrica de landmarks: lectura MNI .tag, Procrustes generalizado y trayectorias. | no | 2 | read_tag, centroid_size, preshape, procrustes_distances, gpa, tangent_coordinates, angle_deg, allometry_vector, random_angle_quantile, correspondence_check |
@@ -50,7 +50,7 @@
 | `morphogen` | Laboratorio 5 de GEOVIDA 2.0: modelos morfológicos sintéticos. | sí | 1 | **ModelError**, flow_initial, curvature_flow, flow_check, gray_scott_initial, gray_scott, deformation |
 | `ontology` | Ontología del desarrollo por especie (Mandato V6.0 §4.2): sistemas de estadios y convenciones temporales. | no | 2 | StageSystem, OntologyError, StageRecord, gestational_from_postovulatory, compare_stages |
 | `passport` | Pasaporte morfométrico del espécimen (GEOVIDA-TRACE, propuesta A; Mandato V6.0 §6.2). | no | 1 | PassportError, pseudonym, structure_entry, build_passport |
-| `phantoms` | Fantomas geométricos con verdad analítica (volumen, área, Betti, grosores). | sí | 19 | Truth, Phantom, **make_phantom** |
+| `phantoms` | Fantomas geométricos con verdad analítica (volumen, área, Betti, grosores). | sí | 20 | Truth, Phantom, **make_phantom** |
 | `print_measure` | FI-1 (docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md): medir sobre la foto de una impresión de ecografía. | no | 3 | homography, warp_points, rectify, photo_aspect_estimate, scale_mm_per_unit, scale_cv, edge_bend_deg, distance_mm, measure_photo, gate_photo, gate_ethics, relative_errors, verdict_fi1a, verdict_fi1b, analyze |
 | `printchain` | Cadena pantalla → impresión → foto → JPEG (H15). Solo simulación. | no | 1 | tone_b, sample_chain, sample_chain_b, apply_chain |
 | `profile` | Perfil morfo-topológico del espécimen (GEOVIDA-TRACE, propuesta D; Mandato V6.0 §6.5). | sí | 2 | structure_features, **build_profile**, comparable |
@@ -58,9 +58,10 @@
 | `real2d` | Rama de imagen 2D real: medir una longitud sobre una ecografía fotografiada o exportada. | no | 1 | Scale, scale_from_ruler, scale_from_ticks, caliper_mm, LoadedImage, load_gray, working_geometry, measure_roi, compare_printed, save_overlay, report_dict, report_markdown |
 | `realdata` | Lector y comparador para imágenes reales (v0.5). | no | 4 | load_volume, load_pair, datasheet, scan, crop_to_reference, compare_case |
 | `reference` | Estimadores de referencia independientes para verificar el motor 3D (tarea P1 del informe de progreso). | no | 3 | euler_cubical, crofton_weights, crofton_area, voxelize |
+| `reliability` | Laboratorio 7 — ficha de fiabilidad técnica de cada espécimen del visor (solo investigación y educación). | no | 1 | sites, domain_report, certificate_rows, agreement_rows, reference_margin, verdict, annotate, limits |
 | `samplesize` | Planificación de tamaño muestral para comparar volúmenes de órganos entre dos grupos (p. ej. mutantes frente a | no | 1 | log_sd, detectable_ratio, n_required |
 | `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | sí | 5 | **block_mean**, pyramid_levels, scale_observables, **mask_scale_profile** |
-| `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | sí | 7 | working_image_and_threshold, clean_report, **segment** |
+| `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | sí | 8 | working_image_and_threshold, clean_report, **segment** |
 | `series` | Series temporales con identidad del espécimen: la base de datos del motor 4D (x, y, z, t). | sí | 1 | **SeriesError**, **Observation**, **TemporalSeries**, observed_structure, validate, **growth_rates** |
 | `stagecomp` | Laboratorio 4 de GEOVIDA 2.0: comparación morfológica entre estadios con el embrión como unidad. | no | 2 | parse_name, embryo_units, summarize, consecutive_ratios, topology_summary, build |
 | `topology` | Topología digital 3D con adyacencia explícita. | sí | 6 | Betti, betti_numbers |
@@ -147,6 +148,7 @@ En negrita, los elementos que el laboratorio web ejecuta.
 | `scripts/build_early_models.py` | Modelos 3D conceptuales de la primera semana del desarrollo humano (estadios de Carnegie 1 a 3). |
 | `scripts/build_embryo_models.py` | Mallas ligeras de embriones humanos de referencia para el portal (mandato web V10, §20.3). |
 | `scripts/build_estadios.py` | Catálogo de la comparación entre estadios (fase 6): máscaras manuales de Matula et al. 2021 en una rejilla común. |
+| `scripts/build_fiabilidad.py` | Laboratorio 7: ficha de fiabilidad técnica de cada espécimen del visor (``portal/fiabilidad.json``). |
 | `scripts/build_musmorph_profiles.py` | Perfiles multiórgano (GEOVIDA-TRACE D) de los especímenes E15.5 de MusMorph ya descargados. |
 | `scripts/build_prototype.py` | Ensambla el prototipo del navegador (prototype/src/*) en dos archivos. |
 | `scripts/build_qiu_profiles.py` | Perfiles morfo-topológicos (GEOVIDA-TRACE D) de los embriones de Qiu 2021, a partir de los controles ya hechos. |

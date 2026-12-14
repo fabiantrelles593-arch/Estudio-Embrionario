@@ -1,0 +1,5193 @@
+{
+ "version": 1,
+ "aviso": "Fiabilidad técnica de una medida automática dentro del dominio documentado del certificado. Abstenerse es un resultado válido. La imagen se muestra siempre, con o sin certificado. Solo investigación y educación: sin interpretación clínica.",
+ "fuente": {
+  "ficha_visor": "portal/bioimagen.json",
+  "ficha_visor_sha256": "7c8d2be2fb60345c1227d02e45d9b90d906120a5c729dd9c5fe8c1b41c610b75",
+  "modelos": "src/geovida/frozen/h9_frozen.json",
+  "perfil_declarado": "realistic",
+  "segmentadores": [
+   "global",
+   "otsu",
+   "smoothed_otsu"
+  ]
+ },
+ "umbrales": {
+  "verde": 0.9,
+  "rojo": 0.5
+ },
+ "modulos": [
+  {
+   "modulo": "certificate",
+   "papel": "Luz del volumen y de la topología de una segmentación automática, con los modelos congelados de H9 (perfil «realistic», como H11)."
+  },
+  {
+   "modulo": "domain",
+   "papel": "¿Se parece la imagen a las de la calibración? Fuera de la envolvente no hay luz verde."
+  },
+  {
+   "modulo": "agreement",
+   "papel": "Acuerdo de la segmentación automática con la máscara manual, si existe una adecuada."
+  },
+  {
+   "modulo": "topomargin",
+   "papel": "Dónde cambia primero la topología de la referencia manual al erosionarla o dilatarla."
+  },
+  {
+   "modulo": "chainguard",
+   "papel": "Guardia de cadena de captura para biometría 2D."
+  }
+ ],
+ "limites": [
+  "Calibrado con imágenes sintéticas; no validado con datos reales ni fantomas físicos.",
+  "Un rasgo que la imagen perdió por completo no deja rastro: no se detecta.",
+  "Fuera del dominio de calibración no hay luz verde.",
+  "Solo investigación y educación; sin uso clínico ni diagnóstico.",
+  "Los modelos del certificado se calibraron con imágenes sintéticas (H9); en ecografía 3D real H11 encontró 0 % de imágenes dentro del dominio.",
+  "La máscara manual es una anotación de una persona, no la verdad: se mide acuerdo, no error exacto.",
+  "Esta ficha no decide si una imagen se muestra, ni dice nada sobre el embrión: evalúa una medida técnica."
+ ],
+ "generado_por": "scripts/build_fiabilidad.py",
+ "especimenes": [
+  {
+   "id": "qiu2021-20170313_EN1_E10_E1a_reg_filt",
+   "conjunto": "qiu2021",
+   "estadio": "E10",
+   "imagen_analizada": {
+    "archivo": "20170313_EN1_E10_E1a_reg_filt.nii",
+    "sha256": "a02fec68f314d1173ea5e1db6ed602d57b4841b31a1ce21a9faa6ea1feb20465",
+    "forma": [
+     150,
+     161,
+     141
+    ],
+    "espaciado_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso": 1
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 238.36975000000007,
+      "p": 0.9999983030341768,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       125,
+       583,
+       442
+      ],
+      "p": 0.962965342586112,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen",
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         125,
+         583,
+         442
+        ],
+        "beta_despues": [
+         85,
+         277,
+         67
+        ],
+        "centroide_voxel": [
+         114.02258064516128,
+         88.13870967741936,
+         81.86935483870968
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         125,
+         583,
+         442
+        ],
+        "beta_despues": [
+         26,
+         398,
+         316
+        ],
+        "centroide_voxel": [
+         110.53310104529616,
+         92.07360627177701,
+         81.90505226480836
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 5.688035435988403,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.4001528420215137,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 5.688035435988403,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.4001528420215137,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": true
+       }
+      ],
+      "fuera": [
+       "snr_hat"
+      ]
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 201.84275000000005,
+      "p": 0.9999994123342563,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       174,
+       789,
+       470
+      ],
+      "p": 0.8616420604131837,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         174,
+         789,
+         470
+        ],
+        "beta_despues": [
+         167,
+         378,
+         66
+        ],
+        "centroide_voxel": [
+         111.90225563909775,
+         97.12137486573577,
+         79.65843179377013
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         174,
+         789,
+         470
+        ],
+        "beta_despues": [
+         43,
+         531,
+         420
+        ],
+        "centroide_voxel": [
+         99.35581014729951,
+         82.44648117839607,
+         71.1355155482815
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 4.862010300475894,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.478765718307243,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 4.862010300475894,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.478765718307243,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 200.52875000000006,
+      "p": 0.9999997741750638,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       45,
+       107,
+       32
+      ],
+      "p": 0.0763085155914686,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         45,
+         107,
+         32
+        ],
+        "beta_despues": [
+         50,
+         80,
+         19
+        ],
+        "centroide_voxel": [
+         99.53559322033898,
+         106.62372881355932,
+         64.18305084745762
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         45,
+         107,
+         32
+        ],
+        "beta_despues": [
+         19,
+         129,
+         47
+        ],
+        "centroide_voxel": [
+         105.72905027932961,
+         103.77094972067039,
+         62.74301675977654
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 4.737473703276308,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.598835079941404,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 4.737473703276308,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.598835079941404,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+   },
+   "margen_referencia": {
+    "motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "la imagen cae fuera del dominio de calibración con los tres segmentadores: no hay luz verde",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 4
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "qiu2021-20170314_En1_E11_E1a",
+   "conjunto": "qiu2021",
+   "estadio": "E11",
+   "imagen_analizada": {
+    "archivo": "20170314_En1_E11_E1a.nii",
+    "sha256": "6867e80bfbda8ffd5140e333c26c8e5e4d65d047d121fcb365a15846bb61a756",
+    "forma": [
+     180,
+     201,
+     141
+    ],
+    "espaciado_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso": 1
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 253.12900000000005,
+      "p": 0.9999042706733806,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       3113,
+       21701,
+       22204
+      ],
+      "p": 0.8893238582345641,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": true,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         3113,
+         21701,
+         22204
+        ],
+        "beta_despues": [
+         2304,
+         6519,
+         1340
+        ],
+        "centroide_voxel": [
+         133.94625674724244,
+         98.80075099741845,
+         71.96139403895799
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         3113,
+         21701,
+         22204
+        ],
+        "beta_despues": [
+         227,
+         6727,
+         7608
+        ],
+        "centroide_voxel": [
+         128.03795376890872,
+         96.89910008181074,
+         69.4431254912655
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.204227529301857,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.844517450896946,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.204227529301857,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.844517450896946,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": true
+       }
+      ],
+      "fuera": []
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 221.45362500000005,
+      "p": 0.9999247131113206,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       3415,
+       22137,
+       19821
+      ],
+      "p": 0.5576535919291324,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         3415,
+         22137,
+         19821
+        ],
+        "beta_despues": [
+         2452,
+         6276,
+         955
+        ],
+        "centroide_voxel": [
+         133.99962480067535,
+         100.72432229621987,
+         68.38289091079636
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         3415,
+         22137,
+         19821
+        ],
+        "beta_despues": [
+         279,
+         7029,
+         7779
+        ],
+        "centroide_voxel": [
+         127.27148392652123,
+         95.46990528128588,
+         70.77290470723307
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.627059901938695,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.9223571544420321,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.627059901938695,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.9223571544420321,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 225.37012500000006,
+      "p": 0.9999997780933902,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       253,
+       386,
+       135
+      ],
+      "p": 0.07654986343012506,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         253,
+         386,
+         135
+        ],
+        "beta_despues": [
+         177,
+         215,
+         45
+        ],
+        "centroide_voxel": [
+         131.97413793103448,
+         94.61925287356321,
+         69.13649425287356
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         253,
+         386,
+         135
+        ],
+        "beta_despues": [
+         116,
+         572,
+         252
+        ],
+        "centroide_voxel": [
+         127.24144578313252,
+         92.29831325301205,
+         62.744578313253015
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 6.323459346955362,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.4879642077334596,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 6.323459346955362,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.4879642077334596,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "referencia": "Cuerpo (BODY ∪ BV)",
+    "origen": "manual",
+    "nota": "Umbral de toda la imagen frente a la máscara manual (como H11 para el cuerpo).",
+    "filas": [
+     {
+      "segmentador": "global",
+      "segmentador_nombre": "Umbral global",
+      "dice": 0.1616125216543843,
+      "iou": 0.08790993387303808,
+      "size_diff_rel": 5.276347068759781,
+      "hd95_pooled": 3.8948684188300895,
+      "assd": 1.6312246352243376,
+      "volumen_medido_mm3": 253.12900000000005,
+      "volumen_referencia_mm3": 40.33062500000001
+     },
+     {
+      "segmentador": "otsu",
+      "segmentador_nombre": "Otsu",
+      "dice": 0.14831392644897468,
+      "iou": 0.08009669056080834,
+      "size_diff_rel": 4.49095445458631,
+      "hd95_pooled": 3.905444917035702,
+      "assd": 1.641536180540319,
+      "volumen_medido_mm3": 221.45362500000005,
+      "volumen_referencia_mm3": 40.33062500000001
+     },
+     {
+      "segmentador": "smoothed_otsu",
+      "segmentador_nombre": "Otsu tras suavizado gaussiano",
+      "dice": 0.15371334104250742,
+      "iou": 0.08325540364858715,
+      "size_diff_rel": 4.588064281175905,
+      "hd95_pooled": 4.294473192371796,
+      "assd": 1.9341912593272303,
+      "volumen_medido_mm3": 225.37012500000006,
+      "volumen_referencia_mm3": 40.33062500000001
+     }
+    ]
+   },
+   "margen_referencia": {
+    "referencia": "Cuerpo (BODY ∪ BV)",
+    "beta_26": [
+     1,
+     11,
+     1
+    ],
+    "sitios_criticos": {
+     "erosion": {
+      "tipo": "túnel o cavidad",
+      "desfase_voxeles": 0.6,
+      "beta_antes": [
+       1,
+       11,
+       1
+      ],
+      "beta_despues": [
+       1,
+       8,
+       0
+      ],
+      "centroide_voxel": null
+     },
+     "dilatacion": {
+      "tipo": "túnel o cavidad",
+      "desfase_voxeles": 0.6,
+      "beta_antes": [
+       1,
+       11,
+       1
+      ],
+      "beta_despues": [
+       1,
+       8,
+       2
+      ],
+      "centroide_voxel": null
+     }
+    }
+   },
+   "veredicto": {
+    "estado": "evaluado",
+    "motivo": "1 de 6 luces dentro del dominio",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 3
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "qiu2021-20171212_En1_E11_E10a",
+   "conjunto": "qiu2021",
+   "estadio": "E11.5",
+   "imagen_analizada": {
+    "archivo": "20171212_En1_E11_E10a.nii",
+    "sha256": "015c14a0c30ba92e15bd9be8e88bd760dcf0132dd4f47001d4435593717be549",
+    "forma": [
+     180,
+     201,
+     121
+    ],
+    "espaciado_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso": 1
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 285.52262500000006,
+      "p": 0.9999716064735301,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       4992,
+       21617,
+       26111
+      ],
+      "p": 0.9196629419249679,
+      "luz": "verde",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": true,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         4992,
+         21617,
+         26111
+        ],
+        "beta_despues": [
+         1493,
+         4780,
+         1566
+        ],
+        "centroide_voxel": [
+         87.65524067514066,
+         126.59679099812462,
+         58.016461762867266
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         4992,
+         21617,
+         26111
+        ],
+        "beta_despues": [
+         526,
+         8046,
+         7650
+        ],
+        "centroide_voxel": [
+         86.74187429508869,
+         130.5514841587204,
+         55.33551215010766
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.716144137996467,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.1514259039760337,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.716144137996467,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.1514259039760337,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": true
+       }
+      ],
+      "fuera": []
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 236.55725000000007,
+      "p": 0.9999352499853078,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       3779,
+       21888,
+       23291
+      ],
+      "p": 0.569858671397987,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         3779,
+         21888,
+         23291
+        ],
+        "beta_despues": [
+         1732,
+         4269,
+         1438
+        ],
+        "centroide_voxel": [
+         99.62496637072908,
+         123.80871670702179,
+         64.95574387947269
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         3779,
+         21888,
+         23291
+        ],
+        "beta_despues": [
+         479,
+         6606,
+         7755
+        ],
+        "centroide_voxel": [
+         87.87007542724254,
+         120.22843897737182,
+         61.13440736830832
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.07224405806823,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.1650639511135332,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.07224405806823,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.1650639511135332,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 239.29562500000006,
+      "p": 0.999999977985605,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       99,
+       247,
+       87
+      ],
+      "p": 0.11518585806677693,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         99,
+         247,
+         87
+        ],
+        "beta_despues": [
+         78,
+         116,
+         34
+        ],
+        "centroide_voxel": [
+         140.92927170868347,
+         70.53921568627452,
+         51.10504201680672
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         99,
+         247,
+         87
+        ],
+        "beta_despues": [
+         51,
+         399,
+         229
+        ],
+        "centroide_voxel": [
+         111.19773299748111,
+         94.39924433249371,
+         45.94458438287154
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 5.5196464779524925,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.8706683210174795,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 5.5196464779524925,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.8706683210174795,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+   },
+   "margen_referencia": {
+    "motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+   },
+   "veredicto": {
+    "estado": "evaluado",
+    "motivo": "1 de 6 luces dentro del dominio",
+    "verdes_con_guardia": 1,
+    "verdes_sin_guardia": 4
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   },
+   "aviso_topologia": {
+    "segmentadores_con_verde": [
+     "global"
+    ],
+    "texto": "Aviso de H11: en ecografía 3D real de Qiu 2021, las 49 luces verdes de topología del cuerpo que dio este mismo certificado (sensibilidad de vóxel, 48 embriones) tuvieron todas un triple β distinto del de la máscara manual; H11e quedó «no apoyada» (docs/h11/RESULTADOS_H12R.md §5). Una luz verde de topología en esta modalidad no es fiable, aunque la imagen pase la guardia de dominio."
+   }
+  },
+  {
+   "id": "qiu2021-20170206_En1_E12_E1b",
+   "conjunto": "qiu2021",
+   "estadio": "E12",
+   "imagen_analizada": {
+    "archivo": "20170206_En1_E12_E1b.nii",
+    "sha256": "0e747b182d449be09c5f23d36d24ea4537a78f35c37395b1b7d25efcb3c30628",
+    "forma": [
+     180,
+     201,
+     181
+    ],
+    "espaciado_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso": 1
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 818.5725000000002,
+      "p": 0.9999999999141225,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       1,
+       0,
+       0
+      ],
+      "p": 0.0,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": null,
+       "dilatacion": null
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": null,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       },
+       {
+        "indice": "edge_width",
+        "valor": null,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": null,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       },
+       {
+        "indice": "edge_width",
+        "valor": null,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 320.8857500000001,
+      "p": 0.9999423963207582,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       4039,
+       31547,
+       34604
+      ],
+      "p": 0.5792682037892776,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         4039,
+         31547,
+         34604
+        ],
+        "beta_despues": [
+         3297,
+         10639,
+         1685
+        ],
+        "centroide_voxel": [
+         122.24926542605289,
+         115.06072477962782,
+         86.9822722820764
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         4039,
+         31547,
+         34604
+        ],
+        "beta_despues": [
+         398,
+         7862,
+         11513
+        ],
+        "centroide_voxel": [
+         117.74513656399054,
+         108.64822977392294,
+         88.57186251825809
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 7.356359031021543,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.8277966522935,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 7.356359031021543,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.8277966522935,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 333.57425000000006,
+      "p": 0.9999998504546074,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       255,
+       720,
+       282
+      ],
+      "p": 0.082180522962479,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         255,
+         720,
+         282
+        ],
+        "beta_despues": [
+         170,
+         469,
+         113
+        ],
+        "centroide_voxel": [
+         104.62981162981163,
+         108.1048321048321,
+         85.37428337428338
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         255,
+         720,
+         282
+        ],
+        "beta_despues": [
+         105,
+         1016,
+         571
+        ],
+        "centroide_voxel": [
+         115.90046590427785,
+         101.90808979246083,
+         85.36467598475222
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 6.093050635215789,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.492697170974555,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 6.093050635215789,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.492697170974555,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "referencia": "Cuerpo (BODY ∪ BV)",
+    "origen": "manual",
+    "nota": "Umbral de toda la imagen frente a la máscara manual (como H11 para el cuerpo).",
+    "filas": [
+     {
+      "segmentador": "global",
+      "segmentador_nombre": "Umbral global",
+      "dice": 0.19076534926283947,
+      "iou": 0.105439805270761,
+      "size_diff_rel": 8.484084283274994,
+      "hd95_pooled": 4.36634858892416,
+      "assd": 2.810348329162716,
+      "volumen_medido_mm3": 818.5725000000002,
+      "volumen_referencia_mm3": 86.31012500000001
+     },
+     {
+      "segmentador": "otsu",
+      "segmentador_nombre": "Otsu",
+      "dice": 0.29198785473944205,
+      "iou": 0.17095186093943096,
+      "size_diff_rel": 2.717822793096407,
+      "hd95_pooled": 2.8574464124459102,
+      "assd": 1.148145287076934,
+      "volumen_medido_mm3": 320.8857500000001,
+      "volumen_referencia_mm3": 86.31012500000001
+     },
+     {
+      "segmentador": "smoothed_otsu",
+      "segmentador_nombre": "Otsu tras suavizado gaussiano",
+      "dice": 0.3129659206775675,
+      "iou": 0.1855125065424077,
+      "size_diff_rel": 2.8648333552986975,
+      "hd95_pooled": 3.1208973068654475,
+      "assd": 1.2270311629267405,
+      "volumen_medido_mm3": 333.57425000000006,
+      "volumen_referencia_mm3": 86.31012500000001
+     }
+    ]
+   },
+   "margen_referencia": {
+    "referencia": "Cuerpo (BODY ∪ BV)",
+    "beta_26": [
+     60,
+     37,
+     19
+    ],
+    "sitios_criticos": {
+     "erosion": {
+      "tipo": "componente pequeño",
+      "desfase_voxeles": 0.6,
+      "beta_antes": [
+       60,
+       37,
+       19
+      ],
+      "beta_despues": [
+       3,
+       8,
+       2
+      ],
+      "centroide_voxel": [
+       76.74666666666667,
+       135.96,
+       120.74666666666667
+      ]
+     },
+     "dilatacion": {
+      "tipo": "fusión",
+      "desfase_voxeles": 0.6,
+      "beta_antes": [
+       60,
+       37,
+       19
+      ],
+      "beta_despues": [
+       5,
+       52,
+       22
+      ],
+      "centroide_voxel": [
+       78.42256902761105,
+       135.01440576230493,
+       116.33373349339736
+      ]
+     }
+    }
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "la imagen cae fuera del dominio de calibración con los tres segmentadores: no hay luz verde",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 3
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "qiu2021-20171122_En1_E12_Ext_E10a_reg",
+   "conjunto": "qiu2021",
+   "estadio": "E12.5",
+   "imagen_analizada": {
+    "archivo": "20171122_En1_E12_Ext_E10a_reg.nii",
+    "sha256": "c3b8cf2dcc961a684a8120a8c263f141ad0c4574a6c846a6898aba3ca6894248",
+    "forma": [
+     180,
+     201,
+     161
+    ],
+    "espaciado_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso": 1
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 281.03212500000006,
+      "p": 0.9999841681754262,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       5203,
+       22603,
+       20147
+      ],
+      "p": 0.9313667597528064,
+      "luz": "verde",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": true,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         5203,
+         22603,
+         20147
+        ],
+        "beta_despues": [
+         1691,
+         4562,
+         1288
+        ],
+        "centroide_voxel": [
+         105.14746216897856,
+         112.67410151324086,
+         78.81620428751576
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         5203,
+         22603,
+         20147
+        ],
+        "beta_despues": [
+         708,
+         8707,
+         9178
+        ],
+        "centroide_voxel": [
+         101.9923077788149,
+         103.29570067813003,
+         83.06970232003688
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.48276144327455,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.077581902055695,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.48276144327455,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.077581902055695,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": true
+       }
+      ],
+      "fuera": []
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 245.96675000000005,
+      "p": 0.9999890737679631,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       4372,
+       20721,
+       17570
+      ],
+      "p": 0.7041145588891151,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         4372,
+         20721,
+         17570
+        ],
+        "beta_despues": [
+         1777,
+         4097,
+         1250
+        ],
+        "centroide_voxel": [
+         103.55870335058567,
+         108.14428402796695,
+         81.3983474076092
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         4372,
+         20721,
+         17570
+        ],
+        "beta_despues": [
+         660,
+         8081,
+         7899
+        ],
+        "centroide_voxel": [
+         101.88982930022163,
+         102.09695021580495,
+         85.8080307959509
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.963893517110376,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.131275252850277,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 8.963893517110376,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.131275252850277,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 249.31137500000006,
+      "p": 0.9999999946903717,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       143,
+       386,
+       103
+      ],
+      "p": 0.14666218297825367,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         143,
+         386,
+         103
+        ],
+        "beta_despues": [
+         144,
+         232,
+         35
+        ],
+        "centroide_voxel": [
+         138.8085013146363,
+         86.92397020157756,
+         99.83172655565293
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         143,
+         386,
+         103
+        ],
+        "beta_despues": [
+         66,
+         571,
+         298
+        ],
+        "centroide_voxel": [
+         128.32719459791284,
+         82.23511356660528,
+         64.98465316144875
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 6.413902198108014,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.85844696516592,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 6.413902198108014,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.85844696516592,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+   },
+   "margen_referencia": {
+    "motivo": "La cabecera de la máscara no coincide con la de la imagen: espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles"
+   },
+   "veredicto": {
+    "estado": "evaluado",
+    "motivo": "1 de 6 luces dentro del dominio",
+    "verdes_con_guardia": 1,
+    "verdes_sin_guardia": 4
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   },
+   "aviso_topologia": {
+    "segmentadores_con_verde": [
+     "global"
+    ],
+    "texto": "Aviso de H11: en ecografía 3D real de Qiu 2021, las 49 luces verdes de topología del cuerpo que dio este mismo certificado (sensibilidad de vóxel, 48 embriones) tuvieron todas un triple β distinto del de la máscara manual; H11e quedó «no apoyada» (docs/h11/RESULTADOS_H12R.md §5). Una luz verde de topología en esta modalidad no es fiable, aunque la imagen pase la guardia de dominio."
+   }
+  },
+  {
+   "id": "qiu2021-20170207_En1_E13_E2a",
+   "conjunto": "qiu2021",
+   "estadio": "E13",
+   "imagen_analizada": {
+    "archivo": "20170207_En1_E13_E2a.nii",
+    "sha256": "a0a5f45e2160493c82bc97d59b43104b675baa126ae9f4416c74bec19d4c9e71",
+    "forma": [
+     180,
+     221,
+     121
+    ],
+    "espaciado_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso": 1
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 601.6725000000001,
+      "p": 0.9999999997591555,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       1,
+       0,
+       0
+      ],
+      "p": 0.0,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": null,
+       "dilatacion": null
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": null,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       },
+       {
+        "indice": "edge_width",
+        "valor": null,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": null,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       },
+       {
+        "indice": "edge_width",
+        "valor": null,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 177.69162500000004,
+      "p": 0.9997186883684314,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       8405,
+       17241,
+       17358
+      ],
+      "p": 0.44959855701280843,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         8405,
+         17241,
+         17358
+        ],
+        "beta_despues": [
+         1216,
+         3121,
+         1670
+        ],
+        "centroide_voxel": [
+         83.84603762181763,
+         104.78801843317973,
+         65.81649920676891
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         8405,
+         17241,
+         17358
+        ],
+        "beta_despues": [
+         3077,
+         7060,
+         6157
+        ],
+        "centroide_voxel": [
+         94.92228692276494,
+         101.16233559302393,
+         60.467509705081405
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 7.418408408417651,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.0499500024145543,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 7.418408408417651,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.0499500024145543,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 181.76650000000004,
+      "p": 0.9999999706281986,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       104,
+       222,
+       81
+      ],
+      "p": 0.10956866539474273,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         104,
+         222,
+         81
+        ],
+        "beta_despues": [
+         89,
+         200,
+         28
+        ],
+        "centroide_voxel": [
+         150.00645161290322,
+         113.62795698924731,
+         44.48817204301075
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         104,
+         222,
+         81
+        ],
+        "beta_despues": [
+         44,
+         365,
+         169
+        ],
+        "centroide_voxel": [
+         134.70771144278606,
+         108.58955223880596,
+         37.70398009950249
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 6.2532494966764975,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.5173006060117835,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 6.2532494966764975,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.5173006060117835,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "referencia": "Cuerpo (BODY ∪ BV)",
+    "origen": "manual",
+    "nota": "Umbral de toda la imagen frente a la máscara manual (como H11 para el cuerpo).",
+    "filas": [
+     {
+      "segmentador": "global",
+      "segmentador_nombre": "Umbral global",
+      "dice": 0.24345704737602214,
+      "iou": 0.1386001105252442,
+      "size_diff_rel": 6.215001461473316,
+      "hd95_pooled": 4.505829557362329,
+      "assd": 2.316548982007339,
+      "volumen_medido_mm3": 601.6725000000001,
+      "volumen_referencia_mm3": 83.39187500000001
+     },
+     {
+      "segmentador": "otsu",
+      "segmentador_nombre": "Otsu",
+      "dice": 0.5852801881390436,
+      "iou": 0.41370749404375134,
+      "size_diff_rel": 1.1308026111656564,
+      "hd95_pooled": 2.980771712157776,
+      "assd": 1.045055467770648,
+      "volumen_medido_mm3": 177.69162500000004,
+      "volumen_referencia_mm3": 83.39187500000001
+     },
+     {
+      "segmentador": "smoothed_otsu",
+      "segmentador_nombre": "Otsu tras suavizado gaussiano",
+      "dice": 0.5938036088809188,
+      "iou": 0.4222764420610959,
+      "size_diff_rel": 1.179666784084181,
+      "hd95_pooled": 3.4168699126539774,
+      "assd": 0.9974814270987854,
+      "volumen_medido_mm3": 181.76650000000004,
+      "volumen_referencia_mm3": 83.39187500000001
+     }
+    ]
+   },
+   "margen_referencia": {
+    "referencia": "Cuerpo (BODY ∪ BV)",
+    "beta_26": [
+     1,
+     1,
+     8
+    ],
+    "sitios_criticos": {
+     "erosion": {
+      "tipo": "túnel o cavidad",
+      "desfase_voxeles": 0.6,
+      "beta_antes": [
+       1,
+       1,
+       8
+      ],
+      "beta_despues": [
+       1,
+       2,
+       2
+      ],
+      "centroide_voxel": null
+     },
+     "dilatacion": {
+      "tipo": "cavidad pequeña",
+      "desfase_voxeles": 0.6,
+      "beta_antes": [
+       1,
+       1,
+       8
+      ],
+      "beta_despues": [
+       1,
+       11,
+       5
+      ],
+      "centroide_voxel": [
+       75.7,
+       85.2,
+       26.8
+      ]
+     }
+    }
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "la imagen cae fuera del dominio de calibración con los tres segmentadores: no hay luz verde",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 3
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "qiu2021-20170317_En1_E14_E1a",
+   "conjunto": "qiu2021",
+   "estadio": "E14",
+   "imagen_analizada": {
+    "archivo": "20170317_En1_E14_E1a.nii",
+    "sha256": "d211bdbaca35578bfeea145a41ab4893a1b7775bd65a50c4726a9a96b99bf26e",
+    "forma": [
+     180,
+     261,
+     281
+    ],
+    "espaciado_mm": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "paso": 1
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 1650.1725000000004,
+      "p": 0.999999999974903,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       1,
+       0,
+       0
+      ],
+      "p": 0.0,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": null,
+       "dilatacion": null
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": null,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       },
+       {
+        "indice": "edge_width",
+        "valor": null,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": null,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       },
+       {
+        "indice": "edge_width",
+        "valor": null,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": false,
+        "motivo": "no medible en esta imagen"
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 707.6843750000002,
+      "p": 0.9999153811124757,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       9430,
+       67005,
+       76890
+      ],
+      "p": 0.5481453852670977,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         9430,
+         67005,
+         76890
+        ],
+        "beta_despues": [
+         6992,
+         21501,
+         5510
+        ],
+        "centroide_voxel": [
+         113.26206822570263,
+         133.3145605377959,
+         145.9128227132947
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         9430,
+         67005,
+         76890
+        ],
+        "beta_despues": [
+         875,
+         21585,
+         26010
+        ],
+        "centroide_voxel": [
+         99.57378168204278,
+         131.20565301632476,
+         149.3058646237536
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 7.1557211615295415,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7782942287270913,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 7.1557211615295415,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7782942287270913,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 718.5816250000001,
+      "p": 0.9999999588649854,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       626,
+       1648,
+       748
+      ],
+      "p": 0.10331243612426974,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         626,
+         1648,
+         748
+        ],
+        "beta_despues": [
+         470,
+         1029,
+         326
+        ],
+        "centroide_voxel": [
+         121.28102539530427,
+         134.09702922855774,
+         152.06732151413513
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         626,
+         1648,
+         748
+        ],
+        "beta_despues": [
+         288,
+         2059,
+         1353
+        ],
+        "centroide_voxel": [
+         101.74297050198379,
+         139.05278592375367,
+         142.34241849232362
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 5.2031554466669325,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.532543143310273,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 5.2031554466669325,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": true
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.532543143310273,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "referencia": "Cuerpo (BODY ∪ BV)",
+    "origen": "manual",
+    "nota": "Umbral de toda la imagen frente a la máscara manual (como H11 para el cuerpo).",
+    "filas": [
+     {
+      "segmentador": "global",
+      "segmentador_nombre": "Umbral global",
+      "dice": 0.24277645308360826,
+      "iou": 0.13815911669840578,
+      "size_diff_rel": 6.238031220067426,
+      "hd95_pooled": 6.038625671458697,
+      "assd": 3.3288230821673217,
+      "volumen_medido_mm3": 1650.1725000000004,
+      "volumen_referencia_mm3": 227.98637500000007
+     },
+     {
+      "segmentador": "otsu",
+      "segmentador_nombre": "Otsu",
+      "dice": 0.38588787776041944,
+      "iou": 0.2390712965001465,
+      "size_diff_rel": 2.104064332791817,
+      "hd95_pooled": 4.3548823175833355,
+      "assd": 1.5276941688440424,
+      "volumen_medido_mm3": 707.6843750000002,
+      "volumen_referencia_mm3": 227.98637500000007
+     },
+     {
+      "segmentador": "smoothed_otsu",
+      "segmentador_nombre": "Otsu tras suavizado gaussiano",
+      "dice": 0.40875695142874047,
+      "iou": 0.256879017819279,
+      "size_diff_rel": 2.1518621452707425,
+      "hd95_pooled": 4.51469821804293,
+      "assd": 1.5668537903238107,
+      "volumen_medido_mm3": 718.5816250000001,
+      "volumen_referencia_mm3": 227.98637500000007
+     }
+    ]
+   },
+   "margen_referencia": {
+    "referencia": "Cuerpo (BODY ∪ BV)",
+    "beta_26": [
+     2,
+     6,
+     7
+    ],
+    "sitios_criticos": {
+     "erosion": {
+      "tipo": "componente pequeño",
+      "desfase_voxeles": 0.6,
+      "beta_antes": [
+       2,
+       6,
+       7
+      ],
+      "beta_despues": [
+       1,
+       9,
+       0
+      ],
+      "centroide_voxel": [
+       33.0,
+       140.0,
+       175.0
+      ]
+     },
+     "dilatacion": {
+      "tipo": "cavidad pequeña",
+      "desfase_voxeles": 0.6,
+      "beta_antes": [
+       2,
+       6,
+       7
+      ],
+      "beta_despues": [
+       2,
+       11,
+       5
+      ],
+      "centroide_voxel": [
+       36.09090909090909,
+       216.45454545454547,
+       128.63636363636363
+      ]
+     }
+    }
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "la imagen cae fuera del dominio de calibración con los tres segmentadores: no hay luz verde",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 3
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0040",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen_analizada": {
+    "archivo": "IMPC_E15.5_0040.mnc",
+    "sha256": "725f0d093be1574d67752ee34d638e4f398ce9aaca0adac45203468dac6f7f71",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "espaciado_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso": 2,
+    "nota": "Paso 2 en cada eje, la resolución que muestra el visor (declarado)."
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 39.521102039999995,
+      "p": 0.9832571788492798,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       1352,
+       2216,
+       266
+      ],
+      "p": 0.639960692692361,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1352,
+         2216,
+         266
+        ],
+        "beta_despues": [
+         971,
+         239,
+         18
+        ],
+        "centroide_voxel": [
+         206.1082457815982,
+         149.77984718242598,
+         124.07593123209169
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1352,
+         2216,
+         266
+        ],
+        "beta_despues": [
+         347,
+         2248,
+         605
+        ],
+        "centroide_voxel": [
+         194.682192398782,
+         150.0261080410511,
+         118.63279575955791
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.404823842612859,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.404823842612859,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": true
+       }
+      ],
+      "fuera": [
+       "snr_hat"
+      ]
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 230.28306933599998,
+      "p": 0.9999906345565076,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       210,
+       2496,
+       1923
+      ],
+      "p": 0.7145740781471986,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         210,
+         2496,
+         1923
+        ],
+        "beta_despues": [
+         372,
+         1734,
+         304
+        ],
+        "centroide_voxel": [
+         212.1775123798427,
+         145.77990096125836,
+         126.78572676958927
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         210,
+         2496,
+         1923
+        ],
+        "beta_despues": [
+         116,
+         1249,
+         2022
+        ],
+        "centroide_voxel": [
+         202.39083068542897,
+         162.32410349523377,
+         121.66182478438493
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.6909908454337825,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.6909908454337825,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 255.50628271199997,
+      "p": 0.999999710547704,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       36,
+       311,
+       198
+      ],
+      "p": 0.07296017235746506,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         36,
+         311,
+         198
+        ],
+        "beta_despues": [
+         39,
+         243,
+         92
+        ],
+        "centroide_voxel": [
+         197.61368209255534,
+         153.54527162977868,
+         125.45070422535213
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         36,
+         311,
+         198
+        ],
+        "beta_despues": [
+         17,
+         464,
+         548
+        ],
+        "centroide_voxel": [
+         217.1450980392157,
+         171.69411764705882,
+         124.40392156862745
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.8343416272749014,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.8343416272749014,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "margen_referencia": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "la imagen cae fuera del dominio de calibración con los tres segmentadores: no hay luz verde",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 3
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0071",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen_analizada": {
+    "archivo": "IMPC_E15.5_0071.mnc",
+    "sha256": "14616631c07053868566a49f2053e5bba3448fa9e0c2b355cbc9ce644e809024",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "espaciado_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso": 2,
+    "nota": "Paso 2 en cada eje, la resolución que muestra el visor (declarado)."
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 27.614934071999997,
+      "p": 0.9581961566762429,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       1274,
+       2196,
+       391
+      ],
+      "p": 0.5747431475672675,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1274,
+         2196,
+         391
+        ],
+        "beta_despues": [
+         560,
+         198,
+         15
+        ],
+        "centroide_voxel": [
+         181.28943206326383,
+         143.60100647016534,
+         130.79295470884256
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1274,
+         2196,
+         391
+        ],
+        "beta_despues": [
+         262,
+         1783,
+         375
+        ],
+        "centroide_voxel": [
+         181.91168311721825,
+         143.49796787304044,
+         123.41345719630992
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.47056216363034,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.47056216363034,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": true
+       }
+      ],
+      "fuera": [
+       "snr_hat"
+      ]
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 246.69066067199998,
+      "p": 0.9999551989821659,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       344,
+       3664,
+       3900
+      ],
+      "p": 0.5992899872734688,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         344,
+         3664,
+         3900
+        ],
+        "beta_despues": [
+         338,
+         2563,
+         479
+        ],
+        "centroide_voxel": [
+         155.85507246376812,
+         151.75696767001114,
+         113.1984392419175
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         344,
+         3664,
+         3900
+        ],
+        "beta_despues": [
+         167,
+         1492,
+         2881
+        ],
+        "centroide_voxel": [
+         193.43582887700535,
+         153.35472370766487,
+         115.99524658348187
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.5993608716693573,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.5993608716693573,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 277.29961524,
+      "p": 0.9999991010159065,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       12,
+       331,
+       267
+      ],
+      "p": 0.05933116953711756,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         12,
+         331,
+         267
+        ],
+        "beta_despues": [
+         18,
+         278,
+         112
+        ],
+        "centroide_voxel": [
+         235.49744245524298,
+         99.6470588235294,
+         102.05754475703324
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         12,
+         331,
+         267
+        ],
+        "beta_despues": [
+         10,
+         546,
+         767
+        ],
+        "centroide_voxel": [
+         172.77777777777777,
+         169.5,
+         128.0
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.6728357346993725,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.6728357346993725,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "margen_referencia": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "la imagen cae fuera del dominio de calibración con los tres segmentadores: no hay luz verde",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 3
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0092",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen_analizada": {
+    "archivo": "IMPC_E15.5_0092.mnc",
+    "sha256": "440c70a8a0f888418f2e74e26068650a8bcd556e4084c20b65dc5ee814adeda4",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "espaciado_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso": 2,
+    "nota": "Paso 2 en cada eje, la resolución que muestra el visor (declarado)."
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 71.215613424,
+      "p": 0.9984754278228792,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       1289,
+       2996,
+       699
+      ],
+      "p": 0.7820128499455988,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1289,
+         2996,
+         699
+        ],
+        "beta_despues": [
+         799,
+         673,
+         25
+        ],
+        "centroide_voxel": [
+         204.56458123107973,
+         136.61579212916246,
+         122.10494450050454
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1289,
+         2996,
+         699
+        ],
+        "beta_despues": [
+         249,
+         2671,
+         1129
+        ],
+        "centroide_voxel": [
+         198.36942792323256,
+         135.56459623520755,
+         121.93776442455086
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.3915567582207955,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.3915567582207955,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": true
+       }
+      ],
+      "fuera": [
+       "snr_hat"
+      ]
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 239.02594300799998,
+      "p": 0.9999948319439967,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       29,
+       1569,
+       1959
+      ],
+      "p": 0.752761375512286,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         29,
+         1569,
+         1959
+        ],
+        "beta_despues": [
+         119,
+         791,
+         366
+        ],
+        "centroide_voxel": [
+         264.31878770871333,
+         155.2942331976989,
+         121.24470324119545
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         29,
+         1569,
+         1959
+        ],
+        "beta_despues": [
+         3,
+         927,
+         1727
+        ],
+        "centroide_voxel": [
+         202.47445255474452,
+         151.05839416058393,
+         117.23540145985402
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.710907219646203,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.710907219646203,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 252.51147489599998,
+      "p": 0.9999995395066261,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       11,
+       216,
+       202
+      ],
+      "p": 0.06705828455941175,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         11,
+         216,
+         202
+        ],
+        "beta_despues": [
+         14,
+         105,
+         102
+        ],
+        "centroide_voxel": [
+         262.0205696202532,
+         165.3639240506329,
+         114.96044303797468
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         11,
+         216,
+         202
+        ],
+        "beta_despues": [
+         9,
+         341,
+         444
+        ],
+        "centroide_voxel": [
+         217.85294117647058,
+         130.35294117647058,
+         108.26470588235294
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7697029940866873,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7697029940866873,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "margen_referencia": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "la imagen cae fuera del dominio de calibración con los tres segmentadores: no hay luz verde",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 3
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0120",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen_analizada": {
+    "archivo": "IMPC_E15.5_0120.mnc",
+    "sha256": "1ba03bef06781a1ae94f39f52481bcda4accb672a202a291d1b18314adb6ad19",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "espaciado_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso": 2,
+    "nota": "Paso 2 en cada eje, la resolución que muestra el visor (declarado)."
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 43.783809983999994,
+      "p": 0.9994719164397063,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       1112,
+       1890,
+       325
+      ],
+      "p": 0.8301161876422503,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1112,
+         1890,
+         325
+        ],
+        "beta_despues": [
+         587,
+         240,
+         16
+        ],
+        "centroide_voxel": [
+         195.30896226415095,
+         139.20466457023062,
+         120.51179245283019
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1112,
+         1890,
+         325
+        ],
+        "beta_despues": [
+         285,
+         1576,
+         539
+        ],
+        "centroide_voxel": [
+         194.06173763376486,
+         144.81538576666915,
+         119.3361520616628
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.8521997079305725,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.8521997079305725,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": true
+       }
+      ],
+      "fuera": [
+       "snr_hat"
+      ]
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 178.00769822399997,
+      "p": 0.9999897906752443,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       183,
+       1490,
+       1708
+      ],
+      "p": 0.7087470641357895,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         183,
+         1490,
+         1708
+        ],
+        "beta_despues": [
+         95,
+         875,
+         289
+        ],
+        "centroide_voxel": [
+         200.40198511166253,
+         163.1315136476427,
+         120.12779156327544
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         183,
+         1490,
+         1708
+        ],
+        "beta_despues": [
+         17,
+         943,
+         1416
+        ],
+        "centroide_voxel": [
+         205.43914426134722,
+         158.99971089910377,
+         118.9887250650477
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7265447474420557,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7265447474420557,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 188.23152081599997,
+      "p": 0.999998949280295,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       13,
+       157,
+       171
+      ],
+      "p": 0.05765347339441191,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "túnel o cavidad",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         13,
+         157,
+         171
+        ],
+        "beta_despues": [
+         13,
+         162,
+         97
+        ],
+        "centroide_voxel": null
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         13,
+         157,
+         171
+        ],
+        "beta_despues": [
+         6,
+         227,
+         331
+        ],
+        "centroide_voxel": [
+         182.8427672955975,
+         139.71069182389937,
+         104.25157232704403
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7577768945788106,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7577768945788106,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "margen_referencia": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "la imagen cae fuera del dominio de calibración con los tres segmentadores: no hay luz verde",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 3
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0124",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen_analizada": {
+    "archivo": "IMPC_E15.5_0124.mnc",
+    "sha256": "bb0fb5a658c317bfaac38001f791fc657051114f1a03a4f517d59bc9e251387e",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "espaciado_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso": 2,
+    "nota": "Paso 2 en cada eje, la resolución que muestra el visor (declarado)."
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 25.859997791999998,
+      "p": 0.9476955313257412,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       1539,
+       1855,
+       218
+      ],
+      "p": 0.5579304457900329,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1539,
+         1855,
+         218
+        ],
+        "beta_despues": [
+         459,
+         137,
+         3
+        ],
+        "centroide_voxel": [
+         169.40579927884616,
+         131.8712439903846,
+         123.08623798076923
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1539,
+         1855,
+         218
+        ],
+        "beta_despues": [
+         378,
+         1869,
+         473
+        ],
+        "centroide_voxel": [
+         172.41847324096713,
+         134.18668839989132,
+         122.69654985058408
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 3.1353327691358044,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 3.1353327691358044,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": true
+       }
+      ],
+      "fuera": [
+       "snr_hat"
+      ]
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 270.50331153599996,
+      "p": 0.9999833998501539,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       272,
+       4365,
+       2790
+      ],
+      "p": 0.674652079232608,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         272,
+         4365,
+         2790
+        ],
+        "beta_despues": [
+         408,
+         1819,
+         352
+        ],
+        "centroide_voxel": [
+         202.46070921985816,
+         158.8952245862884,
+         120.34260047281325
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         272,
+         4365,
+         2790
+        ],
+        "beta_despues": [
+         40,
+         2023,
+         3050
+        ],
+        "centroide_voxel": [
+         189.2749915853248,
+         170.17300572197914,
+         115.63816896667788
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7695406520198464,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7695406520198464,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 294.98109033599997,
+      "p": 0.999999349957285,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       12,
+       512,
+       217
+      ],
+      "p": 0.06296616395011236,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         12,
+         512,
+         217
+        ],
+        "beta_despues": [
+         35,
+         275,
+         102
+        ],
+        "centroide_voxel": [
+         248.54041297935103,
+         162.13333333333333,
+         118.34926253687316
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         12,
+         512,
+         217
+        ],
+        "beta_despues": [
+         4,
+         686,
+         749
+        ],
+        "centroide_voxel": [
+         138.0054347826087,
+         183.6086956521739,
+         114.47826086956522
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.102104686087959,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.102104686087959,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "margen_referencia": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "la imagen cae fuera del dominio de calibración con los tres segmentadores: no hay luz verde",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 3
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0218",
+   "conjunto": "musmorph_impc",
+   "estadio": "E15.5",
+   "imagen_analizada": {
+    "archivo": "IMPC_E15.5_0218.mnc",
+    "sha256": "944175a49d47dfbd35744642303b5543f5efbf5d0ab6a3ec9e996bf6cec69cd2",
+    "forma": [
+     362,
+     284,
+     243
+    ],
+    "espaciado_mm": [
+     0.054,
+     0.054,
+     0.054
+    ],
+    "paso": 2,
+    "nota": "Paso 2 en cada eje, la resolución que muestra el visor (declarado)."
+   },
+   "certificado": [
+    {
+     "segmentador": "global",
+     "segmentador_nombre": "Umbral global",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 36.596208239999996,
+      "p": 0.9981972864662558,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       1381,
+       2457,
+       363
+      ],
+      "p": 0.7735657924084846,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "componente pequeño",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1381,
+         2457,
+         363
+        ],
+        "beta_despues": [
+         418,
+         195,
+         5
+        ],
+        "centroide_voxel": [
+         206.25693759684464,
+         141.4285110578955,
+         115.54345682490492
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         1381,
+         2457,
+         363
+        ],
+        "beta_despues": [
+         273,
+         2056,
+         648
+        ],
+        "centroide_voxel": [
+         190.94477811144478,
+         146.51062173284396,
+         119.24874874874875
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.49427742571671,
+        "max": 9.725056955555436,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.9773108645733948,
+        "min": 0.523407515902285,
+        "max": 1.0859261493616785,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 6.574519330742419,
+        "max": 9.715375233295902,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 2.9773108645733948,
+        "min": 0.5261402319874258,
+        "max": 6.509862486991945,
+        "dentro": true
+       }
+      ],
+      "fuera": [
+       "snr_hat"
+      ]
+     }
+    },
+    {
+     "segmentador": "otsu",
+     "segmentador_nombre": "Otsu",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 218.31108141599998,
+      "p": 0.9999921268745058,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       82,
+       1780,
+       2789
+      ],
+      "p": 0.7260822628744749,
+      "luz": "amarillo",
+      "luz_sin_guardia": "amarillo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         82,
+         1780,
+         2789
+        ],
+        "beta_despues": [
+         100,
+         1034,
+         350
+        ],
+        "centroide_voxel": [
+         154.6166015625,
+         151.5240234375,
+         131.821484375
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         82,
+         1780,
+         2789
+        ],
+        "beta_despues": [
+         6,
+         619,
+         1545
+        ],
+        "centroide_voxel": [
+         173.35492827394725,
+         169.96020360944007,
+         123.19481721425267
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.547603261146559,
+        "max": 9.714950374693483,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7655018515544396,
+        "min": 0.5182063473388243,
+        "max": 1.0710421100517362,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 7.064438629705796,
+        "max": 9.684400212366208,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.7655018515544396,
+        "min": 0.5143091599623366,
+        "max": 1.000417571067533,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    },
+    {
+     "segmentador": "smoothed_otsu",
+     "segmentador_nombre": "Otsu tras suavizado gaussiano",
+     "perfil_declarado": "realistic",
+     "volumen": {
+      "valor_mm3": 233.68507905599998,
+      "p": 0.9999998492703502,
+      "luz": "amarillo",
+      "luz_sin_guardia": "verde",
+      "dentro_dominio": false,
+      "motivo": "fuera del dominio de calibración: recalibrar para este tipo de imagen"
+     },
+     "topologia": {
+      "beta": [
+       2,
+       113,
+       173
+      ],
+      "p": 0.08206437919183915,
+      "luz": "rojo",
+      "luz_sin_guardia": "rojo",
+      "dentro_dominio": false,
+      "motivo": null,
+      "sitios_criticos": {
+       "erosion": {
+        "tipo": "separación",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         2,
+         113,
+         173
+        ],
+        "beta_despues": [
+         3,
+         66,
+         99
+        ],
+        "centroide_voxel": [
+         127.66666666666666,
+         171.5952380952381,
+         117.33333333333333
+        ]
+       },
+       "dilatacion": {
+        "tipo": "fusión",
+        "desfase_voxeles": 0.6,
+        "beta_antes": [
+         2,
+         113,
+         173
+        ],
+        "beta_despues": [
+         1,
+         153,
+         398
+        ],
+        "centroide_voxel": [
+         171.44444444444446,
+         155.38888888888889,
+         94.55555555555556
+        ]
+       }
+      }
+     },
+     "dominio_volumen": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 8.989530407943931,
+        "max": 9.639010323379747,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.6920336759582815,
+        "min": 0.507511902602886,
+        "max": 1.098075425922954,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     },
+     "dominio_topologia": {
+      "indices": [
+       {
+        "indice": "snr_hat",
+        "valor": 1000.0,
+        "min": 4.739870503971791,
+        "max": 9.62959937358606,
+        "dentro": false
+       },
+       {
+        "indice": "edge_width",
+        "valor": 1.6920336759582815,
+        "min": 0.50600179156074,
+        "max": 1.0817498701954906,
+        "dentro": false
+       }
+      ],
+      "fuera": [
+       "snr_hat",
+       "edge_width"
+      ]
+     }
+    }
+   ],
+   "acuerdo": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "margen_referencia": {
+    "motivo": "Las etiquetas de MusMorph se propagaron desde un atlas por registro: no son una anotación de este espécimen, así que no sirven de referencia para el acuerdo y su topología es la del atlas."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "la imagen cae fuera del dominio de calibración con los tres segmentadores: no hay luz verde",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 3
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "matula2021-E125",
+   "conjunto": "matula2021",
+   "estadio": "E12.5",
+   "imagen_analizada": null,
+   "certificado": null,
+   "certificado_motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+   "acuerdo": {
+    "motivo": "Sin imagen no hay segmentación automática que comparar."
+   },
+   "margen_referencia": {
+    "motivo": "No calculado: el laboratorio 7 solo evalúa especímenes con imagen."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 0
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "matula2021-E135",
+   "conjunto": "matula2021",
+   "estadio": "E13.5",
+   "imagen_analizada": null,
+   "certificado": null,
+   "certificado_motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+   "acuerdo": {
+    "motivo": "Sin imagen no hay segmentación automática que comparar."
+   },
+   "margen_referencia": {
+    "motivo": "No calculado: el laboratorio 7 solo evalúa especímenes con imagen."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 0
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "matula2021-E145",
+   "conjunto": "matula2021",
+   "estadio": "E14.5",
+   "imagen_analizada": null,
+   "certificado": null,
+   "certificado_motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+   "acuerdo": {
+    "motivo": "Sin imagen no hay segmentación automática que comparar."
+   },
+   "margen_referencia": {
+    "motivo": "No calculado: el laboratorio 7 solo evalúa especímenes con imagen."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 0
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "matula2021-E155",
+   "conjunto": "matula2021",
+   "estadio": "E15.5",
+   "imagen_analizada": null,
+   "certificado": null,
+   "certificado_motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+   "acuerdo": {
+    "motivo": "Sin imagen no hay segmentación automática que comparar."
+   },
+   "margen_referencia": {
+    "motivo": "No calculado: el laboratorio 7 solo evalúa especímenes con imagen."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 0
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "matula2021-E165",
+   "conjunto": "matula2021",
+   "estadio": "E16.5",
+   "imagen_analizada": null,
+   "certificado": null,
+   "certificado_motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+   "acuerdo": {
+    "motivo": "Sin imagen no hay segmentación automática que comparar."
+   },
+   "margen_referencia": {
+    "motivo": "No calculado: el laboratorio 7 solo evalúa especímenes con imagen."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 0
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "matula2021-E175",
+   "conjunto": "matula2021",
+   "estadio": "E17.5",
+   "imagen_analizada": null,
+   "certificado": null,
+   "certificado_motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+   "acuerdo": {
+    "motivo": "Sin imagen no hay segmentación automática que comparar."
+   },
+   "margen_referencia": {
+    "motivo": "No calculado: el laboratorio 7 solo evalúa especímenes con imagen."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 0
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "matula2021-E185",
+   "conjunto": "matula2021",
+   "estadio": "E18.5",
+   "imagen_analizada": null,
+   "certificado": null,
+   "certificado_motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+   "acuerdo": {
+    "motivo": "Sin imagen no hay segmentación automática que comparar."
+   },
+   "margen_referencia": {
+    "motivo": "No calculado: el laboratorio 7 solo evalúa especímenes con imagen."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 0
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  },
+  {
+   "id": "lama-E14_5_atlas_v24_40",
+   "conjunto": "lama_e145",
+   "estadio": "E14.5",
+   "imagen_analizada": null,
+   "certificado": null,
+   "certificado_motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+   "acuerdo": {
+    "motivo": "Sin imagen no hay segmentación automática que comparar."
+   },
+   "margen_referencia": {
+    "motivo": "No calculado: el laboratorio 7 solo evalúa especímenes con imagen."
+   },
+   "veredicto": {
+    "estado": "abstencion",
+    "motivo": "La imagen de intensidades de este conjunto no se descargó; solo están sus máscaras. El certificado mide la imagen, así que se abstiene.",
+    "verdes_con_guardia": 0,
+    "verdes_sin_guardia": 0
+   },
+   "cadena": {
+    "estado": "no aplica",
+    "motivo": "No aplica: la guardia de cadena (H16) se calibró con imágenes 2D de biometría que pasaron por pantalla, impresión y foto. Estos son volúmenes 3D leídos del archivo original; aplicarla daría un número sin significado establecido."
+   }
+  }
+ ]
+}

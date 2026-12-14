@@ -108,7 +108,8 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
         s = s.replace(f'href="#{v}"', f'href="{href_for(v, depth)}"')
     if view == "visor":   # módulo propio (web/visor, TypeScript compilado); solo se carga en su página
         s = s.replace('<div id="bioviewer" data-catalogo="" data-base="">',
-                      f'<div id="bioviewer" data-catalogo="{up}assets/bioimagen/catalogo.json" data-base="{up}assets/bioimagen/">')
+                      f'<div id="bioviewer" data-catalogo="{up}assets/bioimagen/catalogo.json" data-base="{up}assets/bioimagen/" '
+                      f'data-fiabilidad="{up}assets/bioimagen/fiabilidad.json">')
         s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/visor.js"></script>\n'
         s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
     if view == "comparacion":   # laboratorio 4: comparación estadística entre estadios (comparacion.ts)
@@ -196,6 +197,8 @@ def export_viewer(out: Path) -> dict:
     stages = export_stages(out)
     inventory = export_inventory(out, cat)
     export_comparison(out)
+    # Laboratorio 7: la ficha de fiabilidad técnica de cada espécimen (calculada en Python, sin imágenes).
+    shutil.copy2(ROOT / "portal" / "fiabilidad.json", bio / "fiabilidad.json")
     return {"derivados": n, "declarados": total, "estadios": stages, "inventario": inventory}
 
 

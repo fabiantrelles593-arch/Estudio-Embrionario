@@ -17,7 +17,7 @@
 | 5 | Disponibilidad independiente del certificado | Cumplido | Las máscaras con cabecera rechazada se ven y no se miden (ERRATA E34; `tests/test_perfil_3d.py`) |
 | 6 | Todos los estudios representados | Cumplido | `/evidencia/` con los 60 estudios y su estado |
 | 7 | Datos con imagen frente a estudios documentales | Cumplido | Estados `METADATA_ONLY` (H36) y `EXTERNAL_ONLY` (H32) en el inventario |
-| 8 | Laboratorios utilizables | Parcial | Laboratorios 1 a 5 completos; 6 y 7 parciales (abajo) |
+| 8 | Laboratorios utilizables | Parcial | Laboratorios 1 a 5 y 7 completos; 6 parcial (abajo) |
 | 9 | Laboratorios conectados con el motor Python | Cumplido | Pyodide; 18 casos de paridad con CPython en `engine/paridad.json` |
 | 10 | Morfometría con entradas biológicas verificables | Cumplido | `2d.corte` y `3d.perfil` sobre derivados con SHA-256 |
 | 11 | Topología con máscaras y segmentaciones | Cumplido | Betti por estructura en `3d.perfil`; `twod.betti_2d` |
@@ -43,7 +43,7 @@
 | 4. Comparación morfológica | Completo (13 dic) | `/comparacion/`: 139 embriones de control de Qiu 2021, embrión como unidad, IC por embrión y por fecha. Mutantes frente a controles queda en TRACE-D (preregistrado) |
 | 5. Modelos sintéticos de morfogénesis | Completo (13 dic) | H38 (borrador, sin aprobar) para las preguntas abiertas |
 | 6. Validación multiescala | Parcial | El eje de escala k = 1, 2, 4 existe en `5d.escala` y dentro de `3d.perfil`. Falta una vista dedicada que muestre el error geométrico y la estabilidad topológica por especímenes reales |
-| 7. Fiabilidad y certificación | Parcial | El certificado funciona sobre fantomas y volúmenes subidos (`/semaforo/`). Falta aplicarlo a los especímenes del visor, sin ocultar nunca la imagen |
+| 7. Fiabilidad y certificación | Completo (14 dic) | Ficha de fiabilidad de cada uno de los 21 especímenes del visor (`geovida.reliability`: certificate, domain, agreement, topomargin; chainguard declarado no aplicable). Abstención como resultado; la imagen se muestra siempre. Nota: `LABORATORIO_7_FIABILIDAD.md` |
 
 ## Otros bloques
 

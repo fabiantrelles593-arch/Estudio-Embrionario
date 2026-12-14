@@ -9,6 +9,7 @@
  */
 import type { Catalogo, Derivado, Especimen } from "./tipos.js";
 import { el } from "./dom.js";
+import { panelFiabilidad } from "./fiabilidad.js";
 import { Motor, type Registro } from "./motor.js";
 import {
   colorEtiqueta, distanciaMm, ejesDelPlano, hex, landmarksEnCorte, mm, voxelOriginal, type Eje,
@@ -146,6 +147,8 @@ export function montar(raiz: HTMLElement): void {
 }
 
 function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
+  // Laboratorio 7: la ficha de fiabilidad se carga aparte; si falla, la imagen y lo demás siguen igual.
+  const fiab = panelFiabilidad(raiz.dataset.fiabilidad ?? "");
   incluidos = cat.construccion?.derivados_incluidos ?? null;
   const st: Estado = {
     cat, base, esp: null, eje: 0, corte: 0, opacidad: 0.45, zoom: 1, pan: [0, 0], verLm: true, regla: false, dif: null,
@@ -266,7 +269,7 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
       "medida no fiable se muestra igual, con su motivo."),
     el("div", { class: "bv-barra" }, bPerfil), estPerfil, resPerfil);
   const principal = el("div", { class: "bv-main" },
-    el("p", { class: "bv-aviso" }, cat.aviso), barra, escena, lectura, estado, medir, comparar, perfil3d,
+    el("p", { class: "bv-aviso" }, cat.aviso), barra, escena, lectura, estado, medir, comparar, perfil3d, fiab.seccion,
     el("h2", {}, "Ficha del espécimen"), ficha);
   const motor = new Motor(new URL("./motor.worker.js", import.meta.url).href, new URL("/engine/", location.href).href,
     (msg) => { estActivo.className = "bv-estado"; estActivo.textContent = msg; });
@@ -819,6 +822,7 @@ function construir(raiz: HTMLElement, cat: Catalogo, base: string): void {
     if (g) g.open = true;
     if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + encodeURIComponent(id));
     rellenarFicha(e);
+    fiab.mostrar(e.id);
     cargar();
   }
 

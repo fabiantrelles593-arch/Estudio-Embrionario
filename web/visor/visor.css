@@ -138,3 +138,18 @@
 .cm-resumen { margin: 0; }
 .cm-avisos { margin: 0; padding-left: 1.2rem; color: var(--mineral); font-size: var(--s-1); display: grid; gap: .2rem; }
 
+
+/* Laboratorio 7: ficha de fiabilidad técnica. La luz se escribe siempre con su nombre; el color solo acompaña. */
+.fb h3 { margin: .4rem 0 0; font-size: var(--s1, 1.05rem); }
+.fb-luz, .fb-estado { display: inline-block; font-family: var(--f-mono); font-size: .75rem; letter-spacing: .04em; padding: .05rem .45rem;
+  border-radius: 999px; border: 1px solid currentColor; }
+.fb-verde { color: var(--ok); }
+.fb-amarillo { color: var(--warn); }
+.fb-rojo { color: var(--bad); }
+.fb-abstencion { color: var(--warn); }
+.fb-evaluado { color: var(--signal); }
+.fb-veredicto { margin: 0; }
+.fb-guardia { margin: 0; padding: .5rem .7rem; border-left: 3px solid var(--warn); background: var(--panel); font-size: var(--s-1); }
+.fb-lista { margin: .4rem 0 0; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: var(--s-1); }
+.fb-extra { display: grid; gap: .5rem; }
+.fb-aviso { border-left-color: var(--bad); }

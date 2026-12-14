@@ -53,6 +53,12 @@ selección de embriones, y ninguna de sus cifras es una medida clínica.
    engrosada ×2 y ×4. Cada medida dice si es fiable según la regla del perfil (τ = 10 %): volumen y superficie si
    cambian menos del 5 % al engrosar ×2; la topología si no cambia con la adyacencia ni al engrosar. Una medida no
    fiable se muestra con su valor y su motivo. El volumen mayor tarda unos 20 s.
+7. «Fiabilidad técnica (laboratorio 7)» resume, para el espécimen elegido, qué responde el certificado del motor
+   sobre una segmentación automática de su imagen: la luz del volumen y de la topología con cada uno de los tres
+   segmentadores de H11, la misma luz **sin** la guardia de dominio, los dos índices de dominio frente al rango de
+   calibración, el acuerdo con la máscara manual (si la hay), el primer cambio topológico de esa máscara al
+   erosionarla o dilatarla y si la guardia de cadena aplica. Se calcula de antemano en Python
+   (`scripts/build_fiabilidad.py`); el navegador solo lo muestra. Detalle en `LABORATORIO_7_FIABILIDAD.md`.
 
 Lo que conviene saber:
 
@@ -68,6 +74,9 @@ Lo que conviene saber:
   referencia es el cuerpo con los ventrículos incluidos. Los ventrículos solos no se comparan: son líquido oscuro y
   un umbral de tejido claro no los busca. MusMorph no se compara porque sus etiquetas se propagaron desde un atlas,
   y Matula y LAMA porque no tienen imagen. El visor dice el motivo en cada caso.
+- «Abstención» en la ficha de fiabilidad es un resultado, no un error: el certificado no sabe responder fuera del
+  dominio en que se calibró y lo dice. La imagen se muestra igual con cualquier resultado, y también si la ficha no
+  carga. La ficha evalúa una medida técnica; no dice nada del embrión.
 - Un acuerdo bajo con la referencia no es un fallo que haya que ocultar: muestra lo que un umbral global hace en una
   ecografía, donde la pared del útero también es clara. El umbral se aplica a la imagen de 8 bits con ventana, no a
   las intensidades originales.

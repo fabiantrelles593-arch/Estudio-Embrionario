@@ -6621,6 +6621,7 @@
     "test_h22.py",
     "test_imaging.py",
     "test_measure.py",
+    "test_reliability.py",
     "test_scaleaxis.py",
     "test_segment.py",
     "test_topomargin.py",
@@ -8382,6 +8383,7 @@
     "test_phantoms.py",
     "test_phantoms_v04.py",
     "test_reference.py",
+    "test_reliability.py",
     "test_scaleaxis.py",
     "test_segment.py",
     "test_topomargin.py",
@@ -9048,6 +9050,104 @@
    ]
   },
   {
+   "modulo": "reliability",
+   "archivo": "src/geovida/reliability.py",
+   "doc": "Laboratorio 7 — ficha de fiabilidad técnica de cada espécimen del visor (solo investigación y educación).",
+   "grupo": "general",
+   "en_el_navegador": false,
+   "pruebas": [
+    "test_reliability.py"
+   ],
+   "elementos": [
+    {
+     "nombre": "sites",
+     "tipo": "función",
+     "argumentos": [
+      "cs"
+     ],
+     "linea": 72,
+     "doc": "Los sitios críticos de ``topomargin`` con nombres de campo en español (el visor solo los muestra).",
+     "web": false
+    },
+    {
+     "nombre": "domain_report",
+     "tipo": "función",
+     "argumentos": [
+      "observables",
+      "envelope"
+     ],
+     "linea": 87,
+     "doc": "Cada índice de dominio con su rango de calibración y si cae dentro.",
+     "web": false
+    },
+    {
+     "nombre": "certificate_rows",
+     "tipo": "función",
+     "argumentos": [
+      "image",
+      "spacing",
+      "frozen"
+     ],
+     "linea": 103,
+     "doc": "Una fila por segmentador: luces con y sin guardia, dominio y sitios críticos de la segmentación automática.",
+     "web": false
+    },
+    {
+     "nombre": "agreement_rows",
+     "tipo": "función",
+     "argumentos": [
+      "image",
+      "spacing",
+      "reference"
+     ],
+     "linea": 127,
+     "doc": "Acuerdo de cada segmentación automática (medida) con la referencia manual (``agreement``: b = referencia).",
+     "web": false
+    },
+    {
+     "nombre": "reference_margin",
+     "tipo": "función",
+     "argumentos": [
+      "reference",
+      "spacing"
+     ],
+     "linea": 139,
+     "doc": "Topología de la referencia manual y su primer cambio al erosionar y al dilatar (``topomargin``).",
+     "web": false
+    },
+    {
+     "nombre": "verdict",
+     "tipo": "función",
+     "argumentos": [
+      "cert",
+      "reason_without_image"
+     ],
+     "linea": 147,
+     "doc": "Resumen de la ficha. Abstenerse no es un error: es lo que el certificado debe hacer fuera de su dominio.",
+     "web": false
+    },
+    {
+     "nombre": "annotate",
+     "tipo": "función",
+     "argumentos": [
+      "rec",
+      "modality_is_qiu_ultrasound"
+     ],
+     "linea": 162,
+     "doc": "Añade el aviso de H11e si la ficha publica una luz verde de topología en la ecografía de Qiu (sin cambiar la luz).",
+     "web": false
+    },
+    {
+     "nombre": "limits",
+     "tipo": "función",
+     "argumentos": [],
+     "linea": 170,
+     "doc": "",
+     "web": false
+    }
+   ]
+  },
+  {
    "modulo": "samplesize",
    "archivo": "src/geovida/samplesize.py",
    "doc": "Planificación de tamaño muestral para comparar volúmenes de órganos entre dos grupos (p. ej. mutantes frente a",
@@ -9176,6 +9276,7 @@
     "test_domain.py",
     "test_h18.py",
     "test_laboratorio_segmentacion.py",
+    "test_reliability.py",
     "test_scaleaxis.py",
     "test_segment.py",
     "test_topomargin.py"
@@ -10686,6 +10787,10 @@
    "doc": "Catálogo de la comparación entre estadios (fase 6): máscaras manuales de Matula et al. 2021 en una rejilla común."
   },
   {
+   "script": "scripts/build_fiabilidad.py",
+   "doc": "Laboratorio 7: ficha de fiabilidad técnica de cada espécimen del visor (``portal/fiabilidad.json``)."
+  },
+  {
    "script": "scripts/build_musmorph_profiles.py",
    "doc": "Perfiles multiórgano (GEOVIDA-TRACE D) de los especímenes E15.5 de MusMorph ya descargados."
   },
@@ -10879,12 +10984,12 @@
   }
  ],
  "resumen": {
-  "modulos": 99,
-  "elementos_publicos": 827,
+  "modulos": 100,
+  "elementos_publicos": 835,
   "modulos_en_el_navegador": 25,
   "elementos_llamados_por_el_laboratorio_web": 51,
   "modulos_sin_pruebas_que_los_importen": [],
-  "pipelines": 67,
+  "pipelines": 68,
   "operaciones_web": [
    "2d.comparar",
    "2d.corte",

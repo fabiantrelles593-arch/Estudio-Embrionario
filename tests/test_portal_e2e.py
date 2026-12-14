@@ -283,7 +283,7 @@ def _png_strip(values, ancho=8, alto=8):
     return buf.getvalue()
 
 
-def _viewer_with_test_strip(browser, base, fault=None, width=1280, height=900, sid=None):
+def _viewer_with_test_strip(browser, base, fault=None, width=1280, height=900, sid=None, sin_fiabilidad=False):
     import hashlib
     import json as _json
     import urllib.request
@@ -304,6 +304,8 @@ def _viewer_with_test_strip(browser, base, fault=None, width=1280, height=900, s
     page.route("**/fonts.*/**", lambda r: r.abort())
     page.route("**/assets/bioimagen/catalogo.json",
                lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(cat)))
+    if sin_fiabilidad:                                   # laboratorio 7: la ficha de fiabilidad no llega
+        page.route("**/assets/bioimagen/fiabilidad.json", lambda r: r.fulfill(status=404, body=""))
     for tipo, body in strips.items():
         def serve(route, _request=None, body=body, tipo=tipo):   # Playwright pasa (route, request)
             if fault == "huella" and tipo == "imagen":
@@ -380,6 +382,40 @@ def test_viewer_offers_the_threshold_comparison_only_with_a_manual_reference(sit
         page.wait_for_selector("#bv-comp-t ~ .bv-res table", timeout=240000)
         tabla = page.locator("#bv-comp-t ~ .bv-res table").inner_text()
         assert "Dice" in tabla and "HD95" in tabla and "ASSD" in tabla
+    assert errors == [], errors
+    ctx.close()
+
+
+def test_reliability_card_shows_each_module_and_an_abstention_beside_the_image(site, browser):
+    """Laboratorio 7: la ficha de fiabilidad del espécimen aparece junto a la imagen, nombra los cinco módulos y,
+    si el certificado se abstiene, lo dice como resultado; la imagen se dibuja igual."""
+    base, _ = site
+    import json as _json
+    import urllib.request
+    fiab = _json.loads(urllib.request.urlopen(base + "assets/bioimagen/fiabilidad.json").read().decode("utf-8"))
+    ficha = next(f for f in fiab["especimenes"] if f["certificado"])
+    ctx, page, esp, errors = _viewer_with_test_strip(browser, base, sid=ficha["id"])
+    page.wait_for_selector(".fb-veredicto", timeout=15000)
+    texto = page.locator(".fb").inner_text()
+    assert ("Abstención" if ficha["veredicto"]["estado"] == "abstencion" else "Evaluado") in texto
+    for h in ("certificate + domain", "agreement", "topomargin", "chainguard"):
+        assert h in texto, h
+    assert page.locator(".fb table").first.locator("tbody tr").count() == 3
+    assert page.locator(".fb .fb-luz").count() >= 12                    # cuatro luces por segmentador, con su nombre
+    page.wait_for_selector("output[for=bv-corte]:has-text('de 4')", timeout=15000)   # la imagen sigue ahí
+    estado = page.locator(".bv-main > .bv-estado").inner_text()
+    assert "no disponible" not in estado and "huella" not in estado, estado
+    assert errors == [], errors
+    ctx.close()
+
+
+def test_viewer_keeps_the_image_when_the_reliability_card_cannot_load(site, browser):
+    base, _ = site
+    ctx, page, esp, errors = _viewer_with_test_strip(browser, base, sin_fiabilidad=True)
+    page.wait_for_selector(".fb .bv-error[role=alert]", timeout=15000)
+    aviso = page.locator(".fb .bv-error").inner_text()
+    assert "HTTP 404" in aviso and "no dependen de ella" in aviso
+    page.wait_for_selector("output[for=bv-corte]:has-text('de 4')", timeout=15000)
     assert errors == [], errors
     ctx.close()
 

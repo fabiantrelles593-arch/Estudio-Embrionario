@@ -9,6 +9,17 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Laboratorio 7: fiabilidad y certificación en el visor (14 dic 2026, GEOVIDA 2.0 bloque IV)
+- Nuevo `src/geovida/reliability.py`: junta certificate, domain, agreement y topomargin en una ficha por espécimen;
+  chainguard se evalúa y se declara no aplicable (volúmenes 3D, no biometría 2D).
+- `scripts/build_fiabilidad.py` genera `portal/fiabilidad.json` para los 21 especímenes del visor, comprobando la
+  huella de cada original.
+- Panel «Fiabilidad técnica (laboratorio 7)» en `/visor/`. La imagen se muestra siempre; la abstención es un
+  resultado.
+- Resultado: 18 abstenciones y 3 fichas evaluadas. Sin la guardia de dominio, las 39 luces de volumen habrían sido
+  verdes; con ella, ninguna. Dos luces verdes de topología pasan la guardia y llevan el aviso de H11e. Nota:
+  `docs/plataforma/LABORATORIO_7_FIABILIDAD.md`.
+
 ### Laboratorio 4: comparación estadística entre estadios (13 dic 2026, GEOVIDA 2.0 bloque IV)
 - Nuevo `src/geovida/stagecomp.py`: los 231 perfiles de Qiu 2021 agrupados en 139 embriones de control, con la
   mediana por estadio y su IC 95 % por bootstrap, por embrión y por fecha de adquisición (posible camada).
