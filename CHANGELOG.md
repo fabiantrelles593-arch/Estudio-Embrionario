@@ -9,6 +9,15 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Inventario central de activos y ejecuciones reales repuestas (13 dic 2026, GEOVIDA 2.0 bloque II)
+- `data/manifests/bioimage_assets.json`: 4600 activos, uno por archivo, con huella, cabecera, licencia y uno de los
+  nueve estados de disponibilidad; 122 visibles en el sitio, ninguno ausente ni pendiente
+  (`docs/portal/INVENTARIO_ACTIVOS_BIOIMAGEN.md`).
+- ERRATA E35: Motor 2D y Motor 3D vuelven a mostrar las 33 ejecuciones reales del motor (6 casos HC18, volúmenes de
+  Qiu, series 4D y 5D). La comprobación previa al despliegue rechaza un sitio sin ellas, y las trazas de error se
+  publican sin la ruta de la máquina.
+- ERRATA E34: las máscaras rechazadas por la comprobación de cabeceras se dibujan con aviso y no se miden.
+
 ### Perfil 3D en el visor (13 dic 2026)
 - «Perfil 3D del espécimen»: volumen, superficie y Betti de cuerpo y ventrículos de Qiu 2021 en el volumen completo,
   a escala nativa, ×2 y ×4, con la regla de fiabilidad del perfil (propuesta D). Reproduce los perfiles del 3 dic.

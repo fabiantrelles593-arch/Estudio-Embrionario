@@ -125,6 +125,24 @@ def check(site: Path, complete: bool = False) -> dict:
         rep["estadios"] = _check_derivatives(site, ec, [s["derivado"] for s in cat["estadios"]], "estadios",
                                              complete, fails)
 
+    # 4b. ejecuciones reales del motor (results/demo, fuera de git; ERRATA E35). Sin ellas el sitio cae en silencio a
+    # los laboratorios sintéticos y desaparecen los casos HC18 y los cortes de Qiu de Motor 2D y Motor 3D.
+    gd = site / "assets" / "geodata.js"
+    if gd.exists():
+        text = gd.read_text(encoding="utf-8")
+        payload = json.loads(text[text.index("=") + 1:].rstrip().rstrip(";"))
+        demo = payload.get("demo") or {}
+        runs, assets = demo.get("runs") or [], demo.get("assets") or {}
+        # 2D: imagen y contornos; 3D: cortes o malla
+        sin_imagen = [k for k, a in assets.items()
+                      if not (str(a.get("img", "")).startswith("data:image/png") or "planes" in a or a.get("verts"))]
+        rep["ejecuciones_reales"] = {"ejecuciones": len(runs), "con_imagen": len(assets) - len(sin_imagen)}
+        if complete and not runs:
+            fails.append("assets/geodata.js sin ejecuciones reales del motor: copie results/demo antes de construir "
+                         "(Motor 2D y Motor 3D perderían los casos HC18 y los cortes de Qiu)")
+        if sin_imagen:
+            fails.append(f"assets/geodata.js: ejecuciones sin imagen {sin_imagen}")
+
     # 5. paridad del motor en el navegador
     # 5b. el worker compara los bytes servidos, tal cual, con la huella del manifiesto: un CRLF la rompe
     pm = site / "engine" / "manifest.json"
@@ -176,7 +194,8 @@ def main(argv=None) -> int:
     if a.json:
         a.json.write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{rep['paginas']} páginas · {rep['bytes'] / 1e6:.1f} MB · bioimagen {rep.get('bioimagen')} · "
-          f"estadios {rep.get('estadios')} · paridad {rep.get('paridad', {}).get('casos')} casos")
+          f"estadios {rep.get('estadios')} · paridad {rep.get('paridad', {}).get('casos')} casos · "
+          f"ejecuciones reales {rep.get('ejecuciones_reales')}")
     for f in rep["fallos"]:
         print("FALLO:", f)
     print("listo para desplegar" if rep["ok"] else f"{len(rep['fallos'])} fallos: no desplegar")

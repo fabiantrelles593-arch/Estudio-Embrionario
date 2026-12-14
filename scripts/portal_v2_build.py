@@ -728,13 +728,33 @@ def md_block(md: str, shift: int = 1) -> str:
 DEMO = ROOT / "results" / "demo"
 
 
+# Prefijo de la máquina en las trazas de error («C:\\Users\\…\\<clon>\\» o «/home/…/<clon>/») hasta la carpeta del
+# repositorio. Se quita solo ese prefijo: el mensaje y la traza se publican enteros (ERRATA E35).
+_MACHINE_PREFIX = re.compile(r"(?:[A-Za-z]:|/(?:home|Users|tmp|mnt|opt|root))[\\/][^\"\n]*?[\\/]"
+                             r"(?=(?:src|scripts|tests|data|results)[\\/])")
+
+
+def _relativize(x):
+    """Quita el prefijo de la máquina de cada texto, sin tocar nada más."""
+    if isinstance(x, str):
+        return _MACHINE_PREFIX.sub("", x)
+    if isinstance(x, list):
+        return [_relativize(v) for v in x]
+    if isinstance(x, dict):
+        return {k: _relativize(v) for k, v in x.items()}
+    return x
+
+
 def demo_payload() -> dict | None:
     """Ejecuciones reales del motor (scripts/build_demo_runs.py), si existen en local. Sin ellas, el portal muestra
-    solo los laboratorios sintéticos y lo dice."""
+    solo los laboratorios sintéticos y lo dice; ``verificar_despliegue --completo`` rechaza ese sitio (ERRATA E35).
+    Los archivos de results/demo no se modifican: las rutas de la máquina se quitan al publicar."""
     runs, assets = DEMO / "runs.json", DEMO / "assets.json"
     if not (runs.exists() and assets.exists()):
+        print("AVISO: falta results/demo: el sitio saldrá sin las ejecuciones reales del motor", flush=True)
         return None
-    return {"runs": json.loads(runs.read_text(encoding="utf-8")), "assets": json.loads(assets.read_text(encoding="utf-8"))}
+    return {"runs": _relativize(json.loads(runs.read_text(encoding="utf-8"))),
+            "assets": json.loads(assets.read_text(encoding="utf-8"))}
 
 
 # Clasificación de capacidades del mandato V9 §4.2. Se asigna a mano desde la evidencia de cada motor (campo

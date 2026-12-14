@@ -115,3 +115,43 @@ def test_the_project_address_and_the_words_desarrollo_embrionario_are_allowed(si
     p.write_text(p.read_text(encoding="utf-8") + "<p>Desarrollo embrionario humano · exilyungeovida" + "@" +
                  "gmail.com</p>", encoding="utf-8")
     assert vd.check(site)["ok"]
+
+
+# --- ERRATA E35: ejecuciones reales del motor (results/demo, fuera de git) -------------------------------------------
+
+def _geodata(site):
+    f = site / "assets" / "geodata.js"
+    text = f.read_text(encoding="utf-8")
+    return f, json.loads(text[text.index("=") + 1:].rstrip().rstrip(";"))
+
+
+def _write_geodata(f, payload):
+    f.write_text("window.GEODATA = " + json.dumps(payload, ensure_ascii=False) + ";\n", encoding="utf-8")
+
+
+def test_complete_mode_refuses_a_site_without_the_real_engine_runs(site):
+    f, payload = _geodata(site)
+    payload["demo"] = None
+    _write_geodata(f, payload)
+    assert vd.check(site)["ok"] or not any("ejecuciones reales" in x for x in vd.check(site)["fallos"])
+    rep = vd.check(site, complete=True)
+    assert any("sin ejecuciones reales del motor" in x for x in rep["fallos"])
+
+
+def test_a_real_run_that_lost_its_picture_is_caught(site):
+    f, payload = _geodata(site)
+    payload["demo"] = {"runs": [{"id": "motor2d.hc18-x"}], "assets": {"motor2d.hc18-x": {"img": "", "ref": []}}}
+    _write_geodata(f, payload)
+    assert any("ejecuciones sin imagen ['motor2d.hc18-x']" in x for x in vd.check(site)["fallos"])
+
+
+def test_machine_paths_are_stripped_from_published_errors_but_the_error_is_kept():
+    pv = _load("portal_v2_build")
+    win = ('ValueError: cabecera\nTraceback (most recent call last):\n  File "C:\\Users\\someone\\Desktop\\'
+           'Desarrollo embrionario\\codigo\\clon\\src\\geovida\\demo_runs.py", line 77, in run')
+    out = pv._relativize({"errors": [win], "n": 3})
+    assert out["n"] == 3
+    assert out["errors"][0] == ('ValueError: cabecera\nTraceback (most recent call last):\n'
+                                '  File "src\\geovida\\demo_runs.py", line 77, in run')
+    assert not vd.LOCAL_PATH.search(out["errors"][0])
+    assert pv._relativize('File "/home/runner/work/a/a/scripts/x.py"') == 'File "scripts/x.py"'
