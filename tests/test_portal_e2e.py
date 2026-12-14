@@ -15,6 +15,7 @@ como Netlify: todas las páginas se prueban con su política de contenido (CSP) 
 
 Se omite si no hay Playwright o el navegador elegido, salvo con ``GEOVIDA_REQUIRE_BROWSER=1``: entonces falla.
 No sustituye una revisión visual ni una prueba con usuarios."""
+import re
 import importlib.util
 import os
 import threading
@@ -420,7 +421,8 @@ def test_inventory_page_shows_the_totals_the_filters_and_declares_missing_thumbn
     page.wait_for_selector(".in-tabla tbody tr", timeout=15000)
     inv = page.evaluate("fetch('../assets/inventario/activos.json').then(r => r.json())")
     totals = page.locator(".in-total .in-n").all_inner_texts()
-    assert totals[0].replace("\u00a0", "").replace(".", "") == str(inv["resumen"]["registrados"])
+    # cada motor agrupa las cifras a su manera (punto, espacio, espacio estrecho): se comparan solo los dígitos
+    assert re.sub(r"\D", "", totals[0]) == str(inv["resumen"]["registrados"])
     assert page.locator(".in-total").count() == 11
     assert page.locator(".in-tabla tbody tr").count() == min(100, len(inv["activos"]))
     page.select_option("#in-estado", "METADATA_ONLY")
