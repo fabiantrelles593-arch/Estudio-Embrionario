@@ -441,17 +441,14 @@ def test_morphogenesis_lab_runs_a_synthetic_model_with_its_label_and_its_analyti
     sintético, la tabla de áreas y el registro. La deformación es el modelo más rápido. Sin
     ``GEOVIDA_E2E_PYODIDE=1`` solo comprueba la página y la etiqueta."""
     base, _ = site
-    page = browser.new_page()
-    errors = []
-    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(base + "morfogenesis/")
+    # _open filtra la sonda interna de Pyodide (data:text/javascript,) que la CSP bloquea a propósito
+    ctx, page, errors, _ = _open(browser, base + "morfogenesis/")
     page.wait_for_selector("#mg-ejecutar")
     assert "MODELO MORFOLÓGICO SINTÉTICO — SIMULACIÓN COMPUTACIONAL" in page.locator(".mg-banda").first.inner_text()
     assert page.locator(".mg-pestanas button").count() == 3
     if not PYODIDE:   # como el resto: el motor solo se descarga en el trabajo con GEOVIDA_E2E_PYODIDE=1
         assert errors == [], errors
-        page.close()
+        ctx.close()
         return
     page.click("[data-op='sint.deformacion']")
     page.fill("#mg-sint-deformacion-amplitud", "1")
@@ -462,5 +459,4 @@ def test_morphogenesis_lab_runs_a_synthetic_model_with_its_label_and_its_analyti
     assert page.locator(".mg-lienzo").count() == 2
     assert "weblab.sint.deformacion" in text
     assert errors == [], errors
-    page.close()
-
+    ctx.close()
