@@ -11,7 +11,7 @@ PLAT = ROOT / "docs" / "plataforma"
 DOCS = {n: PLAT / f"{n}.md" for n in ("MANUAL_INSTALACION", "MANUAL_USUARIO", "MANUAL_TECNICO", "POLITICA_DE_DATOS")}
 CHANGELOG = ROOT / "CHANGELOG.md"
 # Fuera de git a propósito (.gitignore): los documentos los nombran, pero no tienen por qué existir aquí.
-NOT_VERSIONED = ("data/", "results/bioimagen", "results/estadios", "portal/site_multi", "web/visor/dist")
+NOT_VERSIONED = ("data/", "results/bioimagen", "results/estadios", "results/omezarr", "portal/site_multi", "web/visor/dist")
 
 
 def _text(p):
