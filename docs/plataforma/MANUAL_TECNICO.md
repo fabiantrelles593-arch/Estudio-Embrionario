@@ -53,6 +53,25 @@ desplegar.
 El visor no calcula biología en JavaScript (`tests/test_visor.py`): solo dibuja y, con la regla, convierte píxeles en
 mm con el espaciado declarado.
 
+### 2a. Visor volumétrico 3D (criterio 4)
+
+1. **Volumen.** `scripts/build_volumen3d.py` lee los mismos originales que `build_bioimagen.py`, comprueba su huella
+   contra `portal/bioimagen.json` y toma el volumen entero con paso `paso_vista × m`, donde `m` es el menor entero que
+   deja el lado mayor en ≤ 192 vóxeles. Usa la ventana de gris de la ficha y las mismas etiquetas. Antes de escribir,
+   compara vóxel a vóxel cada corte de las tiras del visor que cae en la rejilla del volumen; si uno difiere, se
+   detiene. Escribe un mosaico PNG de los cortes del eje 0 para la imagen y otro para las etiquetas
+   (`results/bioimagen/files/<espécimen>/vol3d_*.png`, fuera de git) y la ficha `portal/volumen3d.json` (en git).
+2. **Construcción.** `export_volumes` de `scripts/portal_multipage.py` copia cada mosaico a `assets/volumen3d/` solo
+   si su huella coincide, y anota `construccion.incluidos`. `verificar_despliegue.py --completo` exige todos.
+3. **Navegador.** `web/visor/src/volumen.ts` comprueba la huella (`red.ts`, la misma función que el visor de
+   cortes), deshace el mosaico y sube dos texturas 3D a WebGL2: el gris (`R8`) y las etiquetas (`R8UI`), las dos con
+   filtro `NEAREST`. El sombreador recorre el rayo de cada píxel en coordenadas de textura con un paso de medio vóxel
+   del eje más fino.
+4. **Lectura.** Al pulsar, `volgeom.leer` repite en la CPU el mismo recorrido para decir qué vóxel decide el color
+   del píxel. `web/visor/test/volgeom.test.mjs` prueba la orientación, las vistas por eje, el recorte y las reglas
+   de cada modo; `tests/test_volumen3d.py`, la ficha y la regla de paso; `tests/test_portal_e2e.py`, el dibujo y la
+   lectura en un navegador.
+
 ## 3. Paridad entre CPython y el navegador
 
 Al construir, `weblab.parity_run()` ejecuta en CPython casos fijos de cada operación y los guarda en
@@ -122,3 +141,5 @@ Después de cambiar código de `src/` o de `scripts/`, hay que regenerar los tre
 - No hay servidor, así que no hay carga de datos de terceros, ni cuentas, ni trabajos largos en la nube.
   `docs/portal/SEGURIDAD_Y_DESPLIEGUE.md` §5 describe lo que haría falta si algún día lo hubiera.
 - Las imágenes derivadas solo se generan donde están los originales; la CI no las tiene.
+- El visor volumétrico necesita WebGL2 y dibuja el volumen submuestreado (lado mayor ≤ 192 vóxeles), no la
+  resolución nativa: los detalles finos se ven en los cortes.

@@ -11,8 +11,9 @@ import type { Catalogo, Derivado, Especimen } from "./tipos.js";
 import { el } from "./dom.js";
 import { panelFiabilidad } from "./fiabilidad.js";
 import { Motor, type Registro } from "./motor.js";
+import { bajar, ErrorVisor } from "./red.js";
 import {
-  colorEtiqueta, distanciaMm, ejesDelPlano, hex, landmarksEnCorte, mm, voxelOriginal, type Eje,
+  colorEtiqueta, distanciaMm, ejesDelPlano, landmarksEnCorte, mm, voxelOriginal, type Eje,
 } from "./geometria.js";
 
 const FUENTE: Record<string, string> = {
@@ -74,28 +75,6 @@ interface Estado {
 
 // Colores de la capa de diferencias del laboratorio 3; los mismos en visor.css (.bv-sw-c, -a, -r) para la leyenda.
 const DIF = { coinciden: [70, 190, 110], auto: [245, 160, 40], ref: [80, 150, 255] } as const;
-
-class ErrorVisor extends Error {
-  constructor(public codigo: string, mensaje: string) {
-    super(mensaje);
-  }
-}
-
-async function bajar(url: string, sha: string): Promise<ArrayBuffer> {
-  let r: Response;
-  try {
-    r = await fetch(url, { cache: "force-cache" });
-  } catch (e) {
-    throw new ErrorVisor("red", `No se pudo pedir ${url}: ${(e as Error).message}`);
-  }
-  if (!r.ok) throw new ErrorVisor("derivado_no_disponible", `${url} respondió HTTP ${r.status}`);
-  const buf = await r.arrayBuffer();
-  if (crypto?.subtle) {
-    const h = hex(await crypto.subtle.digest("SHA-256", buf));
-    if (h !== sha) throw new ErrorVisor("huella_no_coincide", `${url}: SHA-256 ${h.slice(0, 12)}…, la ficha dice ${sha.slice(0, 12)}…`);
-  }
-  return buf;
-}
 
 async function cargarTira(base: string, esp: Especimen, eje: Eje): Promise<Tira> {
   if (incluidos === 0) {

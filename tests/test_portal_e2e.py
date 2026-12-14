@@ -538,3 +538,114 @@ def test_morphogenesis_lab_runs_a_synthetic_model_with_its_label_and_its_analyti
     assert "weblab.sint.deformacion" in text
     assert errors == [], errors
     ctx.close()
+
+
+# ── Visor volumétrico 3D (criterio 4) ──
+# Como con las tiras, la CI no tiene los mosaicos (no se versionan). La página real debe declararlo; para probar el
+# dibujo, la lectura del vóxel y el error de huella se sirve, solo dentro de la prueba, una ficha con un volumen
+# sintético de 6 × 8 × 10 vóxeles. Nada de esto se publica.
+
+def _volume_page(browser, base, fault=None):
+    import hashlib
+    import io
+    import json as _json
+    import urllib.request
+    import numpy as np
+    from PIL import Image
+
+    cat = _json.loads(urllib.request.urlopen(base + "assets/bioimagen/catalogo.json").read().decode("utf-8"))
+    man = _json.loads(urllib.request.urlopen(base + "assets/volumen3d/volumen3d.json").read().decode("utf-8"))
+    esp = next(e for e in cat["especimenes"] if e["conjunto"] == "qiu2021")
+    forma = (6, 8, 10)
+    gris = np.tile(np.arange(10, dtype=np.uint8) * 25, (6, 8, 1))
+    etq = np.ones(forma, np.uint8)
+    pngs = {}
+    for tipo, vol in (("imagen", gris), ("etiquetas", etq)):
+        mos = np.zeros((2 * 8, 3 * 10), np.uint8)                      # 3 columnas × 2 filas
+        for z in range(6):
+            r, c = divmod(z, 3)
+            mos[r * 8:(r + 1) * 8, c * 10:(c + 1) * 10] = vol[z]
+        buf = io.BytesIO()
+        Image.fromarray(mos, mode="L").save(buf, format="PNG")
+        pngs[tipo] = buf.getvalue()
+    ficha = lambda tipo: {"archivo": f"files/{esp['id']}/vol3d_{tipo}.png", "bytes": len(pngs[tipo]),
+                          "sha256": hashlib.sha256(pngs[tipo]).hexdigest(), "mosaico": {"columnas": 3, "filas": 2}}
+    man["especimenes"] = [{"id": esp["id"], "paso": 2, "forma": list(forma), "espaciado_mm": [0.1, 0.1, 0.1], "valores": [1],
+                           "imagen": ficha("imagen"), "etiquetas": ficha("etiquetas"),
+                           "comprobacion": {"cortes_comparados": 1, "coinciden": True, "regla": "prueba"}}]
+    man["construccion"] = {"incluidos": 2, "declarados": 2}
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" and "ERR_FAILED" not in m.text else None)
+    page.route("**/fonts.*/**", lambda r: r.abort())
+    page.route("**/assets/volumen3d/volumen3d.json",
+               lambda r: r.fulfill(status=200, content_type="application/json", body=_json.dumps(man)))
+    for tipo, body in pngs.items():
+        def serve(route, _request=None, body=body, tipo=tipo):
+            bad = fault == "huella" and tipo == "imagen"
+            route.fulfill(status=200, content_type="image/png", body=body[:-1] + bytes([body[-1] ^ 1]) if bad else body)
+        page.route(f"**/assets/volumen3d/files/{esp['id']}/vol3d_{tipo}.png", serve)
+    page.goto(base + "volumen/")
+    page.wait_for_function("() => { const e = document.querySelector('#volumen3d .bv-estado'); "
+                           "return e && e.textContent && !e.textContent.includes('Cargando'); }", timeout=15000)
+    return ctx, page, esp, errors
+
+
+def test_volume_page_declares_what_this_build_carries(site, browser):
+    base, _ = site
+    ctx, page, errors, _ = _open(browser, base + "volumen/")
+    page.wait_for_function("() => { const e = document.querySelector('#volumen3d .bv-estado'); "
+                           "return e && e.textContent && !e.textContent.includes('Cargando'); }", timeout=15000)
+    estado = page.locator("#volumen3d .bv-estado").inner_text()
+    built = page.evaluate("fetch('../assets/volumen3d/volumen3d.json').then(r => r.json())")
+    assert page.locator("#vo-esp option").count() == 21
+    if "no ofrece WebGL2" in estado:
+        pass                                             # se dice; la ficha sigue (comprobado abajo)
+    elif built["construccion"]["incluidos"] == 0:
+        assert "derivado_no_generado" in estado
+    else:
+        assert "Volumen dibujado" in estado
+    assert page.locator("#volumen3d .bv-ficha dt").count() >= 8
+    assert errors == [], errors
+    ctx.close()
+
+
+def test_volume_viewer_draws_reads_the_voxel_under_the_pointer_and_switches_modes(site, browser):
+    base, _ = site
+    ctx, page, esp, errors = _volume_page(browser, base)
+    estado = page.locator("#volumen3d .bv-estado").inner_text()
+    if "no ofrece WebGL2" in estado:                     # p. ej. un navegador sin aceleración: se declara
+        assert "La ficha y los cortes del visor 2D siguen disponibles" in estado
+        ctx.close()
+        pytest.skip("este navegador no ofrece WebGL2")
+    assert "Volumen dibujado: 6 × 8 × 10" in estado, estado
+    # la proyección de máxima intensidad pinta algo (no solo el fondo negro)
+    claro = page.evaluate("""() => { const c = document.querySelector('.vo-lienzo'); const t = document.createElement('canvas');
+      t.width = c.width; t.height = c.height; const g = t.getContext('2d'); g.drawImage(c, 0, 0);
+      const d = g.getImageData(0, 0, t.width, t.height).data; let m = 0; for (let i = 0; i < d.length; i += 4) m = Math.max(m, d[i]); return m; }""")
+    assert claro > 100
+    page.get_by_role("button", name="Superficie de etiquetas").click()
+    caja = page.locator(".vo-lienzo").bounding_box()
+    junto_al_centro = {"x": caja["width"] / 2 + 5, "y": caja["height"] / 2 + 5}   # dentro del vóxel (·, 4, 5), lejos del borde
+    page.locator(".vo-lienzo").click(position=junto_al_centro)     # vista inicial: entra por el primer corte del eje 0
+    lectura = page.locator("#volumen3d .bv-lectura").inner_text()
+    assert "Primer vóxel con etiqueta visible: (0, 4, 5) del volumen = (0, 8, 10) del original" in lectura, lectura
+    assert "0.000, 0.400, 0.500 mm" in lectura and "Cuerpo (BODY)" in lectura
+    page.get_by_role("button", name="Máxima intensidad").click()
+    page.locator(".vo-lienzo").click(position=junto_al_centro)
+    assert "Vóxel de máxima intensidad: (0, 4, 5)" in page.locator("#volumen3d .bv-lectura").inner_text()
+    assert esp["id"] in page.url
+    assert errors == [], errors
+    ctx.close()
+
+
+def test_volume_viewer_names_a_fingerprint_failure_and_keeps_the_card(site, browser):
+    base, _ = site
+    ctx, page, _, errors = _volume_page(browser, base, fault="huella")
+    estado = page.locator("#volumen3d .bv-estado").inner_text()
+    if "no ofrece WebGL2" not in estado:
+        assert "huella_no_coincide" in estado and "La ficha sigue visible" in estado
+    assert page.locator("#volumen3d .bv-ficha dt").count() >= 8
+    ctx.close()

@@ -157,3 +157,20 @@
 /* Laboratorio 6: muestras de la leyenda (el color de cada serie se asigna desde el módulo, por el DOM) */
 .ms-sw { height: 0; border-top: 3px solid var(--paper); }
 .ms-sw-d { border-top-style: dashed; }
+/* Visor volumétrico 3D (volumen.ts) */
+.vo { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; margin-top: 1.2rem; min-width: 0; }
+.vo .bv-seg { flex-wrap: wrap; row-gap: .3rem; }
+.vo .bv-barra label { flex-wrap: wrap; min-width: 0; }
+.vo .bv-barra input[type="range"] { width: min(8rem, 32vw); }
+.vo-escena { touch-action: none; }
+.vo-capa { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.vo-b { font: inherit; padding: .3rem .7rem; border-radius: var(--r, 8px); border: 1px solid var(--line); background: var(--panel);
+  color: var(--paper); cursor: pointer; }
+.vo .bv-seg button:disabled, .vo input:disabled { opacity: .45; cursor: not-allowed; }
+.vo-recorte { display: grid; gap: .4rem; margin: .6rem 0; }
+.vo-recorte input[type="range"] { width: 7rem; }
+.vo-etq { display: grid; gap: .4rem; }
+.vo-etq-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .25rem .8rem;
+  font-size: var(--s-1); max-height: 14rem; overflow-y: auto; }
+.vo-etq-l label { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; overflow-wrap: anywhere; }
+.vo-sw { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; flex: none; }

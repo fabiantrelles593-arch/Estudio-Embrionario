@@ -9,6 +9,18 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Visor volumétrico 3D (14 dic 2026, GEOVIDA 2.0 criterio 4)
+- Nueva página `/volumen/`: el volumen entero de los 21 especímenes del visor, dibujado con WebGL2 en tres modos
+  (máxima intensidad, composición, superficie de las etiquetas), con recorte por ejes, giro, zoom, vistas por eje,
+  barra de escala en mm y lectura del vóxel bajo el puntero. No mide.
+- `scripts/build_volumen3d.py` genera los volúmenes: paso entero sin interpolar (lado mayor ≤ 192 vóxeles), la misma
+  ventana y las mismas etiquetas que las tiras del visor, y una comparación vóxel a vóxel con ellas antes de
+  escribir. Ficha versionada en `portal/volumen3d.json`; los mosaicos PNG quedan fuera de git.
+- `web/visor/src/volumen.ts` (página y sombreador), `volgeom.ts` (geometría pura) y `red.ts` (descarga con huella,
+  ahora compartida con el visor de cortes).
+- Pruebas: `tests/test_volumen3d.py`, `web/visor/test/volgeom.test.mjs` y tres pruebas nuevas en
+  `tests/test_portal_e2e.py`.
+
 ### Informe de investigación de 13 apartados (14 dic 2026, GEOVIDA 2.0 bloque IX)
 - Nuevo `src/geovida/report.py`: convierte un registro del laboratorio en un informe Markdown con los 13 apartados del
   bloque IX, sin recalcular. Una ficha de método por cada operación de `weblab.OPS`; referencias solo con DOI comprobado.

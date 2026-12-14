@@ -112,6 +112,12 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
                       f'data-fiabilidad="{up}assets/bioimagen/fiabilidad.json">')
         s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/visor.js"></script>\n'
         s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
+    if view == "volumen":   # visor volumétrico 3D (volumen.ts, WebGL2)
+        s = s.replace('<div id="volumen3d" data-catalogo="" data-volumenes="" data-base="" data-visor="">',
+                      f'<div id="volumen3d" data-catalogo="{up}assets/bioimagen/catalogo.json" '
+                      f'data-volumenes="{up}assets/volumen3d/volumen3d.json" data-base="{up}assets/volumen3d/" data-visor="{up}visor/">')
+        s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/volumen.js"></script>\n'
+        s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
     if view == "comparacion":   # laboratorio 4: comparación estadística entre estadios (comparacion.ts)
         s = s.replace('<div id="comparacion-lab" data-datos="">', f'<div id="comparacion-lab" data-datos="{up}assets/comparacion/comparacion.json">')
         s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/comparacion.js"></script>\n'
@@ -198,12 +204,42 @@ def export_viewer(out: Path) -> dict:
     cat["construccion"] = {"derivados_incluidos": n, "derivados_declarados": total}
     (bio / "catalogo.json").write_text(json.dumps(cat, ensure_ascii=False, separators=(",", ":")) + "\n",
                                        encoding="utf-8", newline="\n")
+    volumes = export_volumes(out)
     stages = export_stages(out)
     inventory = export_inventory(out, cat)
     export_comparison(out)
     # Laboratorio 7: la ficha de fiabilidad técnica de cada espécimen (calculada en Python, sin imágenes).
     shutil.copy2(ROOT / "portal" / "fiabilidad.json", bio / "fiabilidad.json")
-    return {"derivados": n, "declarados": total, "estadios": stages, "inventario": inventory}
+    return {"derivados": n, "declarados": total, "estadios": stages, "inventario": inventory, "volumenes": volumes}
+
+
+def export_volumes(out: Path) -> dict:
+    """Visor volumétrico 3D: la ficha versionada (``portal/volumen3d.json``) y, si existen aquí, los mosaicos de
+    ``scripts/build_volumen3d.py`` con su huella comprobada. Sin ellos la página lo declara en vez de fallar."""
+    dest = out / "assets" / "volumen3d"
+    dest.mkdir(parents=True, exist_ok=True)
+    man = json.loads((ROOT / "portal" / "volumen3d.json").read_text(encoding="utf-8"))
+    src = ROOT / "results" / "bioimagen"
+    n = total = 0
+    for e in man["especimenes"]:
+        for d in (e["imagen"], e["etiquetas"]):
+            if not d:
+                continue
+            total += 1
+            f = src / d["archivo"]
+            if not f.exists():
+                continue
+            data = f.read_bytes()
+            if hashlib.sha256(data).hexdigest() != d["sha256"]:
+                raise SystemExit(f"{d['archivo']}: la huella no coincide con portal/volumen3d.json; regenere con "
+                                 "scripts/build_volumen3d.py")
+            (dest / d["archivo"]).parent.mkdir(parents=True, exist_ok=True)
+            (dest / d["archivo"]).write_bytes(data)
+            n += 1
+    man["construccion"] = {"incluidos": n, "declarados": total}
+    (dest / "volumen3d.json").write_text(json.dumps(man, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                         encoding="utf-8", newline="\n")
+    return man["construccion"]
 
 
 def export_comparison(out: Path) -> None:

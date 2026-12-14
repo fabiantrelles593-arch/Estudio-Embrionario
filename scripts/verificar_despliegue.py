@@ -32,7 +32,8 @@ REQUIRED = ("index.html", "_headers", "robots.txt", "sitemap.xml", "engine/manif
             "assets/inventario/activos.json", "assets/visor/inventario.js",
             "assets/comparacion/comparacion.json", "assets/visor/comparacion.js",
             "assets/bioimagen/fiabilidad.json", "assets/visor/fiabilidad.js",
-            "assets/multiescala/multiescala.json", "assets/visor/multiescala.js")
+            "assets/multiescala/multiescala.json", "assets/visor/multiescala.js",
+            "assets/volumen3d/volumen3d.json", "assets/visor/volumen.js")
 GLOBAL_HEADERS = {"x-content-type-options": "nosniff", "x-frame-options": "DENY",
                   "referrer-policy": "strict-origin-when-cross-origin"}
 CSP_MUST = ("default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'")
@@ -123,6 +124,12 @@ def check(site: Path, complete: bool = False) -> dict:
         items = [d for e in cat["especimenes"] for d in e["derivados"]]
         rep["bioimagen"] = {"especimenes": len(cat["especimenes"]),
                             **_check_derivatives(site, bc, items, "bioimagen", complete, fails)}
+    vc = site / "assets" / "volumen3d" / "volumen3d.json"
+    if vc.exists():
+        man = json.loads(vc.read_text(encoding="utf-8"))
+        items = [d for e in man["especimenes"] for d in (e["imagen"], e["etiquetas"]) if d]
+        rep["volumen3d"] = {"especimenes": len(man["especimenes"]),
+                            **_check_derivatives(site, vc, items, "volumen3d", complete, fails)}
     ec = site / "assets" / "estadios" / "catalogo.json"
     if ec.exists():
         cat = json.loads(ec.read_text(encoding="utf-8"))

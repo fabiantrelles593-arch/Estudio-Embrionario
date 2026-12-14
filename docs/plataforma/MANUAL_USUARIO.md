@@ -21,6 +21,7 @@ selección de embriones, y ninguna de sus cifras es una medida clínica.
 | Ficha de estudio (`/estudio/`) | Cada estudio: pregunta, método, resultado, límite y documentos de origen |
 | Laboratorio científico (`/laboratorio/`) | Ejecuta el motor real en el navegador (§4) |
 | Visor de bioimágenes (`/visor/`) | Cortes de imágenes reales de embriones de ratón con su procedencia (§3) |
+| Visor volumétrico 3D (`/volumen/`) | El volumen entero de los mismos especímenes, para girarlo, recortarlo y leer un vóxel (§3a) |
 | Comparación estadística entre estadios (`/comparacion/`) | Laboratorio 4: 139 embriones de ratón de control por estadio, con intervalos de confianza (§5a) |
 | Validación multiescala (`/multiescala/`) | Laboratorio 6: especímenes reales medidos con vóxeles ×1, ×2 y ×4, con el certificado a cada escala (§5d) |
 | Modelos sintéticos de morfogénesis (`/morfogenesis/`) | Laboratorio 5: tres modelos matemáticos con parámetros editables (§5c) |
@@ -81,6 +82,38 @@ Lo que conviene saber:
 - Un acuerdo bajo con la referencia no es un fallo que haya que ocultar: muestra lo que un umbral global hace en una
   ecografía, donde la pared del útero también es clara. El umbral se aplica a la imagen de 8 bits con ventana, no a
   las intensidades originales.
+
+## 3a. Visor volumétrico 3D
+
+1. Elija un espécimen en el desplegable (los mismos 21 del visor de cortes). El enlace «Ver los cortes en el visor 2D»
+   abre ese espécimen en `/visor/`.
+2. Elija el modo:
+   - **Máxima intensidad**: cada píxel muestra el vóxel más claro que atraviesa su rayo.
+   - **Composición**: el gris se acumula como si fuera algo translúcido; «Densidad» regula cuánto tapa.
+   - **Superficie de etiquetas**: la primera etiqueta visible que encuentra el rayo, sombreada. Es el único modo en
+     Matula 2021 y LAMA, que solo tienen etiquetas.
+3. «Ventana» elige qué grises se ven en los dos primeros modos. «Superponer las etiquetas» dibuja la superficie de las
+   segmentaciones encima de la imagen, con la opacidad elegida.
+4. En «Recorte por ejes y etiquetas visibles» puede cortar la caja por cada eje del arreglo y ocultar etiquetas.
+5. Arrastre para girar, use la rueda para acercar, y los botones «Eje 0/1/2» para mirar a lo largo de cada eje.
+   Con el teclado, sobre el volumen: flechas para girar, + y − para acercar y 0 para volver a la vista inicial.
+6. Pulse sin arrastrar para leer el vóxel que decide ese píxel: su índice en el volumen y en el original, su
+   posición en mm desde el vóxel (0, 0, 0), su gris y su etiqueta.
+
+Lo que conviene saber:
+
+- El volumen no es una imagen nueva. Es el original submuestreado por un paso entero (2 en casi todos los de Qiu,
+  4 en MusMorph, de 7 a 13 en Matula y 6 en LAMA), sin interpolar, con la misma ventana de gris y las mismas
+  etiquetas que los cortes. Al generarlo, el script compara vóxel a vóxel cada corte de las tiras del visor que cae
+  en su rejilla.
+- La textura se lee sin suavizar: cada vóxel dibujado es un vóxel publicado. Por eso el volumen se ve escalonado.
+- La vista inicial mira a lo largo del eje 0 con la misma orientación que los cortes del visor (filas = eje 1 hacia
+  abajo, columnas = eje 2 hacia la derecha). Los ejes son los del arreglo; no se nombran planos anatómicos.
+- La barra de escala es exacta porque la proyección es ortográfica, y solo aparece si el conjunto declara su vóxel.
+  El atlas LAMA no lo declara: se dibuja con vóxeles cúbicos, sin mm.
+- El gris que se lee es el de la ventana de visualización (0–255), no una unidad física.
+- Aquí no se mide nada. Las medidas están en el visor de cortes y en los laboratorios.
+- Hace falta WebGL2. Si el navegador no lo ofrece, la página lo dice y la ficha sigue visible.
 
 ## 4. Laboratorio
 

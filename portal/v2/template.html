@@ -466,6 +466,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <a href="#laboratorio">Research Lab</a>
       <a href="#datos">Datos</a>
       <a href="#visor">Visor de bioimágenes</a>
+      <a href="#volumen">Visor volumétrico 3D</a>
       <a href="#estadios">Comparación entre estadios</a>
       <a href="#comparacion">Comparación estadística entre estadios</a>
       <a href="#multiescala">Validación multiescala</a>
@@ -1398,6 +1399,18 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <p class="lede">Cortes de ecografía 3D (Qiu et al. 2021) y de micro-TC (MusMorph / IMPC) de embriones de ratón, con sus segmentaciones y, donde pasan la comprobación de alineación, sus landmarks. Además, solo con etiquetas y sin ninguna imagen en su lugar: las máscaras manuales de la cápsula nasal de Matula et al. 2021 (E12.5–E18.5) y el atlas de población E14.5 de LAMA, que no declara su escala. Cada imagen se verifica con su huella SHA-256 antes de mostrarse. Solo investigación; sin uso clínico.</p>
     </div>
     <div id="bioviewer" data-catalogo="" data-base=""><p class="muted">El visor no se ha cargado: necesita JavaScript y los archivos del sitio publicado. La ficha completa está en <code>portal/bioimagen.json</code> del repositorio.</p></div>
+  </div>
+</section>
+
+<section class="view" data-view="volumen" hidden aria-label="Visor volumétrico 3D">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#visor">Visor de bioimágenes</a><span>/</span><span>Visor volumétrico 3D</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Bioimage Viewer · 3D</p>
+      <h1>El volumen entero de cada espécimen, para girarlo y recortarlo.</h1>
+      <p class="lede">Los mismos especímenes de ratón del visor de cortes, dibujados en 3D: proyección de máxima intensidad, composición por opacidad o la superficie de sus segmentaciones, con recorte por ejes y la lectura del vóxel bajo el puntero. Cada volumen es el original submuestreado por un paso entero, sin interpolar, con la misma ventana de gris y las mismas etiquetas que los cortes, y se comprueba con su huella SHA-256. Es una forma de mirar los datos, no una medida: las medidas están en los laboratorios. Solo investigación; sin uso clínico.</p>
+    </div>
+    <div id="volumen3d" data-catalogo="" data-volumenes="" data-base="" data-visor=""><p class="muted">El visor volumétrico no se ha cargado: necesita JavaScript y WebGL2. La ficha de los volúmenes está en <code>portal/volumen3d.json</code> del repositorio y los cortes, en el visor de bioimágenes.</p></div>
   </div>
 </section>
 

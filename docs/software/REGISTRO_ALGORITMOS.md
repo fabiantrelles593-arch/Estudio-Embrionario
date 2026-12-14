@@ -5,7 +5,7 @@
 - Módulos: 102; funciones y clases públicas: 843.
 - En el navegador (Pyodide): 26 módulos; 51 elementos llamados directamente por el laboratorio web.
 - Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen, sint.deformacion, sint.flujo, sint.rd.
-- Pipelines de investigación (scripts): 69.
+- Pipelines de investigación (scripts): 70.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
 ## Algoritmos de uso general y herramientas (61)
@@ -155,6 +155,7 @@ En negrita, los elementos que el laboratorio web ejecuta.
 | `scripts/build_musmorph_profiles.py` | Perfiles multiórgano (GEOVIDA-TRACE D) de los especímenes E15.5 de MusMorph ya descargados. |
 | `scripts/build_prototype.py` | Ensambla el prototipo del navegador (prototype/src/*) en dos archivos. |
 | `scripts/build_qiu_profiles.py` | Perfiles morfo-topológicos (GEOVIDA-TRACE D) de los embriones de Qiu 2021, a partir de los controles ya hechos. |
+| `scripts/build_volumen3d.py` | Volúmenes completos para el visor volumétrico 3D (GEOVIDA 2.0, criterio 4). |
 | `scripts/calibrate_h12.py` | Calibración de H12: ajusta y congela los modelos de volumen y topología y las envolventes de la |
 | `scripts/calibrate_h6.py` | Calibración H6: elige la variable por validación cruzada (una forma fuera) y congela los modelos. |
 | `scripts/calibrate_h9.py` | Calibración de H9/H10: elige el conjunto de variables, ajusta los modelos y las |

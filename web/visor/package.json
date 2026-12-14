@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test test/geometria.test.mjs"
+    "test": "node --test test/geometria.test.mjs test/volgeom.test.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"

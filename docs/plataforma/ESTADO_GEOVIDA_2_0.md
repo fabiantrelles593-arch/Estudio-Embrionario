@@ -13,7 +13,7 @@
 | 1 | No es solo un portal de metadatos | Cumplido | Visor `/visor/`, laboratorios, motor de Python en el navegador |
 | 2 | Activos inventariados | Cumplido | `data/manifests/bioimage_assets.json` (4600 registros), `/inventario/`, `tests/test_inventario_activos.py` |
 | 3 | Imágenes autorizadas recuperadas y visibles | Cumplido | 21 especímenes, 109 derivados con huella; `verificar_despliegue --completo` |
-| 4 | Visor 2D y 3D funcional | Parcial | Cortes en los tres ejes y perfil 3D con malla. Falta un renderizado volumétrico navegable |
+| 4 | Visor 2D y 3D funcional | Cumplido (14 dic) | Cortes en los tres ejes (`/visor/`) y visor volumétrico 3D (`/volumen/`) de los 21 especímenes: WebGL2, máxima intensidad, composición y superficie de las etiquetas, recorte, giro y lectura del vóxel en mm. Volúmenes submuestreados por paso entero y comprobados contra las tiras (`scripts/build_volumen3d.py`, `tests/test_volumen3d.py`, `web/visor/test/volgeom.test.mjs`) |
 | 5 | Disponibilidad independiente del certificado | Cumplido | Las máscaras con cabecera rechazada se ven y no se miden (ERRATA E34; `tests/test_perfil_3d.py`) |
 | 6 | Todos los estudios representados | Cumplido | `/evidencia/` con los 60 estudios y su estado |
 | 7 | Datos con imagen frente a estudios documentales | Cumplido | Estados `METADATA_ONLY` (H36) y `EXTERNAL_ONLY` (H32) en el inventario |

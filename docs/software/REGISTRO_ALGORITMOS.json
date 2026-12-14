@@ -10924,6 +10924,10 @@
    "doc": "Perfiles morfo-topológicos (GEOVIDA-TRACE D) de los embriones de Qiu 2021, a partir de los controles ya hechos."
   },
   {
+   "script": "scripts/build_volumen3d.py",
+   "doc": "Volúmenes completos para el visor volumétrico 3D (GEOVIDA 2.0, criterio 4)."
+  },
+  {
    "script": "scripts/calibrate_h12.py",
    "doc": "Calibración de H12: ajusta y congela los modelos de volumen y topología y las envolventes de la"
   },
@@ -11110,7 +11114,7 @@
   "modulos_en_el_navegador": 26,
   "elementos_llamados_por_el_laboratorio_web": 51,
   "modulos_sin_pruebas_que_los_importen": [],
-  "pipelines": 69,
+  "pipelines": 70,
   "operaciones_web": [
    "2d.comparar",
    "2d.corte",
