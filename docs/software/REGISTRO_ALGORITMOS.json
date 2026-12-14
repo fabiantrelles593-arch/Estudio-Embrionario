@@ -7989,7 +7989,7 @@
      "argumentos": [
       "arr"
      ],
-     "linea": 57,
+     "linea": 58,
      "doc": "El tipo entero más pequeño que representa ``arr`` sin pérdida; si no hay ninguno, ``arr`` tal cual.",
      "web": false
     },
@@ -8000,7 +8000,7 @@
       "arr",
       "min_lado"
      ],
-     "linea": 78,
+     "linea": 79,
      "doc": "Nivel 0 y los submuestreos de paso 2 hasta que el lado mayor sea ≤ ``min_lado`` (sin interpolar).",
      "web": false
     },
@@ -8014,7 +8014,7 @@
       "level",
       "dimension_names"
      ],
-     "linea": 89,
+     "linea": 90,
      "doc": "Escribe un arreglo Zarr v3 (``zarr.json`` + fragmentos ``c/i/j/k`` comprimidos con gzip).",
      "web": false
     },
@@ -8026,7 +8026,7 @@
       "region",
       "stats"
      ],
-     "linea": 131,
+     "linea": 132,
      "doc": "Lee un arreglo escrito por :func:`write_array` (o cualquier Zarr v3 con rejilla regular, clave por defecto,",
      "web": false
     },
@@ -8038,7 +8038,7 @@
       "image",
       "voxel_mm"
      ],
-     "linea": 192,
+     "linea": 193,
      "doc": "Escribe una imagen 3D OME-Zarr 0.6 con su pirámide y, opcionalmente, imágenes de etiquetas.",
      "web": false
     },
@@ -8052,7 +8052,7 @@
       "region",
       "stats"
      ],
-     "linea": 240,
+     "linea": 241,
      "doc": "Lee un nivel de la imagen (o de una imagen de etiquetas) de un almacén escrito por :func:`write_image`.",
      "web": false
     },
@@ -8062,7 +8062,7 @@
      "argumentos": [
       "root"
      ],
-     "linea": 247,
+     "linea": 248,
      "doc": "",
      "web": false
     },
@@ -8072,7 +8072,7 @@
      "argumentos": [
       "root"
      ],
-     "linea": 307,
+     "linea": 308,
      "doc": "Reglas estructurales de OME-Zarr 0.6 y Zarr v3 que usa este módulo. Lista vacía = sin problemas.",
      "web": false
     }

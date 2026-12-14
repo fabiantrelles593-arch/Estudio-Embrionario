@@ -114,6 +114,16 @@ def test_validate_names_broken_rules(tmp_path):
     assert any("rgba" in p for p in probs)
 
 
+def test_validate_requires_same_label_values_in_colors_and_properties(tmp_path):
+    # el validador de referencia (ome-zarr-models 0.6) rechazó así una primera versión del almacén de MusMorph
+    root = tmp_path / "s"
+    lab = np.zeros((8, 8, 8), np.uint8)
+    lab[0, 0, :2] = [1, 2]
+    omezarr.write_image(root, np.ones((8, 8, 8), np.uint8), None, name="x", labels={"m": {
+        "array": lab, "colors": [{"label-value": 1}, {"label-value": 2}], "properties": [{"label-value": 1}]}})
+    assert any("solo en colors: [2]" in p for p in omezarr.validate(root))
+
+
 # ------------------------------------------------------------------------------------- informe versionado
 
 @pytest.fixture(scope="module")
@@ -125,7 +135,7 @@ def report():
 
 def test_report_is_honest_about_scope(report):
     assert report["especificacion"]["ome_zarr"] == "0.6"
-    assert "No es el validador oficial" in report["comprobacion"]
+    assert "no es el validador oficial" in report["comprobacion"]
     assert report["generador"]["script"] == "scripts/evaluar_omezarr.py"
     assert len(report["especimenes"]) >= 3
     assert {e["conjunto"] for e in report["especimenes"]} == {"qiu2021", "musmorph_impc"}
@@ -139,6 +149,19 @@ def test_report_every_store_is_exact_and_valid(report):
         for recs in e["etiquetas"].values():
             assert len(recs) == len(e["niveles"])
         assert e["niveles"][0]["forma"] == e["forma"]
+
+
+def test_report_reference_check(report):
+    for e in report["especimenes"]:
+        ref = e["referencia"]
+        if not ref["disponible"]:
+            continue
+        assert ref["zarr_lee_lo_mismo"] is True and ref["modelos_0_6_validos"] is True, e["id"]
+        assert ref["errores"] == {}
+        oz = ref["ome_zarr_py"]
+        assert oz["formas_coinciden"] is True
+        # hallazgo registrado: ome-zarr-py 0.21 no entiende coordinateSystems (0.6) y cae en t, c, z, y, x
+        assert oz["entiende_coordinateSystems"] is (oz["ejes_que_entiende"] == ["i0", "i1", "i2"])
 
 
 def test_report_ids_exist_in_catalogue(report):

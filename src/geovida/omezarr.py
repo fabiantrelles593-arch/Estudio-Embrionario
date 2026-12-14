@@ -7,10 +7,11 @@ sin destruir ni reemplazar los originales. Este módulo es la herramienta de esa
 leído por los lectores del proyecto (NIfTI, MINC, NRRD) en un almacén OME-Zarr aparte, lo vuelve a leer y comprueba
 que lo leído es idéntico, vóxel a vóxel, a lo escrito.
 
-No usa ``zarr`` ni ``ome-zarr-py`` (no están instalados): escribe los JSON y los fragmentos según la especificación
+No depende de ``zarr`` ni de ``ome-zarr-py`` (no son requisitos del proyecto): escribe los JSON y los fragmentos según la especificación
 (Zarr v3 core, códec ``bytes`` + ``gzip``; OME-Zarr 0.6: ``coordinateSystems``, ``datasets`` con ``input``/``output``,
 grupo ``labels`` e ``image-label``). :func:`validate` comprueba las reglas estructurales de la especificación que el
-módulo usa; **no es el validador oficial** y no sustituye una lectura con la implementación de referencia.
+módulo usa; **no es el validador oficial**. La validación de referencia (zarr-python y los modelos 0.6 de
+``ome-zarr-models``) la hace ``scripts/evaluar_omezarr.py`` cuando esas bibliotecas están instaladas.
 
 Qué NO hace
 -----------
@@ -342,4 +343,9 @@ def validate(root: Path) -> list[str]:
             for p in il.get("properties", []):
                 if not isinstance(p.get("label-value"), int):
                     problems.append(f"labels/{name}: propiedad sin label-value entero")
+            cv = {c.get("label-value") for c in il.get("colors", [])}
+            pv = {p.get("label-value") for p in il.get("properties", [])}
+            if cv and pv and cv != pv:
+                problems.append(f"labels/{name}: colors y properties no tienen los mismos label-value "
+                                f"(solo en colors: {sorted(cv - pv)}; solo en properties: {sorted(pv - cv)})")
     return problems

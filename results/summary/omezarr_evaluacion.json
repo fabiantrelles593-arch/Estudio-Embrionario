@@ -3,9 +3,9 @@
  "generado": "2026-12-14",
  "generador": {
   "script": "scripts/evaluar_omezarr.py",
-  "blob": "b41dbec46f3047b723b15d3d877198eab9b03afe",
+  "blob": "854c1836e93749d4c9effdf761fc8ee12f9dade1",
   "modulo": "src/geovida/omezarr.py",
-  "modulo_blob": "7b2ea6ab23def1615984ef2272bc2a3e5d34b6d8"
+  "modulo_blob": "405d6fde516158b058c5d18ce3c2265b55d5409f"
  },
  "especificacion": {
   "ome_zarr": "0.6",
@@ -23,7 +23,7 @@
   "numpy": "2.5.4",
   "sistema": "Windows"
  },
- "comprobacion": "omezarr.validate: reglas estructurales de OME-Zarr 0.6 y Zarr v3 que usa el módulo. No es el validador oficial; zarr y ome-zarr-py no están instalados",
+ "comprobacion": "Dos comprobaciones. omezarr.validate: reglas estructurales propias de OME-Zarr 0.6 y Zarr v3 (no es el validador oficial). «referencia»: lectura con zarr-python y validación con los modelos 0.6 de ome-zarr-models, cuando están instalados (no son dependencias del proyecto)",
  "aviso": "Evaluación de formato. Los originales no se tocan. Solo investigación; sin uso clínico.",
  "especimenes": [
   {
@@ -265,11 +265,49 @@
    },
    "ida_y_vuelta_exacta": true,
    "problemas_estructurales": [],
+   "referencia": {
+    "disponible": true,
+    "zarr": "3.4.2",
+    "ome_zarr_models": "1.9.1",
+    "arreglos_comparados": 9,
+    "zarr_lee_lo_mismo": true,
+    "modelos_0_6_validos": true,
+    "errores": {},
+    "ome_zarr_py": {
+     "version": "0.21.0",
+     "formas_de_los_niveles": [
+      [
+       150,
+       161,
+       141
+      ],
+      [
+       75,
+       81,
+       71
+      ],
+      [
+       38,
+       41,
+       36
+      ]
+     ],
+     "formas_coinciden": true,
+     "ejes_que_entiende": [
+      "t",
+      "c",
+      "z",
+      "y",
+      "x"
+     ],
+     "entiende_coordinateSystems": false
+    }
+   },
    "tiempos_s": {
-    "lectura_original": 0.454,
-    "escritura": 1.203,
-    "lectura_nivel0": 0.241,
-    "corte_central_nivel0": 0.072
+    "lectura_original": 0.525,
+    "escritura": 1.177,
+    "lectura_nivel0": 0.222,
+    "corte_central_nivel0": 0.069
    },
    "corte_central": {
     "eje": 0,
@@ -562,11 +600,54 @@
    },
    "ida_y_vuelta_exacta": true,
    "problemas_estructurales": [],
+   "referencia": {
+    "disponible": true,
+    "zarr": "3.4.2",
+    "ome_zarr_models": "1.9.1",
+    "arreglos_comparados": 12,
+    "zarr_lee_lo_mismo": true,
+    "modelos_0_6_validos": true,
+    "errores": {},
+    "ome_zarr_py": {
+     "version": "0.21.0",
+     "formas_de_los_niveles": [
+      [
+       180,
+       261,
+       281
+      ],
+      [
+       90,
+       131,
+       141
+      ],
+      [
+       45,
+       66,
+       71
+      ],
+      [
+       23,
+       33,
+       36
+      ]
+     ],
+     "formas_coinciden": true,
+     "ejes_que_entiende": [
+      "t",
+      "c",
+      "z",
+      "y",
+      "x"
+     ],
+     "entiende_coordinateSystems": false
+    }
+   },
    "tiempos_s": {
-    "lectura_original": 1.242,
-    "escritura": 1.493,
-    "lectura_nivel0": 0.149,
-    "corte_central_nivel0": 0.055
+    "lectura_original": 1.002,
+    "escritura": 1.183,
+    "lectura_nivel0": 0.137,
+    "corte_central_nivel0": 0.043
    },
    "corte_central": {
     "eje": 0,
@@ -626,7 +707,7 @@
     }
    },
    "original_bytes": 71571773,
-   "omezarr_bytes": 128389194,
+   "omezarr_bytes": 128389446,
    "niveles": [
     {
      "forma": [
@@ -735,11 +816,59 @@
    },
    "ida_y_vuelta_exacta": true,
    "problemas_estructurales": [],
+   "referencia": {
+    "disponible": true,
+    "zarr": "3.4.2",
+    "ome_zarr_models": "1.9.1",
+    "arreglos_comparados": 10,
+    "zarr_lee_lo_mismo": true,
+    "modelos_0_6_validos": true,
+    "errores": {},
+    "ome_zarr_py": {
+     "version": "0.21.0",
+     "formas_de_los_niveles": [
+      [
+       723,
+       567,
+       486
+      ],
+      [
+       362,
+       284,
+       243
+      ],
+      [
+       181,
+       142,
+       122
+      ],
+      [
+       91,
+       71,
+       61
+      ],
+      [
+       46,
+       36,
+       31
+      ]
+     ],
+     "formas_coinciden": true,
+     "ejes_que_entiende": [
+      "t",
+      "c",
+      "z",
+      "y",
+      "x"
+     ],
+     "entiende_coordinateSystems": false
+    }
+   },
    "tiempos_s": {
-    "lectura_original": 71.187,
-    "escritura": 13.752,
-    "lectura_nivel0": 2.897,
-    "corte_central_nivel0": 0.182
+    "lectura_original": 63.524,
+    "escritura": 12.009,
+    "lectura_nivel0": 2.866,
+    "corte_central_nivel0": 0.206
    },
    "corte_central": {
     "eje": 0,

@@ -50,7 +50,7 @@
 | Bloque | Estado |
 |---|---|
 | I. Auditoría | Hecha (auditorías V3–V6 y la de bioimagen) |
-| II. Imágenes | Hecho. OME-Zarr 0.6 evaluado el 14 dic (`docs/portal/EVALUACION_OME_ZARR.md`): exportación opcional y verificada; no sustituye a los originales. Falta leerlo con la implementación de referencia, que no está instalada |
+| II. Imágenes | Hecho. OME-Zarr 0.6 evaluado el 14 dic (`docs/portal/EVALUACION_OME_ZARR.md`): exportación opcional y verificada con zarr-python y ome-zarr-models; no sustituye a los originales |
 | III. API y arquitectura de servidor | **Bloqueado** (sin servidor) |
 | V. Conjuntos de datos | Hecho en el inventario; los fetales NC-SA siguen sin publicar por decisión del autor |
 | VI. Espacio de trabajo y carga | **Bloqueado** en lo que necesita servidor. La carga local en el navegador sí existe: el archivo no sale del equipo |

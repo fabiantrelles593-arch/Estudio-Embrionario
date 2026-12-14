@@ -84,7 +84,8 @@ mm con el espaciado declarado.
 `scripts/evaluar_omezarr.py` comprueba la huella de los originales, convierte, vuelve a leer cada nivel y exige que
 sea idéntico. Los almacenes van a `results/omezarr/`, fuera de git. El informe va a
 `results/summary/omezarr_evaluacion.json`. `omezarr.validate` es una comprobación estructural propia, no el validador
-oficial. Ningún flujo de análisis ni el sitio usan este formato. Los resultados y la recomendación están en
+oficial. Si zarr-python y ome-zarr-models están instalados (no son requisitos), el script también lee cada arreglo con
+zarr y valida los metadatos con los modelos 0.6. Ningún flujo de análisis ni el sitio usan este formato. Los resultados y la recomendación están en
 `docs/portal/EVALUACION_OME_ZARR.md`.
 
 ## 3. Paridad entre CPython y el navegador
@@ -159,4 +160,4 @@ Después de cambiar código de `src/` o de `scripts/`, hay que regenerar los tre
 - El visor volumétrico necesita WebGL2 y dibuja el volumen submuestreado (lado mayor ≤ 192 vóxeles), no la
   resolución nativa: los detalles finos se ven en los cortes.
 - OME-Zarr es solo una exportación local. Un MINC reescalado por corte ocupa más en OME-Zarr que el original, porque
-  la conversión exacta exige float32. Ningún almacén se ha leído aún con `zarr` ni con `ome-zarr-py`.
+  la conversión exacta exige float32. ome-zarr-py 0.21 (el lector de napari) no entiende los ejes de 0.6.

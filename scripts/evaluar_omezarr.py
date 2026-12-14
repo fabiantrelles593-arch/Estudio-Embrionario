@@ -75,13 +75,24 @@ def _colors(esp: dict, values) -> list[dict]:
     return [{"label-value": int(v), "rgba": list(_PALETTE[int(v) % len(_PALETTE)])} for v in values if v > 0]
 
 
-def _properties(esp: dict, values) -> list[dict]:
+def _properties(esp: dict, lab: np.ndarray) -> list[dict]:
+    """Una propiedad por cada valor del volumen completo. El catálogo solo tiene ficha de los valores que aparecen
+    en la vista submuestreada del visor; los demás se nombran por su número y lo dicen."""
     names = {e["valor"]: e for e in esp["etiquetas"]}
+    origen = {e["origen"] for e in esp["etiquetas"]}
+    values, counts = np.unique(lab, return_counts=True)
     out = []
-    for v in values:
-        e = names.get(int(v))
-        if v > 0 and e:
-            out.append({"label-value": int(v), "nombre": e["nombre"], "origen": e["origen"], "nota": e["nota"]})
+    for v, n in zip(values.tolist(), counts.tolist()):
+        if v == 0:
+            continue
+        e = names.get(v)
+        if e:
+            out.append({"label-value": v, "nombre": e["nombre"], "origen": e["origen"], "nota": e["nota"]})
+        else:
+            out.append({"label-value": v, "nombre": f"Etiqueta {v}",
+                        "origen": origen.pop() if len(origen) == 1 else "sin ficha",
+                        "nota": (f"Sin ficha en portal/bioimagen.json: tiene {n} vóxeles en el volumen completo y "
+                                 f"no aparece en la vista submuestreada del visor (paso {esp['paso_vista']}).")})
     return out
 
 
@@ -117,7 +128,7 @@ def arrays(data: Path, esp: dict) -> tuple[np.ndarray, dict[str, dict], dict]:
         lab[box] = lab_crop
         lab = omezarr.compact(lab.astype(np.float32))
         vals = sorted(int(x) for x in np.unique(lab))
-        labels["segmentacion"] = {"array": lab, "colors": _colors(esp, vals), "properties": _properties(esp, vals),
+        labels["segmentacion"] = {"array": lab, "colors": _colors(esp, vals), "properties": _properties(esp, lab),
                                   "esperado": lab}
         meta = {"formato": "MINC2", "tipo_en_archivo": "enteros con normalización por corte (MINC)",
                 "valores": "los que da geovida.minc.load_minc (float32), guardados en el tipo entero exacto "
@@ -126,6 +137,45 @@ def arrays(data: Path, esp: dict) -> tuple[np.ndarray, dict[str, dict], dict]:
                                                "alineacion": "caja de p3_data.load_labels en el volumen completo"}}}
         return img, labels, meta
     raise ValueError(f"{esp['id']}: conjunto sin imagen en gris ({c}); ver la nota de la evaluación")
+
+
+def reference_check(store: Path, expected: dict[str, np.ndarray]) -> dict:
+    """Lectura independiente con zarr-python y validación con ome-zarr-models (modelos 0.6), si están instalados.
+    ``expected``: ruta relativa de cada arreglo → lo que debe contener."""
+    try:
+        import ome_zarr_models
+        import zarr
+        from ome_zarr_models import v06
+    except ImportError as e:
+        return {"disponible": False, "motivo": f"no instalado: {e.name}"}
+    g = zarr.open_group(str(store), mode="r")
+    iguales = all(np.array_equal(g[p][...], a) for p, a in expected.items())
+    errores = {}
+    for nombre, cls, grp in [("imagen", v06.Image, g), ("labels", v06.Labels, g["labels"])] + [
+            (f"labels/{n}", v06.ImageLabel, g["labels"][n]) for n in g["labels"].attrs["ome"]["labels"]]:
+        try:
+            cls.from_zarr(grp)
+        except Exception as e:                          # se registra el texto del validador, sin resumirlo
+            errores[nombre] = f"{type(e).__name__}: {e}"
+    out = {"disponible": True, "zarr": zarr.__version__, "ome_zarr_models": ome_zarr_models.__version__,
+           "arreglos_comparados": len(expected), "zarr_lee_lo_mismo": bool(iguales),
+           "modelos_0_6_validos": not errores, "errores": errores}
+    try:                                                # lector de ome-zarr-py (el que usa napari)
+        import ome_zarr
+        from ome_zarr.io import parse_url
+        from ome_zarr.reader import Reader
+        node = list(Reader(parse_url(str(store)))())[0]
+        formas = [list(d.shape) for d in node.data]
+        ejes = [a["name"] for a in node.metadata.get("axes", [])]
+        out["ome_zarr_py"] = {
+            "version": ome_zarr.__version__,
+            "formas_de_los_niveles": formas,
+            "formas_coinciden": formas == [list(a.shape) for p, a in expected.items() if "/" not in p],
+            "ejes_que_entiende": ejes,
+            "entiende_coordinateSystems": ejes == ["i0", "i1", "i2"]}
+    except ImportError:
+        out["ome_zarr_py"] = {"disponible": False}
+    return out
 
 
 def _time(fn):
@@ -164,6 +214,11 @@ def evaluate(data: Path, out: Path, ids: list[str]) -> dict:
                 exact &= np.array_equal(omezarr.read_level(store, n, k), v["array"][::s, ::s, ::s])
         for k, v in labels.items():               # la máscara del archivo, sin compactar
             exact &= np.array_equal(omezarr.read_level(store, 0, k).astype(v["esperado"].dtype), v["esperado"])
+        expected = {str(n): img[::2 ** n, ::2 ** n, ::2 ** n] for n in range(len(summ["niveles"]))}
+        for k, v in labels.items():
+            expected.update({f"labels/{k}/{n}": v["array"][::2 ** n, ::2 ** n, ::2 ** n]
+                             for n in range(len(summ["niveles"]))})
+        ref = reference_check(store, expected)
         full, t_read = _time(lambda: omezarr.read_level(store, 0))
         del full
         mid = img.shape[0] // 2
@@ -178,7 +233,7 @@ def evaluate(data: Path, out: Path, ids: list[str]) -> dict:
             "tipo_guardado": str(img.dtype), "procedencia": meta,
             "original_bytes": orig_bytes, "omezarr_bytes": omezarr.store_bytes(store),
             "niveles": summ["niveles"], "etiquetas": summ["etiquetas"],
-            "ida_y_vuelta_exacta": bool(exact), "problemas_estructurales": problems,
+            "ida_y_vuelta_exacta": bool(exact), "problemas_estructurales": problems, "referencia": ref,
             "tiempos_s": {"lectura_original": t_load, "escritura": t_write, "lectura_nivel0": t_read,
                           "corte_central_nivel0": t_slice},
             "corte_central": {"eje": 0, "indice": mid, **st},
@@ -186,7 +241,8 @@ def evaluate(data: Path, out: Path, ids: list[str]) -> dict:
                               "mosaicos_visor_bytes": (mos["etiquetas"]["bytes"] + (mos["imagen"]["bytes"]
                                                        if mos["imagen"] else 0)) if mos else None,
                               "mosaicos_visor_forma": mos["forma"] if mos else None}})
-        print(f"  exacta={exact} problemas={len(problems)} {rows[-1]['original_bytes'] / 1e6:.1f} MB -> "
+        print(f"  exacta={exact} problemas={len(problems)} referencia={ref.get('modelos_0_6_validos')} "
+              f"{rows[-1]['original_bytes'] / 1e6:.1f} MB -> "
               f"{rows[-1]['omezarr_bytes'] / 1e6:.1f} MB, escritura {t_write} s", flush=True)
     return {
         "version": 1, "generado": date.today().isoformat(),
@@ -197,8 +253,9 @@ def evaluate(data: Path, out: Path, ids: list[str]) -> dict:
         "parametros": {"fragmento": omezarr.CHUNK, "gzip": omezarr.GZIP_LEVEL, "min_lado": omezarr.MIN_LADO,
                        "piramide": "submuestreo de paso 2 sin interpolar"},
         "entorno": {"python": platform.python_version(), "numpy": np.__version__, "sistema": platform.system()},
-        "comprobacion": ("omezarr.validate: reglas estructurales de OME-Zarr 0.6 y Zarr v3 que usa el módulo. No es "
-                         "el validador oficial; zarr y ome-zarr-py no están instalados"),
+        "comprobacion": ("Dos comprobaciones. omezarr.validate: reglas estructurales propias de OME-Zarr 0.6 y Zarr "
+                         "v3 (no es el validador oficial). «referencia»: lectura con zarr-python y validación con los "
+                         "modelos 0.6 de ome-zarr-models, cuando están instalados (no son dependencias del proyecto)"),
         "aviso": "Evaluación de formato. Los originales no se tocan. Solo investigación; sin uso clínico.",
         "especimenes": rows}
 

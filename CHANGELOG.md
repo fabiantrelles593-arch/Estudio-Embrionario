@@ -18,7 +18,10 @@ cerrar la rama.
   reescalado por corte obliga a guardar float32. La vista general en OME-Zarr pesa más que los mosaicos del visor 3D.
   Recomendación en `docs/portal/EVALUACION_OME_ZARR.md`: exportación opcional, sin convertir el catálogo ni cambiar
   el visor.
-- `omezarr.validate` es una comprobación propia; falta leer los almacenes con `zarr`/`ome-zarr-py` (no instalados).
+- Comprobación independiente (zarr-python 3.4.2, ome-zarr-models 1.9.1 y ome-zarr-py 0.21.0, instalados en local con
+  permiso del autor; no son requisitos): zarr lee lo mismo y los tres almacenes pasan los modelos 0.6. La primera
+  versión de MusMorph fallaba (etiqueta 98 con color y sin propiedad): corregido, y `omezarr.validate` comprueba ya esa
+  regla. ome-zarr-py no entiende los ejes de 0.6.
 - Pruebas: `tests/test_omezarr.py`.
 
 ### Visor volumétrico 3D (14 dic 2026, GEOVIDA 2.0 criterio 4)
