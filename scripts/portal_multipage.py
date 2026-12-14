@@ -111,6 +111,9 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
                       f'<div id="bioviewer" data-catalogo="{up}assets/bioimagen/catalogo.json" data-base="{up}assets/bioimagen/">')
         s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/visor.js"></script>\n'
         s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
+    if view == "morfogenesis":   # laboratorio 5: modelos morfológicos sintéticos (morfogenesis.ts, ops sint.*)
+        s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/morfogenesis.js"></script>\n'
+        s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
     if view == "inventario":   # inventario de activos (GEOVIDA 2.0, bloque II): otro punto de entrada del módulo
         s = s.replace('<div id="inventario-lab" data-activos="" data-base="">',
                       f'<div id="inventario-lab" data-activos="{up}assets/inventario/activos.json" data-base="{up}assets/inventario/" data-visor="{up}visor/">')

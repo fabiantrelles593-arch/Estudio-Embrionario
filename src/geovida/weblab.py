@@ -33,7 +33,7 @@ from . import demo_runs
 
 # Módulos que el navegador necesita (cierre de importaciones de este archivo; tests/test_weblab.py lo comprueba).
 BROWSER_MODULES = ("__init__", "agreement", "analysis", "anatomy", "budget", "certificate", "certsweep", "demo_runs",
-                   "domain", "experiment", "formats", "imaging", "maskqc", "measure", "phantoms", "profile", "provenance",
+                   "domain", "experiment", "formats", "imaging", "maskqc", "measure", "morphogen", "phantoms", "profile", "provenance",
                    "scaleaxis", "segment", "series", "topology", "topomargin", "traj4d", "twod", "weblab")
 BROWSER_DATA = ("frozen/h9_frozen.json",)
 PYODIDE_VERSION = "314.0.8"     # la versión probada en docs/portal/PRUEBA_PYODIDE.md
@@ -571,6 +571,95 @@ def op_5d_scale(p: dict, data=None, filename=None):
     return rec, {"malla": _mesh(mask, spacing)}
 
 
+# --- Laboratorio 5: modelos morfológicos sintéticos (morphogen) ---------------------------------------------
+
+def _num(p: dict, key: str, default: float, label: str) -> float:
+    try:
+        v = float(p.get(key, default))
+    except (TypeError, ValueError):
+        raise InputError(f"{label} debe ser un número") from None
+    if not math.isfinite(v):
+        raise InputError(f"{label} debe ser un número finito")
+    return v
+
+
+def _synthetic(fn):
+    """Traduce los errores de dominio del modelo a entrada rechazada (con su motivo)."""
+    from .morphogen import ModelError
+    try:
+        return fn()
+    except ModelError as e:
+        raise InputError(str(e)) from None
+
+
+def op_synth_flow(p: dict, data=None, filename=None):
+    """Flujo por curvatura (level set) con su verdad analítica: ``morphogen.curvature_flow`` y ``flow_check``."""
+    from . import morphogen as mg
+
+    shape, n = p.get("forma", "anillo"), int(_num(p, "n", 96, "la rejilla"))
+    r0, ri, neck = _num(p, "r0", 30, "r0"), _num(p, "ri", 12, "ri"), _num(p, "cuello", 5, "el cuello")
+    dt, t_end = _num(p, "dt", 0.2, "dt"), _num(p, "t_final", 0, "t_final")
+    phi0, truth = _synthetic(lambda: mg.flow_initial(shape, n, r0=r0, ri=ri, neck=neck))
+    if t_end <= 0:                       # por omisión, hasta poco después de la extinción prevista (o r0²/2)
+        t_end = 1.05 * truth.get("t_extincion", r0 ** 2 / 2)
+    inputs = {"origen": mg.LABEL, "forma": shape, "n": n, "verdad": truth, "unidades": mg.UNITS, "sha256": _sha(phi0)}
+    params = {"dt": dt, "t_final": t_end, "ecuacion": "φ_t = κ|∇φ| (diferencias centradas, bordes replicados)",
+              "topologia": "twod.betti_2d, adyacencia (8, 4)"}
+    run = _synthetic(lambda: mg.curvature_flow(phi0, t_end, dt=dt))
+    view = {"fotogramas": [{"t": f["t"], "img": _u8(f["mascara"], 0, 1)} for f in run.pop("fotogramas")]}
+
+    def go():
+        return {"etiqueta": mg.LABEL, "comprobacion": mg.flow_check(truth, run), **run}, {}
+
+    rec, _ = demo_runs.run("weblab.sint.flujo (morphogen.curvature_flow)", inputs, params, ("morphogen", "twod", "weblab"), go)
+    return rec, view
+
+
+def op_synth_rd(p: dict, data=None, filename=None):
+    """Reacción-difusión de Gray-Scott: ``morphogen.gray_scott`` con la topología del patrón a tres umbrales."""
+    from . import morphogen as mg
+
+    n, seed = int(_num(p, "n", 96, "la rejilla")), int(_num(p, "semilla", 1, "la semilla"))
+    F, k, steps = _num(p, "F", 0.037, "F"), _num(p, "k", 0.06, "k"), int(_num(p, "pasos", 3000, "los pasos"))
+    u0, v0 = _synthetic(lambda: mg.gray_scott_initial(n, seed))
+    inputs = {"origen": mg.LABEL, "n": n, "semilla": seed, "unidades": mg.UNITS, "sha256": _sha(np.stack([u0, v0]))}
+    params = {"F": F, "k": k, "pasos": steps, "dt": 1.0, "Du": mg.GS_DU, "Dv": mg.GS_DV, "bordes": "sin flujo",
+              "umbrales": [0.2, 0.25, 0.3]}
+    run = _synthetic(lambda: mg.gray_scott(u0, v0, F, k, steps))
+    view = {"fotogramas": [{"t": f["t"], "img": _u8(f["v"], 0, 0.5)} for f in run.pop("fotogramas")]}
+    u, v = run.pop("u"), run.pop("v")
+
+    def go():
+        return {"etiqueta": mg.LABEL, **run, "sha256_v_final": _sha(v),
+                "v_final": {"min": float(v.min()), "max": float(v.max()), "media": float(v.mean())},
+                "u_final_media": float(u.mean())}, {}
+
+    rec, _ = demo_runs.run("weblab.sint.rd (morphogen.gray_scott)", inputs, params, ("morphogen", "twod", "weblab"), go)
+    return rec, view
+
+
+def op_synth_deform(p: dict, data=None, filename=None):
+    """Deformación por un campo de desplazamiento: ``morphogen.deformation`` (∫ det J frente al área medida)."""
+    from . import morphogen as mg
+
+    shape, n = p.get("forma", "circulo"), int(_num(p, "n", 96, "la rejilla"))
+    kw = {"radius": _num(p, "radio", 22, "el radio"), "sx": _num(p, "sx", 1.2, "sx"), "sy": _num(p, "sy", 0.9, "sy"),
+          "shear": _num(p, "cizalla", 0, "la cizalla"), "angle_deg": _num(p, "angulo", 0, "el ángulo"),
+          "amp": _num(p, "amplitud", 2, "la amplitud"), "wavelength": _num(p, "lambda", 24, "la longitud de onda")}
+    inputs = {"origen": mg.LABEL, "forma": shape, "n": n, "unidades": mg.UNITS}
+    params = {**kw, "campo": "T(x) = A(x − c) + c + a·(sin 2πy/λ, sin 2πx/λ)", "subpixeles": 4}
+    out = _synthetic(lambda: mg.deformation(shape, n, **kw))
+    view = {"antes": _u8(out.pop("mascara_antes"), 0, 1), "despues": _u8(out.pop("mascara_despues"), 0, 1),
+            "contornos": [[[round(a, 2) for a in xs[::8]], [round(b, 2) for b in ys[::8]]] for xs, ys in out.pop("contornos")]}
+
+    def go():
+        return {"etiqueta": mg.LABEL, **out,
+                "diferencia_imagen_campo_relativa": abs(out["area_imagen"] - out["area_campo"]) / abs(out["area_campo"])}, {}
+
+    rec, _ = demo_runs.run("weblab.sint.deformacion (morphogen.deformation)", inputs, params, ("morphogen", "twod", "weblab"), go)
+    return rec, view
+
+
 SERIES_COLUMNS = ("especimen", "tiempo", "valor")
 ESTIMATORS_4D = ("stage_mean", "spline", "spline_corrected")  # traj4d.estimator_matrix
 
@@ -651,10 +740,14 @@ OPS = {
     "cert.fantoma": op_cert_phantom, "cert.volumen": op_cert_volume,
     "4d.serie": op_4d_series, "4d.estadificacion": op_4d_staging,
     "5d.escala": op_5d_scale,
+    "sint.flujo": op_synth_flow, "sint.rd": op_synth_rd, "sint.deformacion": op_synth_deform,
 }
 
 # Operaciones que usa el visor de bioimágenes (web/visor) y no el laboratorio: entran en la paridad igual que las demás.
 VIEWER_OPS = frozenset({"2d.corte", "2d.comparar", "3d.perfil"})
+# Operaciones del laboratorio 5 (web/visor/src/morfogenesis.ts, página /morfogenesis/): tampoco están en el laboratorio.
+SYNTH_OPS = frozenset({"sint.flujo", "sint.rd", "sint.deformacion"})
+MODULE_OPS = VIEWER_OPS | SYNTH_OPS
 
 
 def execute(op: str, params: dict | str | None = None, data: bytes | None = None, filename: str | None = None) -> dict:
@@ -848,6 +941,11 @@ PARITY_CASES = (
     ("3d.perfil", {"forma": [12, 14, 16], "voxel_mm": [0.05, 0.05, 0.05], "origen_etiqueta": "manual",
                    "estructuras": [{"id": "organismo", "bit": 1}, {"id": "ventriculos_cerebrales", "bit": 2}],
                    "sha256_tira": "auto"}, "png_volumen_bits"),
+    # Laboratorio 5: modelos morfológicos sintéticos (rejillas pequeñas para que la paridad sea rápida).
+    ("sint.flujo", {"forma": "anillo", "n": 48, "r0": 14, "ri": 6, "dt": 0.2, "t_final": 40}, None),
+    ("sint.rd", {"n": 40, "semilla": 3, "F": 0.037, "k": 0.06, "pasos": 400}, None),
+    ("sint.deformacion", {"forma": "anillo", "n": 64, "radio": 16, "sx": 1.1, "sy": 0.9, "cizalla": 0.2,
+                          "angulo": 15, "amplitud": 3, "lambda": 20}, None),
 )
 
 

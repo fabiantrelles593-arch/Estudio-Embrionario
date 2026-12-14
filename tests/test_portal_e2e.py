@@ -435,3 +435,27 @@ def test_inventory_page_shows_the_totals_the_filters_and_declares_missing_thumbn
     assert errors == [], errors
     page.close()
 
+
+def test_morphogenesis_lab_runs_a_synthetic_model_with_its_label_and_its_analytic_check(site, browser):
+    """Laboratorio 5 (GEOVIDA 2.0): el editor ejecuta la deformación con el motor real y muestra la etiqueta de modelo
+    sintético, la tabla de áreas y el registro. La deformación es el modelo más rápido."""
+    base, _ = site
+    page = browser.new_page()
+    errors = []
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(base + "morfogenesis/")
+    page.wait_for_selector("#mg-ejecutar")
+    assert "MODELO MORFOLÓGICO SINTÉTICO — SIMULACIÓN COMPUTACIONAL" in page.locator(".mg-banda").first.inner_text()
+    assert page.locator(".mg-pestanas button").count() == 3
+    page.click("[data-op='sint.deformacion']")
+    page.fill("#mg-sint-deformacion-amplitud", "1")
+    page.click("#mg-ejecutar")
+    page.wait_for_selector(".mg-salida table", timeout=240000)
+    text = page.locator(".mg-salida").inner_text()
+    assert "∫ det J" in text and "no" in page.locator(".mg-salida table").inner_text()
+    assert page.locator(".mg-lienzo").count() == 2
+    assert "weblab.sint.deformacion" in text
+    assert errors == [], errors
+    page.close()
+

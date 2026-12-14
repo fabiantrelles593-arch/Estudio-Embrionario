@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**97 módulos.** Implementado y probado: 60 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**98 módulos.** Implementado y probado: 61 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -75,6 +75,7 @@
 | `measure` | Estimadores sobre una máscara binaria y comparación con la verdad. | máscara 3D + vóxel | volumen, superficie, Betti | `test_agreement.py`, `test_domain.py`, `test_h25.py` (+3) | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
 | `metrics` | Métricas de detección de fallos y de calibración (Mandato V6.0 §14.1) que faltaban en el motor. | ver docstring | ver docstring | `test_metrics.py` | — | Implementado y probado |
 | `minc` | Lector de volúmenes MINC (.mnc) para el piloto con MusMorph (ADR-005). | ver docstring | ver docstring | `test_atlas_stream.py`, `test_minc.py` | — | Implementado y probado |
+| `morphogen` | Laboratorio 5 de GEOVIDA 2.0: modelos morfológicos sintéticos. | ver docstring | ver docstring | `test_morphogen.py` | — | Implementado y probado |
 | `onto_map` | ONTO-MAP, piloto P4 (``docs/onto_map/PROTOCOLO_ONTOMAP.md``): selección, comprobaciones y análisis. | landmarks MusMorph | ángulo alometría-desarrollo (negativo) | `test_onto_map.py` | `docs/onto_map/RESULTADOS_P4.md` | Evaluado con datos biológicos |
 | `ontology` | Ontología del desarrollo por especie (Mandato V6.0 §4.2): sistemas de estadios y convenciones temporales. | ver docstring | ver docstring | `test_ontology_anatomy_coverage.py`, `test_passport.py` | — | Implementado y probado |
 | `p3` | Análisis del preregistro P3 (``docs/PREREGISTRO_P3.md``, §4–§6): variación técnica frente a la del espécimen. | micro-TC de ratón (MusMorph) | fracción técnica de la varianza | `test_p3.py` | `docs/p3/RESULTADOS_P3.md` | Evaluado con datos biológicos |
@@ -102,4 +103,4 @@
 | `twod` | Módulo 2D (v0.2): fantomas planos con verdad exacta, imagen tipo ecografía | imagen 2D + píxel | máscara, área, perímetro, HC, Betti | `test_certsweep.py`, `test_h7.py`, `test_real2d.py` (+2) | `docs/RESULTADOS_V02.md` | Validado con datos sintéticos |
 | `variables` | Diccionario de variables del motor (fase 2 de la hoja de ruta, auditoría v4 §9): definición, unidades, supuestos, | ver docstring | ver docstring | `test_variables.py` | — | Implementado y probado |
 | `vent_signals` | Señales de fiabilidad candidatas para la medida de volumen de los ventrículos | filas de H25 (ventrículos) | 8 señales, AURC con IC por embrión, suelo de discretización | `test_vent_signals.py` | `docs/trace/RESULTADOS_SENALES_VENTRICULOS.md` | Evaluado con datos biológicos |
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | ver docstring | ver docstring | `test_api_v1.py`, `test_estadios.py`, `test_laboratorio_segmentacion.py` (+5) | — | Implementado y probado |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | ver docstring | ver docstring | `test_api_v1.py`, `test_estadios.py`, `test_laboratorio_segmentacion.py` (+6) | — | Implementado y probado |

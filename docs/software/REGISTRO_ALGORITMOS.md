@@ -2,13 +2,13 @@
 
 > Generado por scripts/algoritmos_registro.py a partir del código; no se edita a mano.
 
-- Módulos: 97; funciones y clases públicas: 811.
-- En el navegador (Pyodide): 24 módulos; 47 elementos llamados directamente por el laboratorio web.
-- Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen.
+- Módulos: 98; funciones y clases públicas: 821.
+- En el navegador (Pyodide): 25 módulos; 51 elementos llamados directamente por el laboratorio web.
+- Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen, sint.deformacion, sint.flujo, sint.rd.
 - Pipelines de investigación (scripts): 66.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
-## Algoritmos de uso general y herramientas (56)
+## Algoritmos de uso general y herramientas (57)
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
@@ -47,6 +47,7 @@
 | `measure` | Estimadores sobre una máscara binaria y comparación con la verdad. | sí | 6 | **measure_mask**, **relative_errors**, dice, surface_distance_stats |
 | `metrics` | Métricas de detección de fallos y de calibración (Mandato V6.0 §14.1) que faltaban en el motor. | no | 1 | brier, ece, auprc, confusion, risk_coverage |
 | `minc` | Lector de volúmenes MINC (.mnc) para el piloto con MusMorph (ADR-005). | no | 3 | minc_format, world_axes, load_minc, minc_slabs, minc_box_reader, minc_header |
+| `morphogen` | Laboratorio 5 de GEOVIDA 2.0: modelos morfológicos sintéticos. | sí | 1 | **ModelError**, flow_initial, curvature_flow, flow_check, gray_scott_initial, gray_scott, deformation |
 | `ontology` | Ontología del desarrollo por especie (Mandato V6.0 §4.2): sistemas de estadios y convenciones temporales. | no | 2 | StageSystem, OntologyError, StageRecord, gestational_from_postovulatory, compare_stages |
 | `passport` | Pasaporte morfométrico del espécimen (GEOVIDA-TRACE, propuesta A; Mandato V6.0 §6.2). | no | 1 | PassportError, pseudonym, structure_entry, build_passport |
 | `phantoms` | Fantomas geométricos con verdad analítica (volumen, área, Betti, grosores). | sí | 19 | Truth, Phantom, **make_phantom** |
@@ -118,7 +119,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 8 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_3d_profile**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 9 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_3d_profile**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_synth_flow**, **op_synth_rd**, **op_synth_deform**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 

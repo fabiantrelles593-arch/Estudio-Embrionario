@@ -3,7 +3,7 @@
  "nota": "Generado por scripts/activos_registro.py. Las páginas HTML y assets/geodata.js se comprueban con check() en cada construcción.",
  "resumen": {
   "Figura": 30,
-  "Código del motor": 26,
+  "Código del motor": 27,
   "Modelo 3D de terceros": 6,
   "Modelo 3D conceptual": 6,
   "Biblioteca externa": 1,
@@ -561,6 +561,18 @@
    "bytes": 5250
   },
   {
+   "id": "motor:morphogen.py",
+   "clase": "Código del motor",
+   "ruta": "engine/geovida/morphogen.py",
+   "naturaleza": "Código fuente de geovida que el laboratorio ejecuta sin cambios",
+   "origen": "src/geovida/morphogen.py",
+   "licencia": "MIT (repositorio GEOVIDA)",
+   "usado_en": "laboratorio",
+   "sha256": "8d4dc44cb4a5e4feb72b571ab53ecbb4dcd6a67021e22f45986e7734ff98a209",
+   "git_blob_sha": "d92e52212ac8e5ef7ab140b346f858d866bece90",
+   "bytes": 18025
+  },
+  {
    "id": "motor:phantoms.py",
    "clase": "Código del motor",
    "ruta": "engine/geovida/phantoms.py",
@@ -688,9 +700,9 @@
    "origen": "src/geovida/weblab.py",
    "licencia": "MIT (repositorio GEOVIDA)",
    "usado_en": "laboratorio",
-   "sha256": "94db4d1270c271029ecff2a56d851317dfeb7afe661137b7fdee673fa3728ebc",
-   "git_blob_sha": "65d98dfeb7edffd4704712090894905d7f78b59e",
-   "bytes": 49157
+   "sha256": "d60b39ecead6e99b61c8bda56a68630e9ffe357f1aedcae6de8cfe7f5f377dd4",
+   "git_blob_sha": "fa20a5165059beed464291dff881bf076144f086",
+   "bytes": 54893
   },
   {
    "id": "motor:frozen/h9_frozen.json",

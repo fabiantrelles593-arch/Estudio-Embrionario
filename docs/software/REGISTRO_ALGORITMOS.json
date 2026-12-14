@@ -7794,6 +7794,117 @@
    ]
   },
   {
+   "modulo": "morphogen",
+   "archivo": "src/geovida/morphogen.py",
+   "doc": "Laboratorio 5 de GEOVIDA 2.0: modelos morfológicos sintéticos.",
+   "grupo": "general",
+   "en_el_navegador": true,
+   "pruebas": [
+    "test_morphogen.py"
+   ],
+   "elementos": [
+    {
+     "nombre": "ModelError",
+     "tipo": "clase",
+     "argumentos": [],
+     "linea": 39,
+     "doc": "Parámetros fuera del dominio del modelo; el mensaje dice cuál y por qué.",
+     "web": true
+    },
+    {
+     "nombre": "flow_initial",
+     "tipo": "función",
+     "argumentos": [
+      "shape",
+      "n",
+      "r0",
+      "ri",
+      "neck"
+     ],
+     "linea": 55,
+     "doc": "Función de distancia con signo (negativa dentro) de la forma inicial y su verdad analítica.",
+     "web": false
+    },
+    {
+     "nombre": "curvature_flow",
+     "tipo": "función",
+     "argumentos": [
+      "phi0",
+      "t_end",
+      "dt",
+      "samples",
+      "frames"
+     ],
+     "linea": 110,
+     "doc": "Evoluciona ``φ_t = κ|∇φ|`` hasta ``t_end`` y registra área, β0 y β1 de ``{φ < 0}``.",
+     "web": false
+    },
+    {
+     "nombre": "flow_check",
+     "tipo": "función",
+     "argumentos": [
+      "truth",
+      "run"
+     ],
+     "linea": 149,
+     "doc": "Compara la ejecución con su verdad analítica: error de r² (círculo), tiempo de cierre y conservación del área",
+     "web": false
+    },
+    {
+     "nombre": "gray_scott_initial",
+     "tipo": "función",
+     "argumentos": [
+      "n",
+      "seed",
+      "seed_frac"
+     ],
+     "linea": 192,
+     "doc": "``u = 1, v = 0`` con un cuadrado central perturbado (``u = 0,5``, ``v = 0,25``) y ruido uniforme ±0,02.",
+     "web": false
+    },
+    {
+     "nombre": "gray_scott",
+     "tipo": "función",
+     "argumentos": [
+      "u",
+      "v",
+      "F",
+      "k",
+      "steps",
+      "dt",
+      "du",
+      "dv",
+      "react",
+      "samples",
+      "frames",
+      "thresholds"
+     ],
+     "linea": 205,
+     "doc": "Euler explícito de ``u_t = Du∇²u − uv² + F(1 − u)``, ``v_t = Dv∇²v + uv² − (F + k)v``.",
+     "web": false
+    },
+    {
+     "nombre": "deformation",
+     "tipo": "función",
+     "argumentos": [
+      "shape",
+      "n",
+      "radius",
+      "sx",
+      "sy",
+      "shear",
+      "angle_deg",
+      "amp",
+      "wavelength",
+      "supersample"
+     ],
+     "linea": 277,
+     "doc": "Aplica ``T`` a la forma y compara tres áreas:",
+     "web": false
+    }
+   ]
+  },
+  {
    "modulo": "onto_map",
    "archivo": "src/geovida/onto_map.py",
    "doc": "ONTO-MAP, piloto P4 (``docs/onto_map/PROTOCOLO_ONTOMAP.md``): selección, comprobaciones y análisis.",
@@ -10160,6 +10271,7 @@
     "test_api_v1.py",
     "test_estadios.py",
     "test_laboratorio_segmentacion.py",
+    "test_morphogen.py",
     "test_perfil_3d.py",
     "test_portal_e2e.py",
     "test_validacion_fase7.py",
@@ -10296,6 +10408,42 @@
      "web": true
     },
     {
+     "nombre": "op_synth_flow",
+     "tipo": "función",
+     "argumentos": [
+      "p",
+      "data",
+      "filename"
+     ],
+     "linea": 595,
+     "doc": "Flujo por curvatura (level set) con su verdad analítica: ``morphogen.curvature_flow`` y ``flow_check``.",
+     "web": true
+    },
+    {
+     "nombre": "op_synth_rd",
+     "tipo": "función",
+     "argumentos": [
+      "p",
+      "data",
+      "filename"
+     ],
+     "linea": 618,
+     "doc": "Reacción-difusión de Gray-Scott: ``morphogen.gray_scott`` con la topología del patrón a tres umbrales.",
+     "web": true
+    },
+    {
+     "nombre": "op_synth_deform",
+     "tipo": "función",
+     "argumentos": [
+      "p",
+      "data",
+      "filename"
+     ],
+     "linea": 641,
+     "doc": "Deformación por un campo de desplazamiento: ``morphogen.deformation`` (∫ det J frente al área medida).",
+     "web": true
+    },
+    {
      "nombre": "op_4d_series",
      "tipo": "función",
      "argumentos": [
@@ -10303,7 +10451,7 @@
       "data",
       "filename"
      ],
-     "linea": 578,
+     "linea": 667,
      "doc": "Serie temporal en CSV → ``series.validate`` y ``series.growth_rates`` (se niega si el tipo no cuadra).",
      "web": true
     },
@@ -10315,7 +10463,7 @@
       "data",
       "filename"
      ],
-     "linea": 619,
+     "linea": 708,
      "doc": "Banco 4D de H2 (pseudo-tiempo): cuánto sesga el error de estadificación la trayectoria media.",
      "web": true
     },
@@ -10328,7 +10476,7 @@
       "data",
       "filename"
      ],
-     "linea": 660,
+     "linea": 753,
      "doc": "Punto de entrada del navegador. Nunca lanza: un error de entrada o de cálculo vuelve en el registro.",
      "web": true
     },
@@ -10338,7 +10486,7 @@
      "argumentos": [
       "result"
      ],
-     "linea": 700,
+     "linea": 793,
      "doc": "Identificador del certificado: SHA-256 del resultado en forma canónica (claves ordenadas).",
      "web": true
     },
@@ -10349,7 +10497,7 @@
       "record",
       "data"
      ],
-     "linea": 706,
+     "linea": 799,
      "doc": "Comprueba un registro: (1) que el identificador del certificado corresponde a su resultado y (2) que repetir",
      "web": true
     },
@@ -10357,7 +10505,7 @@
      "nombre": "environment",
      "tipo": "función",
      "argumentos": [],
-     "linea": 741,
+     "linea": 834,
      "doc": "",
      "web": true
     },
@@ -10365,7 +10513,7 @@
      "nombre": "parity_run",
      "tipo": "función",
      "argumentos": [],
-     "linea": 854,
+     "linea": 952,
      "doc": "Ejecuta los casos de paridad y devuelve, por caso, la huella de la entrada, el estado y el resultado.",
      "web": true
     },
@@ -10376,7 +10524,7 @@
       "reference",
       "rel"
      ],
-     "linea": 873,
+     "linea": 971,
      "doc": "Repite los casos aquí y los compara con ``reference`` (la salida de ``parity_run`` en CPython).",
      "web": true
     }
@@ -10650,10 +10798,10 @@
   }
  ],
  "resumen": {
-  "modulos": 97,
-  "elementos_publicos": 811,
-  "modulos_en_el_navegador": 24,
-  "elementos_llamados_por_el_laboratorio_web": 47,
+  "modulos": 98,
+  "elementos_publicos": 821,
+  "modulos_en_el_navegador": 25,
+  "elementos_llamados_por_el_laboratorio_web": 51,
   "modulos_sin_pruebas_que_los_importen": [],
   "pipelines": 66,
   "operaciones_web": [
@@ -10668,7 +10816,10 @@
    "4d.serie",
    "5d.escala",
    "cert.fantoma",
-   "cert.volumen"
+   "cert.volumen",
+   "sint.deformacion",
+   "sint.flujo",
+   "sint.rd"
   ]
  }
 }

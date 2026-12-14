@@ -9,6 +9,19 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Laboratorio 5: modelos morfológicos sintéticos (13 dic 2026, GEOVIDA 2.0 bloque IV)
+- Nuevo `src/geovida/morphogen.py` con tres modelos:
+  - flujo por curvatura (level set);
+  - reacción-difusión de Gray-Scott;
+  - deformación por un campo de desplazamiento.
+- Cada modelo se comprueba frente a una verdad analítica en `tests/test_morphogen.py`.
+- Nuevas operaciones `sint.flujo`, `sint.rd` y `sint.deformacion` en `weblab`, con tres casos de paridad nuevos (18 en
+  total).
+- Página `/morfogenesis/` con un editor de parámetros, fotogramas con la etiqueta de modelo sintético grabada,
+  curvas, comparación con la verdad y el registro de cada ejecución.
+- `docs/h38/PREREGISTRO_H38_BORRADOR.md`: tres preguntas sobre qué rompe la discretización. Es un borrador sin
+  aprobar y no se ha medido nada.
+
 ### Página «Inventario de imágenes» (13 dic 2026, GEOVIDA 2.0 bloque II §2.4)
 - `/inventario/`: totales por estado calculados en el inventario, archivos por conjunto y estado, una miniatura con
   huella comprobada por espécimen del visor y la lista de los 4600 archivos con filtros y buscador.

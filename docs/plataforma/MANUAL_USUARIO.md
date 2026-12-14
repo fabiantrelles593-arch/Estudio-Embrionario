@@ -21,6 +21,7 @@ selección de embriones, y ninguna de sus cifras es una medida clínica.
 | Ficha de estudio (`/estudio/`) | Cada estudio: pregunta, método, resultado, límite y documentos de origen |
 | Laboratorio científico (`/laboratorio/`) | Ejecuta el motor real en el navegador (§4) |
 | Visor de bioimágenes (`/visor/`) | Cortes de imágenes reales de embriones de ratón con su procedencia (§3) |
+| Modelos sintéticos de morfogénesis (`/morfogenesis/`) | Laboratorio 5: tres modelos matemáticos con parámetros editables (§5c) |
 | Inventario de imágenes (`/inventario/`) | Cada archivo del proyecto con su estado, su licencia y su motivo (§5b) |
 | Comparación entre estadios (`/estadios/`) | Las máscaras de la cápsula nasal de ratón de E12.5 a E18.5, medidas con el motor (§5) |
 | Motor X · Fiabilidad (`/semaforo/`) | El certificado de fiabilidad y cuándo se abstiene |
@@ -99,6 +100,22 @@ fuente, solo metadatos, no descargado, ausente, formato sin lector y huella por 
 central de cada espécimen del visor y solo se muestran si su huella coincide; pulse una para abrirla en el visor. La
 lista se filtra por estado y por conjunto y se busca por nombre. Que un archivo no sea público no es un fallo: la
 columna «Motivo» dice por qué (licencia, decisión del autor, cegado de una anotación o volumen solo en local).
+
+## 5c. Modelos sintéticos de morfogénesis (laboratorio 5)
+
+Elija un modelo, cambie sus parámetros y pulse «Ejecutar con el motor»:
+- **Flujo por curvatura:** un contorno que avanza según su curvatura.
+- **Gray-Scott:** patrones de reacción-difusión.
+- **Deformación por un campo:** una forma transformada por un campo de desplazamiento.
+
+El motor de Python corre en su navegador. La primera vez tarda unos segundos en cargarse. La página muestra:
+- fotogramas, cada uno con la etiqueta «MODELO SINTÉTICO · SIMULACIÓN» grabada en la imagen;
+- curvas de área y de topología;
+- una tabla que compara el resultado con la verdad analítica del modelo;
+- el registro completo de la ejecución.
+
+Las cifras están en unidades de rejilla. No son embriones ni medidas biológicas. Si un parámetro está fuera del
+dominio del modelo, por ejemplo un paso de tiempo inestable, el motor se niega y dice por qué.
 
 ## 6. Cómo leer los estados de un estudio
 

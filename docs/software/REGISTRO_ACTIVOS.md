@@ -9,7 +9,7 @@ Una licencia marcada «según el proveedor» es la que declara el proveedor en e
 | Clase | Activos |
 |---|---|
 | Figura | 30 |
-| Código del motor | 26 |
+| Código del motor | 27 |
 | Modelo 3D de terceros | 6 |
 | Modelo 3D conceptual | 6 |
 | Biblioteca externa | 1 |
@@ -63,6 +63,7 @@ Una licencia marcada «según el proveedor» es la que declara el proveedor en e
 | `motor:imaging.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/imaging.py | MIT (repositorio GEOVIDA) | 9fc59030fd6c |
 | `motor:maskqc.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/maskqc.py | MIT (repositorio GEOVIDA) | 710e41283864 |
 | `motor:measure.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/measure.py | MIT (repositorio GEOVIDA) | 8fee77199a00 |
+| `motor:morphogen.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/morphogen.py | MIT (repositorio GEOVIDA) | 8d4dc44cb4a5 |
 | `motor:phantoms.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/phantoms.py | MIT (repositorio GEOVIDA) | 00bab3764b25 |
 | `motor:profile.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/profile.py | MIT (repositorio GEOVIDA) | eec0b35e5b86 |
 | `motor:provenance.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/provenance.py | MIT (repositorio GEOVIDA) | dec2212b1547 |
@@ -73,7 +74,7 @@ Una licencia marcada «según el proveedor» es la que declara el proveedor en e
 | `motor:topomargin.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/topomargin.py | MIT (repositorio GEOVIDA) | cf4d827f6c08 |
 | `motor:traj4d.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/traj4d.py | MIT (repositorio GEOVIDA) | 4521f46a5215 |
 | `motor:twod.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/twod.py | MIT (repositorio GEOVIDA) | 9808250a5763 |
-| `motor:weblab.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/weblab.py | MIT (repositorio GEOVIDA) | 94db4d1270c2 |
+| `motor:weblab.py` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/weblab.py | MIT (repositorio GEOVIDA) | d60b39ecead6 |
 | `motor:frozen/h9_frozen.json` | Código fuente de geovida que el laboratorio ejecuta sin cambios | src/geovida/frozen/h9_frozen.json | MIT (repositorio GEOVIDA) | 7e5a7b2fe3ca |
 | `nih3d:3DPX-016955` | Segmentación de un embrión real, estadio de Carnegie 12 (Carnegie Collection), simplificada por scripts/build_embryo_models.py | https://3d.nih.gov/entries/3DPX-016955/3.01 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | a9df4b8de587 |
 | `nih3d:3DPX-016954` | Segmentación de un embrión real, estadio de Carnegie 14 (Carnegie Collection), simplificada por scripts/build_embryo_models.py | https://3d.nih.gov/entries/3DPX-016954/3.02 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 6c84b36a119d |
