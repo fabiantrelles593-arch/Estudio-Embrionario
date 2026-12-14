@@ -28,7 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 REQUIRED = ("index.html", "_headers", "robots.txt", "sitemap.xml", "engine/manifest.json", "engine/paridad.json",
             "assets/visor/visor.js", "assets/visor/motor.worker.js", "assets/visor/visor.css",
-            "assets/bioimagen/catalogo.json", "assets/estadios/catalogo.json")
+            "assets/bioimagen/catalogo.json", "assets/estadios/catalogo.json",
+            "assets/inventario/activos.json", "assets/visor/inventario.js")
 GLOBAL_HEADERS = {"x-content-type-options": "nosniff", "x-frame-options": "DENY",
                   "referrer-policy": "strict-origin-when-cross-origin"}
 CSP_MUST = ("default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'")
@@ -125,6 +126,20 @@ def check(site: Path, complete: bool = False) -> dict:
         rep["estadios"] = _check_derivatives(site, ec, [s["derivado"] for s in cat["estadios"]], "estadios",
                                              complete, fails)
 
+    # 4a. inventario de activos: miniaturas con su huella y, en modo completo, una por espécimen del visor
+    ic = site / "assets" / "inventario" / "activos.json"
+    if ic.exists():
+        inv = json.loads(ic.read_text(encoding="utf-8"))
+        rep["inventario"] = {"activos": len(inv["activos"]),
+                             **_check_derivatives(site, ic, inv["miniaturas"], "inventario", complete, fails)}
+        built = inv["construccion"]
+        if complete and built["miniaturas_incluidas"] < built["especimenes"]:
+            fails.append(f"inventario: {built['miniaturas_incluidas']} miniaturas para {built['especimenes']} "
+                         "especímenes (faltan tiras en results/bioimagen)")
+        bad = {k: v for k, v in inv["resumen"]["por_estado"].items() if k in ("MISSING", "PENDING_VERIFICATION") and v}
+        if bad:
+            fails.append(f"inventario: activos ausentes o con huella por verificar {bad}")
+
     # 4b. ejecuciones reales del motor (results/demo, fuera de git; ERRATA E35). Sin ellas el sitio cae en silencio a
     # los laboratorios sintéticos y desaparecen los casos HC18 y los cortes de Qiu de Motor 2D y Motor 3D.
     gd = site / "assets" / "geodata.js"
@@ -195,7 +210,7 @@ def main(argv=None) -> int:
         a.json.write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{rep['paginas']} páginas · {rep['bytes'] / 1e6:.1f} MB · bioimagen {rep.get('bioimagen')} · "
           f"estadios {rep.get('estadios')} · paridad {rep.get('paridad', {}).get('casos')} casos · "
-          f"ejecuciones reales {rep.get('ejecuciones_reales')}")
+          f"ejecuciones reales {rep.get('ejecuciones_reales')} · inventario {rep.get('inventario')}")
     for f in rep["fallos"]:
         print("FALLO:", f)
     print("listo para desplegar" if rep["ok"] else f"{len(rep['fallos'])} fallos: no desplegar")

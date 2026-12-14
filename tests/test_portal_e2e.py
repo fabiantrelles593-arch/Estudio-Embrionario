@@ -406,3 +406,30 @@ def test_stage_comparison_lists_seven_stages_with_caveats_and_a_declared_state(s
         assert button.is_enabled()
     assert errors == [], errors
     page.close()
+
+
+def test_inventory_page_shows_the_totals_the_filters_and_declares_missing_thumbnails(site, browser):
+    """Inventario de activos (GEOVIDA 2.0, bloque II §2.4): los totales salen del inventario, los filtros reducen la
+    lista y, sin las tiras del visor en la construcción (CI), la galería lo declara en lugar de quedar vacía."""
+    base, _ = site
+    page = browser.new_page()
+    errors = []
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(base + "inventario/")
+    page.wait_for_selector(".in-tabla tbody tr", timeout=15000)
+    inv = page.evaluate("fetch('../assets/inventario/activos.json').then(r => r.json())")
+    totals = page.locator(".in-total .in-n").all_inner_texts()
+    assert totals[0].replace("\u00a0", "").replace(".", "") == str(inv["resumen"]["registrados"])
+    assert page.locator(".in-total").count() == 11
+    assert page.locator(".in-tabla tbody tr").count() == min(100, len(inv["activos"]))
+    page.select_option("#in-estado", "METADATA_ONLY")
+    page.wait_for_selector("#in-cuenta:has-text('de')")
+    assert page.locator(".in-tabla tbody tr").count() == inv["resumen"]["por_estado"]["METADATA_ONLY"]
+    if inv["construccion"]["miniaturas_incluidas"] == 0:
+        assert "derivado_no_generado" in page.locator(".in").inner_text()
+    else:
+        page.wait_for_selector(".in-mini img[src^='blob:']", timeout=15000)
+    assert errors == [], errors
+    page.close()
+

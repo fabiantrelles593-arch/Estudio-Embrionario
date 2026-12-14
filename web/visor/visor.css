@@ -81,3 +81,28 @@
 .bv-leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
 .bv-sw { display: inline-block; width: .9em; height: .9em; border-radius: 2px; border: 1px solid var(--line); }
 .bv-sw-c { background: rgb(70, 190, 110); } .bv-sw-a { background: rgb(245, 160, 40); } .bv-sw-r { background: rgb(80, 150, 255); }
+
+/* Inventario de activos (GEOVIDA 2.0, bloque II) */
+.in { display: grid; gap: .9rem; min-width: 0; }
+.in-totales { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .6rem; }
+.in-total { display: grid; gap: .15rem; align-content: start; padding: .65rem .8rem; border: 1px solid var(--line);
+  border-radius: var(--r, 8px); background: var(--deep); min-width: 0; }
+.in-n { font-family: var(--f-mono); font-size: 1.35rem; line-height: 1.1; }
+.in-t { font-weight: 600; font-size: var(--s-1); }
+.in-d { color: var(--mineral); font-size: .72rem; line-height: 1.35; }
+.in-total.bv-publicado .in-n { color: var(--ok); }
+.in-total.bv-restringido .in-n { color: var(--bad); }
+.in-total.bv-pendiente .in-n { color: var(--warn); }
+.in-galeria { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: .7rem; }
+.in-mini { display: grid; gap: .25rem; min-width: 0; }
+.in-mini a { display: grid; gap: .2rem; text-decoration: none; color: inherit; }
+.in-mini img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; background: #000; border-radius: var(--r, 8px);
+  image-rendering: pixelated; }
+.in-mini a:hover img, .in-mini a:focus-visible img { outline: 2px solid var(--signal); outline-offset: 2px; }
+.in-tabla td { vertical-align: top; }
+.in-id { min-width: 12rem; display: grid; gap: .1rem; }
+.in-sha { font-family: var(--f-mono); font-size: .68rem; color: var(--mineral); }
+.in-motivo { min-width: 16rem; color: var(--mineral); }
+#in-buscar { min-width: min(100%, 18rem); flex: 1 1 14rem; font: inherit; padding: .3rem .5rem; }
+

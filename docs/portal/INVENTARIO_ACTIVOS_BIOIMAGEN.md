@@ -100,9 +100,23 @@ python scripts/inventario_activos.py --data ../Estudio-Embrionario-geovida-v0.1-
 La primera ejecución calcula el SHA-256 de unos 84 GB. Las huellas quedan en una caché dentro de la carpeta de datos,
 fuera de git, y las siguientes ejecuciones tardan segundos.
 
+## Página pública `/inventario/`
+
+`scripts/portal_multipage.py` (`export_inventory`) publica `assets/inventario/activos.json`, una versión compacta del
+inventario de 0,9 MB en lugar de 5 MB. Las cadenas repetidas van en tablas y solo los activos públicos llevan su
+localizador. También publica una miniatura por espécimen del visor: el corte central de su tira del eje 0. Si no hay
+imagen se usa la máscara, rotulada como tal.
+
+La página (`web/visor/src/inventario.ts`) muestra:
+* los totales de §2.4;
+* la tabla por conjunto y estado;
+* la galería: cada miniatura se muestra solo si su SHA-256 coincide;
+* la lista completa, con filtros por estado y conjunto y un buscador.
+
+`verificar_despliegue --completo` exige una miniatura por espécimen con su huella, y rechaza un inventario con activos
+ausentes o con la huella por verificar.
+
 ## Qué falta del bloque II
 
-* **Galería pública con los totales (§2.4).** El inventario existe, pero el sitio todavía no muestra sus totales ni un
-  buscador.
 * **OME-Zarr (§2.5).** Sin evaluar.
 * **API `/api/v1/images` (bloque III).** Bloqueada: el autor reconfirmó el 13 dic que el sitio sigue sin servidor.

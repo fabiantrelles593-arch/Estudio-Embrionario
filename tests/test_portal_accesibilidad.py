@@ -38,7 +38,7 @@ def site(tmp_path_factory):
 
 def test_every_page_is_a_standard_html_document_in_spanish(site):
     pages = sorted(site.rglob("index.html"))
-    assert len(pages) == 26
+    assert len(pages) == 27   # + /inventario/ (GEOVIDA 2.0, bloque II)
     for p in pages:
         assert p.read_text(encoding="utf-8").startswith('<!doctype html>\n<html lang="es">\n'), p
 

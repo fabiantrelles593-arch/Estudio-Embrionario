@@ -9,6 +9,11 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Página «Inventario de imágenes» (13 dic 2026, GEOVIDA 2.0 bloque II §2.4)
+- `/inventario/`: totales por estado calculados en el inventario, archivos por conjunto y estado, una miniatura con
+  huella comprobada por espécimen del visor y la lista de los 4600 archivos con filtros y buscador.
+- `verificar_despliegue --completo` exige las miniaturas y rechaza un inventario con activos ausentes o pendientes.
+
 ### Inventario central de activos y ejecuciones reales repuestas (13 dic 2026, GEOVIDA 2.0 bloque II)
 - `data/manifests/bioimage_assets.json`: 4600 activos, uno por archivo, con huella, cabecera, licencia y uno de los
   nueve estados de disponibilidad; 122 visibles en el sitio, ninguno ausente ni pendiente

@@ -111,6 +111,11 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
                       f'<div id="bioviewer" data-catalogo="{up}assets/bioimagen/catalogo.json" data-base="{up}assets/bioimagen/">')
         s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/visor.js"></script>\n'
         s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
+    if view == "inventario":   # inventario de activos (GEOVIDA 2.0, bloque II): otro punto de entrada del módulo
+        s = s.replace('<div id="inventario-lab" data-activos="" data-base="">',
+                      f'<div id="inventario-lab" data-activos="{up}assets/inventario/activos.json" data-base="{up}assets/inventario/" data-visor="{up}visor/">')
+        s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/inventario.js"></script>\n'
+        s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
     if view == "estadios":   # comparación entre estadios: otro punto de entrada del mismo módulo TypeScript
         s = s.replace('<div id="estadios-lab" data-catalogo="" data-base="">',
                       f'<div id="estadios-lab" data-catalogo="{up}assets/estadios/catalogo.json" data-base="{up}assets/estadios/">')
@@ -182,7 +187,87 @@ def export_viewer(out: Path) -> dict:
     (bio / "catalogo.json").write_text(json.dumps(cat, ensure_ascii=False, separators=(",", ":")) + "\n",
                                        encoding="utf-8", newline="\n")
     stages = export_stages(out)
-    return {"derivados": n, "declarados": total, "estadios": stages}
+    inventory = export_inventory(out, cat)
+    return {"derivados": n, "declarados": total, "estadios": stages, "inventario": inventory}
+
+
+# Colores fijos de las etiquetas en las miniaturas: los mismos tonos que el visor usa para 1, 2 y 3.
+THUMB_LABEL_RGB = {1: (64, 170, 150), 2: (235, 140, 60), 3: (110, 140, 230)}
+THUMB_MAX = 176
+
+
+def _thumbnail(strip: Path, d: dict):
+    """Corte central de una tira del eje 0, reducido. Imagen: gris tal cual; etiquetas: un color por valor."""
+    import numpy as np
+    from PIL import Image
+    arr = np.asarray(Image.open(strip))
+    k = d["cortes"] // 2
+    cut = arr[k * d["alto_corte"]:(k + 1) * d["alto_corte"]]
+    if d["tipo"] == "etiquetas":
+        rgb = np.zeros(cut.shape + (3,), np.uint8)
+        for v, c in THUMB_LABEL_RGB.items():
+            rgb[cut == v] = c
+        im = Image.fromarray(rgb, "RGB")
+    else:
+        im = Image.fromarray(cut.astype(np.uint8), "L")
+    scale = THUMB_MAX / max(im.size)
+    if scale < 1:
+        im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.NEAREST)
+    return im, k
+
+
+def export_inventory(out: Path, cat: dict) -> dict:
+    """Inventario de activos (GEOVIDA 2.0, bloque II §2.4) para la página /inventario/.
+
+    Publica una versión compacta de ``data/manifests/bioimage_assets.json`` (las cadenas repetidas van en tablas) y
+    una miniatura por espécimen del visor: el corte central de su tira del eje 0, la imagen si existe y, si no, la
+    máscara (Matula y LAMA son solo etiquetas: no se pone ninguna imagen en su lugar). Las miniaturas solo se hacen si
+    las tiras están aquí (``results/bioimagen``); sin ellas la página lo dice.
+    """
+    import io
+    dest = out / "assets" / "inventario"
+    (dest / "miniaturas").mkdir(parents=True, exist_ok=True)
+    inv = json.loads((ROOT / "data" / "manifests" / "bioimage_assets.json").read_text(encoding="utf-8"))
+    tables: dict[str, list] = {"conjunto": [], "papel": [], "formato": [], "licencia": [], "restricciones": []}
+    index: dict[str, dict] = {k: {} for k in tables}
+
+    def ref(kind, value):
+        if value not in index[kind]:
+            index[kind][value] = len(tables[kind])
+            tables[kind].append(value)
+        return index[kind][value]
+
+    rows = []
+    for a in inv["activos"]:
+        rows.append([a["id"], ref("conjunto", a["conjunto"]), a["especimen"], ref("papel", a["papel"]), a["archivo"],
+                     ref("formato", a["formato"]), a["bytes"], a["dimensiones"], a["estado"],
+                     ref("licencia", a["licencia"]), ref("restricciones", a["restricciones"]),
+                     a["localizador"] if a["estado"] == "AVAILABLE_PUBLIC" else None,
+                     (a["sha256"] or "")[:16] or None])
+    src = ROOT / "results" / "bioimagen"
+    thumbs = []
+    for e in cat["especimenes"]:
+        ders = {d["tipo"]: d for d in e["derivados"] if d["eje"] == 0}
+        d = ders.get("imagen") or ders.get("etiquetas")
+        if not d or not (src / d["archivo"]).exists():
+            continue
+        im, k = _thumbnail(src / d["archivo"], d)
+        buf = io.BytesIO()
+        im.save(buf, "PNG", optimize=True)
+        data = buf.getvalue()
+        (dest / "miniaturas" / f"{e['id']}.png").write_bytes(data)
+        thumbs.append({"especimen": e["id"], "conjunto": e["conjunto"], "estadio": e.get("estadio"),
+                       "archivo": f"miniaturas/{e['id']}.png", "sha256": hashlib.sha256(data).hexdigest(),
+                       "tipo": d["tipo"], "corte": d["indice_original"][k], "de": d["archivo"]})
+    pub = {"version": 1, "generado": inv["generado"], "fuente": "data/manifests/bioimage_assets.json",
+           "aviso": inv["aviso"], "estados": inv["estados"], "resumen": inv["resumen"], "excluido": inv["excluido"],
+           "columnas": ["id", "conjunto", "especimen", "papel", "archivo", "formato", "bytes", "dimensiones", "estado",
+                        "licencia", "restricciones", "publico", "sha256_16"],
+           "tablas": tables, "activos": rows, "miniaturas": thumbs,
+           "construccion": {"miniaturas_incluidas": len(thumbs), "especimenes": len(cat["especimenes"])}}
+    (dest / "activos.json").write_text(json.dumps(pub, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                       encoding="utf-8", newline="\n")
+    return {"activos": len(rows), "miniaturas": len(thumbs)}
 
 
 def export_stages(out: Path) -> dict:

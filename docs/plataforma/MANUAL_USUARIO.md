@@ -21,6 +21,7 @@ selección de embriones, y ninguna de sus cifras es una medida clínica.
 | Ficha de estudio (`/estudio/`) | Cada estudio: pregunta, método, resultado, límite y documentos de origen |
 | Laboratorio científico (`/laboratorio/`) | Ejecuta el motor real en el navegador (§4) |
 | Visor de bioimágenes (`/visor/`) | Cortes de imágenes reales de embriones de ratón con su procedencia (§3) |
+| Inventario de imágenes (`/inventario/`) | Cada archivo del proyecto con su estado, su licencia y su motivo (§5b) |
 | Comparación entre estadios (`/estadios/`) | Las máscaras de la cápsula nasal de ratón de E12.5 a E18.5, medidas con el motor (§5) |
 | Motor X · Fiabilidad (`/semaforo/`) | El certificado de fiabilidad y cuándo se abstiene |
 | Motores 2D a 5D, topología, MORPHO-TRACE, métodos | Qué mide cada parte del motor y con qué fórmula |
@@ -89,6 +90,15 @@ estadio, medida por el motor. Las advertencias de la página son parte del resul
 embrión por estadio, así que no permite estimar la variabilidad entre individuos, y la categoría anotada cambia
 (condensaciones mesenquimatosas en E12.5 y E13.5, cartílago desde E14.5), así que parte de la diferencia puede
 venir de la anotación y no de la biología.
+
+## 5b. Inventario de imágenes
+
+Lista cada archivo de imagen, máscara, landmarks o metadatos del proyecto, con su conjunto, formato, dimensiones,
+licencia, huella y estado. Los totales de arriba salen del inventario: público, restringido, solo en local, solo en la
+fuente, solo metadatos, no descargado, ausente, formato sin lector y huella por verificar. Las miniaturas son el corte
+central de cada espécimen del visor y solo se muestran si su huella coincide; pulse una para abrirla en el visor. La
+lista se filtra por estado y por conjunto y se busca por nombre. Que un archivo no sea público no es un fallo: la
+columna «Motivo» dice por qué (licencia, decisión del autor, cegado de una anotación o volumen solo en local).
 
 ## 6. Cómo leer los estados de un estudio
 

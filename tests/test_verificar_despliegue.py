@@ -155,3 +155,38 @@ def test_machine_paths_are_stripped_from_published_errors_but_the_error_is_kept(
                                 '  File "src\\geovida\\demo_runs.py", line 77, in run')
     assert not vd.LOCAL_PATH.search(out["errors"][0])
     assert pv._relativize('File "/home/runner/work/a/a/scripts/x.py"') == 'File "scripts/x.py"'
+
+
+# --- Inventario de activos (GEOVIDA 2.0, bloque II §2.4) --------------------------------------------------------------
+
+def test_the_inventory_page_data_is_published_with_every_record(built):
+    inv = json.loads((built / "assets/inventario/activos.json").read_text(encoding="utf-8"))
+    manifest = json.loads((ROOT / "data/manifests/bioimage_assets.json").read_text(encoding="utf-8"))
+    assert len(inv["activos"]) == len(manifest["activos"]) and inv["resumen"] == manifest["resumen"]
+    cols = inv["columnas"]
+    for row, full in zip(inv["activos"], manifest["activos"]):
+        r = dict(zip(cols, row))
+        assert r["id"] == full["id"] and r["estado"] == full["estado"]
+        assert inv["tablas"]["restricciones"][r["restricciones"]] == full["restricciones"]
+        # solo lo público lleva su localizador; nunca una ruta local
+        assert (r["publico"] is not None) == (full["estado"] == "AVAILABLE_PUBLIC")
+    rep = vd.check(built)
+    assert rep["inventario"]["activos"] == len(manifest["activos"])
+
+
+def test_a_thumbnail_that_lost_its_fingerprint_is_caught(site):
+    inv = json.loads((site / "assets/inventario/activos.json").read_text(encoding="utf-8"))
+    if not inv["miniaturas"]:
+        pytest.skip("construcción sin las tiras del visor: no hay miniaturas")
+    (site / "assets/inventario" / inv["miniaturas"][0]["archivo"]).write_bytes(b"otra imagen")
+    assert any("no tiene la huella de su ficha" in f and "inventario" in f for f in vd.check(site)["fallos"])
+
+
+def test_complete_mode_demands_one_thumbnail_per_viewer_specimen(built):
+    inv = json.loads((built / "assets/inventario/activos.json").read_text(encoding="utf-8"))
+    rep = vd.check(built, complete=True)
+    if inv["construccion"]["miniaturas_incluidas"] < inv["construccion"]["especimenes"]:
+        assert any(f.startswith("inventario:") and "miniaturas" in f for f in rep["fallos"])
+    else:
+        assert not any(f.startswith("inventario:") for f in rep["fallos"])
+
