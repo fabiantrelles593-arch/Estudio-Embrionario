@@ -94,6 +94,11 @@ de fiabilidad sobre fantomas sintéticos o sobre un archivo propio.
   y su estado. Con el mismo archivo y los mismos parámetros, el resultado se repite.
 - El certificado puede **abstenerse**. La abstención dice que esa medida no es fiable en esas condiciones; la imagen
   y el resultado siguen visibles.
+- «Informe de investigación (13 apartados)» descarga un Markdown con identificación, pregunta, datos, procedimiento,
+  fórmulas, variables, parámetros, resultados, datos de las gráficas, incertidumbre, limitaciones, referencias e
+  información de reproducción. Lo escribe `geovida.report` a partir del registro, sin recalcular. Lo que el registro
+  no tiene aparece como «no consta en el registro». Una abstención, una entrada rechazada o un error también dan
+  informe, con su estado. Fuera del navegador: `python scripts/informe.py registro.json`.
 
 ## 5. Comparación entre estadios
 

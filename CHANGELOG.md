@@ -9,6 +9,14 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Informe de investigación de 13 apartados (14 dic 2026, GEOVIDA 2.0 bloque IX)
+- Nuevo `src/geovida/report.py`: convierte un registro del laboratorio en un informe Markdown con los 13 apartados del
+  bloque IX, sin recalcular. Una ficha de método por cada operación de `weblab.OPS`; referencias solo con DOI comprobado.
+- El botón del laboratorio «Informe de investigación (13 apartados)» lo genera en Pyodide con ese mismo código; antes
+  el informe se escribía en JavaScript y no tenía esos apartados. `scripts/informe.py` hace lo mismo en la terminal.
+- Las abstenciones, las entradas rechazadas y los errores también producen informe, con su estado.
+- Pruebas: `tests/test_report.py` y un paso más en la prueba de Pyodide de `tests/test_portal_e2e.py`.
+
 ### Laboratorio 6: validación multiescala (14 dic 2026, GEOVIDA 2.0 bloque IV)
 - Nuevo `src/geovida/multiscale.py`: el eje de escala (`scaleaxis`, ×2 y ×4) sobre las máscaras y las imágenes reales
   del visor, con el certificado a cada escala, y la deriva ×2 de los 231 perfiles de Qiu por estadio.

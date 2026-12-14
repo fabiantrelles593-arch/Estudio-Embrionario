@@ -59,6 +59,16 @@ Al construir, `weblab.parity_run()` ejecuta en CPython casos fijos de cada opera
 `engine/paridad.json`. En el sitio, el botón de paridad del laboratorio los repite con Pyodide y compara cada número
 (tolerancia relativa 10⁻⁶). En la CI, `tests/test_portal_e2e.py` lo hace en Chromium, Firefox y WebKit.
 
+## 3b. Informe de investigación (bloque IX)
+
+`geovida.report.markdown(registro)` ordena un registro de `weblab` en los 13 apartados del bloque IX. Solo usa la
+biblioteca estándar y corre igual en CPython (`scripts/informe.py`) y en el worker de Pyodide (mensaje `report` del
+laboratorio). No recalcula: para comprobar un resultado está `weblab.verify`. Cada operación de `weblab.OPS` tiene una
+ficha en `report.METHODS` (pregunta, procedimiento, fórmulas, limitaciones, incertidumbre, referencias). Una prueba
+exige que todas la tengan, y otra que cada referencia esté en `report.REF` (solo publicaciones con DOI comprobado). El
+registro no guarda el commit: guarda la huella de blob de git de cada módulo, y `git log --all --find-object=<huella>`
+da los commits que contienen ese archivo.
+
 ## 4. Seguridad
 
 - **CSP por página.** `script-src` admite `'self'`, las huellas de los scripts en línea de esa página,

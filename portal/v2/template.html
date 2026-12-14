@@ -2497,6 +2497,10 @@ async function wbHandle(m, post, loadScript) {
       py.globals.set("_ref", ref);
       const out = py.runPython("import json\nfrom geovida import weblab\njson.dumps(weblab.parity_check(_ref), ensure_ascii=False)");
       post({type: "parity", json: out, ms: performance.now() - t0});
+    } else if (m.type === "report") {   // bloque IX: informe de 13 apartados, escrito por geovida.report (Python)
+      const py = g.__gvpy;
+      py.globals.set("_rec", m.record || ""); py.globals.set("_gen", m.generated || "");
+      post({type: "report", id: m.id, md: py.runPython("from geovida import report\nreport.markdown(_rec, _gen or None)"), name: m.name});
     } else if (m.type === "run" || m.type === "verify") {
       const py = g.__gvpy, t0 = performance.now();
       py.globals.set("_op", m.op || ""); py.globals.set("_params", JSON.stringify(m.params || {})); py.globals.set("_fn", m.filename || "");
@@ -2606,6 +2610,7 @@ function wbBoot() {
       window.__wb = {ready: true, env: m.env, ok: m.ok, files: m.files, mode: WB.mode};
     } else if (m.type === "result") wbDone(m.id, JSON.parse(m.json), m.ms);
     else if (m.type === "verified") wbVerified(JSON.parse(m.json));
+    else if (m.type === "report") wbDownload(m.name, m.md, "text/markdown");
     else if (m.type === "parity") wbParity(JSON.parse(m.json), m.ms);
     else if (m.type === "error") { if (m.id && WB.pending[m.id]) wbDone(m.id, {record: {status: "error", errors: [m.msg]}, view: {}}, 0); else $("#wbVerifyOut").innerHTML = `<div class="wb-err">${esc(m.msg)}</div>`; }
   };
@@ -2732,7 +2737,7 @@ function wbRender(res, job) {
   const reg = sec(`<details><summary style="cursor:pointer; font:600 .95rem var(--f-display)">Registro completo y procedencia</summary>
     ${wbTable({id: R.id, certificado: R.certificado_id, modulo: R.module, estado: R.status, inicio: R.started, segundos: R.elapsed_s, huella_entrada: (R.input || {}).sha256, entorno: R.entorno}, "")}
     ${wbTable(R.version || {}, "Huella de git de cada módulo usado")}${wbTable(R.params || {}, "Parámetros")}</details>
-    <p class="wb-export" style="margin-top:.8rem"><button class="btn" type="button" data-x="json">Descargar registro (JSON)</button><button class="btn" type="button" data-x="csv">Resultados (CSV)</button><button class="btn" type="button" data-x="md">Informe (Markdown)</button><button class="btn" type="button" data-x="verify">Verificar este registro</button></p>
+    <p class="wb-export" style="margin-top:.8rem"><button class="btn" type="button" data-x="json">Descargar registro (JSON)</button><button class="btn" type="button" data-x="csv">Resultados (CSV)</button><button class="btn" type="button" data-x="md">Informe de investigación (13 apartados)</button><button class="btn" type="button" data-x="verify">Verificar este registro</button></p>
     <p class="muted" style="font-size:.82rem">${esc(R.alcance || "")}</p>`);
   reg.querySelectorAll("[data-x]").forEach(b => b.addEventListener("click", () => wbExport(R, b.dataset.x)));
 }
@@ -2742,12 +2747,8 @@ function wbExport(R, kind) {
   const base = (R.id || "registro").replace(/[^a-z0-9._-]/gi, "_");
   if (kind === "json") wbDownload(base + ".json", JSON.stringify(R, null, 1), "application/json");
   if (kind === "csv") wbDownload(base + ".csv", "campo,valor\n" + wbFlat(R.result).map(([k, v]) => `"${k}","${String(v).replace(/"/g, '""')}"`).join("\n"), "text/csv");
-  if (kind === "md") {
-    const md = [`# Informe de ejecución GEOVIDA`, ``, `- Identificador: ${R.id}`, R.certificado_id ? `- Certificado: ${R.certificado_id}` : "", `- Operación: ${R.module} (${(R.solicitud || {}).op})`, `- Estado: ${R.status}`, `- Inicio (UTC): ${R.started} · duración ${R.elapsed_s} s`,
-      `- Entorno: ${wbVal(R.entorno)}`, `- Huella SHA-256 de la entrada: ${(R.input || {}).sha256 || (R.input || {}).tabla_sha256 || "—"}`, ``, `## Entrada`, ...wbFlat(R.input).map(([k, v]) => `- ${k}: ${v}`), ``, `## Parámetros`, ...wbFlat(R.params).map(([k, v]) => `- ${k}: ${v}`), ``,
-      `## Código (huella de blob de git)`, ...Object.entries(R.version || {}).map(([k, v]) => `- ${k}: ${v}`), ``, `## Resultado`, ...wbFlat(R.result).map(([k, v]) => `- ${k}: ${v}`), ``, R.errors && R.errors.length ? `## Errores\n\n${R.errors.join("\n")}\n` : "", `## Alcance`, ``, R.alcance || "", ``, `Generado por geovida.weblab en el navegador (Pyodide). Verificable: pegue el JSON del registro en «Verificar un registro» del laboratorio.`].filter(x => x !== "").join("\n");
-    wbDownload(base + ".md", md + "\n", "text/markdown");
-  }
+  // El informe lo escribe geovida.report en Python (el mismo código que scripts/informe.py), no JavaScript.
+  if (kind === "md") WB.worker.postMessage({type: "report", id: "I" + (++WB.seq), record: JSON.stringify(R), generated: new Date().toISOString().slice(0, 19) + "Z", name: base + ".informe.md"});
   if (kind === "verify") { $("#wbVerifyIn").value = JSON.stringify(R); $("#wbVerifyIn").scrollIntoView({block: "center"}); wbVerifyRun(); }
 }
 async function wbVerifyRun() {

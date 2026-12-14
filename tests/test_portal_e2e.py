@@ -225,6 +225,12 @@ def test_lab_loads_the_real_engine_and_passes_parity_under_the_csp(site, browser
     from geovida import weblab
     n = len(weblab.PARITY_CASES)        # el número sale del motor, no se escribe a mano
     assert f"{n} de {n} casos iguales" in text, text[-1500:]
+    # Bloque IX: el informe de 13 apartados lo escribe geovida.report dentro de Pyodide y se descarga.
+    with page.expect_download(timeout=60000) as dl:
+        page.evaluate("WB.worker.postMessage({type: 'report', id: 'I0', name: 'x.informe.md', generated: '2026-12-14T00:00:00Z',"
+                      " record: JSON.stringify({module: 'weblab.4d.serie', status: 'abstiene', result: {}})})")
+    md = Path(dl.value.path()).read_text(encoding="utf-8")
+    assert md.count("\n## ") == 13 and "Abstención" in md and "Fecha del informe | 2026-12-14T00:00:00Z" in md
     assert not errors, errors
     ctx.close()
 

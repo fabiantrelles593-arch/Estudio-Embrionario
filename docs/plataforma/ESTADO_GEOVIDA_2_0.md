@@ -26,7 +26,7 @@
 | 14 | Espacio privado de investigación | **Bloqueado** | Necesita cuentas y almacenamiento en un servidor (decisión «sin servidor») |
 | 15 | Permisos de los datos respetados | Cumplido | Restringidos sin publicar (`test_inventario_activos.py`); sin fetales NC-SA |
 | 16 | Resultados vinculados a sus fuentes | Cumplido | Cada registro lleva la huella de su entrada, la huella git de cada módulo y la solicitud original |
-| 17 | Informes reproducibles | Parcial | Registros JSON verificables (`weblab.verify`). Falta el informe descargable de 13 apartados (bloque IX) |
+| 17 | Informes reproducibles | Cumplido (14 dic) | Registros JSON verificables (`weblab.verify`) e informe descargable de 13 apartados (`geovida.report`, botón del laboratorio y `scripts/informe.py`; `tests/test_report.py`) |
 | 18 | Pruebas científicas existentes conservadas | Cumplido | Suite completa en verde (ver «Comprobación») |
 | 19 | Pruebas automáticas de imágenes e interfaz | Cumplido | Playwright en CI con Chromium, Firefox y WebKit; `verificar_despliegue --completo` |
 | 20 | Funciona en ordenador y móvil | Cumplido | Comprobado a 375 px sin desplazamiento horizontal en `/inventario/` y `/morfogenesis/` (13 dic); las pruebas de navegador de la CI cubren el resto |
@@ -56,7 +56,7 @@
 | VI. Espacio de trabajo y carga | **Bloqueado** en lo que necesita servidor. La carga local en el navegador sí existe: el archivo no sale del equipo |
 | VII. Experiencia visual | Hecha |
 | VIII. Asistente | Parcial: GeoVida AI busca en la documentación y cita la fuente, sin modelo de lenguaje. No genera resúmenes ni ayuda a configurar análisis |
-| IX. Trazabilidad e informes | Parcial: registros completos. Falta el informe descargable |
+| IX. Trazabilidad e informes | Hecho: registros completos e informe de 13 apartados, también para abstenciones, rechazos y errores. El commit no se registra en la ejecución; se recupera de la huella de blob de cada módulo |
 | X. Calidad y seguridad | Hecho en lo que no necesita servidor (CSP por página, sin secretos en el código, validación de archivos). Lo de backend está bloqueado |
 
 ## Comprobación de esta revisión

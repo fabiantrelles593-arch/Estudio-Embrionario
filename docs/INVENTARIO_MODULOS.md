@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**101 módulos.** Implementado y probado: 64 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**102 módulos.** Implementado y probado: 65 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -91,6 +91,7 @@
 | `realdata` | Lector y comparador para imágenes reales (v0.5). | ver docstring | ver docstring | `test_calibcheck_incidents.py`, `test_formats.py`, `test_minc.py` (+1) | — | Implementado y probado |
 | `reference` | Estimadores de referencia independientes para verificar el motor 3D (tarea P1 del informe de progreso). | máscara | estimadores de referencia | `test_compare_sitk.py`, `test_h21.py`, `test_reference.py` | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
 | `reliability` | Laboratorio 7 — ficha de fiabilidad técnica de cada espécimen del visor (solo investigación y educación). | ver docstring | ver docstring | `test_reliability.py` | — | Implementado y probado |
+| `report` | Informe de investigación de 13 apartados a partir de un registro de ``geovida.weblab`` (GEOVIDA 2.0, bloque IX). | ver docstring | ver docstring | `test_report.py` | — | Implementado y probado |
 | `samplesize` | Planificación de tamaño muestral para comparar volúmenes de órganos entre dos grupos (p. ej. mutantes frente a | CV de controles, n por grupo | cambio de volumen detectable, n necesario | `test_samplesize.py` | `docs/trace/RESULTADOS_PERFILES_MUSMORPH.md` | Validado con datos sintéticos |
 | `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | imagen o máscara + vóxel | deriva y Betti por escala | `test_h33.py`, `test_komp2.py`, `test_mask_scale_profile.py` (+2) | `docs/RESULTADOS_V04.md` | Validado con datos sintéticos |
 | `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | ver docstring | ver docstring | `test_budget.py`, `test_domain.py`, `test_h18.py` (+6) | — | Implementado y probado |
@@ -106,4 +107,4 @@
 | `twod` | Módulo 2D (v0.2): fantomas planos con verdad exacta, imagen tipo ecografía | imagen 2D + píxel | máscara, área, perímetro, HC, Betti | `test_certsweep.py`, `test_h7.py`, `test_real2d.py` (+2) | `docs/RESULTADOS_V02.md` | Validado con datos sintéticos |
 | `variables` | Diccionario de variables del motor (fase 2 de la hoja de ruta, auditoría v4 §9): definición, unidades, supuestos, | ver docstring | ver docstring | `test_variables.py` | — | Implementado y probado |
 | `vent_signals` | Señales de fiabilidad candidatas para la medida de volumen de los ventrículos | filas de H25 (ventrículos) | 8 señales, AURC con IC por embrión, suelo de discretización | `test_vent_signals.py` | `docs/trace/RESULTADOS_SENALES_VENTRICULOS.md` | Evaluado con datos biológicos |
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | ver docstring | ver docstring | `test_api_v1.py`, `test_estadios.py`, `test_laboratorio_segmentacion.py` (+6) | — | Implementado y probado |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | ver docstring | ver docstring | `test_api_v1.py`, `test_estadios.py`, `test_laboratorio_segmentacion.py` (+7) | — | Implementado y probado |

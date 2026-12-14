@@ -34,7 +34,7 @@ from . import demo_runs
 # Módulos que el navegador necesita (cierre de importaciones de este archivo; tests/test_weblab.py lo comprueba).
 BROWSER_MODULES = ("__init__", "agreement", "analysis", "anatomy", "budget", "certificate", "certsweep", "demo_runs",
                    "domain", "experiment", "formats", "imaging", "maskqc", "measure", "morphogen", "phantoms", "profile", "provenance",
-                   "scaleaxis", "segment", "series", "topology", "topomargin", "traj4d", "twod", "weblab")
+                   "report", "scaleaxis", "segment", "series", "topology", "topomargin", "traj4d", "twod", "weblab")
 BROWSER_DATA = ("frozen/h9_frozen.json",)
 PYODIDE_VERSION = "314.0.8"     # la versión probada en docs/portal/PRUEBA_PYODIDE.md
 PYODIDE_PACKAGES = ("numpy", "scipy", "scikit-image", "pandas", "pillow")

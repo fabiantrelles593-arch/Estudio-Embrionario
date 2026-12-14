@@ -9218,6 +9218,51 @@
    ]
   },
   {
+   "modulo": "report",
+   "archivo": "src/geovida/report.py",
+   "doc": "Informe de investigación de 13 apartados a partir de un registro de ``geovida.weblab`` (GEOVIDA 2.0, bloque IX).",
+   "grupo": "general",
+   "en_el_navegador": true,
+   "pruebas": [
+    "test_portal_e2e.py",
+    "test_report.py"
+   ],
+   "elementos": [
+    {
+     "nombre": "record_sha256",
+     "tipo": "función",
+     "argumentos": [
+      "rec"
+     ],
+     "linea": 255,
+     "doc": "",
+     "web": false
+    },
+    {
+     "nombre": "sections",
+     "tipo": "función",
+     "argumentos": [
+      "record",
+      "generated"
+     ],
+     "linea": 259,
+     "doc": "Los 13 apartados como ``[{numero, titulo, lineas}]``. ``generated``: fecha del informe (si se quiere).",
+     "web": false
+    },
+    {
+     "nombre": "markdown",
+     "tipo": "función",
+     "argumentos": [
+      "record",
+      "generated"
+     ],
+     "linea": 349,
+     "doc": "",
+     "web": false
+    }
+   ]
+  },
+  {
    "modulo": "samplesize",
    "archivo": "src/geovida/samplesize.py",
    "doc": "Planificación de tamaño muestral para comparar volúmenes de órganos entre dos grupos (p. ej. mutantes frente a",
@@ -10523,6 +10568,7 @@
     "test_morphogen.py",
     "test_perfil_3d.py",
     "test_portal_e2e.py",
+    "test_report.py",
     "test_validacion_fase7.py",
     "test_weblab.py",
     "test_weblab_corte.py"
@@ -11059,9 +11105,9 @@
   }
  ],
  "resumen": {
-  "modulos": 101,
-  "elementos_publicos": 840,
-  "modulos_en_el_navegador": 25,
+  "modulos": 102,
+  "elementos_publicos": 843,
+  "modulos_en_el_navegador": 26,
   "elementos_llamados_por_el_laboratorio_web": 51,
   "modulos_sin_pruebas_que_los_importen": [],
   "pipelines": 69,

@@ -2,13 +2,13 @@
 
 > Generado por scripts/algoritmos_registro.py a partir del código; no se edita a mano.
 
-- Módulos: 101; funciones y clases públicas: 840.
-- En el navegador (Pyodide): 25 módulos; 51 elementos llamados directamente por el laboratorio web.
+- Módulos: 102; funciones y clases públicas: 843.
+- En el navegador (Pyodide): 26 módulos; 51 elementos llamados directamente por el laboratorio web.
 - Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen, sint.deformacion, sint.flujo, sint.rd.
 - Pipelines de investigación (scripts): 69.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
-## Algoritmos de uso general y herramientas (60)
+## Algoritmos de uso general y herramientas (61)
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
@@ -60,6 +60,7 @@
 | `realdata` | Lector y comparador para imágenes reales (v0.5). | no | 4 | load_volume, load_pair, datasheet, scan, crop_to_reference, compare_case |
 | `reference` | Estimadores de referencia independientes para verificar el motor 3D (tarea P1 del informe de progreso). | no | 3 | euler_cubical, crofton_weights, crofton_area, voxelize |
 | `reliability` | Laboratorio 7 — ficha de fiabilidad técnica de cada espécimen del visor (solo investigación y educación). | no | 1 | sites, domain_report, certificate_rows, agreement_rows, reference_margin, verdict, annotate, limits |
+| `report` | Informe de investigación de 13 apartados a partir de un registro de ``geovida.weblab`` (GEOVIDA 2.0, bloque IX). | sí | 2 | record_sha256, sections, markdown |
 | `samplesize` | Planificación de tamaño muestral para comparar volúmenes de órganos entre dos grupos (p. ej. mutantes frente a | no | 1 | log_sd, detectable_ratio, n_required |
 | `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | sí | 5 | **block_mean**, pyramid_levels, scale_observables, **mask_scale_profile** |
 | `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | sí | 9 | working_image_and_threshold, clean_report, **segment** |
@@ -122,7 +123,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 9 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_3d_profile**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_synth_flow**, **op_synth_rd**, **op_synth_deform**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 10 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_3d_profile**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_synth_flow**, **op_synth_rd**, **op_synth_deform**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 
