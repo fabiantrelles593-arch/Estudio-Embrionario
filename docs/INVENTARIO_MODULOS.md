@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**102 módulos.** Implementado y probado: 65 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**103 módulos.** Implementado y probado: 66 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -77,6 +77,7 @@
 | `minc` | Lector de volúmenes MINC (.mnc) para el piloto con MusMorph (ADR-005). | ver docstring | ver docstring | `test_atlas_stream.py`, `test_minc.py` | — | Implementado y probado |
 | `morphogen` | Laboratorio 5 de GEOVIDA 2.0: modelos morfológicos sintéticos. | ver docstring | ver docstring | `test_morphogen.py` | — | Implementado y probado |
 | `multiscale` | Laboratorio 6 — validación multiescala sobre especímenes reales (solo investigación y educación). | ver docstring | ver docstring | `test_multiscale.py` | — | Implementado y probado |
+| `omezarr` | OME-Zarr 0.6 (Zarr v3) sin dependencias: escritura, lectura y comprobación estructural (GEOVIDA 2.0, bloque II). | ver docstring | ver docstring | `test_omezarr.py` | — | Implementado y probado |
 | `onto_map` | ONTO-MAP, piloto P4 (``docs/onto_map/PROTOCOLO_ONTOMAP.md``): selección, comprobaciones y análisis. | landmarks MusMorph | ángulo alometría-desarrollo (negativo) | `test_onto_map.py` | `docs/onto_map/RESULTADOS_P4.md` | Evaluado con datos biológicos |
 | `ontology` | Ontología del desarrollo por especie (Mandato V6.0 §4.2): sistemas de estadios y convenciones temporales. | ver docstring | ver docstring | `test_ontology_anatomy_coverage.py`, `test_passport.py` | — | Implementado y probado |
 | `p3` | Análisis del preregistro P3 (``docs/PREREGISTRO_P3.md``, §4–§6): variación técnica frente a la del espécimen. | micro-TC de ratón (MusMorph) | fracción técnica de la varianza | `test_p3.py` | `docs/p3/RESULTADOS_P3.md` | Evaluado con datos biológicos |

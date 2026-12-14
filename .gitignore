@@ -44,3 +44,6 @@ results/bioimagen/
 web/visor/node_modules/
 web/visor/dist/
 results/estadios/
+
+# Evaluación de OME-Zarr (bloque II): almacenes de imágenes, solo en local; el informe va en results/summary/
+results/omezarr/

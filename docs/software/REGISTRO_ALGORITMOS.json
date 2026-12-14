@@ -7974,6 +7974,111 @@
    ]
   },
   {
+   "modulo": "omezarr",
+   "archivo": "src/geovida/omezarr.py",
+   "doc": "OME-Zarr 0.6 (Zarr v3) sin dependencias: escritura, lectura y comprobación estructural (GEOVIDA 2.0, bloque II).",
+   "grupo": "general",
+   "en_el_navegador": false,
+   "pruebas": [
+    "test_omezarr.py"
+   ],
+   "elementos": [
+    {
+     "nombre": "compact",
+     "tipo": "función",
+     "argumentos": [
+      "arr"
+     ],
+     "linea": 57,
+     "doc": "El tipo entero más pequeño que representa ``arr`` sin pérdida; si no hay ninguno, ``arr`` tal cual.",
+     "web": false
+    },
+    {
+     "nombre": "pyramid",
+     "tipo": "función",
+     "argumentos": [
+      "arr",
+      "min_lado"
+     ],
+     "linea": 78,
+     "doc": "Nivel 0 y los submuestreos de paso 2 hasta que el lado mayor sea ≤ ``min_lado`` (sin interpolar).",
+     "web": false
+    },
+    {
+     "nombre": "write_array",
+     "tipo": "función",
+     "argumentos": [
+      "path",
+      "arr",
+      "chunk",
+      "level",
+      "dimension_names"
+     ],
+     "linea": 89,
+     "doc": "Escribe un arreglo Zarr v3 (``zarr.json`` + fragmentos ``c/i/j/k`` comprimidos con gzip).",
+     "web": false
+    },
+    {
+     "nombre": "read_array",
+     "tipo": "función",
+     "argumentos": [
+      "path",
+      "region",
+      "stats"
+     ],
+     "linea": 131,
+     "doc": "Lee un arreglo escrito por :func:`write_array` (o cualquier Zarr v3 con rejilla regular, clave por defecto,",
+     "web": false
+    },
+    {
+     "nombre": "write_image",
+     "tipo": "función",
+     "argumentos": [
+      "root",
+      "image",
+      "voxel_mm"
+     ],
+     "linea": 192,
+     "doc": "Escribe una imagen 3D OME-Zarr 0.6 con su pirámide y, opcionalmente, imágenes de etiquetas.",
+     "web": false
+    },
+    {
+     "nombre": "read_level",
+     "tipo": "función",
+     "argumentos": [
+      "root",
+      "level",
+      "label",
+      "region",
+      "stats"
+     ],
+     "linea": 240,
+     "doc": "Lee un nivel de la imagen (o de una imagen de etiquetas) de un almacén escrito por :func:`write_image`.",
+     "web": false
+    },
+    {
+     "nombre": "store_bytes",
+     "tipo": "función",
+     "argumentos": [
+      "root"
+     ],
+     "linea": 247,
+     "doc": "",
+     "web": false
+    },
+    {
+     "nombre": "validate",
+     "tipo": "función",
+     "argumentos": [
+      "root"
+     ],
+     "linea": 307,
+     "doc": "Reglas estructurales de OME-Zarr 0.6 y Zarr v3 que usa este módulo. Lista vacía = sin problemas.",
+     "web": false
+    }
+   ]
+  },
+  {
    "modulo": "onto_map",
    "archivo": "src/geovida/onto_map.py",
    "doc": "ONTO-MAP, piloto P4 (``docs/onto_map/PROTOCOLO_ONTOMAP.md``): selección, comprobaciones y análisis.",
@@ -11109,8 +11214,8 @@
   }
  ],
  "resumen": {
-  "modulos": 102,
-  "elementos_publicos": 843,
+  "modulos": 103,
+  "elementos_publicos": 851,
   "modulos_en_el_navegador": 26,
   "elementos_llamados_por_el_laboratorio_web": 51,
   "modulos_sin_pruebas_que_los_importen": [],

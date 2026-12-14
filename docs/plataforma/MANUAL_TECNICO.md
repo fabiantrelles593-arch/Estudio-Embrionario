@@ -72,6 +72,21 @@ mm con el espaciado declarado.
    de cada modo; `tests/test_volumen3d.py`, la ficha y la regla de paso; `tests/test_portal_e2e.py`, el dibujo y la
    lectura en un navegador.
 
+### 2b. Exportación OME-Zarr 0.6 (bloque II)
+
+`geovida.omezarr` escribe y lee OME-Zarr 0.6 sobre Zarr v3 sin dependencias nuevas.
+
+* **Arreglos:** fragmentos de 64³ con gzip.
+* **Pirámide:** submuestreo de paso 2 sin interpolar.
+* **Ejes:** `i0`, `i1` e `i2`, sin reorientar.
+* **Etiquetas:** grupo `labels` con `image-label`.
+
+`scripts/evaluar_omezarr.py` comprueba la huella de los originales, convierte, vuelve a leer cada nivel y exige que
+sea idéntico. Los almacenes van a `results/omezarr/`, fuera de git. El informe va a
+`results/summary/omezarr_evaluacion.json`. `omezarr.validate` es una comprobación estructural propia, no el validador
+oficial. Ningún flujo de análisis ni el sitio usan este formato. Los resultados y la recomendación están en
+`docs/portal/EVALUACION_OME_ZARR.md`.
+
 ## 3. Paridad entre CPython y el navegador
 
 Al construir, `weblab.parity_run()` ejecuta en CPython casos fijos de cada operación y los guarda en
@@ -143,3 +158,5 @@ Después de cambiar código de `src/` o de `scripts/`, hay que regenerar los tre
 - Las imágenes derivadas solo se generan donde están los originales; la CI no las tiene.
 - El visor volumétrico necesita WebGL2 y dibuja el volumen submuestreado (lado mayor ≤ 192 vóxeles), no la
   resolución nativa: los detalles finos se ven en los cortes.
+- OME-Zarr es solo una exportación local. Un MINC reescalado por corte ocupa más en OME-Zarr que el original, porque
+  la conversión exacta exige float32. Ningún almacén se ha leído aún con `zarr` ni con `ome-zarr-py`.

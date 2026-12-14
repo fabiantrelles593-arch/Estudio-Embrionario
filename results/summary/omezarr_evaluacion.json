@@ -1,0 +1,767 @@
+{
+ "version": 1,
+ "generado": "2026-12-14",
+ "generador": {
+  "script": "scripts/evaluar_omezarr.py",
+  "blob": "b41dbec46f3047b723b15d3d877198eab9b03afe",
+  "modulo": "src/geovida/omezarr.py",
+  "modulo_blob": "7b2ea6ab23def1615984ef2272bc2a3e5d34b6d8"
+ },
+ "especificacion": {
+  "ome_zarr": "0.6",
+  "zarr": 3,
+  "url": "https://ngff.openmicroscopy.org/specifications/0.6/"
+ },
+ "parametros": {
+  "fragmento": 64,
+  "gzip": 5,
+  "min_lado": 64,
+  "piramide": "submuestreo de paso 2 sin interpolar"
+ },
+ "entorno": {
+  "python": "3.13.17",
+  "numpy": "2.5.4",
+  "sistema": "Windows"
+ },
+ "comprobacion": "omezarr.validate: reglas estructurales de OME-Zarr 0.6 y Zarr v3 que usa el módulo. No es el validador oficial; zarr y ome-zarr-py no están instalados",
+ "aviso": "Evaluación de formato. Los originales no se tocan. Solo investigación; sin uso clínico.",
+ "especimenes": [
+  {
+   "id": "qiu2021-20170313_EN1_E10_E1a_reg_filt",
+   "conjunto": "qiu2021",
+   "forma": [
+    150,
+    161,
+    141
+   ],
+   "tipo_guardado": "float64",
+   "procedencia": {
+    "formato": "NIfTI-1",
+    "tipo_en_archivo": "float64",
+    "scl_slope": 1.0,
+    "scl_inter": 0.0,
+    "afin_cabecera": [
+     [
+      0.05,
+      0.0,
+      0.0,
+      0.05
+     ],
+     [
+      0.0,
+      0.05,
+      0.0,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.05,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "zooms_cabecera": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "unidad_cabecera": "unknown",
+    "etiquetas": {
+     "BODY": {
+      "formato": "NIfTI-1",
+      "tipo_en_archivo": "float32",
+      "scl_slope": 1.0,
+      "scl_inter": 0.0,
+      "afin_cabecera": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ],
+      "zooms_cabecera": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "unidad_cabecera": "unknown",
+      "cabecera_frente_a_imagen": {
+       "coincide": false,
+       "motivo": "espaciado (tamaño de vóxel) distinto en imagen y máscara; origen desplazado 1.73 vóxeles",
+       "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+      },
+      "alineacion": "por índice de vóxel (misma forma), como en el visor"
+     },
+     "BV": {
+      "formato": "NIfTI-1",
+      "tipo_en_archivo": "uint8",
+      "scl_slope": 1.0,
+      "scl_inter": 0.0,
+      "afin_cabecera": [
+       [
+        0.05,
+        0.0,
+        0.0,
+        0.05
+       ],
+       [
+        0.0,
+        0.05,
+        0.0,
+        0.05
+       ],
+       [
+        0.0,
+        0.0,
+        0.05,
+        0.05
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ],
+      "zooms_cabecera": [
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806
+      ],
+      "unidad_cabecera": "unknown",
+      "cabecera_frente_a_imagen": {
+       "coincide": true,
+       "motivo": null,
+       "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+      },
+      "alineacion": "por índice de vóxel (misma forma), como en el visor"
+     }
+    }
+   },
+   "original_bytes": 44268006,
+   "omezarr_bytes": 4612464,
+   "niveles": [
+    {
+     "forma": [
+      150,
+      161,
+      141
+     ],
+     "fragmentos": 27,
+     "fragmentos_escritos": 27,
+     "bytes": 3897528
+    },
+    {
+     "forma": [
+      75,
+      81,
+      71
+     ],
+     "fragmentos": 8,
+     "fragmentos_escritos": 8,
+     "bytes": 600990
+    },
+    {
+     "forma": [
+      38,
+      41,
+      36
+     ],
+     "fragmentos": 1,
+     "fragmentos_escritos": 1,
+     "bytes": 74541
+    }
+   ],
+   "etiquetas": {
+    "BODY": [
+     {
+      "forma": [
+       150,
+       161,
+       141
+      ],
+      "fragmentos": 27,
+      "fragmentos_escritos": 13,
+      "bytes": 16788
+     },
+     {
+      "forma": [
+       75,
+       81,
+       71
+      ],
+      "fragmentos": 8,
+      "fragmentos_escritos": 3,
+      "bytes": 3985
+     },
+     {
+      "forma": [
+       38,
+       41,
+       36
+      ],
+      "fragmentos": 1,
+      "fragmentos_escritos": 1,
+      "bytes": 655
+     }
+    ],
+    "BV": [
+     {
+      "forma": [
+       150,
+       161,
+       141
+      ],
+      "fragmentos": 27,
+      "fragmentos_escritos": 4,
+      "bytes": 4381
+     },
+     {
+      "forma": [
+       75,
+       81,
+       71
+      ],
+      "fragmentos": 8,
+      "fragmentos_escritos": 2,
+      "bytes": 1361
+     },
+     {
+      "forma": [
+       38,
+       41,
+       36
+      ],
+      "fragmentos": 1,
+      "fragmentos_escritos": 1,
+      "bytes": 242
+     }
+    ]
+   },
+   "ida_y_vuelta_exacta": true,
+   "problemas_estructurales": [],
+   "tiempos_s": {
+    "lectura_original": 0.454,
+    "escritura": 1.203,
+    "lectura_nivel0": 0.241,
+    "corte_central_nivel0": 0.072
+   },
+   "corte_central": {
+    "eje": 0,
+    "indice": 75,
+    "fragmentos_leidos": 9,
+    "bytes_leidos": 1803533
+   },
+   "vista_general": {
+    "nivel": 0,
+    "forma": [
+     150,
+     161,
+     141
+    ],
+    "bytes": 3918697,
+    "mosaicos_visor_bytes": 1657927,
+    "mosaicos_visor_forma": [
+     150,
+     161,
+     141
+    ]
+   }
+  },
+  {
+   "id": "qiu2021-20170317_En1_E14_E1a",
+   "conjunto": "qiu2021",
+   "forma": [
+    180,
+    261,
+    281
+   ],
+   "tipo_guardado": "uint8",
+   "procedencia": {
+    "formato": "NIfTI-1",
+    "tipo_en_archivo": "uint8",
+    "scl_slope": 1.0,
+    "scl_inter": 0.0,
+    "afin_cabecera": [
+     [
+      0.05,
+      0.0,
+      0.0,
+      0.05
+     ],
+     [
+      0.0,
+      0.05,
+      0.0,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.05,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "zooms_cabecera": [
+     0.05000000074505806,
+     0.05000000074505806,
+     0.05000000074505806
+    ],
+    "unidad_cabecera": "unknown",
+    "etiquetas": {
+     "BODY": {
+      "formato": "NIfTI-1",
+      "tipo_en_archivo": "float64",
+      "scl_slope": 1.0,
+      "scl_inter": 0.0,
+      "afin_cabecera": [
+       [
+        0.05,
+        0.0,
+        0.0,
+        0.05
+       ],
+       [
+        0.0,
+        0.05,
+        0.0,
+        0.05
+       ],
+       [
+        0.0,
+        0.0,
+        0.05,
+        0.05
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ],
+      "zooms_cabecera": [
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806
+      ],
+      "unidad_cabecera": "unknown",
+      "cabecera_frente_a_imagen": {
+       "coincide": true,
+       "motivo": null,
+       "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+      },
+      "alineacion": "por índice de vóxel (misma forma), como en el visor"
+     },
+     "BV": {
+      "formato": "NIfTI-1",
+      "tipo_en_archivo": "uint8",
+      "scl_slope": 1.0,
+      "scl_inter": 0.0,
+      "afin_cabecera": [
+       [
+        0.05,
+        0.0,
+        0.0,
+        0.05
+       ],
+       [
+        0.0,
+        0.05,
+        0.0,
+        0.05
+       ],
+       [
+        0.0,
+        0.0,
+        0.05,
+        0.05
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ],
+      "zooms_cabecera": [
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806
+      ],
+      "unidad_cabecera": "unknown",
+      "cabecera_frente_a_imagen": {
+       "coincide": true,
+       "motivo": null,
+       "comprobacion": "calibcheck.check_pair_files (como scripts/audit_qiu_masks.py)"
+      },
+      "alineacion": "por índice de vóxel (misma forma), como en el visor"
+     }
+    }
+   },
+   "original_bytes": 132014856,
+   "omezarr_bytes": 12478882,
+   "niveles": [
+    {
+     "forma": [
+      180,
+      261,
+      281
+     ],
+     "fragmentos": 75,
+     "fragmentos_escritos": 75,
+     "bytes": 10715320
+    },
+    {
+     "forma": [
+      90,
+      131,
+      141
+     ],
+     "fragmentos": 18,
+     "fragmentos_escritos": 18,
+     "bytes": 1422994
+    },
+    {
+     "forma": [
+      45,
+      66,
+      71
+     ],
+     "fragmentos": 4,
+     "fragmentos_escritos": 4,
+     "bytes": 187329
+    },
+    {
+     "forma": [
+      23,
+      33,
+      36
+     ],
+     "fragmentos": 1,
+     "fragmentos_escritos": 1,
+     "bytes": 24019
+    }
+   ],
+   "etiquetas": {
+    "BODY": [
+     {
+      "forma": [
+       180,
+       261,
+       281
+      ],
+      "fragmentos": 75,
+      "fragmentos_escritos": 29,
+      "bytes": 80658
+     },
+     {
+      "forma": [
+       90,
+       131,
+       141
+      ],
+      "fragmentos": 18,
+      "fragmentos_escritos": 8,
+      "bytes": 18450
+     },
+     {
+      "forma": [
+       45,
+       66,
+       71
+      ],
+      "fragmentos": 4,
+      "fragmentos_escritos": 1,
+      "bytes": 3445
+     },
+     {
+      "forma": [
+       23,
+       33,
+       36
+      ],
+      "fragmentos": 1,
+      "fragmentos_escritos": 1,
+      "bytes": 675
+     }
+    ],
+    "BV": [
+     {
+      "forma": [
+       180,
+       261,
+       281
+      ],
+      "fragmentos": 75,
+      "fragmentos_escritos": 7,
+      "bytes": 8691
+     },
+     {
+      "forma": [
+       90,
+       131,
+       141
+      ],
+      "fragmentos": 18,
+      "fragmentos_escritos": 2,
+      "bytes": 2048
+     },
+     {
+      "forma": [
+       45,
+       66,
+       71
+      ],
+      "fragmentos": 4,
+      "fragmentos_escritos": 1,
+      "bytes": 564
+     },
+     {
+      "forma": [
+       23,
+       33,
+       36
+      ],
+      "fragmentos": 1,
+      "fragmentos_escritos": 1,
+      "bytes": 146
+     }
+    ]
+   },
+   "ida_y_vuelta_exacta": true,
+   "problemas_estructurales": [],
+   "tiempos_s": {
+    "lectura_original": 1.242,
+    "escritura": 1.493,
+    "lectura_nivel0": 0.149,
+    "corte_central_nivel0": 0.055
+   },
+   "corte_central": {
+    "eje": 0,
+    "indice": 90,
+    "fragmentos_leidos": 25,
+    "bytes_leidos": 3897688
+   },
+   "vista_general": {
+    "nivel": 1,
+    "forma": [
+     90,
+     131,
+     141
+    ],
+    "bytes": 1443492,
+    "mosaicos_visor_bytes": 1390550,
+    "mosaicos_visor_forma": [
+     90,
+     131,
+     141
+    ]
+   }
+  },
+  {
+   "id": "musmorph-IMPC_E155_0040",
+   "conjunto": "musmorph_impc",
+   "forma": [
+    723,
+    567,
+    486
+   ],
+   "tipo_guardado": "float32",
+   "procedencia": {
+    "formato": "MINC2",
+    "tipo_en_archivo": "enteros con normalización por corte (MINC)",
+    "valores": "los que da geovida.minc.load_minc (float32), guardados en el tipo entero exacto si existe",
+    "orientacion": {
+     "world_axes": [
+      "+z",
+      "+y",
+      "+x"
+     ]
+    },
+    "etiquetas": {
+     "segmentacion": {
+      "recuperacion": {
+       "n_labelled_exact": 2796984,
+       "n_mixed": 1140871,
+       "n_mixed_ambiguous": 8737,
+       "n_mixed_orphan": 30,
+       "rule": "nearest",
+       "frac_mixed": 0.28971889518532296,
+       "n_mixed_radius2": 32127
+      },
+      "alineacion": "caja de p3_data.load_labels en el volumen completo"
+     }
+    }
+   },
+   "original_bytes": 71571773,
+   "omezarr_bytes": 128389194,
+   "niveles": [
+    {
+     "forma": [
+      723,
+      567,
+      486
+     ],
+     "fragmentos": 864,
+     "fragmentos_escritos": 229,
+     "bytes": 111168296
+    },
+    {
+     "forma": [
+      362,
+      284,
+      243
+     ],
+     "fragmentos": 120,
+     "fragmentos_escritos": 37,
+     "bytes": 14495350
+    },
+    {
+     "forma": [
+      181,
+      142,
+      122
+     ],
+     "fragmentos": 18,
+     "fragmentos_escritos": 13,
+     "bytes": 1952386
+    },
+    {
+     "forma": [
+      91,
+      71,
+      61
+     ],
+     "fragmentos": 4,
+     "fragmentos_escritos": 3,
+     "bytes": 249493
+    },
+    {
+     "forma": [
+      46,
+      36,
+      31
+     ],
+     "fragmentos": 1,
+     "fragmentos_escritos": 1,
+     "bytes": 32226
+    }
+   ],
+   "etiquetas": {
+    "segmentacion": [
+     {
+      "forma": [
+       723,
+       567,
+       486
+      ],
+      "fragmentos": 864,
+      "fragmentos_escritos": 79,
+      "bytes": 349172
+     },
+     {
+      "forma": [
+       362,
+       284,
+       243
+      ],
+      "fragmentos": 120,
+      "fragmentos_escritos": 22,
+      "bytes": 84871
+     },
+     {
+      "forma": [
+       181,
+       142,
+       122
+      ],
+      "fragmentos": 18,
+      "fragmentos_escritos": 12,
+      "bytes": 22472
+     },
+     {
+      "forma": [
+       91,
+       71,
+       61
+      ],
+      "fragmentos": 4,
+      "fragmentos_escritos": 2,
+      "bytes": 4327
+     },
+     {
+      "forma": [
+       46,
+       36,
+       31
+      ],
+      "fragmentos": 1,
+      "fragmentos_escritos": 1,
+      "bytes": 820
+     }
+    ]
+   },
+   "ida_y_vuelta_exacta": true,
+   "problemas_estructurales": [],
+   "tiempos_s": {
+    "lectura_original": 71.187,
+    "escritura": 13.752,
+    "lectura_nivel0": 2.897,
+    "corte_central_nivel0": 0.182
+   },
+   "corte_central": {
+    "eje": 0,
+    "indice": 361,
+    "fragmentos_leidos": 24,
+    "bytes_leidos": 14751042
+   },
+   "vista_general": {
+    "nivel": 2,
+    "forma": [
+     181,
+     142,
+     122
+    ],
+    "bytes": 1974858,
+    "mosaicos_visor_bytes": 458992,
+    "mosaicos_visor_forma": [
+     181,
+     142,
+     122
+    ]
+   }
+  }
+ ]
+}

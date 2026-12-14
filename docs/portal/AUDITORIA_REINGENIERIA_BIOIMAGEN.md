@@ -62,7 +62,7 @@ Las cifras de todo el paquete están en el registro de algoritmos, `docs/softwar
 | NIfTI | nibabel | IMPLEMENTADO en local; NO DISPONIBLE en el navegador |
 | PNG | Pillow | IMPLEMENTADO |
 | TIFF / OME-TIFF | — | NO DISPONIBLE: ningún conjunto del proyecto lo usa |
-| OME-Zarr | — | NO DISPONIBLE |
+| OME-Zarr 0.6 | `omezarr.py`, sin dependencias | Exportación opcional, evaluada (`EVALUACION_OME_ZARR.md`); sin validador oficial; NO DISPONIBLE en el navegador |
 
 ## 3. Datos en el almacenamiento local (fuera de git)
 

@@ -9,6 +9,18 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Evaluación de OME-Zarr 0.6 (14 dic 2026, GEOVIDA 2.0 bloque II)
+- Nuevo `src/geovida/omezarr.py`: escribe, lee y comprueba OME-Zarr 0.6 (Zarr v3, gzip) sin dependencias nuevas,
+  con pirámide por submuestreo de paso 2 sin interpolar y grupo `labels` con `image-label`.
+- `scripts/evaluar_omezarr.py` convierte tres originales del visor (Qiu E10 y E14, MusMorph 0040) y comprueba que
+  cada nivel vuelve idéntico. Informe en `results/summary/omezarr_evaluacion.json`; almacenes fuera de git.
+- Resultado: conversión exacta en los tres. NIfTI ocupa unas diez veces menos; el MINC crece ×1,8 porque su
+  reescalado por corte obliga a guardar float32. La vista general en OME-Zarr pesa más que los mosaicos del visor 3D.
+  Recomendación en `docs/portal/EVALUACION_OME_ZARR.md`: exportación opcional, sin convertir el catálogo ni cambiar
+  el visor.
+- `omezarr.validate` es una comprobación propia; falta leer los almacenes con `zarr`/`ome-zarr-py` (no instalados).
+- Pruebas: `tests/test_omezarr.py`.
+
 ### Visor volumétrico 3D (14 dic 2026, GEOVIDA 2.0 criterio 4)
 - Nueva página `/volumen/`: el volumen entero de los 21 especímenes del visor, dibujado con WebGL2 en tres modos
   (máxima intensidad, composición, superficie de las etiquetas), con recorte por ejes, giro, zoom, vistas por eje,

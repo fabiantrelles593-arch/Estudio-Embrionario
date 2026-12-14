@@ -118,5 +118,6 @@ ausentes o con la huella por verificar.
 
 ## Qué falta del bloque II
 
-* **OME-Zarr (§2.5).** Sin evaluar.
+* **OME-Zarr (§2.5).** Evaluado el 14 dic con la versión 0.6 (`docs/portal/EVALUACION_OME_ZARR.md`). Conversión
+  exacta en tres especímenes; no se adopta como formato de trabajo. Falta la validación con `zarr`/`ome-zarr-py`.
 * **API `/api/v1/images` (bloque III).** Bloqueada: el autor reconfirmó el 13 dic que el sitio sigue sin servidor.

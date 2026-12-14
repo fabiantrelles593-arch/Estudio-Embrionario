@@ -2,13 +2,13 @@
 
 > Generado por scripts/algoritmos_registro.py a partir del código; no se edita a mano.
 
-- Módulos: 102; funciones y clases públicas: 843.
+- Módulos: 103; funciones y clases públicas: 851.
 - En el navegador (Pyodide): 26 módulos; 51 elementos llamados directamente por el laboratorio web.
 - Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen, sint.deformacion, sint.flujo, sint.rd.
 - Pipelines de investigación (scripts): 70.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
-## Algoritmos de uso general y herramientas (61)
+## Algoritmos de uso general y herramientas (62)
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
@@ -49,6 +49,7 @@
 | `minc` | Lector de volúmenes MINC (.mnc) para el piloto con MusMorph (ADR-005). | no | 3 | minc_format, world_axes, load_minc, minc_slabs, minc_box_reader, minc_header |
 | `morphogen` | Laboratorio 5 de GEOVIDA 2.0: modelos morfológicos sintéticos. | sí | 1 | **ModelError**, flow_initial, curvature_flow, flow_check, gray_scott_initial, gray_scott, deformation |
 | `multiscale` | Laboratorio 6 — validación multiescala sobre especímenes reales (solo investigación y educación). | no | 1 | mask_axis, image_axis, certificate_summary, dataset_drift, limits |
+| `omezarr` | OME-Zarr 0.6 (Zarr v3) sin dependencias: escritura, lectura y comprobación estructural (GEOVIDA 2.0, bloque II). | no | 1 | compact, pyramid, write_array, read_array, write_image, read_level, store_bytes, validate |
 | `ontology` | Ontología del desarrollo por especie (Mandato V6.0 §4.2): sistemas de estadios y convenciones temporales. | no | 2 | StageSystem, OntologyError, StageRecord, gestational_from_postovulatory, compare_stages |
 | `passport` | Pasaporte morfométrico del espécimen (GEOVIDA-TRACE, propuesta A; Mandato V6.0 §6.2). | no | 1 | PassportError, pseudonym, structure_entry, build_passport |
 | `phantoms` | Fantomas geométricos con verdad analítica (volumen, área, Betti, grosores). | sí | 21 | Truth, Phantom, **make_phantom** |
