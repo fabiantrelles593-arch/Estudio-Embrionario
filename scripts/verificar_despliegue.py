@@ -29,7 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ("index.html", "_headers", "robots.txt", "sitemap.xml", "engine/manifest.json", "engine/paridad.json",
             "assets/visor/visor.js", "assets/visor/motor.worker.js", "assets/visor/visor.css",
             "assets/bioimagen/catalogo.json", "assets/estadios/catalogo.json",
-            "assets/inventario/activos.json", "assets/visor/inventario.js")
+            "assets/inventario/activos.json", "assets/visor/inventario.js",
+            "assets/comparacion/comparacion.json", "assets/visor/comparacion.js")
 GLOBAL_HEADERS = {"x-content-type-options": "nosniff", "x-frame-options": "DENY",
                   "referrer-policy": "strict-origin-when-cross-origin"}
 CSP_MUST = ("default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'")

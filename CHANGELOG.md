@@ -9,6 +9,15 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Laboratorio 4: comparación estadística entre estadios (13 dic 2026, GEOVIDA 2.0 bloque IV)
+- Nuevo `src/geovida/stagecomp.py`: los 231 perfiles de Qiu 2021 agrupados en 139 embriones de control, con la
+  mediana por estadio y su IC 95 % por bootstrap, por embrión y por fecha de adquisición (posible camada).
+- Cada exclusión queda con su motivo: genotipo, carpeta `nii_hard`, estadio de la carpeta distinto del nombre,
+  exploraciones repetidas.
+- `scripts/build_comparacion.py` genera `portal/comparacion_qiu.json` con la huella de los perfiles.
+- Página `/comparacion/` y nota `docs/plataforma/LABORATORIO_4_COMPARACION.md`. El mínimo de fechas para el intervalo
+  por conglomerados se subió de 3 a 5 a la vista de un resultado; está declarado en la nota.
+
 ### Laboratorio 5: modelos morfológicos sintéticos (13 dic 2026, GEOVIDA 2.0 bloque IV)
 - Nuevo `src/geovida/morphogen.py` con tres modelos:
   - flujo por curvatura (level set);

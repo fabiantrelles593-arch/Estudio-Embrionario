@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**98 módulos.** Implementado y probado: 61 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**99 módulos.** Implementado y probado: 62 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -93,6 +93,7 @@
 | `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | imagen o máscara + vóxel | deriva y Betti por escala | `test_h33.py`, `test_komp2.py`, `test_mask_scale_profile.py` (+2) | `docs/RESULTADOS_V04.md` | Validado con datos sintéticos |
 | `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | ver docstring | ver docstring | `test_budget.py`, `test_domain.py`, `test_h18.py` (+4) | — | Implementado y probado |
 | `series` | Series temporales con identidad del espécimen: la base de datos del motor 4D (x, y, z, t). | ver docstring | ver docstring | `test_series.py` | — | Implementado y probado |
+| `stagecomp` | Laboratorio 4 de GEOVIDA 2.0: comparación morfológica entre estadios con el embrión como unidad. | ver docstring | ver docstring | `test_stagecomp.py` | — | Implementado y probado |
 | `topology` | Topología digital 3D con adyacencia explícita. | máscara 3D | β0, β1, β2, χ | `test_h21.py`, `test_phantoms.py`, `test_phantoms_v04.py` (+3) | `docs/COMPARACION_REFERENCIA.md` | Contrastado con referencia independiente |
 | `topomargin` | Margen de persistencia topológica (v0.4): ¿cuánto aguanta la topología medida? | máscara | margen topológico | `test_topomargin.py` | `docs/estado_del_arte/COMPARACION_HERRAMIENTAS_MORFOMETRIA_TDA.md` | Contrastado con referencia independiente |
 | `trace_b` | Análisis de TRACE-B: certificado calibrado globalmente frente a calibrado por estructura (Mandato V6.0 §6.3). | ver docstring | ver docstring | `test_metrics.py`, `test_trace_b.py`, `test_trace_b_power.py` | — | Implementado y probado |

@@ -2,13 +2,13 @@
 
 > Generado por scripts/algoritmos_registro.py a partir del código; no se edita a mano.
 
-- Módulos: 98; funciones y clases públicas: 821.
+- Módulos: 99; funciones y clases públicas: 827.
 - En el navegador (Pyodide): 25 módulos; 51 elementos llamados directamente por el laboratorio web.
 - Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen, sint.deformacion, sint.flujo, sint.rd.
-- Pipelines de investigación (scripts): 66.
+- Pipelines de investigación (scripts): 67.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
-## Algoritmos de uso general y herramientas (57)
+## Algoritmos de uso general y herramientas (58)
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
@@ -62,6 +62,7 @@
 | `scaleaxis` | Eje de escala de medición (v0.4): la misma imagen, medida otra vez más gruesa. | sí | 5 | **block_mean**, pyramid_levels, scale_observables, **mask_scale_profile** |
 | `segment` | Segmentadores preregistrados (los tres comparados en la hipótesis H1). | sí | 7 | working_image_and_threshold, clean_report, **segment** |
 | `series` | Series temporales con identidad del espécimen: la base de datos del motor 4D (x, y, z, t). | sí | 1 | **SeriesError**, **Observation**, **TemporalSeries**, observed_structure, validate, **growth_rates** |
+| `stagecomp` | Laboratorio 4 de GEOVIDA 2.0: comparación morfológica entre estadios con el embrión como unidad. | no | 2 | parse_name, embryo_units, summarize, consecutive_ratios, topology_summary, build |
 | `topology` | Topología digital 3D con adyacencia explícita. | sí | 6 | Betti, betti_numbers |
 | `topomargin` | Margen de persistencia topológica (v0.4): ¿cuánto aguanta la topología medida? | sí | 1 | topological_margin, critical_sites, intensity_margin |
 | `traj4d` | Banco de pruebas 4D sintético (pseudo-tiempo). | sí | 1 | smoothed_truth, simulate_cohort, estimator_matrix, **evaluate_cell**, measurement_bias_function |
@@ -141,6 +142,7 @@ En negrita, los elementos que el laboratorio web ejecuta.
 | `scripts/analyze_h8.py` | Análisis de H8 según docs/PREREGISTRO_H8.md (no cambia criterios). |
 | `scripts/analyze_h9.py` | Análisis confirmatorio de H9/H10 según docs/PREREGISTRO_H9_H10.md (no cambia criterios). |
 | `scripts/build_bioimagen.py` | Catálogo de bioimágenes: derivados de visualización reproducibles de los conjuntos publicables (fase 3). |
+| `scripts/build_comparacion.py` | Laboratorio 4 (GEOVIDA 2.0): genera ``portal/comparacion_qiu.json`` desde los perfiles de Qiu 2021. |
 | `scripts/build_demo_runs.py` | Ejecuta el motor sobre las muestras de demostración y deja registros y recursos de dibujo en ``results/demo/``. |
 | `scripts/build_early_models.py` | Modelos 3D conceptuales de la primera semana del desarrollo humano (estadios de Carnegie 1 a 3). |
 | `scripts/build_embryo_models.py` | Mallas ligeras de embriones humanos de referencia para el portal (mandato web V10, §20.3). |

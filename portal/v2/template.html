@@ -467,6 +467,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <a href="#datos">Datos</a>
       <a href="#visor">Visor de bioimágenes</a>
       <a href="#estadios">Comparación entre estadios</a>
+      <a href="#comparacion">Comparación estadística entre estadios</a>
       <a href="#morfogenesis">Modelos sintéticos de morfogénesis</a>
       <a href="#inventario">Inventario de imágenes</a>
       <a href="#metodos">Métodos</a>
@@ -1408,6 +1409,18 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <p class="lede">Siete máscaras manuales de Matula et al. 2021 (CC0), una por estadio y de embriones distintos, llevadas a una rejilla común y medidas por el motor de GEOVIDA en su navegador. Descriptivo: no es un seguimiento longitudinal ni una medida clínica.</p>
     </div>
     <div id="estadios-lab" data-catalogo="" data-base=""><p class="muted">La comparación no se ha cargado: necesita JavaScript y los archivos del sitio publicado. El catálogo completo está en <code>portal/estadios.json</code> del repositorio.</p></div>
+  </div>
+</section>
+
+<section class="view" data-view="comparacion" hidden aria-label="Comparación estadística entre estadios">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#laboratorio">Laboratorio</a><span>/</span><span>Comparación estadística entre estadios</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">Laboratorio 4 · Comparación morfológica</p>
+      <h1>¿Cuánto cambia la forma entre estadios, y con qué incertidumbre?</h1>
+      <p class="lede">139 embriones de ratón de control de Qiu et al. 2021, medidos por el motor sobre las máscaras manuales de los autores. Cada embrión cuenta una vez, solo entran las medidas fiables y cada mediana lleva su intervalo de confianza por bootstrap: por embrión y por fecha de adquisición, que puede ser una camada. Es descriptivo y transversal: cada estadio son embriones distintos.</p>
+    </div>
+    <div id="comparacion-lab" data-datos=""><p class="muted">La comparación no se ha cargado: necesita JavaScript. Las cifras están en <code>portal/comparacion_qiu.json</code> y el cálculo en <code>src/geovida/stagecomp.py</code> del repositorio.</p></div>
   </div>
 </section>
 

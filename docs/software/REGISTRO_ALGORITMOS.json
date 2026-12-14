@@ -9287,6 +9287,83 @@
    ]
   },
   {
+   "modulo": "stagecomp",
+   "archivo": "src/geovida/stagecomp.py",
+   "doc": "Laboratorio 4 de GEOVIDA 2.0: comparación morfológica entre estadios con el embrión como unidad.",
+   "grupo": "general",
+   "en_el_navegador": false,
+   "pruebas": [
+    "test_portal_e2e.py",
+    "test_stagecomp.py"
+   ],
+   "elementos": [
+    {
+     "nombre": "parse_name",
+     "tipo": "función",
+     "argumentos": [
+      "specimen"
+     ],
+     "linea": 50,
+     "doc": "Fecha, estadio del nombre y número de embrión de un nombre de Qiu 2021 (``…/20170320_En1_E11_E1a``).",
+     "web": false
+    },
+    {
+     "nombre": "embryo_units",
+     "tipo": "función",
+     "argumentos": [
+      "profiles",
+      "genotype"
+     ],
+     "linea": 77,
+     "doc": "Agrupa los perfiles en embriones y devuelve ``(unidades, exclusiones)``.",
+     "web": false
+    },
+    {
+     "nombre": "summarize",
+     "tipo": "función",
+     "argumentos": [
+      "units",
+      "seed"
+     ],
+     "linea": 137,
+     "doc": "Por medida y estadio: n de embriones y de fechas, mediana, cuartiles, valores e intervalos de la mediana.",
+     "web": false
+    },
+    {
+     "nombre": "consecutive_ratios",
+     "tipo": "función",
+     "argumentos": [
+      "units",
+      "key",
+      "seed"
+     ],
+     "linea": 160,
+     "doc": "Cociente de medianas entre estadios consecutivos con datos, con IC por bootstrap de embriones y de fechas",
+     "web": false
+    },
+    {
+     "nombre": "topology_summary",
+     "tipo": "función",
+     "argumentos": [
+      "units"
+     ],
+     "linea": 191,
+     "doc": "Por estructura y estadio: embriones medidos, con topología fiable y la distribución de (β0, β1, β2) fiables.",
+     "web": false
+    },
+    {
+     "nombre": "build",
+     "tipo": "función",
+     "argumentos": [
+      "profiles"
+     ],
+     "linea": 208,
+     "doc": "Todo lo que publica la página del laboratorio 4, con sus reglas y sus exclusiones.",
+     "web": false
+    }
+   ]
+  },
+  {
    "modulo": "topology",
    "archivo": "src/geovida/topology.py",
    "doc": "Topología digital 3D con adyacencia explícita.",
@@ -10589,6 +10666,10 @@
    "doc": "Catálogo de bioimágenes: derivados de visualización reproducibles de los conjuntos publicables (fase 3)."
   },
   {
+   "script": "scripts/build_comparacion.py",
+   "doc": "Laboratorio 4 (GEOVIDA 2.0): genera ``portal/comparacion_qiu.json`` desde los perfiles de Qiu 2021."
+  },
+  {
    "script": "scripts/build_demo_runs.py",
    "doc": "Ejecuta el motor sobre las muestras de demostración y deja registros y recursos de dibujo en ``results/demo/``."
   },
@@ -10798,12 +10879,12 @@
   }
  ],
  "resumen": {
-  "modulos": 98,
-  "elementos_publicos": 821,
+  "modulos": 99,
+  "elementos_publicos": 827,
   "modulos_en_el_navegador": 25,
   "elementos_llamados_por_el_laboratorio_web": 51,
   "modulos_sin_pruebas_que_los_importen": [],
-  "pipelines": 66,
+  "pipelines": 67,
   "operaciones_web": [
    "2d.comparar",
    "2d.corte",

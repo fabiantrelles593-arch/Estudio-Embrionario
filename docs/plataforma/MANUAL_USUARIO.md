@@ -21,6 +21,7 @@ selección de embriones, y ninguna de sus cifras es una medida clínica.
 | Ficha de estudio (`/estudio/`) | Cada estudio: pregunta, método, resultado, límite y documentos de origen |
 | Laboratorio científico (`/laboratorio/`) | Ejecuta el motor real en el navegador (§4) |
 | Visor de bioimágenes (`/visor/`) | Cortes de imágenes reales de embriones de ratón con su procedencia (§3) |
+| Comparación estadística entre estadios (`/comparacion/`) | Laboratorio 4: 139 embriones de ratón de control por estadio, con intervalos de confianza (§5a) |
 | Modelos sintéticos de morfogénesis (`/morfogenesis/`) | Laboratorio 5: tres modelos matemáticos con parámetros editables (§5c) |
 | Inventario de imágenes (`/inventario/`) | Cada archivo del proyecto con su estado, su licencia y su motivo (§5b) |
 | Comparación entre estadios (`/estadios/`) | Las máscaras de la cápsula nasal de ratón de E12.5 a E18.5, medidas con el motor (§5) |
@@ -100,6 +101,18 @@ fuente, solo metadatos, no descargado, ausente, formato sin lector y huella por 
 central de cada espécimen del visor y solo se muestran si su huella coincide; pulse una para abrirla en el visor. La
 lista se filtra por estado y por conjunto y se busca por nombre. Que un archivo no sea público no es un fallo: la
 columna «Motivo» dice por qué (licencia, decisión del autor, cegado de una anotación o volumen solo en local).
+
+## 5a. Comparación estadística entre estadios (laboratorio 4)
+
+`/comparacion/` muestra, por estadio de E10 a E14, cuatro medidas de 139 embriones de ratón de control de Qiu 2021:
+volumen y superficie del cuerpo, volumen de los ventrículos y su cociente. Elija la medida con las pestañas.
+
+- Cada punto es un embrión. Si un embrión se exploró varias veces, cuenta una vez.
+- La raya horizontal es la mediana. La línea continua es su intervalo de confianza del 95 % remuestreando embriones;
+  la discontinua, remuestreando fechas de adquisición, que pueden ser camadas. Sin ≥ 5 fechas no se calcula.
+- Debajo hay una tabla con todas las cifras, la topología y la lista de lo que no entra y por qué.
+
+Es una comparación entre embriones distintos, no el crecimiento de uno. No es una tabla de referencia clínica.
 
 ## 5c. Modelos sintéticos de morfogénesis (laboratorio 5)
 

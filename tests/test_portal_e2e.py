@@ -436,6 +436,23 @@ def test_inventory_page_shows_the_totals_the_filters_and_declares_missing_thumbn
     page.close()
 
 
+def test_stage_comparison_lab_shows_embryo_level_medians_with_intervals_and_exclusions(site, browser):
+    """Laboratorio 4 (GEOVIDA 2.0): las cifras de geovida.stagecomp por estadio, con el embrión como unidad, sus
+    intervalos y la lista de exclusiones; cambiar de medida redibuja el gráfico y la tabla."""
+    base, _ = site
+    ctx, page, errors, _ = _open(browser, base + "comparacion/")
+    page.wait_for_selector("#comparacion-lab canvas", timeout=15000)
+    text = page.locator("#comparacion-lab").inner_text()
+    assert "139 embriones de control" in text and "Transversal" in text
+    assert "IC 95 % por embrión" in text and "Perfiles o exploraciones que no entran" in text
+    assert page.locator("#comparacion-lab [role=tab]").count() == 4
+    page.click("[data-medida='cociente']")
+    assert page.locator("[data-medida='cociente']").get_attribute("aria-selected") == "true"
+    assert "Cociente ventrículos/cuerpo: cifras por estadio" in page.locator("#comparacion-lab").inner_text()
+    assert errors == [], errors
+    ctx.close()
+
+
 def test_morphogenesis_lab_runs_a_synthetic_model_with_its_label_and_its_analytic_check(site, browser):
     """Laboratorio 5 (GEOVIDA 2.0): el editor ejecuta la deformación con el motor real y muestra la etiqueta de modelo
     sintético, la tabla de áreas y el registro. La deformación es el modelo más rápido. Sin

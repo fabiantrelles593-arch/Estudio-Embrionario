@@ -111,6 +111,10 @@ def page_for(tpl: str, view: str, label: str, desc: str, all_views: list[str], b
                       f'<div id="bioviewer" data-catalogo="{up}assets/bioimagen/catalogo.json" data-base="{up}assets/bioimagen/">')
         s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/visor.js"></script>\n'
         s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
+    if view == "comparacion":   # laboratorio 4: comparación estadística entre estadios (comparacion.ts)
+        s = s.replace('<div id="comparacion-lab" data-datos="">', f'<div id="comparacion-lab" data-datos="{up}assets/comparacion/comparacion.json">')
+        s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/comparacion.js"></script>\n'
+        s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
     if view == "morfogenesis":   # laboratorio 5: modelos morfológicos sintéticos (morfogenesis.ts, ops sint.*)
         s = s.rstrip("\n") + f'\n<script type="module" src="{up}assets/visor/morfogenesis.js"></script>\n'
         s = re.sub(r"<title>GEOVIDA</title>\n", f'<title>GEOVIDA</title>\n<link rel="stylesheet" href="{up}assets/visor/visor.css">\n', s, count=1)
@@ -191,7 +195,15 @@ def export_viewer(out: Path) -> dict:
                                        encoding="utf-8", newline="\n")
     stages = export_stages(out)
     inventory = export_inventory(out, cat)
+    export_comparison(out)
     return {"derivados": n, "declarados": total, "estadios": stages, "inventario": inventory}
+
+
+def export_comparison(out: Path) -> None:
+    """Laboratorio 4: las cifras versionadas de ``scripts/build_comparacion.py``, tal cual (la página no calcula)."""
+    dest = out / "assets" / "comparacion"
+    dest.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "portal" / "comparacion_qiu.json", dest / "comparacion.json")
 
 
 # Colores fijos de las etiquetas en las miniaturas: los mismos tonos que el visor usa para 1, 2 y 3.
