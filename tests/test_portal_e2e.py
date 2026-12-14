@@ -438,7 +438,8 @@ def test_inventory_page_shows_the_totals_the_filters_and_declares_missing_thumbn
 
 def test_morphogenesis_lab_runs_a_synthetic_model_with_its_label_and_its_analytic_check(site, browser):
     """Laboratorio 5 (GEOVIDA 2.0): el editor ejecuta la deformación con el motor real y muestra la etiqueta de modelo
-    sintético, la tabla de áreas y el registro. La deformación es el modelo más rápido."""
+    sintético, la tabla de áreas y el registro. La deformación es el modelo más rápido. Sin
+    ``GEOVIDA_E2E_PYODIDE=1`` solo comprueba la página y la etiqueta."""
     base, _ = site
     page = browser.new_page()
     errors = []
@@ -448,6 +449,10 @@ def test_morphogenesis_lab_runs_a_synthetic_model_with_its_label_and_its_analyti
     page.wait_for_selector("#mg-ejecutar")
     assert "MODELO MORFOLÓGICO SINTÉTICO — SIMULACIÓN COMPUTACIONAL" in page.locator(".mg-banda").first.inner_text()
     assert page.locator(".mg-pestanas button").count() == 3
+    if not PYODIDE:   # como el resto: el motor solo se descarga en el trabajo con GEOVIDA_E2E_PYODIDE=1
+        assert errors == [], errors
+        page.close()
+        return
     page.click("[data-op='sint.deformacion']")
     page.fill("#mg-sint-deformacion-amplitud", "1")
     page.click("#mg-ejecutar")
