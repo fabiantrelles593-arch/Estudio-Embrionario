@@ -55,7 +55,7 @@
 | V. Conjuntos de datos | Hecho en el inventario; los fetales NC-SA siguen sin publicar por decisión del autor |
 | VI. Espacio de trabajo y carga | **Bloqueado** en lo que necesita servidor. La carga local en el navegador sí existe: el archivo no sale del equipo |
 | VII. Experiencia visual | Hecha |
-| VIII. Asistente | Parcial: GeoVida AI busca en la documentación y cita la fuente, sin modelo de lenguaje. No genera resúmenes ni ayuda a configurar análisis |
+| VIII. Asistente | Hecho sin modelo de lenguaje (14 dic). GeoVida AI busca en la documentación y cita la fuente, y se abstiene cuando ningún pasaje cubre la pregunta. El planificador (`/planificador/`, `geovida.planner`) ayuda a configurar un análisis con 56 combinaciones de preguntas cerradas y dice qué falta cuando el portal no lo hace. Los resúmenes técnicos por motor y por grupo copian campos de `portal/estudios.json`, con su fuente (`tests/test_planner.py`). Lo que no hace: redactar texto libre ni responder preguntas abiertas más allá de devolver pasajes |
 | IX. Trazabilidad e informes | Hecho: registros completos e informe de 13 apartados, también para abstenciones, rechazos y errores. El commit no se registra en la ejecución; se recupera de la huella de blob de cada módulo |
 | X. Calidad y seguridad | Hecho en lo que no necesita servidor (CSP por página, sin secretos en el código, validación de archivos). Lo de backend está bloqueado |
 

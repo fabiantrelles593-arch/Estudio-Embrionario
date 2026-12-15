@@ -33,7 +33,8 @@ REQUIRED = ("index.html", "_headers", "robots.txt", "sitemap.xml", "engine/manif
             "assets/comparacion/comparacion.json", "assets/visor/comparacion.js",
             "assets/bioimagen/fiabilidad.json", "assets/visor/fiabilidad.js",
             "assets/multiescala/multiescala.json", "assets/visor/multiescala.js",
-            "assets/volumen3d/volumen3d.json", "assets/visor/volumen.js")
+            "assets/volumen3d/volumen3d.json", "assets/visor/volumen.js",
+            "assets/planificador/planificador.json", "assets/visor/planificador.js")
 GLOBAL_HEADERS = {"x-content-type-options": "nosniff", "x-frame-options": "DENY",
                   "referrer-policy": "strict-origin-when-cross-origin"}
 CSP_MUST = ("default-src 'self'", "object-src 'none'", "frame-ancestors 'none'", "base-uri 'self'")

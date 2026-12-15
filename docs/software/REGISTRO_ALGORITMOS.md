@@ -2,13 +2,13 @@
 
 > Generado por scripts/algoritmos_registro.py a partir del código; no se edita a mano.
 
-- Módulos: 103; funciones y clases públicas: 851.
+- Módulos: 104; funciones y clases públicas: 855.
 - En el navegador (Pyodide): 26 módulos; 51 elementos llamados directamente por el laboratorio web.
 - Operaciones del laboratorio web: 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen, sint.deformacion, sint.flujo, sint.rd.
-- Pipelines de investigación (scripts): 70.
+- Pipelines de investigación (scripts): 71.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
-## Algoritmos de uso general y herramientas (62)
+## Algoritmos de uso general y herramientas (63)
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
@@ -53,6 +53,7 @@
 | `ontology` | Ontología del desarrollo por especie (Mandato V6.0 §4.2): sistemas de estadios y convenciones temporales. | no | 2 | StageSystem, OntologyError, StageRecord, gestational_from_postovulatory, compare_stages |
 | `passport` | Pasaporte morfométrico del espécimen (GEOVIDA-TRACE, propuesta A; Mandato V6.0 §6.2). | no | 1 | PassportError, pseudonym, structure_entry, build_passport |
 | `phantoms` | Fantomas geométricos con verdad analítica (volumen, área, Betti, grosores). | sí | 21 | Truth, Phantom, **make_phantom** |
+| `planner` | Planificador de análisis y resúmenes técnicos del asistente (GEOVIDA 2.0, bloque VIII). | no | 1 | plan, all_plans, technical_summary, build_payload |
 | `print_measure` | FI-1 (docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md): medir sobre la foto de una impresión de ecografía. | no | 3 | homography, warp_points, rectify, photo_aspect_estimate, scale_mm_per_unit, scale_cv, edge_bend_deg, distance_mm, measure_photo, gate_photo, gate_ethics, relative_errors, verdict_fi1a, verdict_fi1b, analyze |
 | `printchain` | Cadena pantalla → impresión → foto → JPEG (H15). Solo simulación. | no | 1 | tone_b, sample_chain, sample_chain_b, apply_chain |
 | `profile` | Perfil morfo-topológico del espécimen (GEOVIDA-TRACE, propuesta D; Mandato V6.0 §6.5). | sí | 3 | structure_features, **build_profile**, comparable |
@@ -124,7 +125,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 10 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_3d_profile**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_synth_flow**, **op_synth_rd**, **op_synth_deform**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 11 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_3d_profile**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_synth_flow**, **op_synth_rd**, **op_synth_deform**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 
@@ -154,6 +155,7 @@ En negrita, los elementos que el laboratorio web ejecuta.
 | `scripts/build_fiabilidad.py` | Laboratorio 7: ficha de fiabilidad técnica de cada espécimen del visor (``portal/fiabilidad.json``). |
 | `scripts/build_multiescala.py` | Laboratorio 6: validación multiescala de los especímenes del visor (``portal/multiescala.json``). |
 | `scripts/build_musmorph_profiles.py` | Perfiles multiórgano (GEOVIDA-TRACE D) de los especímenes E15.5 de MusMorph ya descargados. |
+| `scripts/build_planificador.py` | Asistente, bloque VIII: escribe ``portal/planificador.json`` con ``geovida.planner``. |
 | `scripts/build_prototype.py` | Ensambla el prototipo del navegador (prototype/src/*) en dos archivos. |
 | `scripts/build_qiu_profiles.py` | Perfiles morfo-topológicos (GEOVIDA-TRACE D) de los embriones de Qiu 2021, a partir de los controles ya hechos. |
 | `scripts/build_volumen3d.py` | Volúmenes completos para el visor volumétrico 3D (GEOVIDA 2.0, criterio 4). |

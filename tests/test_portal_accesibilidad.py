@@ -38,7 +38,7 @@ def site(tmp_path_factory):
 
 def test_every_page_is_a_standard_html_document_in_spanish(site):
     pages = sorted(site.rglob("index.html"))
-    assert len(pages) == 31   # + /inventario/ (bloque II), /morfogenesis/ (lab. 5), /comparacion/ (lab. 4), /multiescala/ (lab. 6) y /volumen/ (criterio 4)
+    assert len(pages) == 32   # + /inventario/ (bloque II), /morfogenesis/ (lab. 5), /comparacion/ (lab. 4), /multiescala/ (lab. 6), /volumen/ (criterio 4) y /planificador/ (bloque VIII)
     for p in pages:
         assert p.read_text(encoding="utf-8").startswith('<!doctype html>\n<html lang="es">\n'), p
 

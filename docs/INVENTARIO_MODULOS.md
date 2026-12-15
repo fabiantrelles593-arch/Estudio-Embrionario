@@ -2,7 +2,7 @@
 
 > Generado por `scripts/inventory.py`. Regla de estado en su docstring: sin pruebas → Implementado; con pruebas → Implementado y probado; niveles superiores solo con documento citado. **Una prueba de software no es validación biológica ni clínica.**
 
-**103 módulos.** Implementado y probado: 66 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
+**104 módulos.** Implementado y probado: 67 · Contrastado con referencia independiente: 5 · Validado con datos sintéticos: 12 · Evaluado con datos biológicos: 10 · Evaluado con datos humanos públicos: 5 · Exploratorio: 3 · Bloqueado por falta de datos o evidencia: 2
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
@@ -84,6 +84,7 @@
 | `p3_data` | Datos del piloto P3: qué archivos hacen falta y comprobaciones previas (``docs/PREREGISTRO_P3.md`` §3). | ver docstring | ver docstring | `test_p3_data.py` | — | Implementado y probado |
 | `passport` | Pasaporte morfométrico del espécimen (GEOVIDA-TRACE, propuesta A; Mandato V6.0 §6.2). | ver docstring | ver docstring | `test_passport.py` | — | Implementado y probado |
 | `phantoms` | Fantomas geométricos con verdad analítica (volumen, área, Betti, grosores). | parámetros | fantoma con verdad analítica | `test_budget.py`, `test_certificate.py`, `test_certsweep.py` (+18) | `docs/RESULTADOS.md` | Validado con datos sintéticos |
+| `planner` | Planificador de análisis y resúmenes técnicos del asistente (GEOVIDA 2.0, bloque VIII). | ver docstring | ver docstring | `test_planner.py` | — | Implementado y probado |
 | `print_measure` | FI-1 (docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md): medir sobre la foto de una impresión de ecografía. | ver docstring | ver docstring | `test_fi1_script.py`, `test_fi1s.py`, `test_print_measure.py` | — | Implementado y probado |
 | `printchain` | Cadena pantalla → impresión → foto → JPEG (H15). Solo simulación. | ver docstring | ver docstring | `test_printchain.py` | — | Implementado y probado |
 | `profile` | Perfil morfo-topológico del espécimen (GEOVIDA-TRACE, propuesta D; Mandato V6.0 §6.5). | controles de máscara y de escala por estructura | perfil con fiabilidad por medida | `test_multiscale.py`, `test_perfil_3d.py`, `test_profile.py` | `docs/trace/RESULTADOS_PERFILES_QIU.md` | Exploratorio |
@@ -108,4 +109,4 @@
 | `twod` | Módulo 2D (v0.2): fantomas planos con verdad exacta, imagen tipo ecografía | imagen 2D + píxel | máscara, área, perímetro, HC, Betti | `test_certsweep.py`, `test_h7.py`, `test_real2d.py` (+2) | `docs/RESULTADOS_V02.md` | Validado con datos sintéticos |
 | `variables` | Diccionario de variables del motor (fase 2 de la hoja de ruta, auditoría v4 §9): definición, unidades, supuestos, | ver docstring | ver docstring | `test_variables.py` | — | Implementado y probado |
 | `vent_signals` | Señales de fiabilidad candidatas para la medida de volumen de los ventrículos | filas de H25 (ventrículos) | 8 señales, AURC con IC por embrión, suelo de discretización | `test_vent_signals.py` | `docs/trace/RESULTADOS_SENALES_VENTRICULOS.md` | Evaluado con datos biológicos |
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | ver docstring | ver docstring | `test_api_v1.py`, `test_estadios.py`, `test_laboratorio_segmentacion.py` (+7) | — | Implementado y probado |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | ver docstring | ver docstring | `test_api_v1.py`, `test_estadios.py`, `test_laboratorio_segmentacion.py` (+8) | — | Implementado y probado |

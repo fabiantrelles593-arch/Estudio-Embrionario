@@ -34,6 +34,7 @@ selección de embriones, y ninguna de sus cifras es una medida clínica.
 | Reproducibilidad, registro de algoritmos | Cómo repetir cada resultado y qué función del código lo produce |
 | Publicaciones, ciencia e impacto, fronteras, hoja de ruta | Documentación, contexto y planes |
 | GeoVida AI (`/geovida-ai/`) | Buscador de la documentación que devuelve pasajes con su fuente. No usa un modelo de lenguaje |
+| Planificador de análisis (`/planificador/`) | Tres preguntas (qué medir, con qué datos, si conoce la escala) y le dice qué página y operación usar, qué comprobar y qué límites tiene, o qué falta si el portal no lo hace. Debajo, resúmenes técnicos de los estudios por motor y por grupo, con su fuente |
 | Legal, privacidad y gobernanza (`/legal/`) | Los borradores de los textos legales, marcados como tales: ninguno está en vigor |
 | Acerca y equipo (`/acerca/`) | Autoría del proyecto |
 

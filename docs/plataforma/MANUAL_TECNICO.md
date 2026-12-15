@@ -104,6 +104,20 @@ exige que todas la tengan, y otra que cada referencia esté en `report.REF` (sol
 registro no guarda el commit: guarda la huella de blob de git de cada módulo, y `git log --all --find-object=<huella>`
 da los commits que contienen ese archivo.
 
+## 3c. Planificador de análisis y resúmenes técnicos (bloque VIII)
+
+`geovida.planner` cubre dos funciones del asistente sin modelo de lenguaje. `plan(objetivo, datos, escala)` responde a
+tres preguntas cerradas (8 objetivos, 5 tipos de datos y, solo para datos propios, si se conoce la escala): 56
+combinaciones, cada una «disponible» (página, operación de `weblab.OPS`, módulos, entrada, salida, qué comprobar,
+límites y fuentes) o «no disponible» (el componente que falta y lo que sí se puede hacer). Nunca propone escribir una
+escala supuesta, seguir longitudinalmente un embrión del catálogo ni comparar grupos sintéticos como si fueran un
+experimento. `technical_summary(registro, campo, valor)` resume los estudios de `portal/estudios.json` por motor o por
+grupo copiando sus campos, con el documento fuente de cada uno, y cuenta cada grupo de evidencia aparte.
+
+`scripts/build_planificador.py` escribe `portal/planificador.json`; la página `/planificador/` (`planificador.ts`) solo
+busca la combinación elegida. `tests/test_planner.py` exige que el archivo versionado coincida con el código, que cada
+operación, página, módulo y documento citado exista, y que ningún plan sin escala conocida sea «disponible».
+
 ## 4. Seguridad
 
 - **CSP por página.** `script-src` admite `'self'`, las huellas de los scripts en línea de esa página,
@@ -161,3 +175,5 @@ Después de cambiar código de `src/` o de `scripts/`, hay que regenerar los tre
   resolución nativa: los detalles finos se ven en los cortes.
 - OME-Zarr es solo una exportación local. Un MINC reescalado por corte ocupa más en OME-Zarr que el original, porque
   la conversión exacta exige float32. ome-zarr-py 0.21 (el lector de napari) no entiende los ejes de 0.6.
+- El asistente no genera texto: busca pasajes, aplica reglas fijas a preguntas cerradas y copia campos del registro
+  de estudios. Una pregunta libre solo obtiene pasajes de la documentación.

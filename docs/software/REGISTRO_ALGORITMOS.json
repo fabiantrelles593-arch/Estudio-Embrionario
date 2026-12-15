@@ -8594,6 +8594,60 @@
    ]
   },
   {
+   "modulo": "planner",
+   "archivo": "src/geovida/planner.py",
+   "doc": "Planificador de análisis y resúmenes técnicos del asistente (GEOVIDA 2.0, bloque VIII).",
+   "grupo": "general",
+   "en_el_navegador": false,
+   "pruebas": [
+    "test_planner.py"
+   ],
+   "elementos": [
+    {
+     "nombre": "plan",
+     "tipo": "función",
+     "argumentos": [
+      "objetivo",
+      "datos",
+      "escala"
+     ],
+     "linea": 346,
+     "doc": "Plan para una combinación. ``escala`` solo cuenta con datos propios; si falta, se toma la única posible.",
+     "web": false
+    },
+    {
+     "nombre": "all_plans",
+     "tipo": "función",
+     "argumentos": [],
+     "linea": 362,
+     "doc": "Todas las combinaciones válidas, en orden fijo.",
+     "web": false
+    },
+    {
+     "nombre": "technical_summary",
+     "tipo": "función",
+     "argumentos": [
+      "registry",
+      "field",
+      "value"
+     ],
+     "linea": 373,
+     "doc": "Resumen extractivo de los estudios con ``registry['estudios'][i][field] == value``.",
+     "web": false
+    },
+    {
+     "nombre": "build_payload",
+     "tipo": "función",
+     "argumentos": [
+      "registry"
+     ],
+     "linea": 406,
+     "doc": "Lo que lee la página ``/planificador/``: opciones, planes y resúmenes. Determinista (sin fechas).",
+     "web": false
+    }
+   ]
+  },
+  {
    "modulo": "print_measure",
    "archivo": "src/geovida/print_measure.py",
    "doc": "FI-1 (docs/prenatal/PREREGISTRO_FOTO_IMPRESION.md): medir sobre la foto de una impresión de ecografía.",
@@ -10672,6 +10726,7 @@
     "test_laboratorio_segmentacion.py",
     "test_morphogen.py",
     "test_perfil_3d.py",
+    "test_planner.py",
     "test_portal_e2e.py",
     "test_report.py",
     "test_validacion_fase7.py",
@@ -11021,6 +11076,10 @@
    "doc": "Perfiles multiórgano (GEOVIDA-TRACE D) de los especímenes E15.5 de MusMorph ya descargados."
   },
   {
+   "script": "scripts/build_planificador.py",
+   "doc": "Asistente, bloque VIII: escribe ``portal/planificador.json`` con ``geovida.planner``."
+  },
+  {
    "script": "scripts/build_prototype.py",
    "doc": "Ensambla el prototipo del navegador (prototype/src/*) en dos archivos."
   },
@@ -11214,12 +11273,12 @@
   }
  ],
  "resumen": {
-  "modulos": 103,
-  "elementos_publicos": 851,
+  "modulos": 104,
+  "elementos_publicos": 855,
   "modulos_en_el_navegador": 26,
   "elementos_llamados_por_el_laboratorio_web": 51,
   "modulos_sin_pruebas_que_los_importen": [],
-  "pipelines": 70,
+  "pipelines": 71,
   "operaciones_web": [
    "2d.comparar",
    "2d.corte",

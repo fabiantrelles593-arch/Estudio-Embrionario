@@ -174,3 +174,16 @@
   font-size: var(--s-1); max-height: 14rem; overflow-y: auto; }
 .vo-etq-l label { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; overflow-wrap: anywhere; }
 .vo-sw { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; flex: none; }
+/* Asistente, bloque VIII: planificador de análisis (planificador.ts) */
+#planificador-lab { display: grid; gap: 1rem; margin-top: 1.2rem; min-width: 0; }
+.pl-plan, .pl-res { display: grid; gap: .5rem; min-width: 0; overflow-wrap: anywhere; }
+.pl-plan h3 { margin: .4rem 0 0; font-size: var(--s-0, 1rem); }
+.pl-estado { margin: 0; font-weight: 600; }
+.pl-bloqueo { border-left: 3px solid var(--warn); padding: .2rem .8rem; }
+.pl-bloqueo p { margin: 0; }
+.pl-pasos { margin: 0; padding-left: 1.3rem; display: grid; gap: .7rem; }
+.pl-pasos p { margin: 0 0 .2rem; }
+.pl-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15rem .8rem; margin: 0; font-size: var(--s-1); }
+.pl-dl dt { color: var(--mineral); }
+.pl-dl dd { margin: 0; }
+.pl-res .fb-lista li { line-height: 1.45; }

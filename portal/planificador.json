@@ -1,0 +1,2984 @@
+{
+ "generado_por": "scripts/build_planificador.py (geovida.planner)",
+ "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto.",
+ "opciones": {
+  "objetivos": {
+   "forma": "Medir tamaño y forma (área, volumen, superficie, descriptores)",
+   "topologia": "Contar componentes, túneles y cavidades (números de Betti)",
+   "segmentacion": "Comparar una segmentación automática con una de referencia",
+   "grupos": "Comparar estadios o grupos de especímenes",
+   "escala": "Saber cuánto cambia una medida con la resolución",
+   "fiabilidad": "Saber si una medida es fiable (certificado y abstención)",
+   "crecimiento": "Estudiar el cambio en el tiempo",
+   "sintetico": "Explorar un modelo morfológico sintético"
+  },
+  "datos": {
+   "catalogo": "Especímenes del visor (imágenes publicadas de embriones de ratón)",
+   "propios_2d": "Mi máscara 2D (PNG o JPEG)",
+   "propios_3d": "Mi volumen 3D (.npy, .nrrd o .mha)",
+   "serie": "Mi tabla de valores en el tiempo (CSV)",
+   "ninguno": "Sin datos: fantoma o modelo sintético"
+  },
+  "escalas": {
+   "conocida": "Conozco el tamaño del píxel o vóxel en mm (por la cabecera o por la fuente)",
+   "desconocida": "No conozco la escala física",
+   "cabecera": "La escala viene de la cabecera del original (se comprueba)",
+   "no_aplica": "La pregunta no depende de la escala de una imagen"
+  },
+  "escalas_por_datos": {
+   "catalogo": [
+    "cabecera"
+   ],
+   "propios_2d": [
+    "conocida",
+    "desconocida"
+   ],
+   "propios_3d": [
+    "conocida",
+    "desconocida"
+   ],
+   "serie": [
+    "no_aplica"
+   ],
+   "ninguno": [
+    "no_aplica"
+   ]
+  }
+ },
+ "paginas": {
+  "visor": "Visor de bioimágenes (laboratorios 1, 2, 3 y 7)",
+  "volumen": "Visor volumétrico 3D",
+  "laboratorio": "Laboratorio web del motor",
+  "comparacion": "Laboratorio 4 · Comparación estadística entre estadios",
+  "estadios": "Comparación entre estadios (cápsula nasal)",
+  "multiescala": "Laboratorio 6 · Validación multiescala",
+  "morfogenesis": "Laboratorio 5 · Modelos sintéticos de morfogénesis",
+  "topologia": "Laboratorio de topología (rejilla editable)",
+  "semaforo": "Motor X · Certificado de fiabilidad"
+ },
+ "planes": [
+  {
+   "clave": "forma|catalogo|cabecera",
+   "objetivo": "forma",
+   "datos": "catalogo",
+   "escala": "cabecera",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "visor",
+     "pagina_nombre": "Visor de bioimágenes (laboratorios 1, 2, 3 y 7)",
+     "operacion": "3d.perfil",
+     "modulos": [
+      "maskqc",
+      "scaleaxis",
+      "profile"
+     ],
+     "entrada": "Un espécimen del catálogo; el volumen de etiquetas se comprueba contra su SHA-256",
+     "salida": "Volumen y superficie por estructura, en mm³ y mm², y qué medida es fiable con la regla τ = 10 %"
+    },
+    {
+     "pagina": "visor",
+     "pagina_nombre": "Visor de bioimágenes (laboratorios 1, 2, 3 y 7)",
+     "operacion": "2d.corte",
+     "modulos": [
+      "twod",
+      "demo_runs"
+     ],
+     "entrada": "Una etiqueta en un corte del espécimen",
+     "salida": "Área, perímetro (Crofton), circularidad, solidez, ejes y momentos de Hu del corte"
+    }
+   ],
+   "comprobaciones": [
+    "Mire el origen de cada etiqueta: «manual» es la segmentación publicada con el conjunto; «propagada» viene de un atlas por registro y no es una anotación experta de ese espécimen.",
+    "Las máscaras cuya cabecera no coincide con la imagen se ven pero no se miden (ERRATA E34): el visor lo indica en la ficha."
+   ],
+   "limites": [
+    "Los especímenes del catálogo son embriones de ratón (Qiu 2021, MusMorph, Matula 2021, LAMA), no humanos.",
+    "Un corte 2D no representa el volumen: su área depende de dónde se corte."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "docs/plataforma/MANUAL_TECNICO.md",
+    "docs/ERRATA.md",
+    "src/geovida/profile.py",
+    "src/geovida/twod.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "forma|propios_2d|conocida",
+   "objetivo": "forma",
+   "datos": "propios_2d",
+   "escala": "conocida",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "2d.mascara",
+     "modulos": [
+      "demo_runs",
+      "twod"
+     ],
+     "entrada": "Su máscara PNG o JPEG y la escala en mm por píxel; el archivo no sale del navegador",
+     "salida": "Área, perímetro, circularidad, solidez, excentricidad, ejes, β₀ y β₁ del componente mayor"
+    }
+   ],
+   "comprobaciones": [
+    "Compruebe en la vista que el umbral separa bien el objeto; marque «invertir» si el objeto es oscuro."
+   ],
+   "limites": [
+    "Mide solo el componente mayor.",
+    "La escala la declara usted: el resultado es tan bueno como ella."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/weblab.py",
+    "src/geovida/demo_runs.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "forma|propios_2d|desconocida",
+   "objetivo": "forma",
+   "datos": "propios_2d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Falta la escala física (mm por píxel). El motor no inventa la escala: sin el tamaño del píxel o del vóxel en mm la operación se niega. Búsquela en la cabecera del archivo o en la publicación de la que procede.",
+   "alternativa": "Si solo necesita contar componentes y agujeros, vea el objetivo de topología.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "forma|propios_3d|conocida",
+   "objetivo": "forma",
+   "datos": "propios_3d",
+   "escala": "conocida",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "3d.mascara",
+     "modulos": [
+      "formats",
+      "measure",
+      "topology"
+     ],
+     "entrada": "Su volumen .npy (con el vóxel declarado) o .nrrd / .mha (unidades de la cabecera o confirmadas por usted); máximo 64 MiB",
+     "salida": "Volumen, superficie (marching cubes), números de Betti con las adyacencias 26/6 y 6/26"
+    }
+   ],
+   "comprobaciones": [
+    "Elija la etiqueta si el volumen tiene varias; vacío mide todo lo mayor que 0."
+   ],
+   "limites": [
+    "Si la cabecera no declara unidades, la operación pide que usted confirme que están en mm."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/weblab.py",
+    "src/geovida/measure.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "forma|propios_3d|desconocida",
+   "objetivo": "forma",
+   "datos": "propios_3d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Falta la escala física (mm por vóxel). El motor no inventa la escala: sin el tamaño del píxel o del vóxel en mm la operación se niega. Búsquela en la cabecera del archivo o en la publicación de la que procede.",
+   "alternativa": "Si solo necesita contar componentes, túneles y cavidades, vea el objetivo de topología.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "forma|serie|no_aplica",
+   "objetivo": "forma",
+   "datos": "serie",
+   "escala": "no_aplica",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Una tabla de valores no contiene la forma: no hay máscara que medir.",
+   "alternativa": "Para el cambio de un valor en el tiempo, vea el objetivo de crecimiento.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "forma|ninguno|no_aplica",
+   "objetivo": "forma",
+   "datos": "ninguno",
+   "escala": "no_aplica",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "2d.fantoma",
+     "modulos": [
+      "phantoms",
+      "imaging",
+      "segment",
+      "twod"
+     ],
+     "entrada": "Forma, perfil de adquisición y segmentador",
+     "salida": "Medidas del segmentador frente a la verdad analítica"
+    },
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "3d.fantoma",
+     "modulos": [
+      "phantoms",
+      "imaging",
+      "segment",
+      "measure"
+     ],
+     "entrada": "Forma 3D (esfera, esfera hueca, toro, dos esferas) y vóxel",
+     "salida": "Volumen, superficie y Betti con su error"
+    }
+   ],
+   "comprobaciones": [
+    "El registro guarda la verdad del fantoma junto a la medida: compare las dos."
+   ],
+   "limites": [
+    "Material computacional sintético con verdad analítica: no es una imagen experimental ni evidencia embrionaria."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/phantoms.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "topologia|catalogo|cabecera",
+   "objetivo": "topologia",
+   "datos": "catalogo",
+   "escala": "cabecera",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "visor",
+     "pagina_nombre": "Visor de bioimágenes (laboratorios 1, 2, 3 y 7)",
+     "operacion": "3d.perfil",
+     "modulos": [
+      "maskqc",
+      "topology"
+     ],
+     "entrada": "Un espécimen del catálogo, comprobado contra su SHA-256",
+     "salida": "β₀, β₁ y β₂ por estructura con las dos adyacencias y si coinciden"
+    }
+   ],
+   "comprobaciones": [
+    "Mire el origen de cada etiqueta: «manual» es la segmentación publicada con el conjunto; «propagada» viene de un atlas por registro y no es una anotación experta de ese espécimen.",
+    "Las máscaras cuya cabecera no coincide con la imagen se ven pero no se miden (ERRATA E34): el visor lo indica en la ficha.",
+    "Si las dos adyacencias dan Betti distintos, la topología no es una evidencia."
+   ],
+   "limites": [
+    "Los especímenes del catálogo son embriones de ratón (Qiu 2021, MusMorph, Matula 2021, LAMA), no humanos.",
+    "La topología de una máscara propagada describe el atlas registrado, no al espécimen."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "docs/plataforma/MANUAL_TECNICO.md",
+    "src/geovida/maskqc.py",
+    "src/geovida/topology.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "topologia|propios_2d|conocida",
+   "objetivo": "topologia",
+   "datos": "propios_2d",
+   "escala": "conocida",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "2d.mascara",
+     "modulos": [
+      "topology",
+      "twod"
+     ],
+     "entrada": "Su máscara y su escala",
+     "salida": "β₀ y β₁ junto a las medidas de forma"
+    }
+   ],
+   "comprobaciones": [
+    "Una máscara con ruido de un píxel cambia β₀: revise la vista antes de leer la cifra."
+   ],
+   "limites": [
+    "Betti depende de la conectividad elegida; el registro dice cuál se usó."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/topology.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "topologia|propios_2d|desconocida",
+   "objetivo": "topologia",
+   "datos": "propios_2d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "La operación 2d.mascara del portal pide la escala porque mide también en mm. El motor no inventa la escala: sin el tamaño del píxel o del vóxel en mm la operación se niega. Búsquela en la cabecera del archivo o en la publicación de la que procede.",
+   "alternativa": "Los números de Betti no dependen de la escala: en Python, geovida.topology.betti_numbers(mask) los calcula sin ella, fuera del portal. No escriba una escala supuesta en el portal para obtenerlos: las demás cifras del registro serían inventadas.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/topology.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "topologia|propios_3d|conocida",
+   "objetivo": "topologia",
+   "datos": "propios_3d",
+   "escala": "conocida",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "3d.mascara",
+     "modulos": [
+      "topology",
+      "measure"
+     ],
+     "entrada": "Su máscara y su escala",
+     "salida": "β₀, β₁ y β₂ junto a las medidas de forma"
+    }
+   ],
+   "comprobaciones": [
+    "Una máscara con ruido de un píxel cambia β₀: revise la vista antes de leer la cifra."
+   ],
+   "limites": [
+    "Betti depende de la conectividad elegida; el registro dice cuál se usó."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/topology.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "topologia|propios_3d|desconocida",
+   "objetivo": "topologia",
+   "datos": "propios_3d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "La operación 3d.mascara del portal pide la escala porque mide también en mm. El motor no inventa la escala: sin el tamaño del píxel o del vóxel en mm la operación se niega. Búsquela en la cabecera del archivo o en la publicación de la que procede.",
+   "alternativa": "Los números de Betti no dependen de la escala: en Python, geovida.topology.betti_numbers(mask) los calcula sin ella, fuera del portal. No escriba una escala supuesta en el portal para obtenerlos: las demás cifras del registro serían inventadas.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/topology.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "topologia|serie|no_aplica",
+   "objetivo": "topologia",
+   "datos": "serie",
+   "escala": "no_aplica",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Una tabla de valores no tiene topología.",
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "topologia|ninguno|no_aplica",
+   "objetivo": "topologia",
+   "datos": "ninguno",
+   "escala": "no_aplica",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "topologia",
+     "pagina_nombre": "Laboratorio de topología (rejilla editable)",
+     "operacion": null,
+     "modulos": [],
+     "entrada": "Una rejilla que usted dibuja",
+     "salida": "β₀, β₁ y χ con conectividad 8 y 4"
+    },
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "3d.fantoma",
+     "modulos": [
+      "phantoms",
+      "measure",
+      "topology"
+     ],
+     "entrada": "Un toro o una esfera hueca",
+     "salida": "Betti medido frente al verdadero tras simular la adquisición"
+    }
+   ],
+   "comprobaciones": [],
+   "limites": [
+    "Material computacional sintético con verdad analítica: no es una imagen experimental ni evidencia embrionaria."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/topology.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "segmentacion|catalogo|cabecera",
+   "objetivo": "segmentacion",
+   "datos": "catalogo",
+   "escala": "cabecera",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "visor",
+     "pagina_nombre": "Visor de bioimágenes (laboratorios 1, 2, 3 y 7)",
+     "operacion": "2d.comparar",
+     "modulos": [
+      "agreement",
+      "segment",
+      "twod"
+     ],
+     "entrada": "Un corte con segmentación manual publicada",
+     "salida": "Dice, IoU, HD95 y ASSD del umbral automático del motor frente a la segmentación manual"
+    }
+   ],
+   "comprobaciones": [
+    "Mire el origen de cada etiqueta: «manual» es la segmentación publicada con el conjunto; «propagada» viene de un atlas por registro y no es una anotación experta de ese espécimen. Solo una etiqueta manual sirve de referencia."
+   ],
+   "limites": [
+    "Los especímenes del catálogo son embriones de ratón (Qiu 2021, MusMorph, Matula 2021, LAMA), no humanos.",
+    "Es un corte, no el volumen; y la referencia es la de un único anotador publicado.",
+    "El segmentador trabaja sobre el derivado de 8 bits con ventana del visor, no sobre las intensidades originales."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/agreement.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "segmentacion|propios_2d|conocida",
+   "objetivo": "segmentacion",
+   "datos": "propios_2d",
+   "escala": "conocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Ninguna operación del portal recibe dos máscaras subidas para compararlas.",
+   "alternativa": "La función existe en el motor de Python: geovida.agreement.compare_masks(a, b) da Dice, IoU, HD95 y ASSD de una máscara frente a otra, fuera del portal.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/agreement.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "segmentacion|propios_2d|desconocida",
+   "objetivo": "segmentacion",
+   "datos": "propios_2d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Ninguna operación del portal recibe dos máscaras subidas para compararlas.",
+   "alternativa": "La función existe en el motor de Python: geovida.agreement.compare_masks(a, b) da Dice, IoU, HD95 y ASSD de una máscara frente a otra, fuera del portal.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/agreement.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "segmentacion|propios_3d|conocida",
+   "objetivo": "segmentacion",
+   "datos": "propios_3d",
+   "escala": "conocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Ninguna operación del portal recibe dos máscaras subidas para compararlas.",
+   "alternativa": "La función existe en el motor de Python: geovida.agreement.compare_masks(a, b) da Dice, IoU, HD95 y ASSD de una máscara frente a otra, fuera del portal.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/agreement.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "segmentacion|propios_3d|desconocida",
+   "objetivo": "segmentacion",
+   "datos": "propios_3d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Ninguna operación del portal recibe dos máscaras subidas para compararlas.",
+   "alternativa": "La función existe en el motor de Python: geovida.agreement.compare_masks(a, b) da Dice, IoU, HD95 y ASSD de una máscara frente a otra, fuera del portal.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/agreement.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "segmentacion|serie|no_aplica",
+   "objetivo": "segmentacion",
+   "datos": "serie",
+   "escala": "no_aplica",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Una tabla de valores no contiene segmentaciones.",
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "segmentacion|ninguno|no_aplica",
+   "objetivo": "segmentacion",
+   "datos": "ninguno",
+   "escala": "no_aplica",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "2d.fantoma",
+     "modulos": [
+      "phantoms",
+      "imaging",
+      "segment",
+      "twod"
+     ],
+     "entrada": "Forma, perfil de adquisición y segmentador",
+     "salida": "Error del segmentador frente a la verdad analítica"
+    }
+   ],
+   "comprobaciones": [],
+   "limites": [
+    "Material computacional sintético con verdad analítica: no es una imagen experimental ni evidencia embrionaria."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/segment.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "grupos|catalogo|cabecera",
+   "objetivo": "grupos",
+   "datos": "catalogo",
+   "escala": "cabecera",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "comparacion",
+     "pagina_nombre": "Laboratorio 4 · Comparación estadística entre estadios",
+     "operacion": null,
+     "modulos": [],
+     "entrada": "139 embriones de control de Qiu 2021 (cifras precalculadas)",
+     "salida": "Volumen y superficie del cuerpo, volumen de los ventrículos y su cociente por fecha, con el embrión como unidad e intervalos de confianza"
+    },
+    {
+     "pagina": "estadios",
+     "pagina_nombre": "Comparación entre estadios (cápsula nasal)",
+     "operacion": null,
+     "modulos": [],
+     "entrada": "Siete máscaras manuales de la cápsula nasal (Matula 2021), E12.5–E18.5",
+     "salida": "Medidas por estadio en una rejilla común"
+    }
+   ],
+   "comprobaciones": [
+    "No atribuya a la biología diferencias que puedan venir de distintos atlas, anotaciones o equipos de adquisición: compare dentro de un mismo conjunto.",
+    "Mire el número de embriones por fecha antes de leer una diferencia."
+   ],
+   "limites": [
+    "Los especímenes del catálogo son embriones de ratón (Qiu 2021, MusMorph, Matula 2021, LAMA), no humanos.",
+    "Son datos transversales: especímenes distintos en cada fecha, no un mismo embrión seguido.",
+    "Mutantes frente a controles queda en TRACE-D, preregistrado y sin medir."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_4_COMPARACION.md",
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "grupos|propios_2d|conocida",
+   "objetivo": "grupos",
+   "datos": "propios_2d",
+   "escala": "conocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Ninguna operación del portal compara grupos de datos subidos; el laboratorio 4 solo muestra cifras precalculadas del catálogo.",
+   "alternativa": "Mida cada espécimen con la operación de forma y compare las cifras con su propio diseño estadístico; 4d.serie comprueba si una tabla es transversal o longitudinal.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "grupos|propios_2d|desconocida",
+   "objetivo": "grupos",
+   "datos": "propios_2d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Ninguna operación del portal compara grupos de datos subidos; el laboratorio 4 solo muestra cifras precalculadas del catálogo.",
+   "alternativa": "Mida cada espécimen con la operación de forma y compare las cifras con su propio diseño estadístico; 4d.serie comprueba si una tabla es transversal o longitudinal.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "grupos|propios_3d|conocida",
+   "objetivo": "grupos",
+   "datos": "propios_3d",
+   "escala": "conocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Ninguna operación del portal compara grupos de datos subidos; el laboratorio 4 solo muestra cifras precalculadas del catálogo.",
+   "alternativa": "Mida cada espécimen con la operación de forma y compare las cifras con su propio diseño estadístico; 4d.serie comprueba si una tabla es transversal o longitudinal.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "grupos|propios_3d|desconocida",
+   "objetivo": "grupos",
+   "datos": "propios_3d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Ninguna operación del portal compara grupos de datos subidos; el laboratorio 4 solo muestra cifras precalculadas del catálogo.",
+   "alternativa": "Mida cada espécimen con la operación de forma y compare las cifras con su propio diseño estadístico; 4d.serie comprueba si una tabla es transversal o longitudinal.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "grupos|serie|no_aplica",
+   "objetivo": "grupos",
+   "datos": "serie",
+   "escala": "no_aplica",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Ninguna operación del portal compara grupos de datos subidos; el laboratorio 4 solo muestra cifras precalculadas del catálogo.",
+   "alternativa": "4d.serie valida el tipo de su tabla y calcula la tasa de crecimiento; no contrasta grupos.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "grupos|ninguno|no_aplica",
+   "objetivo": "grupos",
+   "datos": "ninguno",
+   "escala": "no_aplica",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Comparar grupos de datos sintéticos aparentaría un experimento que no se hizo.",
+   "alternativa": "Para saber cuánto sesga el error de estadificación una trayectoria media, el banco 4d.estadificacion lo simula y lo declara como simulación (objetivo de crecimiento).",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "escala|catalogo|cabecera",
+   "objetivo": "escala",
+   "datos": "catalogo",
+   "escala": "cabecera",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "multiescala",
+     "pagina_nombre": "Laboratorio 6 · Validación multiescala",
+     "operacion": null,
+     "modulos": [],
+     "entrada": "Los 13 especímenes del visor con imagen",
+     "salida": "Volumen, superficie y Betti de sus máscaras a ×1, ×2 y ×4 del vóxel, y la luz del certificado a cada escala; deriva ×2 de los 231 perfiles de Qiu 2021"
+    }
+   ],
+   "comprobaciones": [
+    "Una deriva pequeña es necesaria, pero no suficiente, para fiarse de la medida nativa."
+   ],
+   "limites": [
+    "La escala es una dimensión de la medición, no del embrión: un vóxel mayor no es otro estadio."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_6_MULTIESCALA.md",
+    "src/geovida/multiscale.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "escala|propios_2d|conocida",
+   "objetivo": "escala",
+   "datos": "propios_2d",
+   "escala": "conocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "5d.escala solo acepta volúmenes 3D; no hay operación de escala para máscaras 2D.",
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "escala|propios_2d|desconocida",
+   "objetivo": "escala",
+   "datos": "propios_2d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "5d.escala solo acepta volúmenes 3D; no hay operación de escala para máscaras 2D.",
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "escala|propios_3d|conocida",
+   "objetivo": "escala",
+   "datos": "propios_3d",
+   "escala": "conocida",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "5d.escala",
+     "modulos": [
+      "scaleaxis",
+      "measure",
+      "demo_runs"
+     ],
+     "entrada": "Su volumen (todo lo mayor que 0 es la máscara) y su vóxel",
+     "salida": "Las medidas a k = 1, 2 y 4 (promedio de bloques) y su deriva"
+    }
+   ],
+   "comprobaciones": [
+    "Una deriva pequeña es necesaria, pero no suficiente, para fiarse de la medida nativa."
+   ],
+   "limites": [
+    "La escala es una dimensión de la medición, no del objeto."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/scaleaxis.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "escala|propios_3d|desconocida",
+   "objetivo": "escala",
+   "datos": "propios_3d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Falta la escala física (mm por vóxel). El motor no inventa la escala: sin el tamaño del píxel o del vóxel en mm la operación se niega. Búsquela en la cabecera del archivo o en la publicación de la que procede.",
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "escala|serie|no_aplica",
+   "objetivo": "escala",
+   "datos": "serie",
+   "escala": "no_aplica",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Una tabla de valores no tiene vóxel que engrosar.",
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "escala|ninguno|no_aplica",
+   "objetivo": "escala",
+   "datos": "ninguno",
+   "escala": "no_aplica",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "5d.escala",
+     "modulos": [
+      "phantoms",
+      "scaleaxis",
+      "measure"
+     ],
+     "entrada": "Sin archivo: un fantoma 3D",
+     "salida": "Las medidas a k = 1, 2 y 4 frente a la verdad del fantoma"
+    }
+   ],
+   "comprobaciones": [],
+   "limites": [
+    "Material computacional sintético con verdad analítica: no es una imagen experimental ni evidencia embrionaria."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/scaleaxis.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "fiabilidad|catalogo|cabecera",
+   "objetivo": "fiabilidad",
+   "datos": "catalogo",
+   "escala": "cabecera",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "visor",
+     "pagina_nombre": "Visor de bioimágenes (laboratorios 1, 2, 3 y 7)",
+     "operacion": null,
+     "modulos": [
+      "reliability",
+      "certificate",
+      "domain",
+      "agreement",
+      "topomargin"
+     ],
+     "entrada": "Un espécimen del catálogo",
+     "salida": "Su ficha de fiabilidad (laboratorio 7): certificado, dominio de calibración, acuerdo y margen topológico, con abstención cuando corresponde"
+    }
+   ],
+   "comprobaciones": [
+    "La abstención es un resultado válido: la imagen se sigue viendo y la evidencia se puede inspeccionar."
+   ],
+   "limites": [
+    "El certificado está calibrado con imágenes sintéticas; fuera de su dominio no da luz verde.",
+    "La luz habla de la medida, no del objeto medido."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_7_FIABILIDAD.md",
+    "src/geovida/reliability.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "fiabilidad|propios_2d|conocida",
+   "objetivo": "fiabilidad",
+   "datos": "propios_2d",
+   "escala": "conocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "El certificado del portal trabaja sobre volúmenes 3D de intensidades; no hay uno para máscaras 2D.",
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "fiabilidad|propios_2d|desconocida",
+   "objetivo": "fiabilidad",
+   "datos": "propios_2d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "El certificado del portal trabaja sobre volúmenes 3D de intensidades; no hay uno para máscaras 2D.",
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "fiabilidad|propios_3d|conocida",
+   "objetivo": "fiabilidad",
+   "datos": "propios_3d",
+   "escala": "conocida",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "cert.volumen",
+     "modulos": [
+      "certificate",
+      "domain",
+      "segment",
+      "measure"
+     ],
+     "entrada": "Su imagen 3D de intensidades (no una máscara): objeto claro sobre fondo oscuro",
+     "salida": "Una luz para el volumen y otra para la topología, el dominio y dónde es más frágil la topología"
+    }
+   ],
+   "comprobaciones": [
+    "Amarillo y rojo son abstención: el certificado no se pronuncia, no dice que el objeto sea anómalo."
+   ],
+   "limites": [
+    "Calibrado con imágenes sintéticas (H9/H10); fuera de su dominio no da luz verde."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/certificate.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "fiabilidad|propios_3d|desconocida",
+   "objetivo": "fiabilidad",
+   "datos": "propios_3d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Falta la escala física (mm por vóxel). El motor no inventa la escala: sin el tamaño del píxel o del vóxel en mm la operación se niega. Búsquela en la cabecera del archivo o en la publicación de la que procede.",
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "fiabilidad|serie|no_aplica",
+   "objetivo": "fiabilidad",
+   "datos": "serie",
+   "escala": "no_aplica",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "El certificado evalúa medidas de imagen, no tablas.",
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "fiabilidad|ninguno|no_aplica",
+   "objetivo": "fiabilidad",
+   "datos": "ninguno",
+   "escala": "no_aplica",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "cert.fantoma",
+     "modulos": [
+      "phantoms",
+      "certificate",
+      "domain"
+     ],
+     "entrada": "Un fantoma 3D renderizado",
+     "salida": "Las luces del certificado, con la verdad guardada para compararlas"
+    }
+   ],
+   "comprobaciones": [],
+   "limites": [
+    "Material computacional sintético con verdad analítica: no es una imagen experimental ni evidencia embrionaria."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/certificate.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "crecimiento|catalogo|cabecera",
+   "objetivo": "crecimiento",
+   "datos": "catalogo",
+   "escala": "cabecera",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "comparacion",
+     "pagina_nombre": "Laboratorio 4 · Comparación estadística entre estadios",
+     "operacion": null,
+     "modulos": [],
+     "entrada": "139 embriones de control de Qiu 2021, por fecha",
+     "salida": "Cómo cambian volumen y superficie entre fechas, con un embrión distinto en cada una"
+    }
+   ],
+   "comprobaciones": [
+    "No atribuya a la biología diferencias que puedan venir de distintos atlas, anotaciones o equipos de adquisición: compare dentro de un mismo conjunto."
+   ],
+   "limites": [
+    "Ningún embrión del catálogo está seguido en el tiempo: no hay secuencias longitudinales ni interpolaciones entre especímenes.",
+    "Los especímenes del catálogo son embriones de ratón (Qiu 2021, MusMorph, Matula 2021, LAMA), no humanos."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_4_COMPARACION.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "crecimiento|propios_2d|conocida",
+   "objetivo": "crecimiento",
+   "datos": "propios_2d",
+   "escala": "conocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Una sola imagen no contiene tiempo.",
+   "alternativa": "Mida cada imagen con la operación de forma y reúna los valores en una tabla CSV para 4d.serie.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "crecimiento|propios_2d|desconocida",
+   "objetivo": "crecimiento",
+   "datos": "propios_2d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Una sola imagen no contiene tiempo.",
+   "alternativa": "Mida cada imagen con la operación de forma y reúna los valores en una tabla CSV para 4d.serie.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "crecimiento|propios_3d|conocida",
+   "objetivo": "crecimiento",
+   "datos": "propios_3d",
+   "escala": "conocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Una sola imagen no contiene tiempo.",
+   "alternativa": "Mida cada imagen con la operación de forma y reúna los valores en una tabla CSV para 4d.serie.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "crecimiento|propios_3d|desconocida",
+   "objetivo": "crecimiento",
+   "datos": "propios_3d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Una sola imagen no contiene tiempo.",
+   "alternativa": "Mida cada imagen con la operación de forma y reúna los valores en una tabla CSV para 4d.serie.",
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "crecimiento|serie|no_aplica",
+   "objetivo": "crecimiento",
+   "datos": "serie",
+   "escala": "no_aplica",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "4d.serie",
+     "modulos": [
+      "series"
+     ],
+     "entrada": "Su tabla (especimen, tiempo, valor), el tipo de serie, la base temporal, el organismo y la modalidad",
+     "salida": "Si el tipo declarado cuadra con los datos y la pendiente de ln(valor)"
+    }
+   ],
+   "comprobaciones": [
+    "Un espécimen por tiempo es una serie transversal, no un seguimiento: el motor se niega si se declara longitudinal."
+   ],
+   "limites": [
+    "Hasta 5000 filas."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/series.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "crecimiento|ninguno|no_aplica",
+   "objetivo": "crecimiento",
+   "datos": "ninguno",
+   "escala": "no_aplica",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "4d.estadificacion",
+     "modulos": [
+      "traj4d"
+     ],
+     "entrada": "Trayectoria verdadera, estimador, especímenes por etapa y error de estadificación σ_s",
+     "salida": "Cuánto sesga σ_s la trayectoria media y si el intervalo bootstrap la cubre"
+    }
+   ],
+   "comprobaciones": [],
+   "limites": [
+    "Es una simulación del banco de H2, no datos observados."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/MANUAL_USUARIO.md",
+    "src/geovida/traj4d.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "sintetico|catalogo|cabecera",
+   "objetivo": "sintetico",
+   "datos": "catalogo",
+   "escala": "cabecera",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Los modelos sintéticos de esta versión no se ajustan a datos reales ni a tablas.",
+   "alternativa": "Elija «Sin datos» para explorarlos; no se presentan como observaciones.",
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_5_MODELOS_SINTETICOS.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "sintetico|propios_2d|conocida",
+   "objetivo": "sintetico",
+   "datos": "propios_2d",
+   "escala": "conocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Los modelos sintéticos de esta versión no se ajustan a datos reales ni a tablas.",
+   "alternativa": "Elija «Sin datos» para explorarlos; no se presentan como observaciones.",
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_5_MODELOS_SINTETICOS.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "sintetico|propios_2d|desconocida",
+   "objetivo": "sintetico",
+   "datos": "propios_2d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Los modelos sintéticos de esta versión no se ajustan a datos reales ni a tablas.",
+   "alternativa": "Elija «Sin datos» para explorarlos; no se presentan como observaciones.",
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_5_MODELOS_SINTETICOS.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "sintetico|propios_3d|conocida",
+   "objetivo": "sintetico",
+   "datos": "propios_3d",
+   "escala": "conocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Los modelos sintéticos de esta versión no se ajustan a datos reales ni a tablas.",
+   "alternativa": "Elija «Sin datos» para explorarlos; no se presentan como observaciones.",
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_5_MODELOS_SINTETICOS.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "sintetico|propios_3d|desconocida",
+   "objetivo": "sintetico",
+   "datos": "propios_3d",
+   "escala": "desconocida",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Los modelos sintéticos de esta versión no se ajustan a datos reales ni a tablas.",
+   "alternativa": "Elija «Sin datos» para explorarlos; no se presentan como observaciones.",
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_5_MODELOS_SINTETICOS.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "sintetico|serie|no_aplica",
+   "objetivo": "sintetico",
+   "datos": "serie",
+   "escala": "no_aplica",
+   "estado": "no_disponible",
+   "pasos": [],
+   "comprobaciones": [],
+   "limites": [],
+   "bloqueo": "Los modelos sintéticos de esta versión no se ajustan a datos reales ni a tablas.",
+   "alternativa": "Elija «Sin datos» para explorarlos; no se presentan como observaciones.",
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_5_MODELOS_SINTETICOS.md"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  },
+  {
+   "clave": "sintetico|ninguno|no_aplica",
+   "objetivo": "sintetico",
+   "datos": "ninguno",
+   "escala": "no_aplica",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "morfogenesis",
+     "pagina_nombre": "Laboratorio 5 · Modelos sintéticos de morfogénesis",
+     "operacion": "sint.flujo",
+     "modulos": [
+      "morphogen"
+     ],
+     "entrada": "Forma inicial y parámetros",
+     "salida": "Flujo por curvatura con su verdad analítica"
+    },
+    {
+     "pagina": "morfogenesis",
+     "pagina_nombre": "Laboratorio 5 · Modelos sintéticos de morfogénesis",
+     "operacion": "sint.rd",
+     "modulos": [
+      "morphogen"
+     ],
+     "entrada": "Parámetros de Gray-Scott",
+     "salida": "El patrón de reacción-difusión y su topología a tres umbrales"
+    },
+    {
+     "pagina": "morfogenesis",
+     "pagina_nombre": "Laboratorio 5 · Modelos sintéticos de morfogénesis",
+     "operacion": "sint.deformacion",
+     "modulos": [
+      "morphogen"
+     ],
+     "entrada": "Un campo de desplazamiento",
+     "salida": "La forma deformada y ∫ det J frente al área medida"
+    }
+   ],
+   "comprobaciones": [
+    "Cada fotograma lleva grabada la etiqueta «MODELO MORFOLÓGICO SINTÉTICO — SIMULACIÓN COMPUTACIONAL»."
+   ],
+   "limites": [
+    "Material computacional sintético con verdad analítica: no es una imagen experimental ni evidencia embrionaria.",
+    "Los modelos no se ajustan a imágenes reales en esta versión."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
+   "fuentes": [
+    "docs/plataforma/LABORATORIO_5_MODELOS_SINTETICOS.md",
+    "src/geovida/morphogen.py"
+   ],
+   "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
+  }
+ ],
+ "resumenes": [
+  {
+   "campo": "motor",
+   "valor": "2d",
+   "titulo": "Motor 2D",
+   "n": 11,
+   "secciones": [
+    {
+     "grupo": "humano",
+     "grupo_nombre": "Estudios humanos (ecografía fetal pública)",
+     "n": 4,
+     "frase": "4 estudios de este grupo: 1 resultado no apoyado; 1 no concluyente; 1 no interpretable; 1 pendiente de datos.",
+     "estudios": [
+      {
+       "id": "H37",
+       "nombre": "real2d frente a la longitud de referencia en ecografía real",
+       "estado": "no_apoyado",
+       "estado_nombre": "Resultado no apoyado",
+       "resumen": "Rechazada: mediana del error absoluto 11,2 % (IC 10,6–12,3 %), por encima del criterio del 5 %, con fuerte dependencia del margen de la ROI. real2d sigue sin luz verde en imagen real.",
+       "limite": "El motor 2D no está validado para ecografía humana.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D, plano de la cabeza",
+       "doc": "docs/h37/RESULTADOS_H37.md"
+      },
+      {
+       "id": "REAL2D",
+       "nombre": "Piloto con una ecografía 2D real con escala impresa",
+       "estado": "no_concluyente",
+       "estado_nombre": "No concluyente",
+       "resumen": "Exploratorio con n = 1: CRL medida 37,57 mm frente a 37,4 mm impresa (+0,5 %). Un caso no permite concluir.",
+       "limite": "n = 1; imagen fuera del repositorio. La fila «pendiente de la imagen» de la matriz quedó desactualizada.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D",
+       "doc": "docs/RESULTADOS_V08.md"
+      },
+      {
+       "id": "COLOR",
+       "nombre": "Linealización de un mapa de color",
+       "estado": "no_interpretable",
+       "estado_nombre": "No interpretable",
+       "resumen": "No interpretable por la regla fijada; longitud sin cambio y área −1,7 %.",
+       "limite": "n = 1, exploratorio.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D con mapa de color",
+       "doc": "docs/RESULTADOS_V09.md"
+      },
+      {
+       "id": "FI-1",
+       "nombre": "Error de medir sobre una foto de la impresión",
+       "estado": "pendiente_datos",
+       "estado_nombre": "Pendiente de datos",
+       "resumen": "Bloqueado por la puerta ética: no hay consentimiento firmado ni aval ético. Ninguna imagen humana guardada ni medida.",
+       "limite": "Requiere aprobación ética.",
+       "especie": "Homo sapiens",
+       "modalidad": "Foto de impresión de ecografía",
+       "doc": "docs/clinico/TRAZABILIDAD.md"
+      }
+     ]
+    },
+    {
+     "grupo": "metodologico",
+     "grupo_nombre": "Estudios metodológicos",
+     "n": 2,
+     "frase": "2 estudios de este grupo: 1 pendiente de datos; 1 desarrollo o verificación completados.",
+     "estudios": [
+      {
+       "id": "FI-1s",
+       "nombre": "La misma cadena con hojas sintéticas impresas",
+       "estado": "pendiente_datos",
+       "estado_nombre": "Pendiente de datos",
+       "resumen": "Hojas generadas; falta que una persona imprima, fotografíe y marque.",
+       "limite": "Sin datos todavía.",
+       "especie": "Ninguna",
+       "modalidad": "Fotos de hojas sintéticas",
+       "doc": "docs/clinico/TRAZABILIDAD.md"
+      },
+      {
+       "id": "PROTO",
+       "nombre": "Prototipo del navegador (Calibre Geovida)",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "Calibrar escala, medir CRL con incertidumbre, semáforo sin verde y huella de la imagen, con paridad con el código Python.",
+       "limite": "Sin validación con imagen real ni con lectores.",
+       "especie": "Ninguna",
+       "modalidad": "Navegador",
+       "doc": "docs/PROTOTIPO.md"
+      }
+     ]
+    },
+    {
+     "grupo": "simulacion",
+     "grupo_nombre": "Simulación y fantomas",
+     "n": 5,
+     "frase": "5 estudios de este grupo: 4 cerrado con resultados mixtos o limitaciones; 1 resultado apoyado.",
+     "estudios": [
+      {
+       "id": "H5",
+       "nombre": "Prueba de estrés 2D con moteado tipo ecografía",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H5a, H5b y H5e apoyadas; H5c y H5d no.",
+       "limite": "Moteado simulado, no ecografía real.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Imágenes 2D simuladas",
+       "doc": "docs/RESULTADOS_V02.md"
+      },
+      {
+       "id": "H7",
+       "nombre": "Limpieza 2D que escala con el objeto",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "Solo H7c apoyada; H7a y H7b no.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Imágenes 2D simuladas",
+       "doc": "docs/RESULTADOS_V03.md"
+      },
+      {
+       "id": "H13",
+       "nombre": "Biometría temprana certificada (edad por CRL, umbral)",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "Los criterios agregados quedaron apoyados, pero un estrato (ranura con PSF ancha) no es fiable. Una datación certificada no es una datación correcta.",
+       "limite": "Todo simulado; sin uso clínico.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Ecografía 2D simulada",
+       "doc": "docs/RESULTADOS_V06.md"
+      },
+      {
+       "id": "H14",
+       "nombre": "Compuerta de medidas utilizables",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "Cinco criterios apoyados con semilla nueva; H14a se cumple por construcción y cuesta el 12 % de los verdes de la ranura.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Ecografía 2D simulada",
+       "doc": "docs/RESULTADOS_V06.md"
+      },
+      {
+       "id": "H15",
+       "nombre": "Imagen que pasó por pantalla, impresión y foto",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "El certificado de datación no resiste la cadena y no se entera; el de decisión sí aguanta. Por eso real2d nunca da verde sobre imagen real.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Cadena de impresión simulada",
+       "doc": "docs/RESULTADOS_V07.md"
+      }
+     ]
+    }
+   ],
+   "nota": "Resumen extractivo: cada frase copia campos de portal/estudios.json y cita el documento de resultados. Los grupos de evidencia no se suman entre sí.",
+   "fuente": "portal/estudios.json"
+  },
+  {
+   "campo": "motor",
+   "valor": "3d",
+   "titulo": "Motor 3D",
+   "n": 7,
+   "secciones": [
+    {
+     "grupo": "animal",
+     "grupo_nombre": "Estudios animales",
+     "n": 2,
+     "frase": "2 estudios de este grupo: 1 resultado apoyado; 1 no evaluable.",
+     "estudios": [
+      {
+       "id": "H19",
+       "nombre": "Segmentador aprendido de dos etapas",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable por diseño: la red segmenta bien (24 de 27 a ≤ 10 %, Dice mediano 0,938) pero la puerta C falló (2 de 16 verdes fallan).",
+       "limite": "Reimplementación propia de una idea publicada.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h19/RESULTADOS_H19.md"
+      },
+      {
+       "id": "P3",
+       "nombre": "Variación técnica frente a variación del espécimen",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "H-P3a apoyada: la fracción técnica del log-volumen es mayor en estructuras pequeñas. H-P3b no interpretable: las dos reglas de correspondencia dan veredictos distintos. MEMOS no se toma como verdad anatómica.",
+       "limite": "Comparación de segmentadores, no de anatomía verdadera.",
+       "especie": "Mus musculus (E15.5)",
+       "modalidad": "Micro-TC",
+       "doc": "docs/p3/RESULTADOS_P3.md"
+      }
+     ]
+    },
+    {
+     "grupo": "metodologico",
+     "grupo_nombre": "Estudios metodológicos",
+     "n": 2,
+     "frase": "2 estudios de este grupo: 1 cerrado con resultados mixtos o limitaciones; 1 desarrollo o verificación completados.",
+     "estudios": [
+      {
+       "id": "REF",
+       "nombre": "Métricas 3D frente a estimadores de referencia independientes",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "C1 (χ) se cumple; la expectativa de área C2 no se cumple (máximo 6,0 %).",
+       "limite": "Referencia = otras implementaciones.",
+       "especie": "Ninguna",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/COMPARACION_REFERENCIA.md"
+      },
+      {
+       "id": "AGREE",
+       "nombre": "Acuerdo entre segmentaciones y lectores",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "Dice, IoU, HD95, ASSD y Bland–Altman con convenciones escritas y probadas.",
+       "limite": "Sin comparaciones reales todavía.",
+       "especie": "Ninguna",
+       "modalidad": "Métricas",
+       "doc": "docs/RESULTADOS_V09.md"
+      }
+     ]
+    },
+    {
+     "grupo": "simulacion",
+     "grupo_nombre": "Simulación y fantomas",
+     "n": 3,
+     "frase": "3 estudios de este grupo: 1 resultado apoyado; 1 cerrado con resultados mixtos o limitaciones; 1 no concluyente.",
+     "estudios": [
+      {
+       "id": "H1",
+       "nombre": "Vóxeles necesarios para medir volumen y topología",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "De cuatro criterios solo H1b quedó apoyada; H1a, H1c y H1d no. Fijó cuánta resolución necesita cada medida.",
+       "limite": "Formas sintéticas; no dice nada directo sobre tejido real.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D digitales",
+       "doc": "docs/RESULTADOS.md"
+      },
+      {
+       "id": "H3, H4",
+       "nombre": "V/(S·h) frente al grosor y estimador de área por distancia con signo",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "Las seis hipótesis (H3a–c, H4a–c) quedaron apoyadas: el cociente V/(S·h) predice mejor el error que el grosor y area_sdf es un estimador útil.",
+       "limite": "Solo fantomas.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/RESULTADOS_V02.md"
+      },
+      {
+       "id": "H21",
+       "nombre": "Crofton frente a area_sdf en máscaras con ruido",
+       "estado": "no_concluyente",
+       "estado_nombre": "No concluyente",
+       "resumen": "H21a y H21c no concluyentes, H21b no evaluable; se mantiene area_sdf. Crofton sobreestima un 60–90 % con ruido sin suavizado.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/h21/RESULTADOS_H21.md"
+      }
+     ]
+    }
+   ],
+   "nota": "Resumen extractivo: cada frase copia campos de portal/estudios.json y cita el documento de resultados. Los grupos de evidencia no se suman entre sí.",
+   "fuente": "portal/estudios.json"
+  },
+  {
+   "campo": "motor",
+   "valor": "4d",
+   "titulo": "Motor 4D",
+   "n": 5,
+   "secciones": [
+    {
+     "grupo": "humano",
+     "grupo_nombre": "Estudios humanos (ecografía fetal pública)",
+     "n": 1,
+     "frase": "1 estudio de este grupo: 1 pendiente de datos.",
+     "estudios": [
+      {
+       "id": "H17",
+       "nombre": "Envolvente de dos escenarios frente a CRL futura",
+       "estado": "pendiente_datos",
+       "estado_nombre": "Pendiente de datos",
+       "resumen": "Pendiente de datos reales seriados, sin fuente ni licencia verificadas.",
+       "limite": "Sin datos.",
+       "especie": "Homo sapiens",
+       "modalidad": "Medidas seriadas",
+       "doc": "docs/PREREGISTRO_H17.md"
+      }
+     ]
+    },
+    {
+     "grupo": "animal",
+     "grupo_nombre": "Estudios animales",
+     "n": 1,
+     "frase": "1 estudio de este grupo: 1 resultado apoyado.",
+     "estudios": [
+      {
+       "id": "H36",
+       "nombre": "Error de estadificación con tiempo real conocido",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "σ_s = 0,20 (IC 0,13–0,26), dentro del rango que H2 simuló. La censura de sucesos probablemente lo subestima.",
+       "limite": "Insecto, no mamífero; no se generaliza a humanos.",
+       "especie": "Tribolium castaneum",
+       "modalidad": "Series temporales de embriones (solo tiempos de sucesos)",
+       "doc": "docs/h36/RESULTADOS_H36.md"
+      }
+     ]
+    },
+    {
+     "grupo": "metodologico",
+     "grupo_nombre": "Estudios metodológicos",
+     "n": 1,
+     "frase": "1 estudio de este grupo: 1 desarrollo o verificación completados.",
+     "estudios": [
+      {
+       "id": "TRAJ",
+       "nombre": "Trayectoria de referencia poblacional",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "Muestra dónde cae el tamaño de referencia poblacional; no predice crecimiento ni aspecto.",
+       "limite": "No es predicción individual.",
+       "especie": "Homo sapiens (referencia INTERGROWTH-21st)",
+       "modalidad": "Tabla de referencia",
+       "doc": "docs/RESULTADOS_V08.md"
+      }
+     ]
+    },
+    {
+     "grupo": "simulacion",
+     "grupo_nombre": "Simulación y fantomas",
+     "n": 2,
+     "frase": "2 estudios de este grupo: 1 resultado apoyado; 1 cerrado con resultados mixtos o limitaciones.",
+     "estudios": [
+      {
+       "id": "H2",
+       "nombre": "Distorsión de una trayectoria 4D por el error de estadificación",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "Solo H2d apoyada. Dio el rango de error de estadificación que H36 comprobó después con tiempo real.",
+       "limite": "Simulación; el rango se contrastó solo en Tribolium (H36).",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Trayectorias simuladas",
+       "doc": "docs/RESULTADOS.md"
+      },
+      {
+       "id": "H8",
+       "nombre": "El semáforo en la estimación de crecimiento 4D",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "H8a, H8b y H8c apoyadas.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Series simuladas",
+       "doc": "docs/RESULTADOS_V03.md"
+      }
+     ]
+    }
+   ],
+   "nota": "Resumen extractivo: cada frase copia campos de portal/estudios.json y cita el documento de resultados. Los grupos de evidencia no se suman entre sí.",
+   "fuente": "portal/estudios.json"
+  },
+  {
+   "campo": "motor",
+   "valor": "5d",
+   "titulo": "Motor 5D",
+   "n": 3,
+   "secciones": [
+    {
+     "grupo": "animal",
+     "grupo_nombre": "Estudios animales",
+     "n": 3,
+     "frase": "3 estudios de este grupo: 2 no evaluable; 1 cerrado con resultados mixtos o limitaciones.",
+     "estudios": [
+      {
+       "id": "H33",
+       "nombre": "Deriva de volumen entre escalas",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable: solo 18 y 21 de 1221 ventanas superan el 10 %; no se calculó ninguna AUC.",
+       "limite": "Pocos errores grandes para evaluar.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC, máscara experta (cápsula nasal)",
+       "doc": "docs/h33/RESULTADOS_H33.md"
+      },
+      {
+       "id": "H34",
+       "nombre": "Desacuerdo de Betti entre escalas",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H34a apoyada (ΔR = 0,47, IC 0,38–0,54); H34b no apoyada (AUC 0,67 frente a 0,76 del margen topológico). La señal no se añade al certificado.",
+       "limite": "Solo el componente geométrico; máscara engrosada como error.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC, máscaras manuales (cápsula nasal)",
+       "doc": "docs/h34/RESULTADOS_H34.md"
+      },
+      {
+       "id": "H35",
+       "nombre": "Réplica de H34a en el atlas E14.5 de LAMA",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable: la cabecera no declara el tamaño de vóxel. No se midió nada; dio origen a la regla D-1.",
+       "limite": "Sin unidades declaradas.",
+       "especie": "Mus musculus (E14.5)",
+       "modalidad": "Atlas de micro-TC",
+       "doc": "docs/h35/RESULTADOS_H35.md"
+      }
+     ]
+    }
+   ],
+   "nota": "Resumen extractivo: cada frase copia campos de portal/estudios.json y cita el documento de resultados. Los grupos de evidencia no se suman entre sí.",
+   "fuente": "portal/estudios.json"
+  },
+  {
+   "campo": "motor",
+   "valor": "cert",
+   "titulo": "Motor X · Fiabilidad",
+   "n": 23,
+   "secciones": [
+    {
+     "grupo": "humano",
+     "grupo_nombre": "Estudios humanos (ecografía fetal pública)",
+     "n": 6,
+     "frase": "6 estudios de este grupo: 2 resultado apoyado; 2 cerrado con resultados mixtos o limitaciones; 2 no evaluable.",
+     "estudios": [
+      {
+       "id": "H27",
+       "nombre": "Luz por caso en ecografía 2D de cabeza fetal (HC18)",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "H27b apoyada: 3 de 187 verdes fallan (1,6 %, IC 0–3,7 %). H27d no evaluable (8 fallos, hacían falta 10). Cobertura 89,9 %.",
+       "limite": "Solo cabeza fetal; validación analítica parcial; no es validación clínica.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D, plano de la cabeza",
+       "doc": "docs/h27/RESULTADOS_H27.md"
+      },
+      {
+       "id": "H28",
+       "nombre": "Réplica en otros centros, equipos y operadores",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "H28b apoyada: 36 de 824 verdes fallan (4,4 %, IC 2,9–5,9 %) con la referencia cruda; 0,85 % con la corregida. H28d separa. Cobertura 90,1 %.",
+       "limite": "Cambio de dominio moderado; solo cabeza fetal.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D, plano de la cabeza",
+       "doc": "docs/h28/RESULTADOS_H28.md"
+      },
+      {
+       "id": "H29",
+       "nombre": "Estrés de la guardia con barridos de abdomen (ACOUSLIC-AI)",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "Prueba fuera de propósito: el certificado se abstiene en casi 9 de cada 10 imágenes (12 verdes de 114). H29b no evaluable (hacían falta 20 verdes); 3 verdes falsos.",
+       "limite": "No valida biometría abdominal.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D de abdomen, sonda de bajo coste",
+       "doc": "docs/h29/RESULTADOS_H29.md"
+      },
+      {
+       "id": "H30",
+       "nombre": "Índice de estructura para la guardia",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H30a y H30b apoyadas, pero H30a no prueba aporte del índice (la guardia ya daba 0 verdes en fémur, fallo de diseño declarado).",
+       "limite": "Fallo de diseño declarado.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D (fémur, abdomen, cabeza)",
+       "doc": "docs/h30/RESULTADOS_H30.md"
+      },
+      {
+       "id": "H31",
+       "nombre": "Guardia de estructura con umbral fijado de antemano",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H31a apoyada (6 de 425 verdes, 1,4 %); H31b no apoyada (cociente 0,35, criterio ≤ 0,50).",
+       "limite": "La guardia anterior también cumpliría H31a.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D de abdomen",
+       "doc": "docs/h31/RESULTADOS_H31.md"
+      },
+      {
+       "id": "H32",
+       "nombre": "Conservación de verdes en cabezas nuevas",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "Cerrado como no evaluable por diseño sin descargar imágenes: casi todos los cortes candidatos ya se habían usado.",
+       "limite": "Sin datos nuevos independientes.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D, plano de la cabeza",
+       "doc": "docs/clinico/TRAZABILIDAD.md"
+      }
+     ]
+    },
+    {
+     "grupo": "animal",
+     "grupo_nombre": "Estudios animales",
+     "n": 10,
+     "frase": "10 estudios de este grupo: 6 no evaluable; 1 resultado apoyado; 1 archivado por decisión metodológica; 1 cerrado con resultados mixtos o limitaciones; 1 pendiente de datos.",
+     "estudios": [
+      {
+       "id": "H11",
+       "nombre": "Transferencia del certificado congelado a ecografía 3D real de ratón",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No fue una simulación: 1188 filas de medida (embrión × segmentador) en 213 embriones reales. La primaria (H11b) no fue evaluable porque la guardia no dejó ninguna verde dentro del dominio (H11a apoyada: rechazó el conjunto). Sin guardia, 540 de 540 verdes tenían error > 10 % (H11c). Mostró que el certificado no se podía transferir tal cual a esta modalidad.",
+       "limite": "Segmentadores clásicos; vóxel 50 µm confirmado en la publicación original; datos fuera de git.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h11/RESULTADOS_H11.md"
+      },
+      {
+       "id": "H12R",
+       "nombre": "Certificado recalibrado con ecografía simulada, en ratón real",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "Primaria no evaluable (0 verdes); H12Ra no apoyada. La sensibilidad al vóxel no cambia la conclusión.",
+       "limite": "Mismos datos que H11.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h11/RESULTADOS_H12R.md"
+      },
+      {
+       "id": "H18",
+       "nombre": "Certificado calibrado con ecografía real, en embriones nuevos",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable por diseño: la mejor de 18 configuraciones dejó 1 de 136 casos a ≤ 10 % y la puerta F dio 0 verdes; la prueba no se abrió.",
+       "limite": "Prueba sin abrir.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h18/RESULTADOS_H18.md"
+      },
+      {
+       "id": "H20",
+       "nombre": "Señales de fiabilidad de la propia red en embriones nuevos",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H20b apoyada (1 de 21 verdes falla, 4,8 %, IC 0–14,3 %), pero la luz apenas separa aciertos de fallos: la red ya era exacta en este conjunto. Dice mediano 0,939 en embriones nuevos.",
+       "limite": "La separación (H20d) incluye 0.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h20/RESULTADOS_H20.md"
+      },
+      {
+       "id": "H23",
+       "nombre": "La regla de H20 aplicada a ventrículos cerebrales",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "Puerta S superada (Dice mediano 0,88) pero la puerta C no: 0 verdes de 34. La prueba no se abrió.",
+       "limite": "Estructura pequeña y oscura.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h23/RESULTADOS_H23.md"
+      },
+      {
+       "id": "H24",
+       "nombre": "Ventrículos con vóxeles de borde",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "La guardia de dominio no podía medir una estructura más oscura que el fondo; la prueba no se abrió.",
+       "limite": "Defecto de diseño de la guardia, corregido en H25.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h24/RESULTADOS_H24.md"
+      },
+      {
+       "id": "H25",
+       "nombre": "Guardia sin signo de contraste en ventrículos",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "H25b no evaluable: 19 verdes en 19 embriones, hacían falta 20. Entre ellas falla 1 (5,3 %). H25d no concluyente.",
+       "limite": "Muestra insuficiente para el veredicto.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h25/RESULTADOS_H25.md"
+      },
+      {
+       "id": "H26",
+       "nombre": "Replicación directa en otro lote",
+       "estado": "pendiente_datos",
+       "estado_nombre": "Pendiente de datos",
+       "resumen": "Código comprobado con H20 y H25; depende de que el grupo autor del conjunto responda.",
+       "limite": "Sin datos.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/clinico/TRAZABILIDAD.md"
+      },
+      {
+       "id": "TRACE-B",
+       "nombre": "Certificar por estructura (cuerpo y ventrículos)",
+       "estado": "archivado",
+       "estado_nombre": "Archivado por decisión metodológica",
+       "resumen": "Archivado por el autor el 3 dic: con 300 embriones nuevos la potencia máxima sería del 34–36 %. H-B1 sin evaluar.",
+       "limite": "No factible con los datos disponibles.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/trace/POTENCIA_TRACE_B_D6.md"
+      },
+      {
+       "id": "CAL-C",
+       "nombre": "Detección de máscaras desplazadas respecto a su imagen (E3)",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "Apoyado fuera de muestra: 6 de 6 desplazamientos grandes marcados y 1 de 51 pequeños, con ≤ 1 vóxel de diferencia frente a MEMOS.",
+       "limite": "Solo traslaciones; solo micro-TC de ratón.",
+       "especie": "Mus musculus (E15.5)",
+       "modalidad": "Micro-TC",
+       "doc": "docs/e3/RESULTADOS_E3.md"
+      }
+     ]
+    },
+    {
+     "grupo": "metodologico",
+     "grupo_nombre": "Estudios metodológicos",
+     "n": 2,
+     "frase": "2 estudios de este grupo: 2 desarrollo o verificación completados.",
+     "estudios": [
+      {
+       "id": "CAL-H",
+       "nombre": "Coherencia de cabeceras imagen–máscara",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "MusMorph 20/20 coherentes; Qiu 2021 sin unidades y 48 máscaras con vóxel de 1 mm. La comprobación entró en los lectores.",
+       "limite": "Auditoría, no prueba de hipótesis.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y ecografía 3D",
+       "doc": "docs/AUDITORIA_V3_2026-11-29.md"
+      },
+      {
+       "id": "SEP-N",
+       "nombre": "Tamaño muestral para la regla de separación",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "Nota de planificación: con cuántos casos y fallos podría responder la regla de separación. No cambia ningún veredicto.",
+       "limite": "Planificación.",
+       "especie": "Ninguna",
+       "modalidad": "Simulación",
+       "doc": "docs/h25/TAMANO_MUESTRAL_SEPARACION.md"
+      }
+     ]
+    },
+    {
+     "grupo": "simulacion",
+     "grupo_nombre": "Simulación y fantomas",
+     "n": 5,
+     "frase": "5 estudios de este grupo: 3 cerrado con resultados mixtos o limitaciones; 1 resultado apoyado; 1 no concluyente.",
+     "estudios": [
+      {
+       "id": "H6",
+       "nombre": "¿Sabe el instrumento cuándo la resolución no alcanza?",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "Las cinco hipótesis apoyadas: AUC ≥ 0,85 y verde falso ≤ 10 % en los seis estratos (máximo 2,6 %).",
+       "limite": "Calibrado y confirmado en simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/RESULTADOS_V03.md"
+      },
+      {
+       "id": "H9, H10",
+       "nombre": "Semáforo de topología y guardia de dominio",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "La mayoría apoyadas; H9b parcial y H9g no apoyada. Origen de la guardia de dominio del certificado.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/RESULTADOS_V04.md"
+      },
+      {
+       "id": "H12",
+       "nombre": "Recalibración para ecografía 3D simulada",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H12a no apoyada, H12d parcial y las demás apoyadas.",
+       "limite": "Simulador propio; H12R lo probó en datos reales.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Ecografía 3D simulada",
+       "doc": "docs/RESULTADOS_V05.md"
+      },
+      {
+       "id": "H16",
+       "nombre": "Guardia de cadena: ¿sabe la imagen que pasó por una cadena?",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "En simulación los falsos verdes de CRL bajan de 13,9 % a 5,6 %, pero con cadenas nuevas solo conserva el 30 % de los verdes correctos. La imagen real n = 1 cae fuera del soporte.",
+       "limite": "No es evidencia sobre ecografía real.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Cadenas simuladas",
+       "doc": "docs/RESULTADOS_V10.md"
+      },
+      {
+       "id": "H22",
+       "nombre": "Estado «inservible» de la guardia",
+       "estado": "no_concluyente",
+       "estado_nombre": "No concluyente",
+       "resumen": "H22a no concluyente, H22b no evaluable, H22c no apoyada; no se añade el estado.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/h22/RESULTADOS_H22.md"
+      }
+     ]
+    }
+   ],
+   "nota": "Resumen extractivo: cada frase copia campos de portal/estudios.json y cita el documento de resultados. Los grupos de evidencia no se suman entre sí.",
+   "fuente": "portal/estudios.json"
+  },
+  {
+   "campo": "motor",
+   "valor": "mt",
+   "titulo": "MORPHO-TRACE",
+   "n": 11,
+   "secciones": [
+    {
+     "grupo": "animal",
+     "grupo_nombre": "Estudios animales",
+     "n": 10,
+     "frase": "10 estudios de este grupo: 5 no evaluable; 2 resultado apoyado; 1 resultado contrario a la hipótesis; 1 en curso; 1 cerrado con resultados mixtos o limitaciones.",
+     "estudios": [
+      {
+       "id": "ONTO-MAP",
+       "nombre": "¿Apunta la alometría dentro de un estadio hacia el cambio entre estadios?",
+       "estado": "contrario",
+       "estado_nombre": "Resultado contrario a la hipótesis",
+       "resumen": "H-O1, H-O2 y H-O3 contrarias (θ = 84,5°, IC 79,3°–89,5°). Como cada estadio usa un atlas distinto, la diferencia no se atribuye al desarrollo.",
+       "limite": "Atlas distinto por estadio: factor de confusión declarado.",
+       "especie": "Mus musculus (E15.5 → E18.5)",
+       "modalidad": "Landmarks de micro-TC",
+       "doc": "docs/onto_map/RESULTADOS_P4.md"
+      },
+      {
+       "id": "QC-LM",
+       "nombre": "Control de calidad de los landmarks publicados",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "QC1 apoyada (20 de 60 E15.5 no cumplen, 0 de 60 E18.5); QC2 refutada: quitarlos cambia |d| solo un 0,65 %.",
+       "limite": "Landmarks publicados por terceros.",
+       "especie": "Mus musculus",
+       "modalidad": "Landmarks de micro-TC",
+       "doc": "docs/morpho_trace/RESULTADOS_QC_LANDMARKS.md"
+      },
+      {
+       "id": "MT-A",
+       "nombre": "Cambio de atlas con la biología fija (v1.0 y v1.1)",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "Las dos versiones no evaluables: la puerta de distancia al tejido falló (31 de 37 especímenes cumplían, se exigían 35).",
+       "limite": "Landmarks publicados desplazados en E15.5.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y registro",
+       "doc": "docs/morpho_trace/RESULTADOS_ATLAS_v1_1.md"
+      },
+      {
+       "id": "MT-A v2",
+       "nombre": "Cambio de atlas con especímenes que pasan QC-LM",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable (G1): el registro aleja los landmarks de lo publicado; la cadena de registro se verificó sin defecto de código.",
+       "limite": "El objetivo de cuerpo entero no alinea la cabeza.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y registro",
+       "doc": "docs/morpho_trace/RESULTADOS_ATLAS_v2.md"
+      },
+      {
+       "id": "MT-A v3",
+       "nombre": "Registro limitado a la cabeza",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable (puerta S): ningún candidato superó a la identidad en el piloto; no se hicieron registros confirmatorios.",
+       "limite": "Llevó a la pregunta sin registro (MT-B).",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y registro",
+       "doc": "docs/morpho_trace/RESULTADOS_ATLAS_v3.md"
+      },
+      {
+       "id": "MT-B",
+       "nombre": "Diferencia entre las configuraciones de los dos atlas, sin registro",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "MT-B1 y MT-B2 apoyadas: r = 0,200 (IC 0,192–0,212); la diferencia entre atlas reproduce casi toda la dirección d (ángulo 11,4°). No decide si es biológica o de anotación.",
+       "limite": "No separa biología de anotación.",
+       "especie": "Mus musculus",
+       "modalidad": "Landmarks de micro-TC",
+       "doc": "docs/morpho_trace/RESULTADOS_ANCLAJE_ATLAS.md"
+      },
+      {
+       "id": "MT-C",
+       "nombre": "Los 22 landmarks homólogos",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "MT-C1 y MT-C2 apoyadas: los landmarks 17–22 llevan el 83 % de la diferencia entre atlas.",
+       "limite": "Tabla S2 no descargada; landmarks por número.",
+       "especie": "Mus musculus",
+       "modalidad": "Landmarks de micro-TC",
+       "doc": "docs/morpho_trace/RESULTADOS_HOMOLOGOS.md"
+      },
+      {
+       "id": "MT-D",
+       "nombre": "Anotación manual independiente de los landmarks 17–22",
+       "estado": "en_curso",
+       "estado_nombre": "En curso",
+       "resumen": "En curso desde el 24 nov. Preparación hecha; la anotación manual independiente está pendiente, no completada.",
+       "limite": "Falta una persona anotadora.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC, anotación manual",
+       "doc": "docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md"
+      },
+      {
+       "id": "MT-E",
+       "nombre": "Transferencia automática de los landmarks 17–22",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable: falla el control sintético G1-s en el atlas E18.5.",
+       "limite": "No figura en la matriz de trazabilidad (discrepancia registrada).",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y registro",
+       "doc": "docs/morpho_trace/RESULTADOS_TRANSFERENCIA_ATLAS.md"
+      },
+      {
+       "id": "MT-F",
+       "nombre": "Segundo intento de transferencia automática",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable: ningún candidato recupera la deformación sintética en E18.5. Se cierra la vía SimpleITK (sexto registro no evaluable).",
+       "limite": "No figura en la matriz de trazabilidad (discrepancia registrada).",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y registro",
+       "doc": "docs/morpho_trace/RESULTADOS_TRANSFERENCIA_ATLAS_v2.md"
+      }
+     ]
+    },
+    {
+     "grupo": "metodologico",
+     "grupo_nombre": "Estudios metodológicos",
+     "n": 1,
+     "frase": "1 estudio de este grupo: 1 desarrollo o verificación completados.",
+     "estudios": [
+      {
+       "id": "INTEG-PDF",
+       "nombre": "Integración de un plan externo",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "3 errores y 1 contradicción del PDF documentados; sin resultados nuevos.",
+       "limite": "Sin datos.",
+       "especie": "Ninguna",
+       "modalidad": "Documento",
+       "doc": "docs/INTEGRACION_PDF_EXTERNO.md"
+      }
+     ]
+    }
+   ],
+   "nota": "Resumen extractivo: cada frase copia campos de portal/estudios.json y cita el documento de resultados. Los grupos de evidencia no se suman entre sí.",
+   "fuente": "portal/estudios.json"
+  },
+  {
+   "campo": "grupo",
+   "valor": "humano",
+   "titulo": "Estudios humanos (ecografía fetal pública)",
+   "n": 11,
+   "secciones": [
+    {
+     "grupo": "humano",
+     "grupo_nombre": "Estudios humanos (ecografía fetal pública)",
+     "n": 11,
+     "frase": "11 estudios de este grupo: 2 resultado apoyado; 2 cerrado con resultados mixtos o limitaciones; 2 no evaluable; 2 pendiente de datos; 1 resultado no apoyado; 1 no concluyente; 1 no interpretable.",
+     "estudios": [
+      {
+       "id": "H27",
+       "nombre": "Luz por caso en ecografía 2D de cabeza fetal (HC18)",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "H27b apoyada: 3 de 187 verdes fallan (1,6 %, IC 0–3,7 %). H27d no evaluable (8 fallos, hacían falta 10). Cobertura 89,9 %.",
+       "limite": "Solo cabeza fetal; validación analítica parcial; no es validación clínica.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D, plano de la cabeza",
+       "doc": "docs/h27/RESULTADOS_H27.md"
+      },
+      {
+       "id": "H28",
+       "nombre": "Réplica en otros centros, equipos y operadores",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "H28b apoyada: 36 de 824 verdes fallan (4,4 %, IC 2,9–5,9 %) con la referencia cruda; 0,85 % con la corregida. H28d separa. Cobertura 90,1 %.",
+       "limite": "Cambio de dominio moderado; solo cabeza fetal.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D, plano de la cabeza",
+       "doc": "docs/h28/RESULTADOS_H28.md"
+      },
+      {
+       "id": "H29",
+       "nombre": "Estrés de la guardia con barridos de abdomen (ACOUSLIC-AI)",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "Prueba fuera de propósito: el certificado se abstiene en casi 9 de cada 10 imágenes (12 verdes de 114). H29b no evaluable (hacían falta 20 verdes); 3 verdes falsos.",
+       "limite": "No valida biometría abdominal.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D de abdomen, sonda de bajo coste",
+       "doc": "docs/h29/RESULTADOS_H29.md"
+      },
+      {
+       "id": "H30",
+       "nombre": "Índice de estructura para la guardia",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H30a y H30b apoyadas, pero H30a no prueba aporte del índice (la guardia ya daba 0 verdes en fémur, fallo de diseño declarado).",
+       "limite": "Fallo de diseño declarado.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D (fémur, abdomen, cabeza)",
+       "doc": "docs/h30/RESULTADOS_H30.md"
+      },
+      {
+       "id": "H31",
+       "nombre": "Guardia de estructura con umbral fijado de antemano",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H31a apoyada (6 de 425 verdes, 1,4 %); H31b no apoyada (cociente 0,35, criterio ≤ 0,50).",
+       "limite": "La guardia anterior también cumpliría H31a.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D de abdomen",
+       "doc": "docs/h31/RESULTADOS_H31.md"
+      },
+      {
+       "id": "H32",
+       "nombre": "Conservación de verdes en cabezas nuevas",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "Cerrado como no evaluable por diseño sin descargar imágenes: casi todos los cortes candidatos ya se habían usado.",
+       "limite": "Sin datos nuevos independientes.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D, plano de la cabeza",
+       "doc": "docs/clinico/TRAZABILIDAD.md"
+      },
+      {
+       "id": "H37",
+       "nombre": "real2d frente a la longitud de referencia en ecografía real",
+       "estado": "no_apoyado",
+       "estado_nombre": "Resultado no apoyado",
+       "resumen": "Rechazada: mediana del error absoluto 11,2 % (IC 10,6–12,3 %), por encima del criterio del 5 %, con fuerte dependencia del margen de la ROI. real2d sigue sin luz verde en imagen real.",
+       "limite": "El motor 2D no está validado para ecografía humana.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D, plano de la cabeza",
+       "doc": "docs/h37/RESULTADOS_H37.md"
+      },
+      {
+       "id": "REAL2D",
+       "nombre": "Piloto con una ecografía 2D real con escala impresa",
+       "estado": "no_concluyente",
+       "estado_nombre": "No concluyente",
+       "resumen": "Exploratorio con n = 1: CRL medida 37,57 mm frente a 37,4 mm impresa (+0,5 %). Un caso no permite concluir.",
+       "limite": "n = 1; imagen fuera del repositorio. La fila «pendiente de la imagen» de la matriz quedó desactualizada.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D",
+       "doc": "docs/RESULTADOS_V08.md"
+      },
+      {
+       "id": "COLOR",
+       "nombre": "Linealización de un mapa de color",
+       "estado": "no_interpretable",
+       "estado_nombre": "No interpretable",
+       "resumen": "No interpretable por la regla fijada; longitud sin cambio y área −1,7 %.",
+       "limite": "n = 1, exploratorio.",
+       "especie": "Homo sapiens (feto)",
+       "modalidad": "Ecografía 2D con mapa de color",
+       "doc": "docs/RESULTADOS_V09.md"
+      },
+      {
+       "id": "FI-1",
+       "nombre": "Error de medir sobre una foto de la impresión",
+       "estado": "pendiente_datos",
+       "estado_nombre": "Pendiente de datos",
+       "resumen": "Bloqueado por la puerta ética: no hay consentimiento firmado ni aval ético. Ninguna imagen humana guardada ni medida.",
+       "limite": "Requiere aprobación ética.",
+       "especie": "Homo sapiens",
+       "modalidad": "Foto de impresión de ecografía",
+       "doc": "docs/clinico/TRAZABILIDAD.md"
+      },
+      {
+       "id": "H17",
+       "nombre": "Envolvente de dos escenarios frente a CRL futura",
+       "estado": "pendiente_datos",
+       "estado_nombre": "Pendiente de datos",
+       "resumen": "Pendiente de datos reales seriados, sin fuente ni licencia verificadas.",
+       "limite": "Sin datos.",
+       "especie": "Homo sapiens",
+       "modalidad": "Medidas seriadas",
+       "doc": "docs/PREREGISTRO_H17.md"
+      }
+     ]
+    }
+   ],
+   "nota": "Resumen extractivo: cada frase copia campos de portal/estudios.json y cita el documento de resultados. Los grupos de evidencia no se suman entre sí.",
+   "fuente": "portal/estudios.json"
+  },
+  {
+   "campo": "grupo",
+   "valor": "animal",
+   "titulo": "Estudios animales",
+   "n": 26,
+   "secciones": [
+    {
+     "grupo": "animal",
+     "grupo_nombre": "Estudios animales",
+     "n": 26,
+     "frase": "26 estudios de este grupo: 14 no evaluable; 5 resultado apoyado; 3 cerrado con resultados mixtos o limitaciones; 1 archivado por decisión metodológica; 1 resultado contrario a la hipótesis; 1 en curso; 1 pendiente de datos.",
+     "estudios": [
+      {
+       "id": "H11",
+       "nombre": "Transferencia del certificado congelado a ecografía 3D real de ratón",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No fue una simulación: 1188 filas de medida (embrión × segmentador) en 213 embriones reales. La primaria (H11b) no fue evaluable porque la guardia no dejó ninguna verde dentro del dominio (H11a apoyada: rechazó el conjunto). Sin guardia, 540 de 540 verdes tenían error > 10 % (H11c). Mostró que el certificado no se podía transferir tal cual a esta modalidad.",
+       "limite": "Segmentadores clásicos; vóxel 50 µm confirmado en la publicación original; datos fuera de git.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h11/RESULTADOS_H11.md"
+      },
+      {
+       "id": "H12R",
+       "nombre": "Certificado recalibrado con ecografía simulada, en ratón real",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "Primaria no evaluable (0 verdes); H12Ra no apoyada. La sensibilidad al vóxel no cambia la conclusión.",
+       "limite": "Mismos datos que H11.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h11/RESULTADOS_H12R.md"
+      },
+      {
+       "id": "H18",
+       "nombre": "Certificado calibrado con ecografía real, en embriones nuevos",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable por diseño: la mejor de 18 configuraciones dejó 1 de 136 casos a ≤ 10 % y la puerta F dio 0 verdes; la prueba no se abrió.",
+       "limite": "Prueba sin abrir.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h18/RESULTADOS_H18.md"
+      },
+      {
+       "id": "H19",
+       "nombre": "Segmentador aprendido de dos etapas",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable por diseño: la red segmenta bien (24 de 27 a ≤ 10 %, Dice mediano 0,938) pero la puerta C falló (2 de 16 verdes fallan).",
+       "limite": "Reimplementación propia de una idea publicada.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h19/RESULTADOS_H19.md"
+      },
+      {
+       "id": "H20",
+       "nombre": "Señales de fiabilidad de la propia red en embriones nuevos",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H20b apoyada (1 de 21 verdes falla, 4,8 %, IC 0–14,3 %), pero la luz apenas separa aciertos de fallos: la red ya era exacta en este conjunto. Dice mediano 0,939 en embriones nuevos.",
+       "limite": "La separación (H20d) incluye 0.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h20/RESULTADOS_H20.md"
+      },
+      {
+       "id": "H23",
+       "nombre": "La regla de H20 aplicada a ventrículos cerebrales",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "Puerta S superada (Dice mediano 0,88) pero la puerta C no: 0 verdes de 34. La prueba no se abrió.",
+       "limite": "Estructura pequeña y oscura.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h23/RESULTADOS_H23.md"
+      },
+      {
+       "id": "H24",
+       "nombre": "Ventrículos con vóxeles de borde",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "La guardia de dominio no podía medir una estructura más oscura que el fondo; la prueba no se abrió.",
+       "limite": "Defecto de diseño de la guardia, corregido en H25.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h24/RESULTADOS_H24.md"
+      },
+      {
+       "id": "H25",
+       "nombre": "Guardia sin signo de contraste en ventrículos",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "H25b no evaluable: 19 verdes en 19 embriones, hacían falta 20. Entre ellas falla 1 (5,3 %). H25d no concluyente.",
+       "limite": "Muestra insuficiente para el veredicto.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/h25/RESULTADOS_H25.md"
+      },
+      {
+       "id": "H26",
+       "nombre": "Replicación directa en otro lote",
+       "estado": "pendiente_datos",
+       "estado_nombre": "Pendiente de datos",
+       "resumen": "Código comprobado con H20 y H25; depende de que el grupo autor del conjunto responda.",
+       "limite": "Sin datos.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/clinico/TRAZABILIDAD.md"
+      },
+      {
+       "id": "TRACE-B",
+       "nombre": "Certificar por estructura (cuerpo y ventrículos)",
+       "estado": "archivado",
+       "estado_nombre": "Archivado por decisión metodológica",
+       "resumen": "Archivado por el autor el 3 dic: con 300 embriones nuevos la potencia máxima sería del 34–36 %. H-B1 sin evaluar.",
+       "limite": "No factible con los datos disponibles.",
+       "especie": "Mus musculus",
+       "modalidad": "Ecografía 3D de alta frecuencia",
+       "doc": "docs/trace/POTENCIA_TRACE_B_D6.md"
+      },
+      {
+       "id": "P3",
+       "nombre": "Variación técnica frente a variación del espécimen",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "H-P3a apoyada: la fracción técnica del log-volumen es mayor en estructuras pequeñas. H-P3b no interpretable: las dos reglas de correspondencia dan veredictos distintos. MEMOS no se toma como verdad anatómica.",
+       "limite": "Comparación de segmentadores, no de anatomía verdadera.",
+       "especie": "Mus musculus (E15.5)",
+       "modalidad": "Micro-TC",
+       "doc": "docs/p3/RESULTADOS_P3.md"
+      },
+      {
+       "id": "ONTO-MAP",
+       "nombre": "¿Apunta la alometría dentro de un estadio hacia el cambio entre estadios?",
+       "estado": "contrario",
+       "estado_nombre": "Resultado contrario a la hipótesis",
+       "resumen": "H-O1, H-O2 y H-O3 contrarias (θ = 84,5°, IC 79,3°–89,5°). Como cada estadio usa un atlas distinto, la diferencia no se atribuye al desarrollo.",
+       "limite": "Atlas distinto por estadio: factor de confusión declarado.",
+       "especie": "Mus musculus (E15.5 → E18.5)",
+       "modalidad": "Landmarks de micro-TC",
+       "doc": "docs/onto_map/RESULTADOS_P4.md"
+      },
+      {
+       "id": "QC-LM",
+       "nombre": "Control de calidad de los landmarks publicados",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "QC1 apoyada (20 de 60 E15.5 no cumplen, 0 de 60 E18.5); QC2 refutada: quitarlos cambia |d| solo un 0,65 %.",
+       "limite": "Landmarks publicados por terceros.",
+       "especie": "Mus musculus",
+       "modalidad": "Landmarks de micro-TC",
+       "doc": "docs/morpho_trace/RESULTADOS_QC_LANDMARKS.md"
+      },
+      {
+       "id": "MT-A",
+       "nombre": "Cambio de atlas con la biología fija (v1.0 y v1.1)",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "Las dos versiones no evaluables: la puerta de distancia al tejido falló (31 de 37 especímenes cumplían, se exigían 35).",
+       "limite": "Landmarks publicados desplazados en E15.5.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y registro",
+       "doc": "docs/morpho_trace/RESULTADOS_ATLAS_v1_1.md"
+      },
+      {
+       "id": "MT-A v2",
+       "nombre": "Cambio de atlas con especímenes que pasan QC-LM",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable (G1): el registro aleja los landmarks de lo publicado; la cadena de registro se verificó sin defecto de código.",
+       "limite": "El objetivo de cuerpo entero no alinea la cabeza.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y registro",
+       "doc": "docs/morpho_trace/RESULTADOS_ATLAS_v2.md"
+      },
+      {
+       "id": "MT-A v3",
+       "nombre": "Registro limitado a la cabeza",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable (puerta S): ningún candidato superó a la identidad en el piloto; no se hicieron registros confirmatorios.",
+       "limite": "Llevó a la pregunta sin registro (MT-B).",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y registro",
+       "doc": "docs/morpho_trace/RESULTADOS_ATLAS_v3.md"
+      },
+      {
+       "id": "MT-B",
+       "nombre": "Diferencia entre las configuraciones de los dos atlas, sin registro",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "MT-B1 y MT-B2 apoyadas: r = 0,200 (IC 0,192–0,212); la diferencia entre atlas reproduce casi toda la dirección d (ángulo 11,4°). No decide si es biológica o de anotación.",
+       "limite": "No separa biología de anotación.",
+       "especie": "Mus musculus",
+       "modalidad": "Landmarks de micro-TC",
+       "doc": "docs/morpho_trace/RESULTADOS_ANCLAJE_ATLAS.md"
+      },
+      {
+       "id": "MT-C",
+       "nombre": "Los 22 landmarks homólogos",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "MT-C1 y MT-C2 apoyadas: los landmarks 17–22 llevan el 83 % de la diferencia entre atlas.",
+       "limite": "Tabla S2 no descargada; landmarks por número.",
+       "especie": "Mus musculus",
+       "modalidad": "Landmarks de micro-TC",
+       "doc": "docs/morpho_trace/RESULTADOS_HOMOLOGOS.md"
+      },
+      {
+       "id": "MT-D",
+       "nombre": "Anotación manual independiente de los landmarks 17–22",
+       "estado": "en_curso",
+       "estado_nombre": "En curso",
+       "resumen": "En curso desde el 24 nov. Preparación hecha; la anotación manual independiente está pendiente, no completada.",
+       "limite": "Falta una persona anotadora.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC, anotación manual",
+       "doc": "docs/morpho_trace/PREREGISTRO_ANOTACION_MANUAL.md"
+      },
+      {
+       "id": "MT-E",
+       "nombre": "Transferencia automática de los landmarks 17–22",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable: falla el control sintético G1-s en el atlas E18.5.",
+       "limite": "No figura en la matriz de trazabilidad (discrepancia registrada).",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y registro",
+       "doc": "docs/morpho_trace/RESULTADOS_TRANSFERENCIA_ATLAS.md"
+      },
+      {
+       "id": "MT-F",
+       "nombre": "Segundo intento de transferencia automática",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable: ningún candidato recupera la deformación sintética en E18.5. Se cierra la vía SimpleITK (sexto registro no evaluable).",
+       "limite": "No figura en la matriz de trazabilidad (discrepancia registrada).",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y registro",
+       "doc": "docs/morpho_trace/RESULTADOS_TRANSFERENCIA_ATLAS_v2.md"
+      },
+      {
+       "id": "CAL-C",
+       "nombre": "Detección de máscaras desplazadas respecto a su imagen (E3)",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "Apoyado fuera de muestra: 6 de 6 desplazamientos grandes marcados y 1 de 51 pequeños, con ≤ 1 vóxel de diferencia frente a MEMOS.",
+       "limite": "Solo traslaciones; solo micro-TC de ratón.",
+       "especie": "Mus musculus (E15.5)",
+       "modalidad": "Micro-TC",
+       "doc": "docs/e3/RESULTADOS_E3.md"
+      },
+      {
+       "id": "H33",
+       "nombre": "Deriva de volumen entre escalas",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable: solo 18 y 21 de 1221 ventanas superan el 10 %; no se calculó ninguna AUC.",
+       "limite": "Pocos errores grandes para evaluar.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC, máscara experta (cápsula nasal)",
+       "doc": "docs/h33/RESULTADOS_H33.md"
+      },
+      {
+       "id": "H34",
+       "nombre": "Desacuerdo de Betti entre escalas",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H34a apoyada (ΔR = 0,47, IC 0,38–0,54); H34b no apoyada (AUC 0,67 frente a 0,76 del margen topológico). La señal no se añade al certificado.",
+       "limite": "Solo el componente geométrico; máscara engrosada como error.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC, máscaras manuales (cápsula nasal)",
+       "doc": "docs/h34/RESULTADOS_H34.md"
+      },
+      {
+       "id": "H35",
+       "nombre": "Réplica de H34a en el atlas E14.5 de LAMA",
+       "estado": "no_evaluable",
+       "estado_nombre": "No evaluable",
+       "resumen": "No evaluable: la cabecera no declara el tamaño de vóxel. No se midió nada; dio origen a la regla D-1.",
+       "limite": "Sin unidades declaradas.",
+       "especie": "Mus musculus (E14.5)",
+       "modalidad": "Atlas de micro-TC",
+       "doc": "docs/h35/RESULTADOS_H35.md"
+      },
+      {
+       "id": "H36",
+       "nombre": "Error de estadificación con tiempo real conocido",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "σ_s = 0,20 (IC 0,13–0,26), dentro del rango que H2 simuló. La censura de sucesos probablemente lo subestima.",
+       "limite": "Insecto, no mamífero; no se generaliza a humanos.",
+       "especie": "Tribolium castaneum",
+       "modalidad": "Series temporales de embriones (solo tiempos de sucesos)",
+       "doc": "docs/h36/RESULTADOS_H36.md"
+      }
+     ]
+    }
+   ],
+   "nota": "Resumen extractivo: cada frase copia campos de portal/estudios.json y cita el documento de resultados. Los grupos de evidencia no se suman entre sí.",
+   "fuente": "portal/estudios.json"
+  },
+  {
+   "campo": "grupo",
+   "valor": "metodologico",
+   "titulo": "Estudios metodológicos",
+   "n": 8,
+   "secciones": [
+    {
+     "grupo": "metodologico",
+     "grupo_nombre": "Estudios metodológicos",
+     "n": 8,
+     "frase": "8 estudios de este grupo: 6 desarrollo o verificación completados; 1 cerrado con resultados mixtos o limitaciones; 1 pendiente de datos.",
+     "estudios": [
+      {
+       "id": "CAL-H",
+       "nombre": "Coherencia de cabeceras imagen–máscara",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "MusMorph 20/20 coherentes; Qiu 2021 sin unidades y 48 máscaras con vóxel de 1 mm. La comprobación entró en los lectores.",
+       "limite": "Auditoría, no prueba de hipótesis.",
+       "especie": "Mus musculus",
+       "modalidad": "Micro-TC y ecografía 3D",
+       "doc": "docs/AUDITORIA_V3_2026-11-29.md"
+      },
+      {
+       "id": "FI-1s",
+       "nombre": "La misma cadena con hojas sintéticas impresas",
+       "estado": "pendiente_datos",
+       "estado_nombre": "Pendiente de datos",
+       "resumen": "Hojas generadas; falta que una persona imprima, fotografíe y marque.",
+       "limite": "Sin datos todavía.",
+       "especie": "Ninguna",
+       "modalidad": "Fotos de hojas sintéticas",
+       "doc": "docs/clinico/TRAZABILIDAD.md"
+      },
+      {
+       "id": "REF",
+       "nombre": "Métricas 3D frente a estimadores de referencia independientes",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "C1 (χ) se cumple; la expectativa de área C2 no se cumple (máximo 6,0 %).",
+       "limite": "Referencia = otras implementaciones.",
+       "especie": "Ninguna",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/COMPARACION_REFERENCIA.md"
+      },
+      {
+       "id": "SEP-N",
+       "nombre": "Tamaño muestral para la regla de separación",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "Nota de planificación: con cuántos casos y fallos podría responder la regla de separación. No cambia ningún veredicto.",
+       "limite": "Planificación.",
+       "especie": "Ninguna",
+       "modalidad": "Simulación",
+       "doc": "docs/h25/TAMANO_MUESTRAL_SEPARACION.md"
+      },
+      {
+       "id": "TRAJ",
+       "nombre": "Trayectoria de referencia poblacional",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "Muestra dónde cae el tamaño de referencia poblacional; no predice crecimiento ni aspecto.",
+       "limite": "No es predicción individual.",
+       "especie": "Homo sapiens (referencia INTERGROWTH-21st)",
+       "modalidad": "Tabla de referencia",
+       "doc": "docs/RESULTADOS_V08.md"
+      },
+      {
+       "id": "PROTO",
+       "nombre": "Prototipo del navegador (Calibre Geovida)",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "Calibrar escala, medir CRL con incertidumbre, semáforo sin verde y huella de la imagen, con paridad con el código Python.",
+       "limite": "Sin validación con imagen real ni con lectores.",
+       "especie": "Ninguna",
+       "modalidad": "Navegador",
+       "doc": "docs/PROTOTIPO.md"
+      },
+      {
+       "id": "AGREE",
+       "nombre": "Acuerdo entre segmentaciones y lectores",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "Dice, IoU, HD95, ASSD y Bland–Altman con convenciones escritas y probadas.",
+       "limite": "Sin comparaciones reales todavía.",
+       "especie": "Ninguna",
+       "modalidad": "Métricas",
+       "doc": "docs/RESULTADOS_V09.md"
+      },
+      {
+       "id": "INTEG-PDF",
+       "nombre": "Integración de un plan externo",
+       "estado": "verificado",
+       "estado_nombre": "Desarrollo o verificación completados",
+       "resumen": "3 errores y 1 contradicción del PDF documentados; sin resultados nuevos.",
+       "limite": "Sin datos.",
+       "especie": "Ninguna",
+       "modalidad": "Documento",
+       "doc": "docs/INTEGRACION_PDF_EXTERNO.md"
+      }
+     ]
+    }
+   ],
+   "nota": "Resumen extractivo: cada frase copia campos de portal/estudios.json y cita el documento de resultados. Los grupos de evidencia no se suman entre sí.",
+   "fuente": "portal/estudios.json"
+  },
+  {
+   "campo": "grupo",
+   "valor": "simulacion",
+   "titulo": "Simulación y fantomas",
+   "n": 15,
+   "secciones": [
+    {
+     "grupo": "simulacion",
+     "grupo_nombre": "Simulación y fantomas",
+     "n": 15,
+     "frase": "15 estudios de este grupo: 9 cerrado con resultados mixtos o limitaciones; 4 resultado apoyado; 2 no concluyente.",
+     "estudios": [
+      {
+       "id": "H1",
+       "nombre": "Vóxeles necesarios para medir volumen y topología",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "De cuatro criterios solo H1b quedó apoyada; H1a, H1c y H1d no. Fijó cuánta resolución necesita cada medida.",
+       "limite": "Formas sintéticas; no dice nada directo sobre tejido real.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D digitales",
+       "doc": "docs/RESULTADOS.md"
+      },
+      {
+       "id": "H2",
+       "nombre": "Distorsión de una trayectoria 4D por el error de estadificación",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "Solo H2d apoyada. Dio el rango de error de estadificación que H36 comprobó después con tiempo real.",
+       "limite": "Simulación; el rango se contrastó solo en Tribolium (H36).",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Trayectorias simuladas",
+       "doc": "docs/RESULTADOS.md"
+      },
+      {
+       "id": "H3, H4",
+       "nombre": "V/(S·h) frente al grosor y estimador de área por distancia con signo",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "Las seis hipótesis (H3a–c, H4a–c) quedaron apoyadas: el cociente V/(S·h) predice mejor el error que el grosor y area_sdf es un estimador útil.",
+       "limite": "Solo fantomas.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/RESULTADOS_V02.md"
+      },
+      {
+       "id": "H5",
+       "nombre": "Prueba de estrés 2D con moteado tipo ecografía",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H5a, H5b y H5e apoyadas; H5c y H5d no.",
+       "limite": "Moteado simulado, no ecografía real.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Imágenes 2D simuladas",
+       "doc": "docs/RESULTADOS_V02.md"
+      },
+      {
+       "id": "H6",
+       "nombre": "¿Sabe el instrumento cuándo la resolución no alcanza?",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "Las cinco hipótesis apoyadas: AUC ≥ 0,85 y verde falso ≤ 10 % en los seis estratos (máximo 2,6 %).",
+       "limite": "Calibrado y confirmado en simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/RESULTADOS_V03.md"
+      },
+      {
+       "id": "H7",
+       "nombre": "Limpieza 2D que escala con el objeto",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "Solo H7c apoyada; H7a y H7b no.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Imágenes 2D simuladas",
+       "doc": "docs/RESULTADOS_V03.md"
+      },
+      {
+       "id": "H8",
+       "nombre": "El semáforo en la estimación de crecimiento 4D",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "H8a, H8b y H8c apoyadas.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Series simuladas",
+       "doc": "docs/RESULTADOS_V03.md"
+      },
+      {
+       "id": "H9, H10",
+       "nombre": "Semáforo de topología y guardia de dominio",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "La mayoría apoyadas; H9b parcial y H9g no apoyada. Origen de la guardia de dominio del certificado.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/RESULTADOS_V04.md"
+      },
+      {
+       "id": "H12",
+       "nombre": "Recalibración para ecografía 3D simulada",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "H12a no apoyada, H12d parcial y las demás apoyadas.",
+       "limite": "Simulador propio; H12R lo probó en datos reales.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Ecografía 3D simulada",
+       "doc": "docs/RESULTADOS_V05.md"
+      },
+      {
+       "id": "H13",
+       "nombre": "Biometría temprana certificada (edad por CRL, umbral)",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "Los criterios agregados quedaron apoyados, pero un estrato (ranura con PSF ancha) no es fiable. Una datación certificada no es una datación correcta.",
+       "limite": "Todo simulado; sin uso clínico.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Ecografía 2D simulada",
+       "doc": "docs/RESULTADOS_V06.md"
+      },
+      {
+       "id": "H14",
+       "nombre": "Compuerta de medidas utilizables",
+       "estado": "apoyado",
+       "estado_nombre": "Resultado apoyado",
+       "resumen": "Cinco criterios apoyados con semilla nueva; H14a se cumple por construcción y cuesta el 12 % de los verdes de la ranura.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Ecografía 2D simulada",
+       "doc": "docs/RESULTADOS_V06.md"
+      },
+      {
+       "id": "H15",
+       "nombre": "Imagen que pasó por pantalla, impresión y foto",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "El certificado de datación no resiste la cadena y no se entera; el de decisión sí aguanta. Por eso real2d nunca da verde sobre imagen real.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Cadena de impresión simulada",
+       "doc": "docs/RESULTADOS_V07.md"
+      },
+      {
+       "id": "H16",
+       "nombre": "Guardia de cadena: ¿sabe la imagen que pasó por una cadena?",
+       "estado": "limitaciones",
+       "estado_nombre": "Cerrado con resultados mixtos o limitaciones",
+       "resumen": "En simulación los falsos verdes de CRL bajan de 13,9 % a 5,6 %, pero con cadenas nuevas solo conserva el 30 % de los verdes correctos. La imagen real n = 1 cae fuera del soporte.",
+       "limite": "No es evidencia sobre ecografía real.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Cadenas simuladas",
+       "doc": "docs/RESULTADOS_V10.md"
+      },
+      {
+       "id": "H21",
+       "nombre": "Crofton frente a area_sdf en máscaras con ruido",
+       "estado": "no_concluyente",
+       "estado_nombre": "No concluyente",
+       "resumen": "H21a y H21c no concluyentes, H21b no evaluable; se mantiene area_sdf. Crofton sobreestima un 60–90 % con ruido sin suavizado.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/h21/RESULTADOS_H21.md"
+      },
+      {
+       "id": "H22",
+       "nombre": "Estado «inservible» de la guardia",
+       "estado": "no_concluyente",
+       "estado_nombre": "No concluyente",
+       "resumen": "H22a no concluyente, H22b no evaluable, H22c no apoyada; no se añade el estado.",
+       "limite": "Simulación.",
+       "especie": "Ninguna (simulación)",
+       "modalidad": "Fantomas 3D",
+       "doc": "docs/h22/RESULTADOS_H22.md"
+      }
+     ]
+    }
+   ],
+   "nota": "Resumen extractivo: cada frase copia campos de portal/estudios.json y cita el documento de resultados. Los grupos de evidencia no se suman entre sí.",
+   "fuente": "portal/estudios.json"
+  }
+ ]
+}

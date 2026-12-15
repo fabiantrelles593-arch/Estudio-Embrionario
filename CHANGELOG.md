@@ -9,6 +9,17 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Planificador de análisis y resúmenes técnicos (14 dic 2026, GEOVIDA 2.0 bloque VIII)
+- Nuevo `src/geovida/planner.py`: reglas fijas, sin modelo de lenguaje. A partir de qué se quiere medir, con qué datos
+  y si se conoce la escala, dice qué página y qué operación del motor usar, qué entrada piden, qué devuelven, qué
+  comprobar y qué límites tienen. De las 56 combinaciones, 21 están disponibles en el portal; las otras 35 nombran el
+  componente que falta (por ejemplo, ninguna operación recibe dos máscaras subidas) y lo que sí se puede hacer.
+- Resúmenes técnicos extractivos de los 60 estudios por motor y por grupo, con el documento fuente de cada uno; los
+  grupos de evidencia (simulación, metodológico, animal, humano) se cuentan por separado.
+- `scripts/build_planificador.py` escribe `portal/planificador.json`; nueva página `/planificador/`
+  (`web/visor/src/planificador.ts`), enlazada desde GeoVida AI.
+- Pruebas: `tests/test_planner.py` y una prueba de navegador en `tests/test_portal_e2e.py`.
+
 ### Evaluación de OME-Zarr 0.6 (14 dic 2026, GEOVIDA 2.0 bloque II)
 - Nuevo `src/geovida/omezarr.py`: escribe, lee y comprueba OME-Zarr 0.6 (Zarr v3, gzip) sin dependencias nuevas,
   con pirámide por submuestreo de paso 2 sin interpolar y grupo `labels` con `image-label`.

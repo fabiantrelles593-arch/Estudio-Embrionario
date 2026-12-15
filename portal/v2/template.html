@@ -479,6 +479,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <a href="#fronteras">Líneas de investigación</a>
       <a href="#biblioteca">Publicaciones</a>
       <a href="#geovida-ai">GEOVIDA AI</a>
+      <a href="#planificador">Planificador de análisis</a>
       <a href="#impacto">Ciencia e impacto</a>
       <a href="#hoja-de-ruta">Hoja de ruta</a>
     </nav>
@@ -1503,7 +1504,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
     <div class="pagehead">
       <p class="eyebrow">GeoVida AI — Scientific Navigation and Research Assistant</p>
       <h1>Búsqueda documental con fuentes, sin respuestas inventadas.</h1>
-      <p class="lede">Esta versión no usa un modelo de lenguaje. Busca en un índice de pasajes de los documentos del proyecto, que viaja dentro de la página: lo que escriba no sale de su navegador. Cada resultado indica su tipo y enlaza a su fuente.</p>
+      <p class="lede">Esta versión no usa un modelo de lenguaje. Busca en un índice de pasajes de los documentos del proyecto, que viaja dentro de la página: lo que escriba no sale de su navegador. Cada resultado indica su tipo y enlaza a su fuente. Para preparar un análisis o leer un resumen técnico de los estudios, use el <a href="#planificador">planificador de análisis</a>.</p>
     </div>
     <div class="ai">
       <div class="tabs" role="group" aria-label="Asistente"><button class="btn" data-ai="help" aria-pressed="true">Geo-Help · navegación</button><button class="btn" data-ai="research" aria-pressed="false">Geo-Research · documentación</button></div>
@@ -1511,6 +1512,18 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
       <div class="seg" id="aiEx"></div>
       <div id="aiOut" aria-live="polite"></div>
     </div>
+  </div>
+</section>
+
+<section class="view" data-view="planificador" hidden aria-label="Planificador de análisis">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Migas"><a href="#inicio">Inicio</a><span>/</span><a href="#geovida-ai">GeoVida AI</a><span>/</span><span>Planificador de análisis</span></nav>
+    <div class="pagehead">
+      <p class="eyebrow">GeoVida AI · Planificador de análisis y resúmenes técnicos</p>
+      <h1>¿Qué quiere medir, y con qué datos?</h1>
+      <p class="lede">Tres preguntas cerradas y el planificador dice qué página y qué operación del motor lo hacen, qué entrada piden, qué devuelven, qué comprobar y qué límites tiene. Si nada en el portal hace lo pedido, lo dice y nombra lo que falta. No hay modelo de lenguaje: las reglas están escritas en <code>src/geovida/planner.py</code> y esta página solo muestra la combinación elegida.</p>
+    </div>
+    <div id="planificador-lab" data-datos=""><p class="muted">El planificador no se ha cargado: necesita JavaScript. Los planes están en <code>portal/planificador.json</code> y las reglas en <code>src/geovida/planner.py</code> del repositorio.</p></div>
   </div>
 </section>
 

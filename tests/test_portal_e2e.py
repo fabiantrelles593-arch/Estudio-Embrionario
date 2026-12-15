@@ -514,6 +514,25 @@ def test_multiscale_lab_shows_three_scales_with_the_certificate_and_switches_spe
     ctx.close()
 
 
+def test_planner_shows_a_plan_a_refusal_and_a_technical_summary(site, browser):
+    """Asistente (bloque VIII): el planificador muestra la operación del motor para una combinación disponible y el
+    componente que falta para una que no lo está; el resumen técnico separa los grupos de evidencia."""
+    base, _ = site
+    ctx, page, errors, _ = _open(browser, base + "planificador/")
+    page.wait_for_selector("#planificador-lab .pl-plan", timeout=15000)
+    text = page.locator("#planificador-lab").inner_text()
+    assert "3d.perfil" in text and "No es un dispositivo médico" in text
+    page.select_option("#pl-dat", "propios_3d")
+    page.select_option("#pl-esc", "desconocida")
+    plan = page.locator("#planificador-lab .pl-plan").inner_text()
+    assert "no disponible en el portal" in plan and "Falta la escala física" in plan
+    page.select_option("#pl-esc", "conocida")
+    assert "3d.mascara" in page.locator("#planificador-lab .pl-plan").inner_text()
+    assert page.locator("#planificador-lab .pl-res details").count() >= 2
+    assert errors == [], errors
+    ctx.close()
+
+
 def test_morphogenesis_lab_runs_a_synthetic_model_with_its_label_and_its_analytic_check(site, browser):
     """Laboratorio 5 (GEOVIDA 2.0): el editor ejecuta la deformación con el motor real y muestra la etiqueta de modelo
     sintético, la tabla de áreas y el registro. La deformación es el modelo más rápido. Sin
