@@ -91,6 +91,43 @@ def test_two_uploaded_masks_are_compared_by_the_engine_and_never_guessed():
     assert "acuerdo entre dos segmentaciones" in auto["params"]["alcance"]
 
 
+def test_two_uploaded_volumes_are_compared_on_the_same_grid_and_never_resampled():
+    from geovida.agreement import compare_masks
+    import io
+
+    pair, fn = weblab._case_bytes("npy_par_volumenes")
+    k = int(fn.rsplit(".", 1)[1])
+    p = {"vox_x": 0.05, "vox_y": 0.05, "vox_z": 0.08, "formato_a": ".npy", "formato_b": ".npy",
+         "origen_a": "automatica", "origen_b": "manual", "bytes_a": k}
+    rec = weblab.execute("3d.acuerdo", p, pair)["record"]
+    assert rec["status"] == "ok"
+    # el resultado es el de agreement.compare_masks con el vóxel anisótropo declarado, sin cálculo propio
+    a, b = (np.load(io.BytesIO(x)) > 0 for x in (pair[:k], pair[k:]))
+    ref = compare_masks(a, b, spacing=(0.05, 0.05, 0.08))
+    assert all(math.isclose(rec["result"]["metricas"][m], ref[m], rel_tol=1e-5, abs_tol=1e-6)   # 6 decimales
+               for m in ("dice", "iou", "hd95_pooled", "assd", "size_a", "size_b"))
+    assert rec["result"]["unidades"]["size_a"] == "mm³"
+    assert "el acuerdo no es exactitud" in rec["params"]["alcance"]
+    v = weblab.verify(rec, pair)
+    assert v["resultado_identico"] and v["huella_entrada_coincide"]
+    assert "no repetida" in weblab.verify(rec, pair[:k])["repeticion"]
+    rejected = lambda q, d: weblab.execute("3d.acuerdo", q, d)["record"]   # noqa: E731
+    # sin vóxel, sin la segunda máscara, con un formato no admitido o un origen inventado: se niega
+    assert "vóxel" in rejected({**p, "vox_z": None}, pair)["errors"][0]
+    assert rejected({k_: v_ for k_, v_ in p.items() if k_ != "bytes_a"}, pair)["status"] == "entrada_rechazada"
+    assert rejected({**p, "formato_b": ".nii"}, pair)["status"] == "entrada_rechazada"
+    assert rejected({**p, "origen_a": "experto"}, pair)["status"] == "entrada_rechazada"
+    # otra forma: no se remuestrea
+    small = io.BytesIO()
+    np.save(small, a[:20].astype(np.uint8))
+    r = rejected({**p, "bytes_a": len(small.getvalue())}, small.getvalue() + pair[k:])
+    assert r["status"] == "entrada_rechazada" and "formas distintas" in r["errors"][0]
+    # una etiqueta que no está en A: máscara vacía, no un Dice de cero inventado
+    assert "vacía" in rejected({**p, "etiqueta": 7}, pair)["errors"][0]
+    auto = weblab.execute("3d.acuerdo", {**p, "origen_b": "desconocido"}, pair)["record"]
+    assert "acuerdo entre dos segmentaciones" in auto["params"]["alcance"]
+
+
 def test_a_series_that_is_not_what_it_declares_is_rejected():
     csv = "especimen,tiempo,valor\na,1,1\nb,2,2\nc,3,4\n"
     p = {"csv": csv, "organismo": "Mus musculus", "modalidad": "prueba", "base_temporal": "dias_post_coito"}

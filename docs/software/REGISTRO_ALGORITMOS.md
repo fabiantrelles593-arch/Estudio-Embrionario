@@ -2,9 +2,9 @@
 
 > Generado por scripts/algoritmos_registro.py a partir del código; no se edita a mano.
 
-- Módulos: 104; funciones y clases públicas: 856.
-- En el navegador (Pyodide): 26 módulos; 52 elementos llamados directamente por el laboratorio web.
-- Operaciones del laboratorio web: 2d.acuerdo, 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen, sint.deformacion, sint.flujo, sint.rd.
+- Módulos: 104; funciones y clases públicas: 857.
+- En el navegador (Pyodide): 26 módulos; 53 elementos llamados directamente por el laboratorio web.
+- Operaciones del laboratorio web: 2d.acuerdo, 2d.comparar, 2d.corte, 2d.fantoma, 2d.mascara, 3d.acuerdo, 3d.fantoma, 3d.mascara, 3d.perfil, 4d.estadificacion, 4d.serie, 5d.escala, cert.fantoma, cert.volumen, sint.deformacion, sint.flujo, sint.rd.
 - Pipelines de investigación (scripts): 71.
 - Módulos que ninguna prueba importa directamente: ninguno.
 
@@ -125,7 +125,7 @@
 
 | Módulo | Qué hace | Navegador | Pruebas | Elementos públicos |
 |---|---|---|---|---|
-| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 11 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_2d_agreement**, **op_3d_profile**, **op_3d_phantom**, **op_3d_mask**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_synth_flow**, **op_synth_rd**, **op_synth_deform**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
+| `weblab` | Laboratorio web: operaciones del motor real expuestas al navegador (Pyodide) con un registro trazable. | sí | 11 | **InputError**, **op_2d_phantom**, **op_2d_mask**, **op_2d_slice**, **op_2d_compare**, **op_2d_agreement**, **op_3d_profile**, **op_3d_phantom**, **op_3d_mask**, **op_3d_agreement**, **op_cert_phantom**, **op_cert_volume**, **op_5d_scale**, **op_synth_flow**, **op_synth_rd**, **op_synth_deform**, **op_4d_series**, **op_4d_staging**, **execute**, **certificate_id**, **verify**, **environment**, **parity_run**, **parity_check** |
 
 En negrita, los elementos que el laboratorio web ejecuta.
 

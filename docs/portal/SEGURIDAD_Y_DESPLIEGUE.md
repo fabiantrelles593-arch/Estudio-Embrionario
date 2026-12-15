@@ -79,7 +79,8 @@ Construcción y publicación:
   archivo que no coincida.
 - El registro de activos (`docs/software/REGISTRO_ACTIVOS.md`) da la huella SHA-256 de cada figura y archivo de
   código. La construcción falla si no coinciden.
-- La prueba de paridad compara en el navegador once casos con el resultado de CPython.
+- La prueba de paridad compara en el navegador los casos de `weblab.PARITY_CASES` (al menos uno por operación) con el
+  resultado de CPython.
 
 ## 3. Verificación (10 dic 2026) [HV]
 

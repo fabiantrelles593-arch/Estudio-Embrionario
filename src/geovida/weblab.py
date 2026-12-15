@@ -567,6 +567,74 @@ def op_3d_mask(p: dict, data: bytes, filename: str):
     return rec, view
 
 
+VOLUME_FORMATS = (".npy", ".nrrd", ".mha")
+
+
+def op_3d_agreement(p: dict, data: bytes, filename=None):
+    """Acuerdo entre dos máscaras 3D subidas → ``agreement.compare_masks`` (Dice, IoU, HD95, ASSD en mm).
+
+    ``data`` son los dos archivos seguidos, A (medida) y B (referencia); ``bytes_a`` dice dónde se cortan y
+    ``formato_a`` / ``formato_b`` la extensión de cada uno. Cada volumen se lee con ``_load_volume`` (igual que
+    ``3d.mascara``): sin vóxel en mm declarado o en la cabecera, el motor se niega. Las dos rejillas tienen que ser la
+    misma (forma y vóxel): el motor no las remuestrea ni las registra. El origen de cada máscara lo declara quien sube
+    los archivos; si la referencia no es manual, el resultado es acuerdo entre dos segmentaciones, no exactitud.
+    """
+    if not data:
+        raise InputError("faltan los dos volúmenes")
+    n = int(p.get("bytes_a", -1))
+    if not 0 < n < len(data):
+        raise InputError("bytes_a no separa los dos volúmenes (hacen falta los dos archivos)")
+    fmt_a, fmt_b = str(p.get("formato_a", "")).lower(), str(p.get("formato_b", "")).lower()
+    if fmt_a not in VOLUME_FORMATS or fmt_b not in VOLUME_FORMATS:
+        raise InputError(f"el formato de cada volumen debe ser uno de {VOLUME_FORMATS}")
+    orig_a, orig_b = p.get("origen_a", "desconocido"), p.get("origen_b", "desconocido")
+    if orig_a not in MASK_ORIGINS or orig_b not in MASK_ORIGINS:
+        raise InputError(f"el origen de cada máscara debe ser uno de {tuple(MASK_ORIGINS)}")
+    raw_a, raw_b = data[:n], data[n:]
+    vol_a, sp_a, desc_a = _load_volume(raw_a, "a" + fmt_a, p)
+    vol_b, sp_b, desc_b = _load_volume(raw_b, "b" + fmt_b, p)
+    if vol_a.shape != vol_b.shape:
+        raise InputError(f"los volúmenes tienen formas distintas: {vol_a.shape} y {vol_b.shape} vóxeles; el motor no "
+                         "los remuestrea ni los registra")
+    if not all(math.isclose(x, y, rel_tol=1e-6) for x, y in zip(sp_a, sp_b)):
+        raise InputError(f"los volúmenes tienen vóxeles distintos: {sp_a} y {sp_b} mm; el motor no los remuestrea")
+    label = p.get("etiqueta")
+    label = None if label in (None, "") else int(label)
+    a = (vol_a == label) if label is not None else (vol_a > 0)
+    b = (vol_b == label) if label is not None else (vol_b > 0)
+    if not a.any() or not b.any():
+        raise InputError("la máscara " + ("A" if not a.any() else "B") + " está vacía")
+    from .agreement import compare_masks
+
+    inputs = {"archivos": "subidos por el usuario (no se guardan los nombres)", "sha256_a": desc_a["sha256"],
+              "sha256_b": desc_b["sha256"], "sha256": _sha(data), "formatos": [fmt_a, fmt_b],
+              "forma_vox": list(a.shape), "voxel_mm": sp_a, "unidades": [desc_a["unidades"], desc_b["unidades"]],
+              "origen_a": MASK_ORIGINS[orig_a], "origen_b": MASK_ORIGINS[orig_b]}
+    scope = ("Acuerdo entre dos máscaras 3D sobre la misma rejilla: A es la medida y B la referencia. "
+             + ("La referencia se declara manual, pero el motor no lo comprueba; el acuerdo no es exactitud."
+                if orig_b == "manual" else
+                "La referencia no se declara manual: el resultado es acuerdo entre dos segmentaciones, no la "
+                "exactitud de ninguna."))
+    params = {"etiqueta": label if label is not None else "> 0", "metricas":
+              "agreement.compare_masks (a = máscara A, b = máscara B de referencia)", "alcance": scope}
+    both = a | b
+    c = [int(round(x)) for x in np.argwhere(both).mean(axis=0)]
+    view = {"cortes_acuerdo": {name: {"referencia": _u8(np.take(b, c[ax], axis=ax), 0, 1),
+                                      "medida": _u8(np.take(a, c[ax], axis=ax), 0, 1)}
+                               for name, ax in (("axial", 2), ("coronal", 1), ("sagital", 0))}}
+    view["cortes_acuerdo"]["centro_ijk"] = c
+
+    def go():
+        m = compare_masks(a, b, spacing=tuple(sp_a))
+        tp = int(np.logical_and(a, b).sum())
+        return {"metricas": m, "voxeles": {"coinciden": tp, "solo_a": int(a.sum()) - tp, "solo_b": int(b.sum()) - tp},
+                "unidades": {"size_a": "mm³", "size_b": "mm³", "hd95_pooled": "mm", "hd95_max": "mm", "assd": "mm",
+                             "msd_mean_of_means": "mm", "dice": "1", "iou": "1", "size_diff_rel": "1"}}, {}
+
+    rec, _ = demo_runs.run("weblab.3d.acuerdo", inputs, params, ("agreement", "formats", "weblab", "demo_runs"), go)
+    return rec, view
+
+
 def _certify(image, spacing, p, inputs, module):
     from . import certificate
 
@@ -793,7 +861,7 @@ def op_4d_staging(p: dict, data=None, filename=None):
 OPS = {
     "2d.fantoma": op_2d_phantom, "2d.mascara": op_2d_mask, "2d.corte": op_2d_slice, "2d.comparar": op_2d_compare,
     "2d.acuerdo": op_2d_agreement,
-    "3d.fantoma": op_3d_phantom, "3d.mascara": op_3d_mask, "3d.perfil": op_3d_profile,
+    "3d.fantoma": op_3d_phantom, "3d.mascara": op_3d_mask, "3d.perfil": op_3d_profile, "3d.acuerdo": op_3d_agreement,
     "cert.fantoma": op_cert_phantom, "cert.volumen": op_cert_volume,
     "4d.serie": op_4d_series, "4d.estadificacion": op_4d_staging,
     "5d.escala": op_5d_scale,
@@ -984,6 +1052,16 @@ def _case_bytes(kind: str) -> tuple[bytes, str]:
         buf = io.BytesIO()
         Image.fromarray(bits.reshape(12 * 14, 16)).save(buf, "PNG")
         return buf.getvalue(), "volumen_bits.png"
+    if kind == "npy_par_volumenes":
+        # Dos elipsoides desplazados y de semiejes distintos: A (medida) y B (referencia), seguidos. Material de prueba
+        # de la paridad, no máscaras de un espécimen.
+        z, y, x = np.mgrid[:30, :34, :38]
+        out = []
+        for (cx, cy, cz, ax, ay, az) in ((19.0, 17.5, 15.0, 13.0, 10.0, 8.0), (18.0, 16.5, 14.5, 12.0, 10.5, 8.5)):
+            buf = io.BytesIO()
+            np.save(buf, (((x - cx) / ax) ** 2 + ((y - cy) / ay) ** 2 + ((z - cz) / az) ** 2 <= 1.0).astype(np.uint8))
+            out.append(buf.getvalue())
+        return out[0] + out[1], f"par_volumenes.{len(out[0])}"
     raise ValueError(kind)
 
 
@@ -1023,6 +1101,9 @@ PARITY_CASES = (
                           "angulo": 15, "amplitud": 3, "lambda": 20}, None),
     # Laboratorio 2D: acuerdo entre dos máscaras subidas.
     ("2d.acuerdo", {"pixel_mm": 0.1, "origen_a": "automatica", "origen_b": "manual"}, "png_par_mascaras"),
+    # Laboratorio 3D: acuerdo entre dos volúmenes subidos.
+    ("3d.acuerdo", {"vox_x": 0.05, "vox_y": 0.05, "vox_z": 0.08, "formato_a": ".npy", "formato_b": ".npy",
+                    "origen_a": "automatica", "origen_b": "manual"}, "npy_par_volumenes"),
 )
 
 
@@ -1035,7 +1116,7 @@ def parity_run() -> dict:
             k = int(fn.rsplit(".", 1)[1])
             params = {**params, "bytes_imagen": k, "sha256_imagen": _sha(data[:k]), "sha256_tira": _sha(data[k:])}
             fn = None
-        elif kind == "png_par_mascaras":                 # dos máscaras seguidas: el nombre dice dónde se cortan
+        elif kind in ("png_par_mascaras", "npy_par_volumenes"):  # dos archivos seguidos: el nombre dice dónde se cortan
             params = {**params, "bytes_a": int(fn.rsplit(".", 1)[1])}
             fn = None
         elif params.get("sha256_tira") == "auto":          # la huella de la tira se calcula, no se escribe a mano

@@ -561,15 +561,35 @@
    "objetivo": "segmentacion",
    "datos": "propios_3d",
    "escala": "conocida",
-   "estado": "no_disponible",
-   "pasos": [],
-   "comprobaciones": [],
-   "limites": [],
-   "bloqueo": "Ninguna operación del portal recibe dos volúmenes subidos para compararlos (solo dos máscaras 2D).",
-   "alternativa": "La función existe en el motor de Python: geovida.agreement.compare_masks(a, b, spacing=…) da Dice, IoU, HD95 y ASSD de un volumen frente a otro, fuera del portal.",
+   "estado": "disponible",
+   "pasos": [
+    {
+     "pagina": "laboratorio",
+     "pagina_nombre": "Laboratorio web del motor",
+     "operacion": "3d.acuerdo",
+     "modulos": [
+      "agreement",
+      "formats"
+     ],
+     "entrada": "Dos volúmenes .npy, .nrrd o .mha sobre la misma rejilla (misma forma y mismo vóxel): A, el que se evalúa, y B, la referencia; el vóxel en mm (declarado o de la cabecera) y el origen de cada uno",
+     "salida": "Dice, IoU, HD95, ASSD, diferencia relativa de volumen y los vóxeles de cada clase"
+    }
+   ],
+   "comprobaciones": [
+    "Elija la misma etiqueta para los dos volúmenes, o deje vacío para todo lo mayor que 0.",
+    "Declare el origen de cada máscara: si B no es una anotación manual, no es una referencia de exactitud."
+   ],
+   "limites": [
+    "El acuerdo con una referencia no es exactitud: la referencia es una anotación, no la verdad.",
+    "El motor no registra ni remuestrea los volúmenes: si la forma o el vóxel difieren, se niega; si tienen la misma rejilla pero no están alineados, el resultado no significa nada.",
+    "El origen de cada máscara lo declara usted; el motor no lo comprueba."
+   ],
+   "bloqueo": null,
+   "alternativa": null,
    "fuentes": [
     "docs/plataforma/MANUAL_USUARIO.md",
-    "src/geovida/agreement.py"
+    "src/geovida/agreement.py",
+    "src/geovida/weblab.py"
    ],
    "alcance": "Investigación y educación. No es un dispositivo médico, no interpreta imágenes de personas y no evalúa la salud de ningún embrión o feto."
   },
@@ -582,8 +602,8 @@
    "pasos": [],
    "comprobaciones": [],
    "limites": [],
-   "bloqueo": "Ninguna operación del portal recibe dos volúmenes subidos para compararlos (solo dos máscaras 2D).",
-   "alternativa": "La función existe en el motor de Python: geovida.agreement.compare_masks(a, b, spacing=…) da Dice, IoU, HD95 y ASSD de un volumen frente a otro, fuera del portal.",
+   "bloqueo": "Falta la escala física (mm por vóxel): HD95 y ASSD son distancias en mm. El motor no inventa la escala: sin el tamaño del píxel o del vóxel en mm la operación se niega. Búsquela en la cabecera del archivo o en la publicación de la que procede.",
+   "alternativa": "Fuera del portal, geovida.agreement.compare_masks(a, b, spacing=(1, 1, 1)) da Dice e IoU, que no dependen de la escala, y las distancias en vóxeles.",
    "fuentes": [
     "docs/plataforma/MANUAL_USUARIO.md",
     "src/geovida/agreement.py"

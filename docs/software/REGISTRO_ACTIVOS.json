@@ -616,9 +616,9 @@
    "origen": "src/geovida/report.py",
    "licencia": "MIT (repositorio GEOVIDA)",
    "usado_en": "laboratorio",
-   "sha256": "4c0b2cc4959c10ffd96bb31e55cc4f3fa7cf84ea13ed8b8b912c9799abd6d02b",
-   "git_blob_sha": "1582f450b3a35ee708318b07ea8b7658e71a22c3",
-   "bytes": 26007
+   "sha256": "d31e719fffc4615c13261d724c1f000dbc4bba14e815f7011ce5eba5d2a6bc7e",
+   "git_blob_sha": "74cd0f948c58d01e1eb9c6dd924de4bf96a02474",
+   "bytes": 27182
   },
   {
    "id": "motor:scaleaxis.py",
@@ -712,9 +712,9 @@
    "origen": "src/geovida/weblab.py",
    "licencia": "MIT (repositorio GEOVIDA)",
    "usado_en": "laboratorio",
-   "sha256": "51a3a87552e6c3a7e39bc83326bd89d6c1cc5834b3e0094d6d7ee8e9e85cf3d1",
-   "git_blob_sha": "cc1bb18fc43f80d8d27908691cd18515d5fef871",
-   "bytes": 59812
+   "sha256": "1c9b49b2d2d50e5dc8f9f90cb6a4d88f54ab6d06cb7180c8a165027cca2a5978",
+   "git_blob_sha": "d658007598cea09913c1ffe9be6a0e8e2d25ada4",
+   "bytes": 65216
   },
   {
    "id": "motor:frozen/h9_frozen.json",

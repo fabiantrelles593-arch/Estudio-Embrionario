@@ -212,11 +212,24 @@ def _segmentacion(datos: str, escala: str) -> dict:
              "nada.", "El origen de cada máscara lo declara usted; el motor no lo comprueba."],
             [_MANUAL, "src/geovida/agreement.py", "src/geovida/weblab.py"])
     if datos == "propios_3d":
-        return _unavailable(
-            "Ninguna operación del portal recibe dos volúmenes subidos para compararlos (solo dos máscaras 2D).",
-            "La función existe en el motor de Python: geovida.agreement.compare_masks(a, b, spacing=…) da Dice, IoU, "
-            "HD95 y ASSD de un volumen frente a otro, fuera del portal.",
-            [_MANUAL, "src/geovida/agreement.py"])
+        if escala == "desconocida":
+            return _unavailable(
+                "Falta la escala física (mm por vóxel): HD95 y ASSD son distancias en mm. " + _NO_SCALE,
+                "Fuera del portal, geovida.agreement.compare_masks(a, b, spacing=(1, 1, 1)) da Dice e IoU, que no "
+                "dependen de la escala, y las distancias en vóxeles.",
+                [_MANUAL, "src/geovida/agreement.py"])
+        return _available(
+            [_step("laboratorio", "3d.acuerdo", ["agreement", "formats"],
+                   "Dos volúmenes .npy, .nrrd o .mha sobre la misma rejilla (misma forma y mismo vóxel): A, el que se "
+                   "evalúa, y B, la referencia; el vóxel en mm (declarado o de la cabecera) y el origen de cada uno",
+                   "Dice, IoU, HD95, ASSD, diferencia relativa de volumen y los vóxeles de cada clase")],
+            ["Elija la misma etiqueta para los dos volúmenes, o deje vacío para todo lo mayor que 0.",
+             "Declare el origen de cada máscara: si B no es una anotación manual, no es una referencia de exactitud."],
+            ["El acuerdo con una referencia no es exactitud: la referencia es una anotación, no la verdad.",
+             "El motor no registra ni remuestrea los volúmenes: si la forma o el vóxel difieren, se niega; si tienen "
+             "la misma rejilla pero no están alineados, el resultado no significa nada.",
+             "El origen de cada máscara lo declara usted; el motor no lo comprueba."],
+            [_MANUAL, "src/geovida/agreement.py", "src/geovida/weblab.py"])
     if datos == "serie":
         return _unavailable("Una tabla de valores no contiene segmentaciones.")
     return _available(

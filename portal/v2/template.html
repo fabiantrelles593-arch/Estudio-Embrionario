@@ -1082,7 +1082,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
           <div class="wb-panel" id="wbOut" aria-live="polite"><p class="muted" style="margin:0">El resultado aparecerá aquí: imágenes, segmentación, malla 3D, medidas, certificado y registro.</p></div>
           <div class="wb-panel">
             <h3 style="margin:0 0 .5rem">Prueba de paridad: este navegador frente a CPython</h3>
-            <p class="muted" style="margin:0 0 .6rem; font-size:.9rem">Ejecuta aquí once casos fijos (todas las operaciones del laboratorio) y compara cada número con el resultado que el mismo código dio en CPython al construir el sitio (tolerancia relativa 10⁻⁶).</p>
+            <p class="muted" style="margin:0 0 .6rem; font-size:.9rem">Ejecuta aquí los casos fijos de <code>geovida.weblab.PARITY_CASES</code> (al menos uno por cada operación del motor) y compara cada número con el resultado que el mismo código dio en CPython al construir el sitio (tolerancia relativa 10⁻⁶).</p>
             <p style="margin:0"><button class="btn" type="button" id="wbParity">Ejecutar la prueba de paridad</button></p>
             <div id="wbParityOut" style="margin-top:.6rem"></div>
           </div>
@@ -2577,6 +2577,11 @@ const WB_OPS = [
   {op: "3d.mascara", lab: "3d", l: "Su máscara 3D: medida y malla", fn: "formats / numpy · measure.measure_mask",
    d: "Suba un volumen de etiquetas .npy, .nrrd o .mha (hasta 160³ vóxeles). Se mide todo lo > 0 o una etiqueta. Sin vóxel declarado, el motor se niega.", file: ".npy,.nrrd,.mha",
    f: [...F_VOX, {k: "etiqueta", l: "Etiqueta (vacío = todo lo > 0)", t: "num", step: 1}]},
+  {op: "3d.acuerdo", lab: "3d", l: "Sus dos máscaras 3D: acuerdo (Dice, IoU, HD95, ASSD)", fn: "formats / numpy · agreement.compare_masks",
+   d: "Suba dos volúmenes de etiquetas (.npy, .nrrd o .mha) sobre la misma rejilla: misma forma y mismo vóxel. A es el que se evalúa y B la referencia. El motor no los registra ni los remuestrea: si la rejilla difiere, se niega. Si B no es una anotación manual, el resultado es acuerdo entre dos segmentaciones, no exactitud. Sin vóxel declarado, el motor se niega.",
+   file: ".npy,.nrrd,.mha", file2: "Máscara B (referencia)", vol2: true, f: [...F_VOX, {k: "etiqueta", l: "Etiqueta, la misma en los dos (vacío = todo lo > 0)", t: "num", step: 1},
+       {k: "origen_a", l: "Origen de la máscara A", t: "sel", o: [["automatica", "automática o de un modelo"], ["manual", "manual"], ["desconocido", "no lo sé"]], d: "automatica"},
+       {k: "origen_b", l: "Origen de la máscara B (referencia)", t: "sel", o: [["manual", "manual"], ["automatica", "automática o de un modelo"], ["desconocido", "no lo sé"]], d: "manual"}]},
   {op: "4d.serie", lab: "4d", l: "Serie temporal: validación del tipo y tasa de crecimiento", fn: "series.validate · series.growth_rates",
    d: "Pegue o suba una tabla (especimen, tiempo, valor). El motor comprueba que el tipo declarado cuadra con los datos (un espécimen por tiempo no es seguimiento) y calcula la pendiente de ln(valor).", file: ".csv",
    f: [{k: "csv", l: "Tabla CSV", t: "area"}, {k: "tipo", l: "Tipo de serie declarado", t: "sel", o: [["transversal", "transversal (especímenes distintos)"], ["longitudinal", "longitudinal (mismo espécimen)"], ["pseudotiempo", "pseudotiempo"], ["simulacion", "simulación"]], d: "transversal"},
@@ -2663,6 +2668,7 @@ async function wbSubmit(ev) {
     if (!f2) { wbRender({record: {status: "entrada_rechazada", errors: ["Falta la máscara B (referencia)."]}, view: {}}); return; }
     const b2 = new Uint8Array(await f2.arrayBuffer()), both = new Uint8Array(data.byteLength + b2.length);
     both.set(new Uint8Array(data)); both.set(b2, data.byteLength); params.bytes_a = data.byteLength; data = both.buffer;
+    if (o.vol2) { const ext = n => (n.match(/\.[^.]+$/) || [""])[0].toLowerCase(); params.formato_a = ext(file.name); params.formato_b = ext(f2.name); }
   }
   const id = "J" + (++WB.seq), job = {id, op: o.op, label: o.l, status: "en curso", t: new Date()};
   WB.jobs.unshift(job); WB.pending[id] = job; wbJobs();
@@ -2696,6 +2702,7 @@ function wbDiff(ref, seg) {  // solo para dibujar: acierto, píxel de más y pí
 }
 function wbFig(canvas, cap) { const f = document.createElement("figure"); f.append(canvas); const fc = document.createElement("figcaption"); fc.textContent = cap; f.append(fc); return f; }
 const WB_LABEL = {dice: "Dice", iou: "IoU", hd95_pooled: "HD95 (mm, distancias de los dos sentidos juntas)", hd95_max: "HD95 (mm, el mayor de los dos sentidos)", assd: "ASSD (mm)", size_a: "Área de A (mm²)", size_b: "Área de B (mm²)", size_diff_rel: "Diferencia relativa de área (A − B) / B", coinciden: "Píxeles en A y en B", solo_a: "Píxeles solo en A", solo_b: "Píxeles solo en B",
+  vol_a: "Volumen de A (mm³)", vol_b: "Volumen de B (mm³)", vol_diff_rel: "Diferencia relativa de volumen (A − B) / B", vox_coinciden: "Vóxeles en A y en B", vox_solo_a: "Vóxeles solo en A", vox_solo_b: "Vóxeles solo en B",
   area: "Área", perim_crofton: "Perímetro (Crofton)", hc_ellipse: "Circunferencia de la elipse ajustada", b0: "β₀ (8-conexo)", b1: "β₁ (8-conexo)", b0_4: "β₀ (4-conexo)", b1_4: "β₁ (4-conexo)",
   volume: "Volumen", area_mc: "Superficie, marching cubes", area_sdf: "Superficie, SDF", area_faces: "Superficie, caras (ingenua)", b0_26: "β₀ (26/6)", b1_26: "β₁ (26/6)", b2_26: "β₂ (26/6)", chi_26: "χ (26/6)", b0_6: "β₀ (6/26)", b1_6: "β₁ (6/26)", b2_6: "β₂ (6/26)", chi_6: "χ (6/26)",
   area_mm2: "Área (mm²)", perimetro_mm: "Perímetro (mm)", circularidad: "Circularidad", solidez: "Solidez", excentricidad: "Excentricidad", eje_mayor_mm: "Eje mayor (mm)", eje_menor_mm: "Eje menor (mm)", relacion_aspecto: "Relación de aspecto", orientacion_grados: "Orientación (°)", hc_elipse_mm: "Circunferencia de la elipse (mm)"};
@@ -2751,6 +2758,12 @@ function wbRender(res, job) {
     figs.append(wbFig(wbCanvas(V.imagen, V.referencia, [98, 174, 252]), "Máscara B (referencia) usada"), wbFig(wbCanvas(V.imagen, V.medida, [51, 227, 200]), "Máscara A usada"), wbFig(wbDiff(V.referencia, V.medida), "Coinciden (gris) · solo A (rojo) · solo B (azul)"));
     sec(`${wbTable({dice: mt.dice, iou: mt.iou, hd95_pooled: mt.hd95_pooled, hd95_max: mt.hd95_max, assd: mt.assd, size_a: mt.size_a, size_b: mt.size_b, size_diff_rel: mt.size_diff_rel, coinciden: px.coinciden, solo_a: px.solo_a, solo_b: px.solo_b},
       "Acuerdo de A con B (distancias en mm, áreas en mm²)")}<p class="muted" style="font-size:.86rem">${esc((R.params || {}).alcance || "")}</p>`);
+  }
+  if (op === "3d.acuerdo" && V.cortes_acuerdo && r.metricas) {
+    const figs = sec(`<div class="wb-figs"></div><p class="muted" style="font-size:.84rem">Cortes por el centro de A ∪ B (vóxel ${esc(wbVal(V.cortes_acuerdo.centro_ijk))}): gris = coinciden, rojo = solo A, azul = solo B. Solo para verlos; las métricas usan los volúmenes completos.</p>`).querySelector(".wb-figs"), mt = r.metricas, vx = r.voxeles;
+    for (const k of ["axial", "coronal", "sagital"]) if (V.cortes_acuerdo[k]) figs.append(wbFig(wbDiff(V.cortes_acuerdo[k].referencia, V.cortes_acuerdo[k].medida), `Corte ${k}`));
+    sec(`${wbTable({dice: mt.dice, iou: mt.iou, hd95_pooled: mt.hd95_pooled, hd95_max: mt.hd95_max, assd: mt.assd, vol_a: mt.size_a, vol_b: mt.size_b, vol_diff_rel: mt.size_diff_rel, vox_coinciden: vx.coinciden, vox_solo_a: vx.solo_a, vox_solo_b: vx.solo_b},
+      "Acuerdo de A con B (distancias en mm, volúmenes en mm³)")}<p class="muted" style="font-size:.86rem">${esc((R.params || {}).alcance || "")}</p>`);
   }
   if (V.malla || V.cortes) {
     const box = sec(`<div class="wb-mesh"><div><canvas class="mv" tabindex="0" aria-label="Malla 3D de la segmentación producida por el motor. Arrastre para girarla."></canvas><p class="wb-export" style="margin:.4rem 0 0"><button class="chip" type="button" data-v="front">Frente</button><button class="chip" type="button" data-v="side">Lado</button><button class="chip" type="button" data-v="top">Arriba</button><button class="chip" type="button" data-w>Malla</button></p><p class="muted" style="font-size:.8rem">${V.malla ? `Marching cubes sobre la máscara del motor: ${V.malla.caras} caras, paso ${V.malla.paso}; ${esc(V.malla.uso)}.` : ""}</p></div><div class="wb-figs"></div></div>`);

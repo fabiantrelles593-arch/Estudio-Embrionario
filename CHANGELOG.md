@@ -9,6 +9,16 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Acuerdo entre dos máscaras 3D subidas (15 dic 2026)
+- Nueva operación `3d.acuerdo` del laboratorio 3D: compara dos volúmenes `.npy`, `.nrrd` o `.mha` del usuario con
+  `agreement.compare_masks` (Dice, IoU, HD95 y ASSD en mm, volúmenes en mm³) con el vóxel anisótropo. Exige el vóxel
+  en mm (declarado o de la cabecera) y la misma rejilla: si la forma o el vóxel difieren, se niega; no registra ni
+  remuestrea. El origen de cada máscara es declarado, como en `2d.acuerdo`.
+- «Segmentación» con volúmenes 3D propios y escala conocida pasa a estar disponible en el planificador (23 de 56
+  planes); con escala desconocida sigue sin estarlo y da la alternativa sin mm fuera del portal.
+- Caso nuevo en la prueba de paridad navegador ↔ CPython, apartado del informe de investigación y pruebas en
+  `tests/test_weblab.py` y `tests/test_planner.py`.
+
 ### Acuerdo entre dos máscaras 2D subidas (14 dic 2026)
 - Nueva operación `2d.acuerdo` del laboratorio 2D: compara dos máscaras PNG o JPEG del usuario con
   `agreement.compare_masks` (Dice, IoU, HD95, ASSD). Exige la escala en mm por píxel y el mismo tamaño en píxeles;

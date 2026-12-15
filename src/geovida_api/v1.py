@@ -80,7 +80,7 @@ class JobManager:
             lab = op.split(".")[0]
             out.setdefault(lab, {"id": lab, "nombre": LAB_NAMES.get(lab, lab), "operaciones": []})
             out[lab]["operaciones"].append({"op": op, "descripcion": (fn.__doc__ or "").strip().splitlines()[0] if fn.__doc__ else "",
-                                            "admite_archivo": op in ("2d.mascara", "2d.acuerdo", "3d.mascara", "cert.volumen", "5d.escala")})
+                                            "admite_archivo": op in ("2d.mascara", "2d.acuerdo", "3d.mascara", "3d.acuerdo", "cert.volumen", "5d.escala")})
         return list(out.values())
 
     # -- trabajos -------------------------------------------------------------------------------------------

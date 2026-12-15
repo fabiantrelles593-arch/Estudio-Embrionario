@@ -129,6 +129,10 @@ de fiabilidad sobre fantomas sintéticos o sobre un archivo propio.
   declara la escala y el origen de cada máscara; el motor no los comprueba ni alinea las imágenes. Si B no es una
   anotación manual, el resultado es acuerdo entre dos segmentaciones, no exactitud. Para verificar el registro hay
   que dar los dos archivos, en el mismo orden.
+- «Sus dos máscaras 3D: acuerdo» (laboratorio 3D) hace lo mismo con dos volúmenes `.npy`, `.nrrd` o `.mha` sobre la
+  misma rejilla: misma forma y mismo vóxel. El vóxel lo declara usted (`.npy`) o lo lee la cabecera; si las dos
+  rejillas no coinciden, el motor se niega: no registra ni remuestrea. Elija la misma etiqueta para los dos o deje
+  vacío para todo lo mayor que 0. Las distancias salen en mm y los volúmenes en mm³.
 - Cada ejecución produce un registro con la entrada (su huella), los parámetros, el código (su huella), el resultado
   y su estado. Con el mismo archivo y los mismos parámetros, el resultado se repite.
 - El certificado puede **abstenerse**. La abstención dice que esa medida no es fiable en esas condiciones; la imagen

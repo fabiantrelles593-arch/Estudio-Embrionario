@@ -44,6 +44,11 @@ qué hay en su lugar.
    escala declarada y el mismo tamaño en píxeles (no alinea ni remuestrea) y llama a `agreement.compare_masks` con B
    como referencia. El origen de cada máscara es declarado y queda en el registro; `weblab.verify` solo repite la
    ejecución con los dos archivos en el mismo orden.
+   `weblab.execute("3d.acuerdo", …)` (15 dic) es lo mismo en 3D: los dos volúmenes van seguidos con `bytes_a`, y
+   `formato_a` / `formato_b` dan la extensión de cada uno. Cada uno se lee con `_load_volume`, como `3d.mascara`
+   (vóxel declarado o de la cabecera, 64 MiB y 160³ vóxeles como máximo). Exige la misma forma y el mismo vóxel
+   (tolerancia relativa 10⁻⁶) y llama a `agreement.compare_masks` con el vóxel anisótropo; la vista solo lleva los
+   tres cortes por el centro de A ∪ B.
 7. **Perfil 3D (laboratorios 1 y 2).** `scripts/build_bioimagen.py` publica para Qiu el volumen completo como una
    tira PNG de todos los cortes del eje 0 (`eje0_volumen_bits.png`): cada máscara manual es un bit, así que BODY y
    BV se recuperan exactas aunque se solapen. `weblab.execute("3d.perfil", …)` comprueba la huella y la forma y

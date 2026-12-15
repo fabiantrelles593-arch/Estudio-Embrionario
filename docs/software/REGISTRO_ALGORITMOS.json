@@ -8612,7 +8612,7 @@
       "datos",
       "escala"
      ],
-     "linea": 364,
+     "linea": 377,
      "doc": "Plan para una combinación. ``escala`` solo cuenta con datos propios; si falta, se toma la única posible.",
      "web": false
     },
@@ -8620,7 +8620,7 @@
      "nombre": "all_plans",
      "tipo": "función",
      "argumentos": [],
-     "linea": 380,
+     "linea": 393,
      "doc": "Todas las combinaciones válidas, en orden fijo.",
      "web": false
     },
@@ -8632,7 +8632,7 @@
       "field",
       "value"
      ],
-     "linea": 391,
+     "linea": 404,
      "doc": "Resumen extractivo de los estudios con ``registry['estudios'][i][field] == value``.",
      "web": false
     },
@@ -8642,7 +8642,7 @@
      "argumentos": [
       "registry"
      ],
-     "linea": 424,
+     "linea": 437,
      "doc": "Lo que lee la página ``/planificador/``: opciones, planes y resúmenes. Determinista (sin fechas).",
      "web": false
     }
@@ -9394,7 +9394,7 @@
      "argumentos": [
       "rec"
      ],
-     "linea": 263,
+     "linea": 271,
      "doc": "",
      "web": false
     },
@@ -9405,7 +9405,7 @@
       "record",
       "generated"
      ],
-     "linea": 267,
+     "linea": 275,
      "doc": "Los 13 apartados como ``[{numero, titulo, lineas}]``. ``generated``: fecha del informe (si se quiere).",
      "web": false
     },
@@ -9416,7 +9416,7 @@
       "record",
       "generated"
      ],
-     "linea": 357,
+     "linea": 365,
      "doc": "",
      "web": false
     }
@@ -10840,6 +10840,18 @@
      "web": true
     },
     {
+     "nombre": "op_3d_agreement",
+     "tipo": "función",
+     "argumentos": [
+      "p",
+      "data",
+      "filename"
+     ],
+     "linea": 573,
+     "doc": "Acuerdo entre dos máscaras 3D subidas → ``agreement.compare_masks`` (Dice, IoU, HD95, ASSD en mm).",
+     "web": true
+    },
+    {
      "nombre": "op_cert_phantom",
      "tipo": "función",
      "argumentos": [
@@ -10847,7 +10859,7 @@
       "data",
       "filename"
      ],
-     "linea": 596,
+     "linea": 664,
      "doc": "Certificado de fiabilidad (volumen, topología, dominio) sobre un fantoma renderizado.",
      "web": true
     },
@@ -10859,7 +10871,7 @@
       "data",
       "filename"
      ],
-     "linea": 604,
+     "linea": 672,
      "doc": "Certificado sobre un volumen de intensidades subido (el certificado no conoce la verdad).",
      "web": true
     },
@@ -10871,7 +10883,7 @@
       "data",
       "filename"
      ],
-     "linea": 612,
+     "linea": 680,
      "doc": "Eje de escala (ADR-007): la máscara medida a k = 1, 2, 4 con ``demo_runs.run_scale``.",
      "web": true
     },
@@ -10883,7 +10895,7 @@
       "data",
       "filename"
      ],
-     "linea": 651,
+     "linea": 719,
      "doc": "Flujo por curvatura (level set) con su verdad analítica: ``morphogen.curvature_flow`` y ``flow_check``.",
      "web": true
     },
@@ -10895,7 +10907,7 @@
       "data",
       "filename"
      ],
-     "linea": 674,
+     "linea": 742,
      "doc": "Reacción-difusión de Gray-Scott: ``morphogen.gray_scott`` con la topología del patrón a tres umbrales.",
      "web": true
     },
@@ -10907,7 +10919,7 @@
       "data",
       "filename"
      ],
-     "linea": 697,
+     "linea": 765,
      "doc": "Deformación por un campo de desplazamiento: ``morphogen.deformation`` (∫ det J frente al área medida).",
      "web": true
     },
@@ -10919,7 +10931,7 @@
       "data",
       "filename"
      ],
-     "linea": 723,
+     "linea": 791,
      "doc": "Serie temporal en CSV → ``series.validate`` y ``series.growth_rates`` (se niega si el tipo no cuadra).",
      "web": true
     },
@@ -10931,7 +10943,7 @@
       "data",
       "filename"
      ],
-     "linea": 764,
+     "linea": 832,
      "doc": "Banco 4D de H2 (pseudo-tiempo): cuánto sesga el error de estadificación la trayectoria media.",
      "web": true
     },
@@ -10944,7 +10956,7 @@
       "data",
       "filename"
      ],
-     "linea": 810,
+     "linea": 878,
      "doc": "Punto de entrada del navegador. Nunca lanza: un error de entrada o de cálculo vuelve en el registro.",
      "web": true
     },
@@ -10954,7 +10966,7 @@
      "argumentos": [
       "result"
      ],
-     "linea": 850,
+     "linea": 918,
      "doc": "Identificador del certificado: SHA-256 del resultado en forma canónica (claves ordenadas).",
      "web": true
     },
@@ -10965,7 +10977,7 @@
       "record",
       "data"
      ],
-     "linea": 856,
+     "linea": 924,
      "doc": "Comprueba un registro: (1) que el identificador del certificado corresponde a su resultado y (2) que repetir",
      "web": true
     },
@@ -10973,7 +10985,7 @@
      "nombre": "environment",
      "tipo": "función",
      "argumentos": [],
-     "linea": 891,
+     "linea": 959,
      "doc": "",
      "web": true
     },
@@ -10981,7 +10993,7 @@
      "nombre": "parity_run",
      "tipo": "función",
      "argumentos": [],
-     "linea": 1029,
+     "linea": 1110,
      "doc": "Ejecuta los casos de paridad y devuelve, por caso, la huella de la entrada, el estado y el resultado.",
      "web": true
     },
@@ -10992,7 +11004,7 @@
       "reference",
       "rel"
      ],
-     "linea": 1051,
+     "linea": 1132,
      "doc": "Repite los casos aquí y los compara con ``reference`` (la salida de ``parity_run`` en CPython).",
      "web": true
     }
@@ -11287,9 +11299,9 @@
  ],
  "resumen": {
   "modulos": 104,
-  "elementos_publicos": 856,
+  "elementos_publicos": 857,
   "modulos_en_el_navegador": 26,
-  "elementos_llamados_por_el_laboratorio_web": 52,
+  "elementos_llamados_por_el_laboratorio_web": 53,
   "modulos_sin_pruebas_que_los_importen": [],
   "pipelines": 71,
   "operaciones_web": [
@@ -11298,6 +11310,7 @@
    "2d.corte",
    "2d.fantoma",
    "2d.mascara",
+   "3d.acuerdo",
    "3d.fantoma",
    "3d.mascara",
    "3d.perfil",
