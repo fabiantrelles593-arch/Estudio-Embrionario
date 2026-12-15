@@ -79,6 +79,14 @@ METHODS: dict[str, dict] = {
         "referencias": ["dice", "taha", "maier", "otsu"],
         "incertidumbre": "Un solo corte: sin intervalo. Las métricas de acuerdo no son error respecto a una verdad.",
     },
+    "2d.acuerdo": {
+        "pregunta": "¿Cuánto coinciden dos máscaras 2D subidas del mismo campo de imagen, con el tamaño de píxel declarado?",
+        "procedimiento": "Se leen los dos archivos, se binarizan con el mismo umbral y agreement.compare_masks compara la máscara A con la B como referencia.",
+        "formulas": ["Dice = 2|A ∩ B| / (|A| + |B|)", "IoU = |A ∩ B| / |A ∪ B|", "HD95: percentil 95 de las distancias de superficie", "ASSD: media de las distancias de superficie en los dos sentidos"],
+        "limitaciones": ["El tamaño de píxel y el origen de cada máscara los declara quien sube los archivos; el motor no los comprueba.", "Las dos máscaras deben tener el mismo tamaño en píxeles: el motor no las alinea ni las remuestrea.", "Si la referencia no es una anotación manual, el resultado es acuerdo entre dos segmentaciones, no exactitud."],
+        "referencias": ["dice", "taha", "maier"],
+        "incertidumbre": "Un solo par de máscaras: sin intervalo. Las métricas de acuerdo no son error respecto a una verdad.",
+    },
     "3d.fantoma": {
         "pregunta": "¿Cuánto se alejan volumen, superficie y números de Betti de su verdad analítica en este fantoma 3D?",
         "procedimiento": "phantoms genera la forma; imaging simula la adquisición (orientación, volumen parcial, PSF, ruido); segment segmenta; measure y topology miden; se compara con la verdad.",

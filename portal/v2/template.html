@@ -1090,7 +1090,7 @@ footer .links{display:flex; flex-wrap:wrap; gap:1rem}
             <h3 style="margin:0 0 .5rem">Verificar un registro o certificado</h3>
             <p class="muted" style="margin:0 0 .6rem; font-size:.9rem">Pegue el JSON de un registro exportado. El motor comprueba que el identificador del certificado corresponde a su resultado y repite la misma solicitud para ver si da lo mismo (con archivos subidos hace falta el mismo archivo).</p>
             <textarea id="wbVerifyIn" rows="4" style="width:100%; font:400 .78rem var(--f-mono); background:var(--raise); color:var(--paper); border:1px solid var(--line); border-radius:4px; padding:.5rem" aria-label="JSON del registro"></textarea>
-            <p class="wb-export" style="margin:.5rem 0 0"><input type="file" id="wbVerifyFile" aria-label="Archivo de entrada original (opcional)"><button class="btn" type="button" id="wbVerify">Verificar</button></p>
+            <p class="wb-export" style="margin:.5rem 0 0"><input type="file" id="wbVerifyFile" aria-label="Archivo de entrada original (opcional)"><input type="file" id="wbVerifyFile2" aria-label="Segundo archivo original (solo para el acuerdo entre dos máscaras)"><button class="btn" type="button" id="wbVerify">Verificar</button></p>
             <div id="wbVerifyOut" style="margin-top:.6rem"></div>
           </div>
         </div>
@@ -2566,6 +2566,12 @@ const WB_OPS = [
   {op: "2d.mascara", lab: "2d", l: "Su máscara 2D: morfometría", fn: "demo_runs.morphometry_2d (twod.measure_mask_2d, Crofton)",
    d: "Suba una máscara binaria (PNG o JPEG; blanco = estructura). Se mide el componente mayor: área, perímetro de Crofton, circularidad, ejes, Hu y Betti. La escala la declara usted: el motor no la inventa.",
    file: ".png,.jpg,.jpeg", f: [{k: "pixel_mm", l: "Escala (mm por píxel), obligatoria", t: "num", step: "any"}, {k: "umbral", l: "Umbral de gris (0–255)", t: "num", d: 127, min: 0, max: 254, step: 1}, {k: "invertir", l: "La estructura es oscura sobre fondo claro", t: "chk"}]},
+  {op: "2d.acuerdo", lab: "2d", l: "Sus dos máscaras 2D: acuerdo (Dice, IoU, HD95, ASSD)", fn: "agreement.compare_masks",
+   d: "Suba dos máscaras binarias del mismo campo y del mismo tamaño en píxeles (PNG o JPEG; blanco = estructura): A es la que se evalúa y B la referencia. Si B no es una anotación manual, el resultado es acuerdo entre dos segmentaciones, no exactitud. La escala la declara usted: el motor no la inventa.",
+   file: ".png,.jpg,.jpeg", file2: "Máscara B (referencia)", f: [{k: "pixel_mm", l: "Escala (mm por píxel), obligatoria", t: "num", step: "any"},
+       {k: "origen_a", l: "Origen de la máscara A", t: "sel", o: [["automatica", "automática o de un modelo"], ["manual", "manual"], ["desconocido", "no lo sé"]], d: "automatica"},
+       {k: "origen_b", l: "Origen de la máscara B (referencia)", t: "sel", o: [["manual", "manual"], ["automatica", "automática o de un modelo"], ["desconocido", "no lo sé"]], d: "manual"},
+       {k: "umbral", l: "Umbral de gris (0–255), el mismo para las dos", t: "num", d: 127, min: 0, max: 254, step: 1}, {k: "invertir", l: "La estructura es oscura sobre fondo claro", t: "chk"}]},
   {op: "3d.fantoma", lab: "3d", l: "Fantoma 3D: volumen, superficie y topología frente a la verdad", fn: "phantoms · imaging.render · segment · measure.measure_mask",
    d: "Renderiza un sólido de verdad conocida con rotación, desenfoque y ruido; lo segmenta y mide volumen, superficie (marching cubes y SDF) y números de Betti con dos adyacencias.", f: F_PH3},
   {op: "3d.mascara", lab: "3d", l: "Su máscara 3D: medida y malla", fn: "formats / numpy · measure.measure_mask",
@@ -2609,7 +2615,8 @@ function wbSeries4dExample() {
 function wbShowOp() {
   const o = WB_OPS.find(x => x.op === $("#wbOp").value);
   $("#wbOpDesc").textContent = o.d; $("#wbOpCode").innerHTML = "Código que se ejecuta: <code>geovida." + esc(o.fn) + "</code>";
-  $("#wbFields").innerHTML = (o.file ? `<label for="wbFileIn">Archivo ${o.fileOptional ? "(opcional)" : ""} · ${esc(o.file)}<input type="file" id="wbFileIn" accept="${esc(o.file)}"></label>` : "") + o.f.map(wbField).join("");
+  $("#wbFields").innerHTML = (o.file ? `<label for="wbFileIn">${o.file2 ? "Máscara A (la que se evalúa)" : "Archivo"} ${o.fileOptional ? "(opcional)" : ""} · ${esc(o.file)}<input type="file" id="wbFileIn" accept="${esc(o.file)}"></label>` : "")
+    + (o.file2 ? `<label for="wbFileIn2">${esc(o.file2)} · ${esc(o.file)}<input type="file" id="wbFileIn2" accept="${esc(o.file)}"></label>` : "") + o.f.map(wbField).join("");
   if (o.op === "4d.serie") { const ex = wbSeries4dExample(); $("#wbf_csv").value = ex.csv; $("#wbf_fuente").value = ex.fuente; }
 }
 function wbShowLab() { const lab = $("#wbLab").value; $("#wbOp").innerHTML = WB_OPS.filter(o => o.lab === lab).map(o => `<option value="${o.op}">${esc(o.l)}</option>`).join(""); wbShowOp(); }
@@ -2650,11 +2657,17 @@ async function wbSubmit(ev) {
   for (const f of o.f) { const el = $("#wbf_" + f.k); if (!el) continue; if (f.t === "chk") params[f.k] = el.checked; else if (el.value !== "") params[f.k] = f.t === "num" ? Number(el.value) : el.value; }
   const fi = $("#wbFileIn"), file = fi && fi.files[0];
   if (o.file && !o.fileOptional && !file && o.op !== "4d.serie") { wbRender({record: {status: "entrada_rechazada", errors: ["Falta el archivo."]}, view: {}}); return; }
-  const data = file ? await file.arrayBuffer() : null;
+  let data = file ? await file.arrayBuffer() : null;
+  if (o.file2) {  // los dos archivos van seguidos; bytes_a dice dónde se cortan (como en 2d.comparar)
+    const f2 = $("#wbFileIn2").files[0];
+    if (!f2) { wbRender({record: {status: "entrada_rechazada", errors: ["Falta la máscara B (referencia)."]}, view: {}}); return; }
+    const b2 = new Uint8Array(await f2.arrayBuffer()), both = new Uint8Array(data.byteLength + b2.length);
+    both.set(new Uint8Array(data)); both.set(b2, data.byteLength); params.bytes_a = data.byteLength; data = both.buffer;
+  }
   const id = "J" + (++WB.seq), job = {id, op: o.op, label: o.l, status: "en curso", t: new Date()};
   WB.jobs.unshift(job); WB.pending[id] = job; wbJobs();
   $("#wbOut").innerHTML = `<p class="mono">Ejecutando ${esc(o.op)} con el motor… (${esc(id)})</p>`;
-  WB.worker.postMessage({type: "run", id, op: o.op, params, data, filename: file ? file.name : ""}, data ? [data] : []);
+  WB.worker.postMessage({type: "run", id, op: o.op, params, data, filename: file && !o.file2 ? file.name : ""}, data ? [data] : []);
 }
 function wbDone(id, res, ms) {
   const job = WB.pending[id]; delete WB.pending[id]; if (!job) return;
@@ -2682,7 +2695,8 @@ function wbDiff(ref, seg) {  // solo para dibujar: acierto, píxel de más y pí
   ctx.putImageData(id, 0, 0); return c;
 }
 function wbFig(canvas, cap) { const f = document.createElement("figure"); f.append(canvas); const fc = document.createElement("figcaption"); fc.textContent = cap; f.append(fc); return f; }
-const WB_LABEL = {area: "Área", perim_crofton: "Perímetro (Crofton)", hc_ellipse: "Circunferencia de la elipse ajustada", b0: "β₀ (8-conexo)", b1: "β₁ (8-conexo)", b0_4: "β₀ (4-conexo)", b1_4: "β₁ (4-conexo)",
+const WB_LABEL = {dice: "Dice", iou: "IoU", hd95_pooled: "HD95 (mm, distancias de los dos sentidos juntas)", hd95_max: "HD95 (mm, el mayor de los dos sentidos)", assd: "ASSD (mm)", size_a: "Área de A (mm²)", size_b: "Área de B (mm²)", size_diff_rel: "Diferencia relativa de área (A − B) / B", coinciden: "Píxeles en A y en B", solo_a: "Píxeles solo en A", solo_b: "Píxeles solo en B",
+  area: "Área", perim_crofton: "Perímetro (Crofton)", hc_ellipse: "Circunferencia de la elipse ajustada", b0: "β₀ (8-conexo)", b1: "β₁ (8-conexo)", b0_4: "β₀ (4-conexo)", b1_4: "β₁ (4-conexo)",
   volume: "Volumen", area_mc: "Superficie, marching cubes", area_sdf: "Superficie, SDF", area_faces: "Superficie, caras (ingenua)", b0_26: "β₀ (26/6)", b1_26: "β₁ (26/6)", b2_26: "β₂ (26/6)", chi_26: "χ (26/6)", b0_6: "β₀ (6/26)", b1_6: "β₁ (6/26)", b2_6: "β₂ (6/26)", chi_6: "χ (6/26)",
   area_mm2: "Área (mm²)", perimetro_mm: "Perímetro (mm)", circularidad: "Circularidad", solidez: "Solidez", excentricidad: "Excentricidad", eje_mayor_mm: "Eje mayor (mm)", eje_menor_mm: "Eje menor (mm)", relacion_aspecto: "Relación de aspecto", orientacion_grados: "Orientación (°)", hc_elipse_mm: "Circunferencia de la elipse (mm)"};
 function wbVal(v) { if (v == null) return "—"; if (typeof v === "number") return Number.isInteger(v) ? String(v) : (Math.abs(v) >= 1e4 || Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(4) : String(+v.toPrecision(6))); if (Array.isArray(v)) return v.map(wbVal).join(" · "); if (typeof v === "object") return Object.entries(v).map(([k, x]) => k + ": " + wbVal(x)).join("; "); return String(v); }
@@ -2732,6 +2746,12 @@ function wbRender(res, job) {
     figs.append(wbFig(wbCanvas(V.imagen), "Imagen subida"), wbFig(wbCanvas(V.imagen, V.mascara, [51, 227, 200]), "Máscara usada (umbral)"));
     sec(wbTable(r, "Morfometría del componente mayor", ["area_mm2", "perimetro_mm", "perimetro_estimador", "circularidad", "solidez", "excentricidad", "eje_mayor_mm", "eje_menor_mm", "relacion_aspecto", "orientacion_grados", "hc_elipse_mm", "b0", "b1", "hu", "centroide_px"]));
   }
+  if (op === "2d.acuerdo" && V.referencia && r.metricas) {
+    const figs = sec(`<div class="wb-figs"></div>`).querySelector(".wb-figs"), mt = r.metricas, px = r.pixeles;
+    figs.append(wbFig(wbCanvas(V.imagen, V.referencia, [98, 174, 252]), "Máscara B (referencia) usada"), wbFig(wbCanvas(V.imagen, V.medida, [51, 227, 200]), "Máscara A usada"), wbFig(wbDiff(V.referencia, V.medida), "Coinciden (gris) · solo A (rojo) · solo B (azul)"));
+    sec(`${wbTable({dice: mt.dice, iou: mt.iou, hd95_pooled: mt.hd95_pooled, hd95_max: mt.hd95_max, assd: mt.assd, size_a: mt.size_a, size_b: mt.size_b, size_diff_rel: mt.size_diff_rel, coinciden: px.coinciden, solo_a: px.solo_a, solo_b: px.solo_b},
+      "Acuerdo de A con B (distancias en mm, áreas en mm²)")}<p class="muted" style="font-size:.86rem">${esc((R.params || {}).alcance || "")}</p>`);
+  }
   if (V.malla || V.cortes) {
     const box = sec(`<div class="wb-mesh"><div><canvas class="mv" tabindex="0" aria-label="Malla 3D de la segmentación producida por el motor. Arrastre para girarla."></canvas><p class="wb-export" style="margin:.4rem 0 0"><button class="chip" type="button" data-v="front">Frente</button><button class="chip" type="button" data-v="side">Lado</button><button class="chip" type="button" data-v="top">Arriba</button><button class="chip" type="button" data-w>Malla</button></p><p class="muted" style="font-size:.8rem">${V.malla ? `Marching cubes sobre la máscara del motor: ${V.malla.caras} caras, paso ${V.malla.paso}; ${esc(V.malla.uso)}.` : ""}</p></div><div class="wb-figs"></div></div>`);
     if (V.malla) { const mv = MeshViewer(box.querySelector("canvas.mv"), V.malla.verts, V.malla.faces); box.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => mv.view(b.dataset.v))); let on = false; box.querySelector("[data-w]").addEventListener("click", e => { on = !on; e.currentTarget.setAttribute("aria-pressed", on); mv.wire(on); }); }
@@ -2780,7 +2800,9 @@ function wbExport(R, kind) {
 async function wbVerifyRun() {
   if (!WB.ready) return; const txt = $("#wbVerifyIn").value.trim(); if (!txt) return;
   try { JSON.parse(txt); } catch (e) { $("#wbVerifyOut").innerHTML = `<div class="wb-err">El texto no es JSON válido.</div>`; return; }
-  const f = $("#wbVerifyFile").files[0], data = f ? await f.arrayBuffer() : null;
+  const f = $("#wbVerifyFile").files[0], f2 = $("#wbVerifyFile2").files[0];
+  let data = f ? await f.arrayBuffer() : null;
+  if (data && f2) { const b2 = new Uint8Array(await f2.arrayBuffer()), both = new Uint8Array(data.byteLength + b2.length); both.set(new Uint8Array(data)); both.set(b2, data.byteLength); data = both.buffer; }
   $("#wbVerifyOut").innerHTML = `<p class="mono">Repitiendo la ejecución con el motor…</p>`;
   WB.worker.postMessage({type: "verify", id: "V" + (++WB.seq), record: txt, data}, data ? [data] : []);
 }

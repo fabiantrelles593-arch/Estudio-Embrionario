@@ -6,11 +6,13 @@ copia o si el código publicado no fuera el del repositorio, estas pruebas falla
 """
 import importlib.util
 import json
+import math
 import re
 import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +55,40 @@ def test_inputs_without_a_declared_scale_are_refused_not_guessed():
     assert weblab.execute("3d.mascara", {"vox_x": 1, "vox_y": 1, "vox_z": 1}, b"no es un volumen", "m.nii")["record"]["status"] == "entrada_rechazada"
     r = weblab.execute("2d.mascara", {"pixel_mm": 0.1}, png)["record"]
     assert r["status"] == "ok" and abs(r["result"]["eje_mayor_mm"] - 16.0) < 0.2   # semieje de 80 px a 0,1 mm/px
+
+
+def test_two_uploaded_masks_are_compared_by_the_engine_and_never_guessed():
+    from geovida.agreement import compare_masks
+    from PIL import Image
+    import io
+
+    pair, fn = weblab._case_bytes("png_par_mascaras")
+    k = int(fn.rsplit(".", 1)[1])
+    p = {"pixel_mm": 0.1, "origen_a": "automatica", "origen_b": "manual", "bytes_a": k}
+    rec = weblab.execute("2d.acuerdo", p, pair)["record"]
+    assert rec["status"] == "ok"
+    # el resultado es el de agreement.compare_masks sobre las mismas máscaras, sin cálculo propio
+    a, b = (np.asarray(Image.open(io.BytesIO(x)).convert("L")) > 127 for x in (pair[:k], pair[k:]))
+    ref = compare_masks(a, b, spacing=(0.1, 0.1))
+    assert all(math.isclose(rec["result"]["metricas"][m], ref[m], rel_tol=1e-5)   # el registro guarda 6 cifras
+               for m in ("dice", "iou", "hd95_pooled", "assd"))
+    assert rec["input"]["sha256_a"] != rec["input"]["sha256_b"]
+    assert "el acuerdo no es exactitud" in rec["params"]["alcance"]
+    v = weblab.verify(rec, pair)
+    assert v["resultado_identico"] and v["huella_entrada_coincide"]
+    assert "no repetida" in weblab.verify(rec, pair[:k])["repeticion"]
+    # sin escala, sin la segunda máscara, con tamaños distintos o con un origen inventado: se niega
+    rejected = lambda q, d: weblab.execute("2d.acuerdo", q, d)["record"]   # noqa: E731
+    assert "escala" in rejected({**p, "pixel_mm": None}, pair)["errors"][0]
+    assert rejected({k_: v_ for k_, v_ in p.items() if k_ != "bytes_a"}, pair)["status"] == "entrada_rechazada"
+    small = io.BytesIO()
+    Image.fromarray((a[:60, :70] * 255).astype(np.uint8)).save(small, "PNG")
+    r = rejected({**p, "bytes_a": len(small.getvalue())}, small.getvalue() + pair[k:])
+    assert r["status"] == "entrada_rechazada" and "tamaños distintos" in r["errors"][0]
+    assert rejected({**p, "origen_b": "experto"}, pair)["status"] == "entrada_rechazada"
+    # una referencia que no se declara manual no se presenta como medida de exactitud
+    auto = weblab.execute("2d.acuerdo", {**p, "origen_b": "automatica"}, pair)["record"]
+    assert "acuerdo entre dos segmentaciones" in auto["params"]["alcance"]
 
 
 def test_a_series_that_is_not_what_it_declares_is_rejected():

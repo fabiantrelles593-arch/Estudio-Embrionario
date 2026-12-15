@@ -124,6 +124,11 @@ de fiabilidad sobre fantomas sintéticos o sobre un archivo propio.
 
 - Los **fantomas** son material computacional sintético, con verdad conocida. No son imágenes de embriones.
 - Si una entrada no declara su escala, el motor se niega a medirla y lo dice. No inventa un vóxel.
+- «Sus dos máscaras 2D: acuerdo» (laboratorio 2D) compara dos máscaras del mismo campo y del mismo tamaño en
+  píxeles: A, la que se evalúa, y B, la referencia. Da Dice, IoU, HD95 y ASSD con `agreement.compare_masks`. Usted
+  declara la escala y el origen de cada máscara; el motor no los comprueba ni alinea las imágenes. Si B no es una
+  anotación manual, el resultado es acuerdo entre dos segmentaciones, no exactitud. Para verificar el registro hay
+  que dar los dos archivos, en el mismo orden.
 - Cada ejecución produce un registro con la entrada (su huella), los parámetros, el código (su huella), el resultado
   y su estado. Con el mismo archivo y los mismos parámetros, el resultado se repite.
 - El certificado puede **abstenerse**. La abstención dice que esa medida no es fiable en esas condiciones; la imagen

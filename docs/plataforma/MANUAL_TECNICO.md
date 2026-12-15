@@ -39,6 +39,11 @@ qué hay en su lugar.
    otra, a `weblab.execute("2d.comparar", …)`. El motor vuelve a comprobar las dos huellas, rechaza cualquier
    referencia que no sea manual, aplica `segment.segment` y mide el acuerdo con `agreement.compare_masks`. Solo se
    ofrece donde la ficha trae `comparacion_umbral` (Qiu 2021), que escribe `scripts/build_bioimagen.py`.
+   Para máscaras propias, el laboratorio 2D tiene `weblab.execute("2d.acuerdo", …)` (14 dic): los dos archivos van
+   seguidos y `bytes_a` dice dónde se cortan, como aquí. Binariza los dos con el umbral de `2d.mascara`, exige la
+   escala declarada y el mismo tamaño en píxeles (no alinea ni remuestrea) y llama a `agreement.compare_masks` con B
+   como referencia. El origen de cada máscara es declarado y queda en el registro; `weblab.verify` solo repite la
+   ejecución con los dos archivos en el mismo orden.
 7. **Perfil 3D (laboratorios 1 y 2).** `scripts/build_bioimagen.py` publica para Qiu el volumen completo como una
    tira PNG de todos los cortes del eje 0 (`eje0_volumen_bits.png`): cada máscara manual es un bit, así que BODY y
    BV se recuperan exactas aunque se solapen. `weblab.execute("3d.perfil", …)` comprueba la huella y la forma y

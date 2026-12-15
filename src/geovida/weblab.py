@@ -381,6 +381,62 @@ def op_2d_compare(p: dict, data: bytes, filename=None):
     return rec, view
 
 
+# Origen de cada máscara subida a 2d.acuerdo. Lo declara quien sube los archivos; el motor no puede comprobarlo.
+MASK_ORIGINS = {"manual": "segmentación manual (declarada por quien sube el archivo)",
+                "automatica": "segmentación automática o salida de un modelo (no es una anotación experta)",
+                "desconocido": "origen no declarado"}
+
+
+def op_2d_agreement(p: dict, data: bytes, filename=None):
+    """Acuerdo entre dos máscaras 2D subidas → ``agreement.compare_masks`` (Dice, IoU, HD95, ASSD).
+
+    ``data`` son los dos archivos seguidos, la máscara A (medida) y la B (referencia); ``bytes_a`` dice dónde se
+    cortan, igual que en ``2d.comparar``. Cada imagen se binariza con el mismo umbral que ``2d.mascara``. La escala
+    en mm por píxel la declara quien sube los archivos (píxel cuadrado): sin ella no se calcula nada, porque las
+    distancias de superficie la necesitan. El origen de cada máscara también es declarado: si la referencia no es una
+    anotación manual, el resultado es acuerdo entre dos segmentaciones, no exactitud de ninguna de ellas.
+    """
+    if not data:
+        raise InputError("faltan las dos máscaras")
+    n = int(p.get("bytes_a", -1))
+    if not 0 < n < len(data):
+        raise InputError("bytes_a no separa las dos máscaras (hacen falta los dos archivos)")
+    pixel_mm = _pos(p, "pixel_mm", "la escala en mm por píxel (el motor no la inventa)")
+    orig_a, orig_b = p.get("origen_a", "desconocido"), p.get("origen_b", "desconocido")
+    if orig_a not in MASK_ORIGINS or orig_b not in MASK_ORIGINS:
+        raise InputError(f"el origen de cada máscara debe ser uno de {tuple(MASK_ORIGINS)}")
+    raw_a, raw_b = data[:n], data[n:]
+    img_a, a, thr = _png_mask(raw_a, p)
+    img_b, b, _ = _png_mask(raw_b, p)
+    if a.shape != b.shape:
+        raise InputError(f"las máscaras tienen tamaños distintos: {a.shape} y {b.shape} píxeles; el motor no las "
+                         "remuestrea ni las alinea")
+    from .agreement import compare_masks
+
+    inputs = {"archivos": "subidos por el usuario (no se guardan los nombres)", "sha256_a": _sha(raw_a),
+              "sha256_b": _sha(raw_b), "sha256": _sha(data), "sha256_pixeles": _sha(np.stack([img_a, img_b])),
+              "forma_px": list(a.shape), "pixel_mm": pixel_mm,
+              "origen_a": MASK_ORIGINS[orig_a], "origen_b": MASK_ORIGINS[orig_b]}
+    scope = ("Acuerdo entre dos máscaras 2D: A es la medida y B la referencia. "
+             + ("La referencia se declara manual, pero el motor no lo comprueba; el acuerdo no es exactitud."
+                if orig_b == "manual" else
+                "La referencia no se declara manual: el resultado es acuerdo entre dos segmentaciones, no la "
+                "exactitud de ninguna."))
+    params = {"umbral": thr, "invertir": bool(p.get("invertir")),
+              "metricas": "agreement.compare_masks (a = máscara A, b = máscara B de referencia)", "alcance": scope}
+    view = {"imagen": _u8(img_b, 0, 255), "referencia": _u8(b, 0, 1), "medida": _u8(a, 0, 1)}
+
+    def go():
+        m = compare_masks(a, b, spacing=(pixel_mm, pixel_mm))
+        tp = int(np.logical_and(a, b).sum())
+        return {"metricas": m, "pixeles": {"coinciden": tp, "solo_a": int(a.sum()) - tp, "solo_b": int(b.sum()) - tp},
+                "unidades": {"size_a": "mm²", "size_b": "mm²", "hd95_pooled": "mm", "hd95_max": "mm", "assd": "mm",
+                             "msd_mean_of_means": "mm", "dice": "1", "iou": "1", "size_diff_rel": "1"}}, {}
+
+    rec, _ = demo_runs.run("weblab.2d.acuerdo", inputs, params, ("agreement", "weblab", "demo_runs"), go)
+    return rec, view
+
+
 PROFILE_ORIGINS = {"manual": "manual", "propagada": "propagada_por_registro"}
 
 
@@ -736,6 +792,7 @@ def op_4d_staging(p: dict, data=None, filename=None):
 
 OPS = {
     "2d.fantoma": op_2d_phantom, "2d.mascara": op_2d_mask, "2d.corte": op_2d_slice, "2d.comparar": op_2d_compare,
+    "2d.acuerdo": op_2d_agreement,
     "3d.fantoma": op_3d_phantom, "3d.mascara": op_3d_mask, "3d.perfil": op_3d_profile,
     "cert.fantoma": op_cert_phantom, "cert.volumen": op_cert_volume,
     "4d.serie": op_4d_series, "4d.estadificacion": op_4d_staging,
@@ -897,6 +954,24 @@ def _case_bytes(kind: str) -> tuple[bytes, str]:
         buf = io.BytesIO()
         Image.fromarray(img).save(buf, "PNG")
         return buf.getvalue() + lab_bytes, f"imagen_y_etiquetas.{len(buf.getvalue())}"
+    if kind == "png_par_mascaras":
+        # Dos elipses desplazadas e inclinadas distinto: A (medida) y B (referencia), seguidas. Material de prueba de
+        # la paridad, no máscaras de un espécimen.
+        from PIL import Image
+        y, x = np.mgrid[:120, :140]
+
+        def ell(cx, cy, a_, b_, deg):
+            t = math.radians(deg)
+            u = (x - cx) * math.cos(t) + (y - cy) * math.sin(t)
+            v = -(x - cx) * math.sin(t) + (y - cy) * math.cos(t)
+            return ((u / a_) ** 2 + (v / b_) ** 2 <= 1.0).astype(np.uint8) * 255
+
+        out = []
+        for m in (ell(74.0, 62.0, 50.0, 33.0, 25.0), ell(70.0, 60.0, 48.0, 34.0, 20.0)):
+            buf = io.BytesIO()
+            Image.fromarray(m).save(buf, "PNG")
+            out.append(buf.getvalue())
+        return out[0] + out[1], f"par_mascaras.{len(out[0])}"
     if kind == "png_volumen_bits":
         # Volumen de prueba 12 × 14 × 16: un cuerpo hueco con un asa (bit 1) y una cavidad interior (bit 2), en bits
         # como los publica scripts/build_bioimagen.py. Material de la paridad, no un espécimen.
@@ -946,6 +1021,8 @@ PARITY_CASES = (
     ("sint.rd", {"n": 40, "semilla": 3, "F": 0.037, "k": 0.06, "pasos": 400}, None),
     ("sint.deformacion", {"forma": "anillo", "n": 64, "radio": 16, "sx": 1.1, "sy": 0.9, "cizalla": 0.2,
                           "angulo": 15, "amplitud": 3, "lambda": 20}, None),
+    # Laboratorio 2D: acuerdo entre dos máscaras subidas.
+    ("2d.acuerdo", {"pixel_mm": 0.1, "origen_a": "automatica", "origen_b": "manual"}, "png_par_mascaras"),
 )
 
 
@@ -957,6 +1034,9 @@ def parity_run() -> dict:
         if kind == "png_imagen_y_etiquetas":            # dos tiras seguidas: el nombre dice dónde se cortan
             k = int(fn.rsplit(".", 1)[1])
             params = {**params, "bytes_imagen": k, "sha256_imagen": _sha(data[:k]), "sha256_tira": _sha(data[k:])}
+            fn = None
+        elif kind == "png_par_mascaras":                 # dos máscaras seguidas: el nombre dice dónde se cortan
+            params = {**params, "bytes_a": int(fn.rsplit(".", 1)[1])}
             fn = None
         elif params.get("sha256_tira") == "auto":          # la huella de la tira se calcula, no se escribe a mano
             params = {**params, "sha256_tira": _sha(data)}

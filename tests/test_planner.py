@@ -66,7 +66,11 @@ def test_honest_refusals():
     assert planner.plan("crecimiento", "catalogo")["estado"] == "disponible"
     assert any("longitudinal" in x for x in planner.plan("crecimiento", "catalogo")["limites"])
     assert planner.plan("grupos", "ninguno")["estado"] == "no_disponible"
-    assert planner.plan("segmentacion", "propios_2d", "conocida")["estado"] == "no_disponible"
+    seg2d = planner.plan("segmentacion", "propios_2d", "conocida")
+    assert seg2d["estado"] == "disponible" and seg2d["pasos"][0]["operacion"] == "2d.acuerdo"
+    assert any("no es exactitud" in x for x in seg2d["limites"])
+    assert planner.plan("segmentacion", "propios_2d", "desconocida")["estado"] == "no_disponible"
+    assert planner.plan("segmentacion", "propios_3d", "conocida")["estado"] == "no_disponible"
     assert planner.plan("sintetico", "catalogo")["estado"] == "no_disponible"
     for p in planner.all_plans():
         if p["datos"] == "ninguno" and p["estado"] == "disponible":

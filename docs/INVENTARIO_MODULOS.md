@@ -6,7 +6,7 @@
 
 | Módulo | Función científica | Entrada | Salida | Pruebas | Evidencia | Estado |
 |---|---|---|---|---|---|---|
-| `agreement` | Acuerdo entre dos segmentaciones y entre dos lectores (solo investigación y educación). | ver docstring | ver docstring | `test_agreement.py`, `test_laboratorio_segmentacion.py` | — | Implementado y probado |
+| `agreement` | Acuerdo entre dos segmentaciones y entre dos lectores (solo investigación y educación). | ver docstring | ver docstring | `test_agreement.py`, `test_laboratorio_segmentacion.py`, `test_weblab.py` | — | Implementado y probado |
 | `analysis` | Análisis preregistrado de H1 (ver docs/PREREGISTRO_H1.md, secciones 4-6). | ver docstring | ver docstring | `test_analysis.py`, `test_budget.py`, `test_logit_multi.py` (+1) | — | Implementado y probado |
 | `anatomy` | Catálogo anatómico jerárquico (Mandato V6.0 §5): organismo → región → sistema → órgano → subestructura. | ver docstring | ver docstring | `test_komp2.py`, `test_ontology_anatomy_coverage.py` | — | Implementado y probado |
 | `atlas` | Atlas de estadios de Carnegie del desarrollo embrionario humano. | ver docstring | ver docstring | `test_atlas.py`, `test_atlas_doc.py` | — | Implementado y probado |

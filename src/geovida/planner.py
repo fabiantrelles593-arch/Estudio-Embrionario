@@ -193,11 +193,29 @@ def _segmentacion(datos: str, escala: str) -> dict:
              "El segmentador trabaja sobre el derivado de 8 bits con ventana del visor, no sobre las intensidades "
              "originales."],
             [_MANUAL, "src/geovida/agreement.py"])
-    if datos in ("propios_2d", "propios_3d"):
+    if datos == "propios_2d":
+        if escala == "desconocida":
+            return _unavailable(
+                "Falta la escala física (mm por píxel): HD95 y ASSD son distancias en mm. " + _NO_SCALE,
+                "Fuera del portal, geovida.agreement.compare_masks(a, b, spacing=(1, 1)) da Dice e IoU, que no "
+                "dependen de la escala, y las distancias en píxeles.",
+                [_MANUAL, "src/geovida/agreement.py"])
+        return _available(
+            [_step("laboratorio", "2d.acuerdo", ["agreement"],
+                   "Dos máscaras PNG o JPEG del mismo campo y del mismo tamaño en píxeles (A, la que se evalúa, y B, "
+                   "la referencia), la escala en mm por píxel y el origen declarado de cada una",
+                   "Dice, IoU, HD95, ASSD, diferencia relativa de área y los píxeles de cada clase")],
+            ["Compruebe en la vista que el umbral reproduce las dos máscaras.",
+             "Declare el origen de cada máscara: si B no es una anotación manual, no es una referencia de exactitud."],
+            ["El acuerdo con una referencia no es exactitud: la referencia es una anotación, no la verdad.",
+             "El motor no alinea ni remuestrea las máscaras; si no cubren el mismo campo, el resultado no significa "
+             "nada.", "El origen de cada máscara lo declara usted; el motor no lo comprueba."],
+            [_MANUAL, "src/geovida/agreement.py", "src/geovida/weblab.py"])
+    if datos == "propios_3d":
         return _unavailable(
-            "Ninguna operación del portal recibe dos máscaras subidas para compararlas.",
-            "La función existe en el motor de Python: geovida.agreement.compare_masks(a, b) da Dice, IoU, HD95 y "
-            "ASSD de una máscara frente a otra, fuera del portal.",
+            "Ninguna operación del portal recibe dos volúmenes subidos para compararlos (solo dos máscaras 2D).",
+            "La función existe en el motor de Python: geovida.agreement.compare_masks(a, b, spacing=…) da Dice, IoU, "
+            "HD95 y ASSD de un volumen frente a otro, fuera del portal.",
             [_MANUAL, "src/geovida/agreement.py"])
     if datos == "serie":
         return _unavailable("Una tabla de valores no contiene segmentaciones.")

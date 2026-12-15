@@ -9,6 +9,16 @@ cambian por una versión: las correcciones van a `docs/ERRATA.md`.
 Reingeniería «bioimagen» según el prompt maestro (fases 1 a 8). No tiene número de versión: lo decide el autor al
 cerrar la rama.
 
+### Acuerdo entre dos máscaras 2D subidas (14 dic 2026)
+- Nueva operación `2d.acuerdo` del laboratorio 2D: compara dos máscaras PNG o JPEG del usuario con
+  `agreement.compare_masks` (Dice, IoU, HD95, ASSD). Exige la escala en mm por píxel y el mismo tamaño en píxeles;
+  no alinea ni remuestrea. El origen de cada máscara (manual, automática, desconocido) es declarado y queda en el
+  registro; si la referencia no es manual, el registro dice que es acuerdo entre dos segmentaciones, no exactitud.
+- Cierra el hueco que el planificador señalaba: «segmentación» con máscaras 2D propias y escala conocida pasa a estar
+  disponible (22 de 56 planes). Con volúmenes 3D propios sigue sin operación en el portal.
+- Caso nuevo en la prueba de paridad navegador ↔ CPython, apartado del informe de investigación (`geovida.report`) y
+  pruebas en `tests/test_weblab.py` y `tests/test_planner.py`.
+
 ### Planificador de análisis y resúmenes técnicos (14 dic 2026, GEOVIDA 2.0 bloque VIII)
 - Nuevo `src/geovida/planner.py`: reglas fijas, sin modelo de lenguaje. A partir de qué se quiere medir, con qué datos
   y si se conoce la escala, dice qué página y qué operación del motor usar, qué entrada piden, qué devuelven, qué

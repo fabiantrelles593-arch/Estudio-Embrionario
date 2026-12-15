@@ -46,7 +46,8 @@ def test_no_storage_tracking_upload_or_network_calls(page):
                    "sendBeacon", "FileReader", "WebSocket", 'method="post"', "FormData"):
         assert banned not in page, banned
     # V11: los archivos se eligen solo en el laboratorio y se procesan en el navegador (Pyodide); ningún fetch los envía
-    assert page.count('type="file"') == 2 and "wbFileIn" in page and "wbVerifyFile" in page
+    # (dos por si la operación necesita dos archivos: 2d.acuerdo)
+    assert page.count('type="file"') == 4 and all(i in page for i in ("wbFileIn", "wbFileIn2", "wbVerifyFile", "wbVerifyFile2"))
     calls = re.findall(r"fetch\(\s*([^,)]+)", page)
     # fetch solo a la API local del propio origen («api/…») o al código del motor publicado en el mismo sitio (m.base)
     assert calls and all(re.match(r'["`]api/|m\.base \+|ENGINE_URL \+', c.strip()) for c in calls), calls
